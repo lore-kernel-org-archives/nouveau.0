@@ -2,102 +2,132 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A732606A31E
-	for <nouveau@archiver.kernel.org>; Fri, 27 Nov 2026 12:00:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE16F606A31C
+	for <nouveau@archiver.kernel.org>; Sat, 28 Nov 2026 16:18:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=rr2yaJKb
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KfKnyK9c
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id B03E8112A99;
-	Fri, 27 Nov 2026 11:59:57 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id C0DB910E7C9;
+	Sat, 28 Nov 2026 16:18:22 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 94CCE403E2;
-	Fri, 27 Nov 2026 11:59:52 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id A62D4403F0;
+	Sat, 28 Nov 2026 16:18:17 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1795780792;
- b=cjNT6MCkjSt0zbdaG27YyXp4NToj2QdHSdD5LZFKp1zhCXLK89mdO6CoLtRzqn8g1jzMy
- NRr386AcfgK8B5ZHqSvrKDf7Z4poaf+iIPLSxJ2PZ8SmTwx8XzEuG8smmvj7FhNfeiXV3C7
- xA1zRNA7hOKOegn4vVp5Rag5N1IW6YFhvovF3Lt4/eblZnqM4/JhB/nDP0bn2QUGv+CMuUp
- BPG3oGgURZkk1UFXHK9QgzG4xZZlV5lUFtPeHTUaqJdHkMKN9XMom0io6v1KwoVUeM8GWKP
- H5MWps4VfPHpYL5LnoLudq706Fv4fb4iv5HRN94rPyTuAMlEaBolweTej2RQ==
+ s=20240201; t=1795882697;
+ b=Oql6mW92UPDwxlAuT4TVsrW2XAr/R4dN2XUyZO3zsWRmPUs7KX8JpSlOTjiANUeQbRi5j
+ 4srexHae5DFB/uf6EPJ6STtJlYm2XE2d87JP7eBDOae+b6v9cjfFRLojr3FyoLzDo8om3eg
+ UfLQp2ONuCP6RcPvdgPmGbBkcE8VqhkheVKNEDDaObtGK7ApMuI9AoANAyA/DP1EbYX2Z8j
+ sAnq+zzqj1rzhW4O23A8L5HC9IU+g2ovUXnKJBoJfO4iemIq4YbY0rF+DOcyKiOD1YTypDo
+ lGtWDyk1kVn0oQ1FjTFLvb56MCI61GJzAL4Hflz3ToeeCggpj7N6VbN/sRlg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1795780792; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1795882697; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=AnrZ4tj+JnyToCRG8bNK/82xlyPFVtmzzgAWkZzcblE=;
- b=f3ry0Yt0qa+yqcRi0driQ1FeU1LMXFVFT/d0wxvCFwke+DitvEdOYDpqLbLvyqbb5eccy
- L8r+K+9RByx29mkcjWzDHaZ7ZxzfezXe7o1PxNI8L8V9wiTswWamyoBtEIgcFs8H2Tt3QBl
- r2gyWdU4HLxpg8p5YitHUN8cy14hmKp3d67UL5TnH2VVc4RDAdm4GVbR66fCNXK5eXfancA
- Vd9SdADvch2cPg0+uj0qp2lQ01DLo5r5S7HH041klWZhwCNK4te2UUkn1wgOwecxooSEkCT
- H1rsYYjxLXTkdS5150UShwSHJT4a5iUU3J8PZFsaIbmbByvWpi3fKKbJBmew==
+ bh=NQVMeYk3238ZN7qJr+WJxeI68VVfmiTTOo9wXCm9I/o=;
+ b=WmJZgtrpFgo0MvIPPPGJYbe+Mwe4zlL84FWrqAfODdyLtFRFnvcdKX0QSCu5ZCMG93cV6
+ SNIaxVEUoWigshaBDv0OIaxk3pjrWXjUmbw0NoPeD6M5hONMToh4SGP7VpH2nRinjzS0Lqo
+ 5t3egscStuMd8vtiQlTsqHSyIYhlazQooWBXFPj8y8gZ3EeoFCZpH9DPImpmQJTq14iD7xe
+ GEj/zbNKKNFoT4x1xW5uUBMJbYvMlgZw8gC9Yf6SJPYklyu/XftryRO5DuK5g52yVzjAAp9
+ rKs4iOXh2Zm/mFFwKuZPXiMc3PNZ8wiViYcXXguAeytyEf1TgosLfGLJDhXw==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
- dkim=pass header.d=cirad.fr;
+ dkim=pass header.d=gmail.com;
  arc=none;
- dmarc=pass header.from=cirad.fr policy.dmarc=none
-Authentication-Results: mail.freedesktop.org; dkim=pass header.d=cirad.fr;
+ dmarc=pass header.from=gmail.com policy.dmarc=quarantine
+Authentication-Results: mail.freedesktop.org; dkim=pass header.d=gmail.com;
  arc=none (Message is not ARC signed);
- dmarc=pass (Used From Domain Record) header.from=cirad.fr policy.dmarc=none
+ dmarc=pass (Used From Domain Record) header.from=gmail.com
+ policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id D823C40264
-	for <nouveau@lists.freedesktop.org>; Fri, 27 Nov 2026 11:59:49 +0000 (UTC)
-Received: from retz.cirad.fr (retz.cirad.fr [194.199.235.221])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 7A24210E5A5;
-	Fri, 27 Nov 2026 11:59:44 +0000 (UTC)
-Received: from retz.cirad.fr (localhost [127.0.0.1])
-	by retz.cirad.fr (Postfix) with ESMTPS id 2CB5420B9913;
-	Fri, 27 Nov 2026 12:59:43 +0100 (CET)
-Received: from localhost (localhost [127.0.0.1])
-	by retz.cirad.fr (Postfix) with ESMTP id 0ABDC20FB1AE;
-	Fri, 27 Nov 2026 12:59:43 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.10.3 retz.cirad.fr 0ABDC20FB1AE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirad.fr;
-	s=573E3878-7916-11F1-BF4B-F68474317960; t=1795780783;
-	bh=AnrZ4tj+JnyToCRG8bNK/82xlyPFVtmzzgAWkZzcblE=;
-	h=From:To:Date:Message-ID:MIME-Version;
-	b=rr2yaJKbgl2nz6w67CPjHNWIJxYYen7M7vEgfA9re7wfY+55F+qcja68CyCLdcZi+
-	 JuWMe8EtDtduhs18v1hXbKBZk2SNtq+OFsjuDM5VfQvZdxptI2JEMU3xqwaIC5FwCq
-	 pDC6ngzaUuABGQmvVTws7Se6SGeBZrjS0Sh7dwPdXdhNR/oaaOMZMksmzT85QaHGil
-	 xKDwTKRUlbH041/TcU9/MQRxGBxajh0Hni2+t0gU53re2/B4Eqk/gcHFaiCdMKGtRb
-	 FlN+W41/pQI2sd6M6sQjw08RS/N3x6peaQ6QBo1ymXI6aABGgPca/B1BMNLJ5TxTwV
-	 FaKKWPU+QhUWg==
-X-Virus-Scanned: amavis at retz.cirad.fr
-Received: from retz.cirad.fr ([127.0.0.1])
- by localhost (retz.cirad.fr [127.0.0.1]) (amavis, port 10026) with ESMTP
- id S6fcVkgtnLTT; Fri, 27 Nov 2026 12:59:42 +0100 (CET)
-Received: from localhost.localdomain (78-196-243-100.subs.proxad.net
- [78.196.243.100])
-	by retz.cirad.fr (Postfix) with ESMTPSA id B442620B9911;
-	Fri, 27 Nov 2026 12:59:42 +0100 (CET)
-From: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>
-To: nouveau@lists.freedesktop.org
-Subject: Re: [PATCH v2] drm/nouveau/fifo/gf100-: reset the faulting engine
- even if it switched channels
-Date: Fri, 27 Nov 2026 12:59:30 +0100
-Message-ID: <20261127115931.984281-1-frederic.mahe@cirad.fr>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261127113005.981725-1-frederic.mahe@cirad.fr>
-References: <20261127113005.981725-1-frederic.mahe@cirad.fr>
+	by kara.freedesktop.org (Postfix) with ESMTPS id 79B9540264
+	for <nouveau@lists.freedesktop.org>; Fri, 27 Nov 2026 23:42:02 +0000 (UTC)
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com
+ [209.85.128.45])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 67CAC10EB21
+	for <nouveau@lists.freedesktop.org>; Fri, 27 Nov 2026 23:41:57 +0000 (UTC)
+Received: by mail-wm1-f45.google.com with SMTP id
+ 5b1f17b1804b1-4a5177d78c7so87663925e9.2
+        for <nouveau@lists.freedesktop.org>;
+ Fri, 27 Nov 2026 15:41:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795822916; x=1796427716;
+ darn=lists.freedesktop.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NQVMeYk3238ZN7qJr+WJxeI68VVfmiTTOo9wXCm9I/o=;
+        b=KfKnyK9c16fAn8YS/6akkdadDjaYKLS4QQMPyV5ROdytwPk2aomE0CCwgGdTmqDGIw
+         lLuWI0qnwBuA+ea28U/mDr8X9xGhe7MrxeJsjTQcnGTS5qxiO/RPs75bL2IBWyZh7juX
+         eyFdP9dUq94XARQIOI3dI4vJ8fhBE4VjBCQ6YqnGcQtD63YSfyj7bzg+aO//ZL84s+N7
+         LM5RGPRLISCVQgN/CmWdPbYOq718fecKc0RjouwSafc5LDM0F5Lb8L8w+Eq/iUXR6w1f
+         z+2XZ+7BKwhTt2wIXn2lVmHyps5fMRqs8WkCHIQBp5xID1wtCbsUR2nk1r7Gxo6YvoCB
+         788A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795822916; x=1796427716;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NQVMeYk3238ZN7qJr+WJxeI68VVfmiTTOo9wXCm9I/o=;
+        b=fzTUsoJHdk7fp+++2VtxbKD+9prN4v0nXBeUYq1TSPwwhzSMsm0V4GRrt9MlNiGCtL
+         2xG8hQ0lfnE8if+TWVg/XbsbDN0AGzy4c8OtOF/0pSoUDrOkQC8Wc/RUSxPehOM50QOY
+         1VECAW1J97tF8hChvv5HDXJO7xXMZuuKZne2JqBkPjeOaC1Li42hB75GElJXLoQVGAzv
+         6rkBSIiO4wRwO66rxXX6Nxu0YpEa/0FZVLgBoQeNnM+S6KGVz3I+xbjjrHfgAy3VnRcJ
+         iTdEuz3O2D80BMBQ/DjfD1hgsxudFI2ie1Otbe3MKJ2r/M0BnBYspmK3UUmbqae8BACJ
+         mVfw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFGs/c+VHK7Ts5yof8YZ7FZEkRCGQxd1RCRwAQ7/BWczRU3M7wyp4jX9nGUkR20riTk8UP4pDDr@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z9Sy9xBEw1MuUqyW4K12Vj14rslK+5wALb30i0jhvR3j7MOeHIi
+	c1j7qfog9+tTiD79vpQ8EyIifn+KECVs4Krg6WlXAWFVu/p9FGvFH6gF
+X-Gm-Gg: AZFdTZfhSwy7dYE/xp3W8NBeLYvGxXX9gaKcyAYpM5K9PkhkREm1SZjbUW2KC3jnFf4
+	Pg1oyb0oQ4KwSu/qJD5syS3qRoDgnu3fbabsxdR+h9PTuTlMRIxtzxIcFlt7aW+c7asMAaONO6d
+	ZvMKnMViVjQTNNX4FuhAwcdAEK6SLpas5X5Dc7wzGdsyNoMYCAGxgxwr39bcj7jurIg8ui5A/ya
+	dhd0dHW0qIyRyIG4NRso22peTI6DmLlkSbjX9Mg9sDY1yrNpzwixWg1I3phKxcRAEC3K1dUBBhi
+	fPgtgYd3wI5lUbz81101LeEY9F8tlyt5UL6V6LnJjOZZdC590wQh1/C/N0cZcfkJZ+WUOuog/kI
+	T2vGlw9yEcEMdiNXn665qIuAXZDJ0RxivrZiKYrFrxmWZEie8WKDDWfmnZq+vQpkxx8pks4tcp5
+	ndofOgYkZ8gM+DkZDh9ZmhD/ny3biafblWzWNBPrVqEhlr+Y9yVNUfprxqlnRgRu0sRbtO9F+CX
+	o326q0e+GmDhrjXoj6avUvF9wv7uJUptiTfKABGy3zYX1FGw+RUwur/o9whuxmDyXoM5jUnOvjG
+	+TntH7yN55UtrK4rujw31bk4tF4Six7dmW/ppJV7byCs5OTcF3adufJq22vyX6U63XBqdWQUYFR
+	/gxHL
+X-Received: by 2002:a05:600c:5308:b0:4bb:76d6:1f5d with SMTP id
+ 5b1f17b1804b1-4bb887ca192mr532417645e9.2.1795822915457;
+        Fri, 27 Nov 2026 15:41:55 -0800 (PST)
+Received: from utux ([86.49.161.202])
+        by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bb853b216esm789171825e9.12.2026.11.27.15.41.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 27 Nov 2026 15:41:53 -0800 (PST)
+From: =?UTF-8?q?Lud=C4=9Bk=20Habarta?= <habarta.ludek@gmail.com>
+To: lyude@redhat.com,
+	dakr@kernel.org
+Subject: [PATCH] drm/nouveau: fix 64-bit divisor truncation in DP SST
+ calculation
+Date: Sat, 28 Nov 2026 00:41:26 +0100
+Message-ID: <20261127234126.4539-1-habarta.ludek@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Message-ID-Hash: B752MZNBDZNAFNSVKCXCFBLCTZKKXWGW
-X-Message-ID-Hash: B752MZNBDZNAFNSVKCXCFBLCTZKKXWGW
-X-MailFrom: frederic.mahe@cirad.fr
+Content-Transfer-Encoding: 8bit
+X-MailFrom: habarta.ludek@gmail.com
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation
-CC: dri-devel@lists.freedesktop.org, Danilo Krummrich <dakr@kernel.org>
+Message-ID-Hash: XS5H3DSY3OOSX7QXYF344QPNFMYZOBVG
+X-Message-ID-Hash: XS5H3DSY3OOSX7QXYF344QPNFMYZOBVG
+X-Mailman-Approved-At: Sat, 28 Nov 2026 16:18:15 +0000
+CC: airlied@redhat.com, nouveau@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, stable@vger.kernel.org,
+ =?UTF-8?q?Lud=C4=9Bk=20Habarta?= <habarta.ludek@gmail.com>
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/B752MZNBDZNAFNSVKCXCFBLCTZKKXWGW/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/XS5H3DSY3OOSX7QXYF344QPNFMYZOBVG/>
 Archived-At: 
- <https://lore.freedesktop.org/20261127115931.984281-1-frederic.mahe@cirad.fr/>
+ <https://lore.freedesktop.org/20261127234126.4539-1-habarta.ludek@gmail.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -105,445 +135,55 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A related problem that this patch does not fix, found with the same
-reproducer (nv-mmu-fault.c, below my signature; libdrm only, Fermi
-only).
+The DP SST watermark calculation uses div_u64() to divide ratioF
+by the total link bandwidth. However, div_u64() takes a 32-bit
+divisor, while the calculated bandwidth can exceed U32_MAX.
 
-If a channel sends a graphics method while it has no graphics object,
-and no other channel has one either, the GPU is lost: no MMU fault is
-reported, so recovery never starts, the channel cannot be idled, and
-every later client hangs in its teardown. A reboot is needed.
+For a four-lane HBR3 link, the divisor is 25920000000, which
+is truncated to 150196224. This results in ratioF exceeding
+PrecisionFactor and causes nv50_sor_dp_watermark_sst() to
+return prematurely without configuring the DP SST stream.
 
-  nv-mmu-fault -e noctx-idle
+This was observed on an NVIDIA GA102 (GeForce RTX 3080) with
+GSP firmware 570.144 and a Dell AW5520QF connected via
+DisplayPort. Video output worked, but audio remained silent
+despite valid ELD data and successful ALSA playback.
 
-sends one method to subchannel 0 after a SET_OBJECT of class 0x90b5
-without the engine number, which routes it to GR. When another channel
-does have a GR object ("-e noctx"), GR's context-switch unit faults
-(READ at 0, HUB/CTXCTL) and recovery works with this patch.
+Use div64_u64() to preserve the full 64-bit divisor, restoring
+the original arithmetic semantics before the conversion to
+kernel division helpers.
 
-This needs a working copy-engine channel: Ubuntu's 7.0 kernel lacks
-a2b7b707d75e, so its TTM channel uses M2MF on GR, and GR always has an
-object. With a2b7b707d75e (mainline), nothing keeps GR in use while no
-client uses it.
+Tested on GA102 with Linux 7.3.6. DisplayPort audio works
+after the fix at 3840x2160 and 120 Hz.
 
-Quadro 600 (GF108), Ubuntu 7.0.0-44 nouveau + a2b7b707d75e, with and
-without this v2 (same result):
+Fixes: 7e6bd6409b66 ("nouveau/disp: fix post-gsp build on 32-bit arm.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Luděk Habarta <habarta.ludek@gmail.com>
+---
+ drivers/gpu/drm/nouveau/dispnv50/disp.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-- While the channel is alive (40 s), the GR status (0x002640) reads
-  80041002 (chid 2 =3D the channel, bit 31 set), and the FIFO raises no
-  interrupt at all.
-- When the process exits:
+diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/nouveau/dispnv50/disp.c
+index e91130f93db6..7634147c01ac 100644
+--- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
++++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
+@@ -1661,7 +1661,7 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
+ 	//
+ 	ratioF = div_u64((u64)pixelClockHz * depth * PrecisionFactor, DSC_FACTOR);
+ 
+-	ratioF = div_u64(ratioF, 8 * (u64) minRate * outp->dp.link_nr);
++	ratioF = div64_u64(ratioF, 8 * minRate * outp->dp.link_nr);
+ 
+ 	if (PrecisionFactor < ratioF) // Assert if we will end up with a negative number in below
+ 		return false;
+-- 
+2.56.1
 
-  nouveau 0000:01:00.0: nv-mmu-fault[16835]: failed to idle channel 2 [nv=
--mmu-fault[16835]]
-  nouveau 0000:01:00.0: timeout
-  WARNING: nvkm/engine/fifo/runl.c:251 at nvkm_runl_preempt_wait+0xf7/0x1=
-10 [nouveau]
-   nvkm_chan_preempt_locked+0x4a/0x70 [nouveau]
-   nvkm_chan_cctx_bind+0xa7/0x170 [nouveau]
-   ...
-  nouveau 0000:01:00.0: fifo: SCHED_ERROR 0d []
-  (same warning, from nvkm_chan_remove)
-  nouveau 0000:01:00.0: fifo: SCHED_ERROR 0d []
-  WARNING: nvkm/engine/fifo/nv50.c:228 at nv50_runl_wait+0xe8/0x100 [nouv=
-eau]
-  nouveau 0000:01:00.0: fifo: INTR 00000001: 0000000b
-
-- A GL client started afterwards (piglit fbo-blit) times out in
-  nv50_runl_wait, and its channel cannot be idled either.
-
-On an NVS 315 (GF119), with our test tree that also has a working CE
-channel, the FIFO does report it, as SCHED_ERROR 0a [CTXSW_TIMEOUT] every
-4.3 s, with the GR status at 80041002. gf100_fifo_intr_sched_ctxsw()
-then finds no engine to recover: gf100_engn_chsw() only treats the status
-as a switch in progress if bit 28 (busy) is set, so the timeout repeats
-forever.
-
-Things I tried on the GF119, as experiments only:
-
-- Treating bit 31 as "switch in progress" makes the handler trigger a
-  recovery, but by then the status reads 01140002 and
-  nvkm_runl_rc_engn() skips it ("not on channel").
-- Remembering the channel at the timeout, recovering it and resetting
-  GR led to a divide error in gf100_gr_init_zcull(), reached from
-  gf100_gr_reset() -> gf100_gr_init() on a GR that was never
-  initialised (tpc_total =3D=3D 0). nvkm_engine_reset() does not check
-  whether the engine is in use.
-- Doing only nvkm_mc_reset() for an engine that is not in use recovered
-  11 of 11 rounds, and the GPU was fine afterwards. But bit 31 is also
-  set during ordinary context switches, so channel teardown then polled
-  for about a second each time.
-
-I don't know what bit 31 of 0x002640 means (envytools has no entry for
-it), so I have no patch to propose. Userspace should not be able to
-take the GPU down this way. So far I have only hit it with the
-reproducer.
-
-Testing done with the help of Claude (AI assistant).
-
-Fr=C3=A9d=C3=A9ric Mah=C3=A9
-
----8<--- nv-mmu-fault.c ---8<---
-// SPDX-License-Identifier: MIT
-/*
- * nv-mmu-fault: make a Fermi GPU take an MMU fault on demand, to test
- * nouveau's FIFO recovery.
- *
- * Opens the nouveau render node, creates a channel, and submits one push
- * buffer that makes an engine access an unmapped GPU virtual address
- * (0 by default).  The kernel is expected to report the fault, recover
- * and kill the channel; later submissions on it fail with -ENODEV.
- * Each round runs in a child process with a fresh channel; the child
- * exits without libdrm teardown (the kernel frees the channel when the
- * file is closed).
- *
- *   nv-mmu-fault [-e MODE] [-n rounds] [-a addr] [-V] [-w ms] [-r node]
- *
- * Modes (-e):
- *   gr     M2MF (class 0x9039, GR engine) inline write to addr.
- *   ce     copy engine 0 (class 0x90b5) copy between two unmapped ranges=
-.
- *   both   ce copy, then gr write, on the same channel (on GF119 only th=
-e
- *          first fault is ever reported: the channel is stopped at once)=
-.
- *   noctx  a GR method on a channel that has no GR object, so no GR
- *          context (SET_OBJECT 0x90b5 without the engine number routes
- *          the subchannel to GR).  GR's context-switch unit then reads
- *          a null context: fault READ at 0, client HUB/CTXCTL.  The tool
- *          keeps a second channel with a GR object open meanwhile, so
- *          that GR is powered.
- *   noctx-idle  the same without that second channel: if nothing else
- *          uses GR (needs a working copy-engine channel, i.e. a kernel
- *          with a2b7b707d75e), no fault is raised: on GF119 the FIFO
- *          reports SCHED_ERROR CTXSW_TIMEOUT every 4.3 s, on GF108
- *          nothing at all until teardown; either way the channel can
- *          no longer be idled and the GPU is lost.
- * -V  control run: use a real VRAM buffer; nothing should fault and the
- *     channel should stay alive.
- *
- * Exit status: 0 if every round ended as expected (channel killed, or
- * alive with -V), 1 otherwise.
- *
- * Fermi only (GF1xx): the classes, method offsets and the SET_OBJECT
- * format (class | engine << 16) are Fermi's.
- *
- * Build: gcc -O2 -Wall -o nv-mmu-fault nv-mmu-fault.c \
- *            $(pkg-config --cflags --libs libdrm_nouveau)
- *
- * Written with help from Claude (Anthropic).
- */
-#include <errno.h>
-#include <fcntl.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/wait.h>
-#include <time.h>
-#include <unistd.h>
-#include <linux/types.h>
-#include <xf86drm.h>
-#include <nouveau_drm.h>
-#include <nouveau.h>
-#include <nvif/class.h>
-#include <nvif/cl0080.h>
-
-#define SUBC_M2MF 2
-#define SUBC_CE   4
-
-#define M2MF_CLASS 0x9039	/* GR engine (0) */
-#define CE_CLASS   0x90b5	/* copy engine 0: FIFO engine 4 */
-#define CE_ENGINE  4
-
-/* Fermi FIFO packet header: incrementing methods. */
-static uint32_t
-pkhdr(int subc, int mthd, unsigned size)
-{
-	return 0x20000000 | (size << 16) | (subc << 13) | (mthd >> 2);
-}
-
-/* Fermi FIFO packet header: non-incrementing methods. */
-static uint32_t
-pkhdr_ni(int subc, int mthd, unsigned size)
-{
-	return 0x60000000 | (size << 16) | (subc << 13) | (mthd >> 2);
-}
-
-#define OUT(v) (*push->cur++ =3D (v))
-
-static const char *node =3D "/dev/dri/renderD128";
-static uint64_t addr;
-static int use_gr, use_ce, noctx, valid_buf, wait_ms =3D 5000;
-
-static double
-now_ms(void)
-{
-	struct timespec ts;
-
-	clock_gettime(CLOCK_MONOTONIC, &ts);
-	return ts.tv_sec * 1e3 + ts.tv_nsec / 1e6;
-}
-
-static void
-usage(void)
-{
-	fprintf(stderr, "usage: nv-mmu-fault [-e gr|ce|both|noctx|noctx-idle] [-=
-n rounds] "
-		"[-a addr] [-V] [-w max-wait-ms] [-r /dev/dri/renderD128]\n");
-	exit(2);
-}
-
-/* One round, in a child process.  Exit status: 0 channel killed,
- * 1 channel alive at the end of the wait, 2 setup error.
- */
-static void
-round_child(int r)
-{
-	struct nv_device_v0 devarg =3D { .device =3D ~0ULL };
-	struct nvc0_fifo fifo =3D { };
-	struct nouveau_object *chan, *obj;
-	struct nouveau_client *client;
-	struct nouveau_pushbuf *push;
-	struct nouveau_device *dev;
-	struct nouveau_drm *drm;
-	double t0, t;
-	int fd, ret;
-
-	fd =3D open(node, O_RDWR | O_CLOEXEC);
-	if (fd < 0) {
-		perror(node);
-		_exit(2);
-	}
-	if (nouveau_drm_new(fd, &drm) ||
-	    nouveau_device_new(&drm->client, NV_DEVICE, &devarg,
-			       sizeof(devarg), &dev)) {
-		fprintf(stderr, "nouveau device open failed\n");
-		_exit(2);
-	}
-	if (dev->chipset < 0xc0 || dev->chipset >=3D 0xe0) {
-		fprintf(stderr, "chipset %02x: this tool is for Fermi (GF1xx) only\n",
-			dev->chipset);
-		_exit(2);
-	}
-	if (nouveau_object_new(&dev->object, 0, NOUVEAU_FIFO_CHANNEL_CLASS,
-			       &fifo, sizeof(fifo), &chan) ||
-	    nouveau_client_new(dev, &client) ||
-	    nouveau_pushbuf_new(client, chan, 4, 32 * 1024, true, &push)) {
-		fprintf(stderr, "round %d: channel setup failed\n", r);
-		_exit(2);
-	}
-	if (use_gr && nouveau_object_new(chan, 0xbeef9039, M2MF_CLASS,
-					 NULL, 0, &obj)) {
-		fprintf(stderr, "M2MF class %04x not available\n", M2MF_CLASS);
-		_exit(2);
-	}
-	if ((use_ce || noctx) && nouveau_object_new(chan, 0xbeef90b5, CE_CLASS,
-						    NULL, 0, &obj)) {
-		fprintf(stderr, "copy class %04x not available\n", CE_CLASS);
-		_exit(2);
-	}
-
-	if (valid_buf) {
-		/* Control run: target a real 4 MiB VRAM buffer instead. */
-		struct nouveau_pushbuf_refn ref;
-		struct nouveau_bo *bo;
-
-		if (nouveau_bo_new(dev, NOUVEAU_BO_VRAM, 0x1000, 4 << 20,
-				   NULL, &bo))
-			_exit(2);
-		ref.bo =3D bo;
-		ref.flags =3D NOUVEAU_BO_VRAM | NOUVEAU_BO_RDWR;
-		if (nouveau_pushbuf_refn(push, &ref, 1))
-			_exit(2);
-		addr =3D bo->offset;
-	}
-
-	if (nouveau_pushbuf_space(push, 64, 0, 0))
-		_exit(2);
-	if (use_gr) {
-		OUT(pkhdr(SUBC_M2MF, 0x0000, 1));	/* SET_OBJECT */
-		OUT(M2MF_CLASS);
-	}
-	if (use_ce) {
-		OUT(pkhdr(SUBC_CE, 0x0000, 1));
-		OUT(CE_CLASS | (CE_ENGINE << 16));
-	}
-	if (noctx) {
-		/* No engine number: the subchannel goes to engine 0 (GR),
-		 * for which this channel has no context.
-		 */
-		OUT(pkhdr(SUBC_CE, 0x0000, 1));
-		OUT(CE_CLASS);
-	}
-	if (use_gr && use_ce) {
-		/* Submit the bindings first, so that GR has switched to this
-		 * channel before the two faulting operations arrive together.
-		 */
-		if (nouveau_pushbuf_kick(push, chan))
-			_exit(2);
-		usleep(20000);
-		if (nouveau_pushbuf_space(push, 64, 0, 0))
-			_exit(2);
-	}
-	if (use_ce) {
-		/* 4 KiB linear copy from addr + 1 MiB to addr + 2 MiB.  Launched
-		 * before the GR write: the copy engine runs on its own while
-		 * the FIFO goes on to the GR methods, so in "both" mode the two
-		 * engines can fault together.
-		 */
-		uint64_t src =3D addr + 0x100000, dst =3D addr + 0x200000;
-
-		OUT(pkhdr(SUBC_CE, 0x030c, 8));	/* src, dst, pitches, size */
-		OUT(src >> 32);
-		OUT((uint32_t)src);
-		OUT(dst >> 32);
-		OUT((uint32_t)dst);
-		OUT(4096);		/* pitch in */
-		OUT(4096);		/* pitch out */
-		OUT(4096);		/* line length */
-		OUT(1);			/* line count */
-		OUT(pkhdr(SUBC_CE, 0x0300, 1));	/* LAUNCH_DMA */
-		OUT(0x00000110);	/* linear in/out */
-	}
-	if (use_gr) {
-		/* Inline M2MF write of 16 dwords to addr. */
-		OUT(pkhdr(SUBC_M2MF, 0x0238, 2));	/* OFFSET_OUT_HIGH */
-		OUT(addr >> 32);
-		OUT((uint32_t)addr);
-		OUT(pkhdr(SUBC_M2MF, 0x031c, 2));	/* LINE_LENGTH_IN */
-		OUT(16 * 4);
-		OUT(1);					/* LINE_COUNT */
-		OUT(pkhdr(SUBC_M2MF, 0x0300, 1));	/* EXEC */
-		OUT(0x00100111);	/* push, linear in/out */
-		OUT(pkhdr_ni(SUBC_M2MF, 0x0304, 16));	/* DATA */
-		for (int i =3D 0; i < 16; i++)
-			OUT(0xdead0000 | i);
-	}
-
-	t0 =3D now_ms();
-	ret =3D nouveau_pushbuf_kick(push, chan);
-	if (ret) {
-		fprintf(stderr, "round %d: first kick failed: %d\n", r, ret);
-		_exit(2);
-	}
-
-	/* Wait for the kernel to kill the channel.  The pushbuf ioctl checks
-	 * chan->killed before anything else, so an empty submission (no
-	 * pushes) is a side-effect-free probe.  (A real second kick would
-	 * hit an assertion in libdrm once the kernel rejects it.)
-	 */
-	for (;;) {
-		struct drm_nouveau_gem_pushbuf req =3D {
-			.channel =3D ((struct nouveau_fifo *)chan->data)->channel,
-		};
-
-		usleep(2000);
-		ret =3D drmCommandWriteRead(drm->fd, DRM_NOUVEAU_GEM_PUSHBUF,
-					  &req, sizeof(req));
-		t =3D now_ms() - t0;
-		if (ret) {
-			printf("round %d: channel killed after %.0f ms (probe: %d)\n",
-			       r, t, ret);
-			fflush(stdout);
-			_exit(0);
-		}
-		if (t > wait_ms) {
-			printf("round %d: channel still alive after %d ms\n",
-			       r, wait_ms);
-			fflush(stdout);
-			_exit(1);
-		}
-	}
-}
-
-/* Keep GR powered for the whole run: nouveau only initialises an engine
- * while some channel has an object on it.  With GR up, a GR method on a
- * channel without GR context makes GR's context-switch unit read a null
- * context (MMU fault, HUB/CTXCTL); with GR down it only stalls the FIFO
- * (SCHED_ERROR CTXSW_TIMEOUT).
- */
-static void
-gr_holder(void)
-{
-	struct nv_device_v0 devarg =3D { .device =3D ~0ULL };
-	struct nvc0_fifo fifo =3D { };
-	struct nouveau_object *chan, *obj;
-	struct nouveau_device *dev;
-	struct nouveau_drm *drm;
-	int fd =3D open(node, O_RDWR | O_CLOEXEC);
-
-	if (fd < 0 || nouveau_drm_new(fd, &drm) ||
-	    nouveau_device_new(&drm->client, NV_DEVICE, &devarg,
-			       sizeof(devarg), &dev) ||
-	    nouveau_object_new(&dev->object, 0, NOUVEAU_FIFO_CHANNEL_CLASS,
-			       &fifo, sizeof(fifo), &chan) ||
-	    nouveau_object_new(chan, 0xbeef9039, M2MF_CLASS, NULL, 0, &obj)) {
-		fprintf(stderr, "GR holder channel setup failed\n");
-		exit(2);
-	}
-}
-
-int
-main(int argc, char **argv)
-{
-	const char *eng =3D "gr";
-	int rounds =3D 1, opt, r, killed =3D 0, alive =3D 0, errors =3D 0;
-
-	while ((opt =3D getopt(argc, argv, "e:n:a:w:r:V")) !=3D -1) {
-		switch (opt) {
-		case 'e': eng =3D optarg; break;
-		case 'n': rounds =3D atoi(optarg); break;
-		case 'a': addr =3D strtoull(optarg, NULL, 0); break;
-		case 'w': wait_ms =3D atoi(optarg); break;
-		case 'r': node =3D optarg; break;
-		case 'V': valid_buf =3D 1; break;
-		default: usage();
-		}
-	}
-	use_gr =3D !strcmp(eng, "gr") || !strcmp(eng, "both");
-	use_ce =3D !strcmp(eng, "ce") || !strcmp(eng, "both");
-	noctx =3D !strncmp(eng, "noctx", 5);
-	if (!use_gr && !use_ce && !noctx)
-		usage();
-
-	if (noctx && strcmp(eng, "noctx-idle"))
-		gr_holder();
-
-	for (r =3D 1; r <=3D rounds; r++) {
-		int status;
-		pid_t pid =3D fork();
-
-		if (pid < 0) {
-			perror("fork");
-			return 1;
-		}
-		if (pid =3D=3D 0)
-			round_child(r);
-		if (waitpid(pid, &status, 0) < 0 || !WIFEXITED(status)) {
-			errors++;
-			continue;
-		}
-		switch (WEXITSTATUS(status)) {
-		case 0: killed++; break;
-		case 1: alive++; break;
-		default: errors++; break;
-		}
-		if (WEXITSTATUS(status) =3D=3D 2)
-			break;		/* setup problem: no point going on */
-	}
-
-	printf("nv-mmu-fault: %d rounds, %d channels killed, %d alive, %d errors=
-\n",
-	       rounds, killed, alive, errors);
-	if (errors)
-		return 1;
-	return valid_buf ? (killed !=3D 0) : (alive !=3D 0);
-}
