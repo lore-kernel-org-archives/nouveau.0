@@ -2,108 +2,143 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84EED606A31C
-	for <nouveau@archiver.kernel.org>; Sun, 29 Nov 2026 03:54:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60734606A325
+	for <nouveau@archiver.kernel.org>; Sun, 29 Nov 2026 07:28:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GmSCtx90
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izT5zK/F
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 6C17610E58F;
-	Sun, 29 Nov 2026 03:53:58 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 4BAD210E4EF;
+	Sun, 29 Nov 2026 07:28:00 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 5E57D40466;
-	Sun, 29 Nov 2026 03:53:53 +0000 (UTC)
-ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1795924433;
- b=AUa8vi21MtGObXhyqyW6Y/67DtnE/Hzyra+t7kzbDeliGd0LP59zOKjBhgoHNfTyYXRrx
- ZpSKaz5NriIdioOOLTrUTuaUR6n97yf5H+NkjypI2bzIpppZkg+F1iDxuWHHXaEX/qyma41
- 1zWQeBGDZ8T5eAIdTng/2jsG/FgjHQXB0EyL2D6xEhQGs4y8h2FWBseymDFP6DHhska4fdb
- C7DzZI62lWrRIiOHortjKJtoX3iToOv/d8BB1S3dxJKzZs5T+jKpNL3SKuktwRLdfF7qR8m
- 4O+/F4WkeZr6lP/TFgMlMUbRfyV9qFfTeF/rRw7l3GTBUcUumZiiwIa8PlZA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1795924433; h=from : sender :
+	by kara.freedesktop.org (Postfix) with ESMTP id 3660C4046B;
+	Sun, 29 Nov 2026 07:27:55 +0000 (UTC)
+ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
+ s=20240201; t=1795937274;
+ b=hvaL9fnPBKVjsO0NcdEUzcyeiEfge1i3F6x+gbW/Ei/61a1KjV91WJiyhX4wtSdpWvncM
+ XtJaeqjCm7Dpry1hiplVNs/p+6cF+eiFVCYI4bgGmz498M+uZVKKQ2qUSdV6b4sRL6k7gSG
+ uKFmdNcNDchreDyaP9vGzWZzpynH9AhrV6SKE5gnAXe5f/4W+jqEmLnl0i+rJNUs4h0Mvqy
+ vw1QlOSs3rjHO3qpJucOvZXa/hrEa9Ng2Cqis6V9EdL/yAtqBFZ9518SFaaTgj5adqfmbFN
+ HQB06tzYqqG9yhuakU7LPLTfrUkUEIhgbP92+PKDJnCsw+9X4m62ZpJlWQsg==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+ d=lists.freedesktop.org; s=20240201; t=1795937274; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=lVG0GNLeQbb8Gv3+d2mZOnvMfOcZS9IVo1NIIaeNV9U=;
- b=BXuq1ZtVt2PkLrynFN9CmW5gbHdcdmq8R4hdAZZXxkkz8ieoqp8bUeSsC+UkBxMr1WqXA
- P5c/4BpE2G3udjYfXIvGErZSPwesSFtagvzin8/Ps4VEF0EXy+Pla1IZfwp+JDsT1Aawm/a
- e0IuPgHXMDUAbAEhNzviT6qh1s734JdHF3jOhS2sNippuS+pGUqjVmxPekzBOAU6R3wdjFU
- LfU6LN5FlUp5cKkRa0zeSXUT2RTseNdvVkPP4PC+G32RZrJT0V5OZwaq6ISmaK6vdXEb+AP
- tN/VVirerEaKV/BejPsWwdCQWEPgMg6b7tFsR+R4mOtkBLY62N41X0v7tRNg==
-ARC-Authentication-Results: i=1; mail.freedesktop.org;
+ bh=0CDrCn9tzwVDry50m3nvlT1nRd1EibMUOWlkwZaBkFI=;
+ b=bFQssWWexIztUdMl9r04FiMEhr+C1XPew0um1Hje0iUXe70vGq5EXm0zwvERvIBbuKCAl
+ jTIUUJ9VTJZ/5k+ELDLunlFjXBHYZTG064lyKuh3+ijLYGRxqby/T9omS99hv4MYBTaPl/0
+ VI6YX7CKTSG9svk307KRpYWVVESv3xvctIyC++tEBBBh2FnL63pAPrzKHz0maDtNgc/EGSt
+ 130J4x6kKQlUZFAdbPUiJI+4HNEBAzbBhqbFbNXnE+yF36EGKO6X/Rklty8rs9YmueSAhrs
+ guSdyj0f1ys2zNhvFkC92zZX8eC/EgVcfjqdsRuiFL8Fx8pLmdIKj+gqSrPw==
+ARC-Authentication-Results: i=2; mail.freedesktop.org;
  dkim=pass header.d=kernel.org;
- arc=none;
+ arc=pass;
  dmarc=pass header.from=kernel.org policy.dmarc=quarantine
 Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
- arc=none (Message is not ARC signed);
- dmarc=pass (Used From Domain Record) header.from=kernel.org
- policy.dmarc=quarantine
+ arc=pass;
+ dmarc=pass (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 1A96940397
-	for <nouveau@lists.freedesktop.org>; Sun, 29 Nov 2026 03:53:50 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTPS id 08F1D4015C
+	for <nouveau@lists.freedesktop.org>; Sun, 29 Nov 2026 07:27:52 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id DEA0B10E1C5;
-	Sun, 29 Nov 2026 03:53:44 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id D165A10E337;
+	Sun, 29 Nov 2026 07:27:46 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AFA8C60616;
-	Sun, 29 Nov 2026 03:53:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD8C71F000C1;
-	Sun, 29 Nov 2026 03:53:41 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id A793F60DF2;
+	Sun, 29 Nov 2026 07:27:45 +0000 (UTC)
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795937265;
+	b=gre+0fzEbiYTE9vIuKt0TyUlda0V/Ns501SxRtYBt9aLydT9W4K905vDPctP1ZpA2/aM
+	 tJoi8wW+7F+gBNLhdG+iXjSatNPCpuuWZ8W1DjJa+55SxFnArE7Fbad69b3YRb8ianuJi
+	 qLx1XVnu1o6FHc7tcpg2mIrNd0aDBHMjn+7Ml0PXPhoJdmGIFXmcFaM5YRhGQtgy1SxHm
+	 TA9Ua5xRsLucdaHoxatsn3HdCKYCOcd7gB8aMf1u0xvrSWip/IDWIjbvw+cbrwdwvoHWp
+	 LGy7u0ujM74aA9GHa3ktUoCEOQZLIKmGcCdYW5uw22FjT+/I7wl0SEiSL8jqP0s6KRQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795937265;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=0CDrCn9tzwVDry50m3nvlT1nRd1EibMUOWlkwZaBkFI=;
+	b=2M0CmWskL0LQOum8hldxQm2Z7FCWYm3lA8g6EHk/+L8H1NLhNGf1RaQxNv3TFG/aXJ/d
+	 k+w5nkDQ/R+mD8rUfuedFDbSCQUxFaNNkj7iZbTmVEUxrJ/sobn9OuI5/aLVMiJkRPY2h
+	 SHXJzGesZrGneEPFJHVGFV+qZ016c3VzUKz2LAIBAMi0h7WR0Bm5aRdxAqvfxLy3iChIL
+	 g847AyPGPSRPBcn5aTLZ3MKu3HPRlqhPtlhIMXasrS711JK1yzZvzUt8VqSkyjHtTl07u
+	 vwqSknMzgVNsld6ioIZ4ghoGY4Y9Di1ciJcvGi/ErxpJDI16rRmByxJzD63doaBBuDw==
+ARC-Authentication-Results: i=1; smtp.kernel.org;
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
+ SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C97311F000C1;
+	Sun, 29 Nov 2026 07:27:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795924423;
-	bh=lVG0GNLeQbb8Gv3+d2mZOnvMfOcZS9IVo1NIIaeNV9U=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=GmSCtx90E+CT0I4XpfGTMh/hRTUmSbzkW0Fp7DGjeayV+0tyL77tDJba3uBK4cuu8
-	 M5nepy+DAeQ1vr6ic3J4YS/vdGF7UKPnze1jrBrJR9w0R51JEgoyYFmIeTFa9AOmkp
-	 Y3+h6CGWqRS0OHaimsubeuMiYhttx9cDtzxk5xhfjc9Whzt1Nc2IcRYcbkk1MvwyzB
-	 gpoRMTQx3sxZviqgVNQArObKg/BdViSGBVzD6uclAAE9A6HTHvk754sPUg1RbTj050
-	 b9brVrDKfGzIW9Bxc54t8RvpXCqto3oxYoXHVUI72DGMcUXfxq4t/YT8uMzahOn83F
-	 Qa9EU4VTPZJqw==
-Message-ID: <692ccd19-1bfe-4f14-b2ec-8af6eba99472@kernel.org>
-Date: Sat, 28 Nov 2026 21:53:36 -0600
+	s=k20260515; t=1795937265;
+	bh=0CDrCn9tzwVDry50m3nvlT1nRd1EibMUOWlkwZaBkFI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=izT5zK/FsHqNc99uq73IW0kTWeqZryphnTXnv9sGjsRTqTa6hO96WEzg+6S7wIIKs
+	 IH4q0HDqoyaC/oPRZa1kIyqhMIDAj5JVZ8cPNOnuQtAJhpfa0TS0COUD/7FNyPRbr8
+	 xoisuntw4pNJAefgtVzHSDygHi14satHEH3nvlObRqNmOmjarI0zjsy2Ar+LmXQGuz
+	 UKnDlOBORE4I5kyHiQSYMi+DGiBbQaZu+QqIqZMn3W4YPWDnuUXd2NNec7aC790XWC
+	 R0VOBeyQQDWybLBoVsm140BGwElb3JqTfq5vMGOSzJbOpfwlqiEM16CPJBggI56ni0
+	 5B2W3pY4fubqw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 563194E390;
+	Sun, 29 Nov 2026 07:27:40 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay
+ <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Date: Sun, 29 Nov 2026 11:27:38 +0400
+Subject: [PATCH] drm/nouveau/gsp: Set the registry value length before
+ copying it
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/5] drm/connector: Handle scaling mode property
- allocation failures
-Content-Language: en-US
-To: Alex Kazinsky <a.kazinsky@ideco.ru>,
- Alex Deucher <alexander.deucher@amd.com>
-References: <20261126081602.2901498-1-a.kazinsky@ideco.ru>
- <20261126081602.2901498-5-a.kazinsky@ideco.ru>
-From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <20261126081602.2901498-5-a.kazinsky@ideco.ru>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261129-s2p-c18-v1-1-d4809e8f064b@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDQyNL3WKjAt1kQwtdAwtzk+SUFBMLoyRDJaDqgqLUtMwKsEnRsRB+cWl
+ SVmpyCUi7Um0tAAf7PUlrAAAA
+X-Change-ID: 20261129-s2p-c18-0874cdd482b1
+To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ Timur Tabi <ttabi@nvidia.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795937259; l=1822;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=/k/dzkmKH4NdLUIuNOjoZmUvIQ1syx6naLnCc7IJT0U=;
+ b=HpcGkLV23lGMgJNGkcKXJnW3XPv1bFiJDeFDzE5husXzgyoHRRXdgU01S6IDqbHzmipyDkSRL
+ hfL3lMzmawLBOFqksQ3BddCI95dskbkaYjMW6nBUnVNnxmLe8An7t/y
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 Content-Transfer-Encoding: 7bit
-Message-ID-Hash: W2VRC6B6ZPIIXHCP2OU2LFTOTPHAXOES
-X-Message-ID-Hash: W2VRC6B6ZPIIXHCP2OU2LFTOTPHAXOES
-X-MailFrom: superm1@kernel.org
+Message-ID-Hash: CSQIZPJXYA5AO5MM332V5ZEACPH77K6T
+X-Message-ID-Hash: CSQIZPJXYA5AO5MM332V5ZEACPH77K6T
+X-MailFrom: devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
  administrivia; implicit-dest; max-recipients; max-size; news-moderation;
  no-subject; digests; suspicious-header
-CC: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Patrik Jakobsson <patrik.r.jakobsson@gmail.com>,
- Danilo Krummrich <dakr@kernel.org>, Lu Yao <yaolu@kylinos.cn>,
- Jani Nikula <jani.nikula@intel.com>,
- =?UTF-8?Q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>,
- Dave Airlie <airlied@redhat.com>, Eric Anholt <eric@anholt.net>,
- Jesse Barnes <jbarnes@virtuousgeek.org>, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- lvc-project@linuxtesting.org, stable@vger.kernel.org
+CC: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ linux-hardening@vger.kernel.org, stable@vger.kernel.org,
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailman-Version: 3.3.10
 Precedence: list
+Reply-To: arina.kharlamova@mbzuai.ac.ae
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/W2VRC6B6ZPIIXHCP2OU2LFTOTPHAXOES/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/CSQIZPJXYA5AO5MM332V5ZEACPH77K6T/>
 Archived-At: 
- <https://lore.freedesktop.org/692ccd19-1bfe-4f14-b2ec-8af6eba99472@kernel.org/>
+ <https://lore.freedesktop.org/20261129-s2p-c18-v1-1-d4809e8f064b@mbzuai.ac.ae/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -111,218 +146,63 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/26/26 02:15, Alex Kazinsky wrote:
-> drm_mode_create_scaling_mode_property() returns success even when
-> drm_property_create_enum() fails. Drivers then continue initialization
-> and may pass the NULL property to drm_object_attach_property(), causing
-> a NULL pointer dereference.
-> 
-> Return -ENOMEM if the property cannot be created and handle the error
-> in Nouveau, AMDGPU, Radeon and GMA500 before creating connectors.
-> 
-> In GMA500, create the property during modeset initialization and
-> propagate failures to the driver load path. Remove the redundant
-> creation call from the Cedarview output initialization.
-> 
-> Fixes: f453ba046074 ("DRM: add mode setting support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Alex Kazinsky <a.kazinsky@ideco.ru>
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-Although this change may make sense in all the drivers - I think you 
-should split it up across logical drivers in case of regressions caused 
-by it.
+binary[] in struct registry_list_entry is annotated __counted_by(vlen),
+but add_registry() copies the value into it before vlen is set, and the
+entry comes from kmalloc(). With FORTIFY_SOURCE and a compiler that
+supports counted_by, the memcpy() is checked against an uninitialized
+length and can trigger a fortify panic for string entries given with
+NVreg_RegistryDwords.
 
-> ---
->   drivers/gpu/drm/amd/amdgpu/amdgpu_display.c |  6 ++++--
->   drivers/gpu/drm/drm_connector.c             |  5 ++++-
->   drivers/gpu/drm/gma500/cdv_device.c         |  2 --
->   drivers/gpu/drm/gma500/framebuffer.c        | 17 +++++++++++------
->   drivers/gpu/drm/gma500/psb_drv.c            |  4 +++-
->   drivers/gpu/drm/gma500/psb_drv.h            |  2 +-
->   drivers/gpu/drm/nouveau/nouveau_display.c   |  5 +++--
->   drivers/gpu/drm/radeon/radeon_display.c     |  6 ++++--
->   8 files changed, 30 insertions(+), 17 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_display.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_display.c
-> index 677d199ca931..79ce4414a32f 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_display.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_display.c
-> @@ -1576,7 +1576,7 @@ static int amdgpu_display_setup_abm_prop(struct amdgpu_device *adev)
->   
->   int amdgpu_display_modeset_create_props(struct amdgpu_device *adev)
->   {
-> -	int sz;
-> +	int sz, ret;
->   
->   	adev->mode_info.coherent_mode_property =
->   		drm_property_create_range(adev_to_drm(adev), 0, "coherent", 0, 1);
-> @@ -1588,7 +1588,9 @@ int amdgpu_display_modeset_create_props(struct amdgpu_device *adev)
->   	if (!adev->mode_info.load_detect_property)
->   		return -ENOMEM;
->   
-> -	drm_mode_create_scaling_mode_property(adev_to_drm(adev));
-> +	ret = drm_mode_create_scaling_mode_property(adev_to_drm(adev));
-> +	if (ret)
-> +		return ret;
->   
->   	sz = ARRAY_SIZE(amdgpu_underscan_enum_list);
->   	adev->mode_info.underscan_property =
-> diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_connector.c
-> index 5ab121860050..af3dbdcaaca5 100644
-> --- a/drivers/gpu/drm/drm_connector.c
-> +++ b/drivers/gpu/drm/drm_connector.c
-> @@ -2495,7 +2495,8 @@ EXPORT_SYMBOL(drm_mode_create_tv_properties);
->    * instead to correctly assign &drm_connector_state.scaling_mode
->    * in the atomic state.
->    *
-> - * Returns: %0
-> + * Returns:
-> + * Zero on success, negative errno on failure.
->    */
->   int drm_mode_create_scaling_mode_property(struct drm_device *dev)
->   {
-> @@ -2508,6 +2509,8 @@ int drm_mode_create_scaling_mode_property(struct drm_device *dev)
->   		drm_property_create_enum(dev, 0, "scaling mode",
->   				drm_scaling_mode_enum_list,
->   				    ARRAY_SIZE(drm_scaling_mode_enum_list));
-> +	if (!scaling_mode)
-> +		return -ENOMEM;
->   
->   	dev->mode_config.scaling_mode_property = scaling_mode;
->   
-> diff --git a/drivers/gpu/drm/gma500/cdv_device.c b/drivers/gpu/drm/gma500/cdv_device.c
-> index fd6ea8998dbe..2a9e9b323005 100644
-> --- a/drivers/gpu/drm/gma500/cdv_device.c
-> +++ b/drivers/gpu/drm/gma500/cdv_device.c
-> @@ -41,8 +41,6 @@ static int cdv_output_init(struct drm_device *dev)
->   {
->   	struct drm_psb_private *dev_priv = to_drm_psb_private(dev);
->   
-> -	drm_mode_create_scaling_mode_property(dev);
-> -
->   	cdv_disable_vga(dev);
->   
->   	cdv_intel_crt_init(dev, &dev_priv->mode_dev);
-> diff --git a/drivers/gpu/drm/gma500/framebuffer.c b/drivers/gpu/drm/gma500/framebuffer.c
-> index 37a9f666c0f2..02d892a146fc 100644
-> --- a/drivers/gpu/drm/gma500/framebuffer.c
-> +++ b/drivers/gpu/drm/gma500/framebuffer.c
-> @@ -43,8 +43,6 @@ static void psb_setup_outputs(struct drm_device *dev)
->   	struct drm_connector_list_iter conn_iter;
->   	struct drm_connector *connector;
->   
-> -	drm_mode_create_scaling_mode_property(dev);
-> -
->   	/* It is ok for this to fail - we just don't get backlight control */
->   	if (!dev_priv->backlight_property)
->   		dev_priv->backlight_property = drm_property_create_range(dev, 0,
-> @@ -98,14 +96,19 @@ static void psb_setup_outputs(struct drm_device *dev)
->   	drm_connector_list_iter_end(&conn_iter);
->   }
->   
-> -void psb_modeset_init(struct drm_device *dev)
-> +int psb_modeset_init(struct drm_device *dev)
->   {
->   	struct drm_psb_private *dev_priv = to_drm_psb_private(dev);
->   	struct psb_intel_mode_device *mode_dev = &dev_priv->mode_dev;
-> -	int i;
-> +	int i, ret;
-> +
-> +	ret = drmm_mode_config_init(dev);
-> +	if (ret)
-> +		return ret;
->   
-> -	if (drmm_mode_config_init(dev))
-> -		return;
-> +	ret = drm_mode_create_scaling_mode_property(dev);
-> +	if (ret)
-> +		return ret;
->   
->   	dev->mode_config.min_width = 0;
->   	dev->mode_config.min_height = 0;
-> @@ -125,6 +128,8 @@ void psb_modeset_init(struct drm_device *dev)
->   	        dev_priv->ops->errata(dev);
->   
->           dev_priv->modeset = true;
-> +
-> +	return 0;
->   }
->   
->   void psb_modeset_cleanup(struct drm_device *dev)
-> diff --git a/drivers/gpu/drm/gma500/psb_drv.c b/drivers/gpu/drm/gma500/psb_drv.c
-> index d17cb5b4a4bf..6321cbc305bf 100644
-> --- a/drivers/gpu/drm/gma500/psb_drv.c
-> +++ b/drivers/gpu/drm/gma500/psb_drv.c
-> @@ -386,7 +386,9 @@ static int psb_driver_load(struct drm_device *dev, unsigned long flags)
->   
->   	dev->max_vblank_count = 0xffffff; /* only 24 bits of frame count */
->   
-> -	psb_modeset_init(dev);
-> +	ret = psb_modeset_init(dev);
-> +	if (ret)
-> +		goto out_err;
->   	drm_kms_helper_poll_init(dev);
->   
->   	/* Only add backlight support if we have LVDS or MIPI output */
-> diff --git a/drivers/gpu/drm/gma500/psb_drv.h b/drivers/gpu/drm/gma500/psb_drv.h
-> index db197b865b90..416c9db65e5a 100644
-> --- a/drivers/gpu/drm/gma500/psb_drv.h
-> +++ b/drivers/gpu/drm/gma500/psb_drv.h
-> @@ -589,7 +589,7 @@ struct psb_ops {
->   };
->   
->   /* modesetting */
-> -extern void psb_modeset_init(struct drm_device *dev);
-> +int psb_modeset_init(struct drm_device *dev);
->   extern void psb_modeset_cleanup(struct drm_device *dev);
->   
->   /* fbdev */
-> diff --git a/drivers/gpu/drm/nouveau/nouveau_display.c b/drivers/gpu/drm/nouveau/nouveau_display.c
-> index 04e9a512eaec..1e24829e0eac 100644
-> --- a/drivers/gpu/drm/nouveau/nouveau_display.c
-> +++ b/drivers/gpu/drm/nouveau/nouveau_display.c
-> @@ -656,8 +656,9 @@ nouveau_display_create(struct drm_device *dev)
->   		return -ENOMEM;
->   
->   	drm_mode_config_init(dev);
-> -	drm_mode_create_scaling_mode_property(dev);
-> -	ret = drm_mode_create_dvi_i_properties(dev);
-> +	ret = drm_mode_create_scaling_mode_property(dev);
-> +	if (!ret)
-> +		ret = drm_mode_create_dvi_i_properties(dev);
->   	if (ret) {
->   		drm_mode_config_cleanup(dev);
->   		drm->display = NULL;
-> diff --git a/drivers/gpu/drm/radeon/radeon_display.c b/drivers/gpu/drm/radeon/radeon_display.c
-> index aac6733ddd82..c4397edc5913 100644
-> --- a/drivers/gpu/drm/radeon/radeon_display.c
-> +++ b/drivers/gpu/drm/radeon/radeon_display.c
-> @@ -1410,7 +1410,7 @@ static const struct drm_prop_enum_list radeon_output_csc_enum_list[] =
->   
->   static int radeon_modeset_create_props(struct radeon_device *rdev)
->   {
-> -	int sz;
-> +	int sz, ret;
->   
->   	if (rdev->is_atom_bios) {
->   		rdev->mode_info.coherent_mode_property =
-> @@ -1432,7 +1432,9 @@ static int radeon_modeset_create_props(struct radeon_device *rdev)
->   	if (!rdev->mode_info.load_detect_property)
->   		return -ENOMEM;
->   
-> -	drm_mode_create_scaling_mode_property(rdev_to_drm(rdev));
-> +	ret = drm_mode_create_scaling_mode_property(rdev_to_drm(rdev));
-> +	if (ret)
-> +		return ret;
->   
->   	sz = ARRAY_SIZE(radeon_tv_std_enum_list);
->   	rdev->mode_info.tv_std_property =
+Set vlen right after the allocation.
+
+Fixes: b58a0bc904ff ("nouveau: add command-line GSP-RM registry support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+---
+Found by checks derived from the spec2patch kernel API specifications,
+with the help of an AI coding assistant (Claude); I reviewed the
+analysis and the fix.
+---
+ drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c
+index fe590a045d70..e10e41879639 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c
+@@ -426,6 +426,8 @@ static int add_registry(struct nvkm_gsp *gsp, const char *key,
+ 	if (!reg)
+ 		return -ENOMEM;
+ 
++	reg->vlen = length;
++
+ 	switch (type) {
+ 	case REGISTRY_TABLE_ENTRY_TYPE_DWORD:
+ 		reg->dword = *(const u32 *)(data);
+@@ -443,7 +445,6 @@ static int add_registry(struct nvkm_gsp *gsp, const char *key,
+ 
+ 	memcpy(reg->key, key, nlen);
+ 	reg->klen = nlen;
+-	reg->vlen = length;
+ 	reg->type = type;
+ 
+ 	list_add_tail(&reg->head, &gsp->registry_list);
+
+---
+base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+change-id: 20261129-s2p-c18-0874cdd482b1
+
+Best regards,
+--  
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+
 
