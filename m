@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86AFF606A31C
-	for <nouveau@archiver.kernel.org>; Sun, 29 Nov 2026 16:48:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7381606A31C
+	for <nouveau@archiver.kernel.org>; Sun, 29 Nov 2026 16:49:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LotKnx/u
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DTxZziOJ
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 5E56E10EC40;
-	Sun, 29 Nov 2026 16:48:49 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 96E3810EC19;
+	Sun, 29 Nov 2026 16:49:16 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 399CA4046A;
-	Sun, 29 Nov 2026 16:48:49 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 8FBC940490;
+	Sun, 29 Nov 2026 16:49:11 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1795970929;
- b=gKcmAVK6XT6PcT+V3b11wyI4Id2Rotx80dTHVADqfqrQppUN+1YyLoPqdCYUp0T6Nfz/H
- UpE4KhOmhW7WbEzTEV2Av/Wmk9fv+Nzow5QMxnNUkDWntRfoGN0nmrzYdfEFVr8FQ0WC93N
- Z25hyaWSjXoTx/zEheDSXrve/alXaoD/KcH5G74Baj+4qEHFa88PbqjwAKWNUMvzLyu+t3X
- s6zoK2NNVvUfqlHy2YAh4dj+T8tSOq2N18+zUcFZZFpIcDXQA/lXiiKECx4cKqFaXUCFZvQ
- yZGn7y3VusCGeJz/4+YbNGShyTLSw4OLvg9V/vT92fZULQnOFFWt+/6h6UCA==
+ s=20240201; t=1795970951;
+ b=pUTxPmN3UwmghCdFho5qOsxT1269QMA81IcBuhR8d2XAMKQGdH1jm9XBTKfVIVKZ9DQXS
+ wTkyLXXutqyZgZMg7qdtuvbVi1kcmIwaS+uUsrnULMQQKtXwzxI6TUOWmHlNpTHKHI4EpKa
+ vbxmaH0lxkQsgOTIGT+ijkucuSxE1jRAfN2L6nxHZxyjb6f6i/uqQAK69ybp5CiGN7Ug6Td
+ /qgphbLIANG4TlVBMDFLXgY4+Y8R+FHQ92AcSg+2vEhwE3AVpDOXJOtKUyxAPZ7zG4OhZKE
+ W+u+cr4xG9+ksCOJ9dtSYYCy3UdHemnliG8grpWNnwq8mXLxaqwZ0BeQm8Vg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1795970929; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1795970951; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=yheUDP7W22PeKOyEYqLTcUmV5fXp8bObQqhGexSofSA=;
- b=pIGJu/cgBFpmfBZOmZ9UwtrRzTfMXwPtImJPDwF7G/YN1SwQISixdY+qviYgaPeTxOPNS
- gd3k/nbWoarsL/yPnK561CUnAJGRZ5aEpE6oDZQ5VAzO3eDQd2qbBNJeiWDxWtOReaTddDy
- MKBR+X3VdtYXvOmsupZhx7F7Na6LadUPendWYi56QntJTvUguNxeJPG27pYYv463yyz6Fpd
- 5bdS+fsGkImHtlnEIl+2kMnPGwHIVZN/K2deXaeLSuvtivl2b+GlaHyWjH9EE+d17jE3rzh
- dc+b5x6RzRVM2pWD5PZ5Kj4y8K7NdixysYT7uYX6cPemXsDAuSyKIxlai3tQ==
+ bh=IWCQefgF3C0dqW0GrC5nlMJQqORgP8aj0vRQq4BIZyo=;
+ b=oNxgI7v4/Ble8OPuMM3uEzL1GfiAt3uxIx2xOcKuCGy7kRwteItshpVy0VSAn3GAsh/fG
+ xeb1MwITAS+9Fk5gymELJHqYngWhvd9cxuGR/5WF1dPv33XQxxGHsDhWNnSpvygTUpHSrf7
+ e3jkqyVp3nH2zBuTfJN498/bezRsTrRI+epU2Z8k2IJvOfoyqhAW5k6PP+dELD+W2q9fj6d
+ mDlCdkmV8dlDD+3l6kigKuvhSvqq0FM1lqFQ9yIwgG6IKhW5I5N+aHj5LAE5xJgCmbBMOlL
+ NoS73z5DbCVW8tI/iJvqBfpUCXZEckmXXx534i3F5rQj6AONPktBEvYNfgKw==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
  dkim=pass header.d=gmail.com;
  arc=none;
@@ -42,92 +42,93 @@ Authentication-Results: mail.freedesktop.org; dkim=pass header.d=gmail.com;
  dmarc=pass (Used From Domain Record) header.from=gmail.com
  policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 03BCD4015C
-	for <nouveau@lists.freedesktop.org>; Sun, 29 Nov 2026 05:01:07 +0000 (UTC)
-Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com
- [209.85.210.50])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id E872210E178
-	for <nouveau@lists.freedesktop.org>; Sun, 29 Nov 2026 05:01:01 +0000 (UTC)
-Received: by mail-ot1-f50.google.com with SMTP id
- 46e09a7af769-862b98b2e47so3652260a34.2
+	by kara.freedesktop.org (Postfix) with ESMTPS id 0ED7B4015C
+	for <nouveau@lists.freedesktop.org>; Sun, 29 Nov 2026 05:30:26 +0000 (UTC)
+Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com
+ [74.125.227.138])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id F335710E11F
+	for <nouveau@lists.freedesktop.org>; Sun, 29 Nov 2026 05:30:20 +0000 (UTC)
+Received: by mail-pj2-f10.google.com with SMTP id
+ d9443c01a7336-2effa00323fso38019205ad.1
         for <nouveau@lists.freedesktop.org>;
- Sat, 28 Nov 2026 21:01:01 -0800 (PST)
+ Sat, 28 Nov 2026 21:30:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795928461; x=1796533261;
+        d=gmail.com; s=20260707; t=1795930220; x=1796535020;
  darn=lists.freedesktop.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yheUDP7W22PeKOyEYqLTcUmV5fXp8bObQqhGexSofSA=;
-        b=LotKnx/usfX+qcQwiulDjUI0a7gdQzgtm+iaiiy4loxHmj3Z3hOGFwqP/zp12mDrYC
-         QyPDGiEf0kek1SrK8TZpL1tAw9Td+FGxDFBEfq/idr+mIZpuVA4K69j8toleV/PcacIF
-         fWFu/fXUi9eHH8Lp6pvvJP1H8F/D4LjZfVFQc1E8uH+sagwEj0EsnpqjL8NM54LTNRL0
-         6yqWIHKZd+FIP+cYaQA+8tP3ZL2O8tFQinCLFW0n9EzpGVdRwPYO0JfaoKiTlwSJUsjC
-         Z2OSJpCiKxZXdur9CNSvsMx5ZjnQ14PtL2B8DD0uu3tlT0LqMnVpIIkWEdBqxKr6Z8lt
-         bVGw==
+        bh=IWCQefgF3C0dqW0GrC5nlMJQqORgP8aj0vRQq4BIZyo=;
+        b=DTxZziOJTmwS7OkxjCkEXEhwM1c9K8opp9WxlQyBBgQTNdpMWxLjCC7aQN/Am9UUh9
+         4klOarQglgJzhue1uS+VXvJnnc4MTs26c7xtynNE/VPto12UZvFT+jNDcl4HmrwkrQQ5
+         0ds/birjZsm+aDmlKP+7Jq87j9eW8GNr64CjVfnCP7f6L8ko8RMPVb9UlnFydk5FrzSR
+         rrE82S8nw8AQJqcd/8KOnNxac9Vw9dlf3yE21BRu6s2iYzkzWAoLVNGnuBk3tPggD15L
+         THOCVXaPEW0rxRQtrdpa+E1xWdSOhHop6j2ptTjgqgeMvt2i6XJR5Pm0Jgut36wFGvUa
+         qXmA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795928461; x=1796533261;
+        d=1e100.net; s=20260707; t=1795930220; x=1796535020;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yheUDP7W22PeKOyEYqLTcUmV5fXp8bObQqhGexSofSA=;
-        b=VIybwsLpt+spV+qBTrSvADdHp87qH87AyQ2HGhrQP9B2O9nBI3+KFIpznp+8mxhHJV
-         Ereq/trrvyKFEmhQD/kRO2qyqhiu0zmdhm7E+15ljRdC4qkdjcVv9IUJ752yUVoYkwX+
-         PJBtms6/QSeVb5crV0TVs7HbI4tQi9NM97GX2YqA1q+NKYoTtZaczIDWP2Zm/FHej8rU
-         zl5EXABQHX/w6QRlnaJHq0QvRN5o9ONGCBla4mTkfEVxDjJt6MysXBc2BBTmiuZvI79J
-         K4Cv0X3axeK1TiAO/gHNiDL3JrhulGA9VVLZr/lkADZQFOvPhCsHeUGP9AQ7WYVWk233
-         ttrA==
+        bh=IWCQefgF3C0dqW0GrC5nlMJQqORgP8aj0vRQq4BIZyo=;
+        b=oACM71IzKh6ihm9W+g8MVRHEoHKj66Tu2UpxD1L6oxaJqzCdwontSSBRvr7JxuWQDV
+         egs6dGO6/fiGJoB5m/1RSIsIho24XXgaUGxlyvyO3VmlR3bIyGwkPb3VSzMz+LgzJjZY
+         +JXPodcbogtzI8MtKBixboXbvtW7Di1NzOLWr8jdkHGjcnMxbQBYDHveZVM3pocHqD8s
+         8Ty65vrQihjvWGj2Chn5796xMS6S0e1lQP9VZU43+codYgSSOV+8rndAsDv4i6Pmcpbe
+         NoA0C17lGzM1OMMECQq3yYx9Lw+RwDxVm9b10kFl3pq8TmyVGhEaIg+LxBB43nstCI0U
+         kXUw==
 X-Forwarded-Encrypted: i=1;
- AL+hErHVtVcQQp0YfVxpRSYs/miUkOkBU2tS5ix1/1NVLR92wOzMYgSL+O3pGkg3vbD7ZFw9wRUhU6K8@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/T1rZUGPID9eLYrzqEAUKJfaXlGf3mZgHXeR+r/jHCjbcADbTK
-	5+pI7YqK8kHhUcbT3dN7N8dmLvZyDrZ9zxrKZ/i2xv48tiEAQoQupZAa
-X-Gm-Gg: AZFdTZc1TYUdDR7pq5pxnFEt4fICI+uGF084DP1ZQZMHXec3se8NcHc3KtCH8BNTKKD
-	EUWe1mkeeGwWsbJv7ye7Gnt6kqh7uZC5vgP9+nVYDmKX1PMFU9UYTfKLQIXoa51bKq0qhy3LWT7
-	X4fyMFH6wbLGi60iLBEuCdzQCmHbK2psvIYJw4Bat+plbiKbXRdqV0u3aFT34S8vt2FdtXFZheH
-	YI5c+3BfxPwLOcWwlWyu939JgTCBiVrCZaYC28hfDpkQz2yGdAwDmVvqAsNeJuM2b19KTUtm6jw
-	lNoM1YwGBKqe80sHHODqsczkDvQm+RkHGRonhckX0uEmnmHZu3jsCkoYwEHFSK4ParaW8M5V4Sv
-	3TorzjKgPWTCVCyAnQW4hU4o8iNWLI/oVpAfskW5L+3Qk/NDey3v+kj8dFUFJNyA60iEDCHOXI4
-	YbF5DvFUtU2j6tfpZVWyYrGRllBd2+Tl3LeEAMqK96ccFQIQnDs6dtjnhytEp4jzjY+4JzdxkYP
-	esjd4pbSINkC8z9re8YklqUGROes8r6rfPM2EXyEeuQSL6Yhsq3GwYtqq3JI2qhhB1V7T5iiQ6q
-	jqHb1ATSfzYsI7jpqa2FR0Q7HvFhy0KoO/N+gu99XDMfmevofyU8ydZMx1qNcJxwsMyR/oyQ2Rl
-	48h5UyvbYZadotEhQ5lh9sCez9cjXSjI8x+vJnufXdDTh6hk0Oztg4R+R2eCH+DQ1r4A=
-X-Received: by 2002:a05:6830:600d:b0:863:a948:280f with SMTP id
- 46e09a7af769-863a9482b4emr3000656a34.30.1795928460839;
-        Sat, 28 Nov 2026 21:01:00 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818
- (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
+ AL+hErHcAW5RrSmk9ph3yZA7i2L6nPOTRnTR4rBhaPPvj5LFtQhjUUZNJnJ3Zj+OjGhVbC7mbu9nkaBz@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z9PtRmHOq9luaMe0rnuvrnGyels51AE6f86dYLE1z7Cr9wVvczy
+	Jh1nfx9lP3u3ZCSDGnhgA/uMBaV5Hd+7GC6cudRuFA3CftLm6OZIJZFE
+X-Gm-Gg: AZFdTZeWk7Ar4ge6P90NBi6xZ5xyX7DyT9mpuJa8cRmKOqq+TXD+mEUE4J1xehgTjU1
+	/mnLFFqrRFCwVb5O4ERkdRizh8VtvstUJl7Vbp057XIedUzE1MQjrgC3bJfqpNzAAxLXYdZnixx
+	DbgRdeI1ymwSrVONElYGDjwdwVkUjsyIKIoZWF3FZwOQBY9URaMTv+iSbfbIUx/h8u2UAZu6rLr
+	22a1tS76i3o023i7RQReWMMS3FYfbfAqo22iVxiJ+O/Q0IKi81sOAaH8fSFUR1hxCqDuAL8CanJ
+	skjmwRQGSUVOMvVR8rHCqw87heyD/QF16OwSZcq2vNlL39r8nfFS3ZK1AY3LAs4tyYbvUpIYWJK
+	DtYjQCIZrP4sSW3ld3ztSERBjb2FsTOmjcz2fe1U50SDxh1dKoHz/T1IeFV0+PBUV3Q0a6OY5bt
+	Fqhh2aLgTk2rZaffX3InSbOEfXLU+NsU9mR7HevxasxZLlu67EfunrtKYoLOgA5s2NX0iDMBq56
+	MQC2ZVUZaYfGjj62VIb08v3apHq+Efv9u0FXJkZSquvNMPHkN+IDfflY5nBVXoPZM/mIrPXGGPq
+	gGq8UMrwyrO45ya4m5Ox+y2VqRamIJ8zf5VF6CAdK4Wej7U=
+X-Received: by 2002:a17:902:ea0c:b0:2f0:3123:899c with SMTP id
+ d9443c01a7336-2f03f0c1f37mr287938635ad.5.1795930220102;
+        Sat, 28 Nov 2026 21:30:20 -0800 (PST)
+Received: from AERO17.orionisli.com ([64.118.142.212])
         by smtp.gmail.com with ESMTPSA id
- 46e09a7af769-863168f6d33sm20192329a34.18.2026.11.28.21.00.57
+ d9443c01a7336-2f03f0c1a8asm143959965ad.24.2026.11.28.21.30.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 21:00:59 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: Lyude Paul <lyude@redhat.com>,
-	Danilo Krummrich <dakr@kernel.org>
-Subject: [PATCH] drm/nouveau/dispnv04: Fix PCI device reference leaks on
- nForce
-Date: Sun, 29 Nov 2026 05:00:51 +0000
-Message-ID: <20261129050056.953620-2-oss.patchbox@gmail.com>
+        Sat, 28 Nov 2026 21:30:19 -0800 (PST)
+From: Pufan Jin <cyan2254650260@gmail.com>
+To: Danilo Krummrich <dakr@kernel.org>,
+	David Airlie <airlied@gmail.com>,
+	Lyude Paul <lyude@redhat.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Simona Vetter <simona@ffwll.ch>,
+	Thomas Zimmermann <tzimmermann@suse.de>
+Subject: [PATCH] drm/nouveau/intr: do not unmask hardware interrupts while
+ unarmed
+Date: Sun, 29 Nov 2026 13:30:08 +0800
+Message-ID: <20261129053008.70733-1-cyan2254650260@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-MailFrom: oss.patchbox@gmail.com
+X-MailFrom: cyan2254650260@gmail.com
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation
-Message-ID-Hash: UXCH3LI5DRYJGADEO7NUXOCT3LTP4H4E
-X-Message-ID-Hash: UXCH3LI5DRYJGADEO7NUXOCT3LTP4H4E
-X-Mailman-Approved-At: Sun, 29 Nov 2026 16:48:47 +0000
-CC: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- Yuho Choi <oss.patchbox@gmail.com>
+Message-ID-Hash: 7TTF6Y2QHS2M5GEL3ETB5OSEQW6BMNLE
+X-Message-ID-Hash: 7TTF6Y2QHS2M5GEL3ETB5OSEQW6BMNLE
+X-Mailman-Approved-At: Sun, 29 Nov 2026 16:49:09 +0000
+CC: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ nouveau@lists.freedesktop.org
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/UXCH3LI5DRYJGADEO7NUXOCT3LTP4H4E/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/7TTF6Y2QHS2M5GEL3ETB5OSEQW6BMNLE/>
 Archived-At: 
- <https://lore.freedesktop.org/20261129050056.953620-2-oss.patchbox@gmail.com/>
+ <https://lore.freedesktop.org/20261129053008.70733-1-cyan2254650260@gmail.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -135,98 +136,117 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_INVALID,DKIM_SIGNED,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-nv04_update_arb() and nouveau_hw_get_clock() read memory settings from
-functions of the nForce/nForce2 host bridge. They look the device up
-with pci_get_domain_bus_and_slot(), which returns it with an elevated
-reference count, and pass it straight to pci_read_config_dword()
-without ever dropping that reference.
+During device initialization in nvkm_device_init(), nvkm_intr_rearm()
+iterates through all legacy subdevices and calls nvkm_intr_subdev_add(),
+which in turn calls nvkm_inth_allow() -> nvkm_intr_allow_locked().
 
-Both are called from nv04_crtc_do_mode_set_base() through
-nouveau_calc_arb(), so every mode set on an nForce or nForce2 IGP
-leaks two references to host bridge functions.
+nvkm_intr_allow_locked() directly writes to the hardware interrupt
+enable registers (e.g. PMC register 0x160 on GP100/GP10B) to unmask the
+subdevice's interrupt, and nvkm_inth_allow() then restores local CPU
+interrupts via spin_unlock_irqrestore().
 
-Keep the device in a local variable and call pci_dev_put() once its
-config space has been read, as nv1a_ram_new() does for the same host
-bridge.
+However, at this point, device->intr.armed is still false because arming
+is performed only at the end of nvkm_intr_rearm(). On platforms where
+the GPU interrupt is level-triggered and directly wired to an interrupt
+controller (such as Tegra GP10B using GIC SPI 70), any pending interrupt
+assertion immediately triggers the top-level interrupt handler
+nvkm_intr().
 
-Fixes: 6ee738610f41 ("drm/nouveau: Add DRM driver for NVIDIA GPUs")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+In nvkm_intr(), because device->intr.armed is false, the handler bails
+out early and returns IRQ_NONE without reading, acknowledging, or
+masking the interrupt source:
+
+  spin_lock(&device->intr.lock);
+  if (!device->intr.armed)
+      goto done_unlock;
+
+Because the interrupt line remains continuously asserted, this causes an
+immediate, tight interrupt storm (100,000 unhandled interrupts), leading
+the kernel to disable the IRQ line with "nobody cared":
+
+  irq 142: nobody cared (try booting with the "irqpoll" option)
+  CPU: 0 UID: 0 PID: 361 Comm: (udev-worker)
+  Hardware name: NVIDIA Jetson TX2 Developer Kit (DT)
+  Call trace:
+   ...
+   handle_fasteoi_irq+0xe0/0x180
+   gic_handle_irq+0x3c/0xc0
+   _raw_spin_unlock_irqrestore+0x18/0x40 (P)
+   nvkm_intr_subdev_add_dev+0x6c/0x88 [nouveau]
+   nvkm_intr_rearm+0x138/0x1f8 [nouveau]
+   nvkm_device_init+0x118/0x290 [nouveau]
+  handlers:
+  [<...>] nvkm_intr [nouveau]
+  Disabling IRQ #142
+
+Fix this issue by:
+1. Only writing to the hardware allow/block registers in
+   nvkm_intr_allow_locked() and nvkm_intr_block_locked() when
+   device->intr.armed is true. While unarmed, only the software interest
+   mask (intr->mask) is updated, and nvkm_intr_rearm() will program the
+   accumulated mask under spin_lock_irq() when arming the device.
+   
+2. If an unexpected interrupt arrives while unarmed, explicitly calling
+   nvkm_intr_unarm_locked() in nvkm_intr() to silence top-level
+   interrupt generation immediately.
+3. Marking ret = IRQ_HANDLED when unhandled interrupts are blocked by the
+   IRQ storm mitigation logic in nvkm_intr().
+
+Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
 ---
-Compile-tested only (x86_64, DRM_NOUVEAU=m, W=1, on drm-misc-fixes). I
-don't have an nForce or nForce2 board, and QEMU does not emulate these
-GPUs, so I could not run this path.
+ drivers/gpu/drm/nouveau/nvkm/core/intr.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-The lookups could in theory return NULL; that is unchanged here, since
-these host bridge functions are always present on nForce chipsets.
-
- drivers/gpu/drm/nouveau/dispnv04/arb.c |  6 ++++--
- drivers/gpu/drm/nouveau/dispnv04/hw.c  | 13 +++++++++----
- 2 files changed, 13 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/gpu/drm/nouveau/dispnv04/arb.c b/drivers/gpu/drm/nouveau/dispnv04/arb.c
-index 1d3542d6006b..15859ec5a532 100644
---- a/drivers/gpu/drm/nouveau/dispnv04/arb.c
-+++ b/drivers/gpu/drm/nouveau/dispnv04/arb.c
-@@ -209,11 +209,13 @@ nv04_update_arb(struct drm_device *dev, int VClk, int bpp,
- 	sim_data.two_heads = nv_two_heads(dev);
- 	if ((pdev->device & 0xffff) == 0x01a0 /*CHIPSET_NFORCE*/ ||
- 	    (pdev->device & 0xffff) == 0x01f0 /*CHIPSET_NFORCE2*/) {
-+		struct pci_dev *bridge;
- 		uint32_t type;
- 		int domain = pci_domain_nr(pdev->bus);
+diff --git a/drivers/gpu/drm/nouveau/nvkm/core/intr.c b/drivers/gpu/drm/nouveau/nvkm/core/intr.c
+index f31aca949..0397a630a 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/core/intr.c
++++ b/drivers/gpu/drm/nouveau/nvkm/core/intr.c
+@@ -91,7 +91,7 @@ static void
+ nvkm_intr_allow_locked(struct nvkm_intr *intr, int leaf, u32 mask)
+ {
+ 	intr->mask[leaf] |= mask;
+-	if (intr->func->allow) {
++	if (intr->subdev->device->intr.armed && intr->func->allow) {
+ 		if (intr->func->reset)
+ 			intr->func->reset(intr, leaf, mask);
+ 		intr->func->allow(intr, leaf, mask);
+@@ -120,7 +120,7 @@ static void
+ nvkm_intr_block_locked(struct nvkm_intr *intr, int leaf, u32 mask)
+ {
+ 	intr->mask[leaf] &= ~mask;
+-	if (intr->func->block)
++	if (intr->subdev->device->intr.armed && intr->func->block)
+ 		intr->func->block(intr, leaf, mask);
+ }
  
--		pci_read_config_dword(pci_get_domain_bus_and_slot(domain, 0, 1),
--				      0x7c, &type);
-+		bridge = pci_get_domain_bus_and_slot(domain, 0, 1);
-+		pci_read_config_dword(bridge, 0x7c, &type);
-+		pci_dev_put(bridge);
+@@ -172,8 +172,10 @@ nvkm_intr(int irq, void *arg)
  
- 		sim_data.memory_type = (type >> 12) & 1;
- 		sim_data.memory_width = 64;
-diff --git a/drivers/gpu/drm/nouveau/dispnv04/hw.c b/drivers/gpu/drm/nouveau/dispnv04/hw.c
-index 8b376f9c8746..4b29b77baaac 100644
---- a/drivers/gpu/drm/nouveau/dispnv04/hw.c
-+++ b/drivers/gpu/drm/nouveau/dispnv04/hw.c
-@@ -223,9 +223,12 @@ nouveau_hw_get_clock(struct drm_device *dev, enum nvbios_pll_type plltype)
+ 	/* Disable all top-level interrupt sources, and re-arm MSI interrupts. */
+ 	spin_lock(&device->intr.lock);
+-	if (!device->intr.armed)
++	if (!device->intr.armed) {
++		nvkm_intr_unarm_locked(device);
+ 		goto done_unlock;
++	}
  
- 	if (plltype == PLL_MEMORY &&
- 	    (pdev->device & 0x0ff0) == CHIPSET_NFORCE) {
-+		struct pci_dev *bridge;
- 		uint32_t mpllP;
--		pci_read_config_dword(pci_get_domain_bus_and_slot(domain, 0, 3),
--				      0x6c, &mpllP);
-+
-+		bridge = pci_get_domain_bus_and_slot(domain, 0, 3);
-+		pci_read_config_dword(bridge, 0x6c, &mpllP);
-+		pci_dev_put(bridge);
- 		mpllP = (mpllP >> 8) & 0xf;
- 		if (!mpllP)
- 			mpllP = 4;
-@@ -234,10 +237,12 @@ nouveau_hw_get_clock(struct drm_device *dev, enum nvbios_pll_type plltype)
- 	} else
- 	if (plltype == PLL_MEMORY &&
- 	    (pdev->device & 0xff0) == CHIPSET_NFORCE2) {
-+		struct pci_dev *bridge;
- 		uint32_t clock;
- 
--		pci_read_config_dword(pci_get_domain_bus_and_slot(domain, 0, 5),
--				      0x4c, &clock);
-+		bridge = pci_get_domain_bus_and_slot(domain, 0, 5);
-+		pci_read_config_dword(bridge, 0x4c, &clock);
-+		pci_dev_put(bridge);
- 		return clock / 1000;
- 	}
- 
-
-base-commit: e950f467b8adbfb2f460d9b9454280cdbf597885
+ 	nvkm_intr_unarm_locked(device);
+ 	nvkm_pci_msi_rearm(device);
+@@ -215,6 +217,7 @@ nvkm_intr(int irq, void *arg)
+ 					nvkm_debug(intr->subdev, "intr%d: %08x\n",
+ 						   leaf, intr->stat[leaf]);
+ 					nvkm_intr_block_locked(intr, leaf, intr->stat[leaf]);
++					ret = IRQ_HANDLED;
+ 				}
+ 			}
+ 		}
 -- 
 2.56.1
 
