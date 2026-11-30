@@ -2,23 +2,23 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9525F606A336
-	for <nouveau@archiver.kernel.org>; Mon, 30 Nov 2026 12:32:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA71606A31C
+	for <nouveau@archiver.kernel.org>; Mon, 30 Nov 2026 12:32:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=mary.zone header.i=@mary.zone header.a=rsa-sha256 header.s=key1 header.b=SU81JfQd
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=mary.zone header.i=@mary.zone header.a=rsa-sha256 header.s=key1 header.b=HYvl541S
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 8061C10EFA1;
-	Mon, 30 Nov 2026 12:32:32 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id A20AD10EFAD;
+	Mon, 30 Nov 2026 12:32:37 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 69E4440483;
+	by kara.freedesktop.org (Postfix) with ESMTP id C3471404BF;
 	Mon, 30 Nov 2026 12:32:27 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
  s=20240201; t=1796041947;
- b=FZQXLjXI5UY7X6DL8tmbkMWGFhSVqKauoy5HbY7FyF2xq72SC87dO8HzRZWj944WhCydH
- PEiygdZoIudB47g05DkInkDfzfQHJp+1xdASMAoNniLuO90KAnqRK9ugdFrTudzvzMDbV7k
- PGvapfKIcGo+4k5KyeCk+kuB5aYE3vTS8MkRPpI6SJfMLo7m3i7KXSIUYRLIDwYErnrdJjF
- s4Psa/c5Lm9m87TESLp9yC1drzjdYjiwvidE4tTmsDWFHe9IznamboeYEAu9T6RZu7MLxQZ
- 3M+HEBnBtcoBkTG2+D/nYh5K5PF3F6H/tTD0mFaKeBGrIGJmfJeE76nJooEg==
+ b=Vy/WVC7wVCL/NzU4FbmjryVmr9gVrQxrRcxRUXDhJR9Oh9TTSmRRmKMYP7XXmOpegAXgh
+ AyttxlG25HJEAW7506mA4cQb/OJVzpLBNLx+YyrZsYUe+s/b4LJZjJ3JSpDCH7bSdox4PfV
+ 7W40xPVbSNhe6tmp18glIMaZM9W9mWe6pJELPSyh9eLB4GdoUJdq9mY/MOkHr2KnzqtX654
+ wYWDIh7VRdWXC5xjGNIU6KAet1rwW4g3BYw0MoKPXE/QmMvkF0NWVTKhh0voQl6Vifgp97h
+ JZiO22isulXTqyuvUU3xTvVArN9BcWkwqkylxJpA/7QQ6X11Yhy0i+Nu0BUQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
  d=lists.freedesktop.org; s=20240201; t=1796041947; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
@@ -27,12 +27,12 @@ ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=MaM97I7EuiTQPb6tT5RDVMCs1uZXPNRlc3ZmryemwTw=;
- b=IS/kAjnMsKtVre/JcKXI0fGRP9qHiFVJyOe3YoVFj1mwxVNfsRYdbU9gmG7U5n1vvtMu0
- GQDQUP2pSbKOVbc2Av/9zEU4kaQKVF7fb04l9l2289WQixn2tq8lgf39wi1yDKrIfXS60vl
- 60uZ6kR0vrq4r5n8+j3KiPxExVZzeEJGkyj8gzntUxd7FI8d/LGFksyL/Eij4onokEiaQHQ
- dBu1In4hNyg8CVP9qjCxx7yRlDIWo4PFKZIrWciDXbfmu88bDw5+HMOrrtUDPIvmTlNpu3S
- D+lQhrUjXNtyzx5ObSp4u6j+/lzyxkMMfiaIhs0RN40GLdJ2/rY/q9Gz6XDA==
+ bh=Zv0fjTy9Udw0ImPidmbRdAEGzmZxgFiGNo3FbWCqMeY=;
+ b=0Ah/THXkoefs57IGfv2Dlm2OWt5KIQZQpz4AkPNTDvv1rBpjoKLs+ZiZDjiy/T0ERNRuL
+ 6v3azV6WdDJZGUVA03kRhO+ZznAhCkVfyhel5ojGlWELl0WadXt/XTEBQvWPnHlz9DDEuqC
+ peSGzfx2b94+bFV1HrTjuHhaPI0kfHZHDG+tdkiaIXWc1sfFJWDIwzjhuus9jAC14QcpvdZ
+ Yuf7Zri/0tB3VgTYQruywHbAEB2hdamSo+7Ke4fNuZfu4Ygwr5E7345BNtqC9sTM44JQa07
+ 8eaCf7ibh4Pvjto+OymX3JAmnRDkfO2hDTTAD8MmrsekE5Pj7kwt08/SiIbA==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
  dkim=fail header.d=mary.zone;
  arc=none;
@@ -42,36 +42,37 @@ Authentication-Results: mail.freedesktop.org; dkim=fail header.d=mary.zone;
  dmarc=fail (Used From Domain Record) header.from=mary.zone
  policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id F397440382
-	for <nouveau@lists.freedesktop.org>; Mon, 30 Nov 2026 12:32:23 +0000 (UTC)
-X-Greylist: delayed 364 seconds by postgrey-1.36 at gabe;
- Mon, 30 Nov 2026 12:32:18 UTC
-Received: from mta0.migadu.com (out-253.mta0.migadu.com [91.218.175.253])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 9CD2210EF2F
-	for <nouveau@lists.freedesktop.org>; Mon, 30 Nov 2026 12:32:18 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTPS id 0BF8140382
+	for <nouveau@lists.freedesktop.org>; Mon, 30 Nov 2026 12:32:25 +0000 (UTC)
+X-Greylist: delayed 365 seconds by postgrey-1.36 at gabe;
+ Mon, 30 Nov 2026 12:32:19 UTC
+Received: from mta1.migadu.com (out-143.mta1.migadu.com [95.215.58.143])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id B4EFC10EF7A
+	for <nouveau@lists.freedesktop.org>; Mon, 30 Nov 2026 12:32:19 +0000 (UTC)
 X-Envelope-To: nouveau@lists.freedesktop.org
-DKIM-Signature: a=rsa-sha256; bh=nR3CeuP/uMTIaBRcD4QZYafWmNncrfrc4aYSmQzb4BA=;
+DKIM-Signature: a=rsa-sha256; bh=MFWA25Vrp7/wGzJPjOVCMmWrlOTmyNGcLq9g/sxI02A=;
  c=simple/simple; d=mary.zone;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796041936; v=1; x=1796646736;
- b=SU81JfQd23JFcoyebJ8igonku358EErR3gKsdleNPqm1uOq7suRFz5Gnnc5rVBsMxUP6Pnlq
- i4LkidIgP5EWl6yUfV5HOIS0NKV9qVP43WxNp7mxzP1BGNOJYWNQ1ZSbwt1ONLBdk8MDJ+Ac3Lr
- IdLqWtGQPwyGZ8izvH6XopaWpoJF4WyR1iZi6kC04oK4tPFiLmCmsid0hKfTYLATCyYyIQiA6kC
- x4b4e/mqb/duOuuwl5hI5zLjC7vBamvSBaY6CHjf4oyjSfcLzQU/i9RWfzj195gS692KnzOktBA
- SsytSEyZUnus6XcvH/K8hOY1yTRWo2z2uK9wfhMv3MwMg==
+ t=1796041937; v=1; x=1796646737;
+ b=HYvl541SQ9hDKzhwXYKsyxmH/9hXzN9lw645N2emB2LYZGL9O9ijLM0CvynK+NRXDEreErV+
+ UTSsSENAkQpgFT+qFBYz/hrwUAgQ9Td5ljUG9dO+KzN6itLrzrPXsnQ1+EPOi3jc/k2Um2QjY2d
+ 0PgBEict2RFJ+fYZAxkIETzIDQciStmPRR95S70veUg+7GIIH0Ll+iOwGrkCU7ghtIFDMEzov9U
+ lSqb6owOKPY5FlO7goCjT4uAURJdXuBrLFzSTtd2Oli3YPxlZcYfhmvVzjpdJKMfgKAbfuP2lGC
+ PdX6SG4Kyn+29c1/1vvuMOGtCITqPP3ms/k05rX4H2/Mg==
 X-Envelope-To: nouveau@lists.freedesktop.org
-Received: by mta12.migadu.com with ESMTPS id 2fea6a96338e27cd;
-	Mon, 30 Nov 2026 12:26:12 +0000
-X-Mizu-Trace-ID: 2fea6a96338e27cd
+Received: by mta12.migadu.com with ESMTPS id 53cbf9ba240c3531;
+	Mon, 30 Nov 2026 12:26:11 +0000
+X-Mizu-Trace-ID: 53cbf9ba240c3531
 X-Migadu-Flow: FLOW_OUT
 From: Mary Guillemard <mary@mary.zone>
-Date: Mon, 30 Nov 2026 13:26:11 +0100
-Subject: [PATCH 2/3] drm/nouveau: Unify GPFIFO ring buffer max count query
+Date: Mon, 30 Nov 2026 13:26:10 +0100
+Subject: [PATCH 1/3] drm/nouveau/chan: Store channel allocation details in
+ nouveau_channel
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-nouveau-gpfifo-increase-v1-2-80aa3e2db253@mary.zone>
+Message-Id: <20261130-nouveau-gpfifo-increase-v1-1-80aa3e2db253@mary.zone>
 References: <20261130-nouveau-gpfifo-increase-v1-0-80aa3e2db253@mary.zone>
 In-Reply-To: <20261130-nouveau-gpfifo-increase-v1-0-80aa3e2db253@mary.zone>
 To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
@@ -79,8 +80,8 @@ To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
 X-Mailer: b4 0.14.3
-Message-ID-Hash: S77UK4GSMPV3IO7D63MZXOZST6UOZ7DN
-X-Message-ID-Hash: S77UK4GSMPV3IO7D63MZXOZST6UOZ7DN
+Message-ID-Hash: VJVWTZAQHTVZJWNGNNGVZDCAL5DI74HJ
+X-Message-ID-Hash: VJVWTZAQHTVZJWNGNNGVZDCAL5DI74HJ
 X-MailFrom: mary@mary.zone
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
@@ -92,9 +93,9 @@ X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/S77UK4GSMPV3IO7D63MZXOZST6UOZ7DN/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/VJVWTZAQHTVZJWNGNNGVZDCAL5DI74HJ/>
 Archived-At: 
- <https://lore.freedesktop.org/20261130-nouveau-gpfifo-increase-v1-2-80aa3e2db253@mary.zone/>
+ <https://lore.freedesktop.org/20261130-nouveau-gpfifo-increase-v1-1-80aa3e2db253@mary.zone/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -109,119 +110,88 @@ X-Spam-Status: No, score=-16.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Previously, the max count for the GPFIFO ring buffer was hardcoded in two
-different places.
+Previously, nouveau_channel_init was hardcoding offsets and length
+for the internal pushbuf and GPFIFO entries details.
 
-This patch adds a new function nouveau_channel_get_gpfifo_entries_count
-to share the logic between the two side of the codebase allowing us to
-later on increase the limit.
+As we are going to extend the size of the GPFIFO ring, we now store
+those information in nouveau_channel_ctor and use those when creating
+related NVIF objects for channels.
 
 Signed-off-by: Mary Guillemard <mary@mary.zone>
 ---
- drivers/gpu/drm/nouveau/nouveau_abi16.c | 15 +++++++++++++--
- drivers/gpu/drm/nouveau/nouveau_chan.c  |  3 ++-
- drivers/gpu/drm/nouveau/nouveau_chan.h  | 12 ++++++++++++
- drivers/gpu/drm/nouveau/nouveau_dma.h   |  3 ---
- 4 files changed, 27 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/nouveau/nouveau_chan.c | 20 ++++++++++++--------
+ drivers/gpu/drm/nouveau/nouveau_chan.h |  3 +++
+ 2 files changed, 15 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_abi16.c b/drivers/gpu/drm/nouveau/nouveau_abi16.c
-index edf867c1fdcb..546fd50be7c8 100644
---- a/drivers/gpu/drm/nouveau/nouveau_abi16.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_abi16.c
-@@ -232,15 +232,26 @@ nouveau_abi16_fini(struct nouveau_abi16 *abi16)
- static inline int
- getparam_dma_ib_max(struct nvif_device *device)
- {
--	const struct nvif_mclass dmas[] = {
-+	const struct nvif_mclass hosts[] = {
- 		{ NV03_CHANNEL_DMA, 0 },
- 		{ NV10_CHANNEL_DMA, 0 },
- 		{ NV17_CHANNEL_DMA, 0 },
- 		{ NV40_CHANNEL_DMA, 0 },
- 		{}
- 	};
-+	int cid;
-+	u32 res;
- 
--	return nvif_mclass(&device->object, dmas) < 0 ? NV50_DMA_IB_MAX : 0;
-+	cid = nvif_mclass(&device->object, hosts);
-+	if (cid < 0)
-+		res = NV50_CHANNEL_GPFIFO_ENTRIES_MAX_COUNT;
-+	else
-+		res = nouveau_channel_get_gpfifo_entries_count(hosts[cid].oclass);
-+
-+	if (res == 0)
-+		return 0;
-+
-+	return res - 1;
- }
- 
- int
 diff --git a/drivers/gpu/drm/nouveau/nouveau_chan.c b/drivers/gpu/drm/nouveau/nouveau_chan.c
-index 162d08abf496..4d40c8afe91e 100644
+index f142f6310596..162d08abf496 100644
 --- a/drivers/gpu/drm/nouveau/nouveau_chan.c
 +++ b/drivers/gpu/drm/nouveau/nouveau_chan.c
-@@ -281,7 +281,7 @@ nouveau_channel_ctor(struct nouveau_cli *cli, bool priv, u64 runm,
- 	struct nouveau_channel *chan;
- 	const u64 plength = 0x10000;
- 	const u64 ioffset = plength;
--	const u64 ilength = 0x02000;
-+	u64 ilength;
- 	int cid, ret;
- 	u64 size;
+@@ -300,6 +300,10 @@ nouveau_channel_ctor(struct nouveau_cli *cli, bool priv, u64 runm,
+ 	if (ret)
+ 		return ret;
  
-@@ -289,6 +289,7 @@ nouveau_channel_ctor(struct nouveau_cli *cli, bool priv, u64 runm,
- 	if (cid < 0)
- 		return cid;
- 
-+	ilength = nouveau_channel_get_gpfifo_entries_count(hosts[cid].oclass) * 8;
- 	if (hosts[cid].oclass < NV50_CHANNEL_GPFIFO)
- 		size = plength;
- 	else
++	chan->push.plength = plength;
++	chan->push.ioffset = ioffset;
++	chan->push.ilength = ilength;
++
+ 	/* create channel object */
+ 	args->version = 0;
+ 	args->namelen = __member_size(args->name);
+@@ -318,8 +322,8 @@ nouveau_channel_ctor(struct nouveau_cli *cli, bool priv, u64 runm,
+ 			args->ctxdma = nvif_handle(&chan->push.ctxdma);
+ 		else
+ 			args->ctxdma = 0;
+-		args->offset = ioffset + chan->push.addr;
+-		args->length = ilength;
++		args->offset = chan->push.addr + chan->push.ioffset;
++		args->length = chan->push.ilength;
+ 	}
+ 	args->huserd = 0;
+ 	args->ouserd = 0;
+@@ -444,22 +448,22 @@ nouveau_channel_init(struct nouveau_channel *chan, u32 vram, u32 gart)
+ 	} else
+ 	if (chan->user.oclass < FERMI_CHANNEL_GPFIFO) {
+ 		ret = nvif_chan506f_ctor(&chan->chan, chan->userd->map.ptr,
+-					 (u8*)chan->push.buffer->kmap.virtual + 0x10000, 0x2000,
+-					 chan->push.buffer->kmap.virtual, chan->push.addr, 0x10000);
++					 (u8 *)chan->push.buffer->kmap.virtual + chan->push.ioffset, chan->push.ilength,
++					 chan->push.buffer->kmap.virtual, chan->push.addr, chan->push.plength);
+ 		if (ret)
+ 			return ret;
+ 	} else
+ 	if (chan->user.oclass < VOLTA_CHANNEL_GPFIFO_A) {
+ 		ret = nvif_chan906f_ctor(&chan->chan, chan->userd->map.ptr,
+-					 (u8*)chan->push.buffer->kmap.virtual + 0x10000, 0x2000,
+-					 chan->push.buffer->kmap.virtual, chan->push.addr, 0x10000,
++					 (u8 *)chan->push.buffer->kmap.virtual + chan->push.ioffset, chan->push.ilength,
++					 chan->push.buffer->kmap.virtual, chan->push.addr, chan->push.plength,
+ 					 chan->sema.bo->kmap.virtual, chan->sema.vma->addr);
+ 		if (ret)
+ 			return ret;
+ 	} else {
+ 		ret = nvif_chanc36f_ctor(&chan->chan, chan->userd->map.ptr,
+-					 (u8*)chan->push.buffer->kmap.virtual + 0x10000, 0x2000,
+-					 chan->push.buffer->kmap.virtual, chan->push.addr, 0x10000,
++					 (u8 *)chan->push.buffer->kmap.virtual + chan->push.ioffset, chan->push.ilength,
++					 chan->push.buffer->kmap.virtual, chan->push.addr, chan->push.plength,
+ 					 chan->sema.bo->kmap.virtual, chan->sema.vma->addr,
+ 					 &drm->client.device.user, chan->token);
+ 		if (ret)
 diff --git a/drivers/gpu/drm/nouveau/nouveau_chan.h b/drivers/gpu/drm/nouveau/nouveau_chan.h
-index 9839de8da985..294d061497c0 100644
+index bb34b0a6082d..9839de8da985 100644
 --- a/drivers/gpu/drm/nouveau/nouveau_chan.h
 +++ b/drivers/gpu/drm/nouveau/nouveau_chan.h
-@@ -4,6 +4,7 @@
- #include <nvif/object.h>
- #include <nvif/event.h>
- #include <nvif/chan.h>
-+#include <nvif/class.h>
- struct nvif_device;
+@@ -29,6 +29,9 @@ struct nouveau_channel {
+ 		struct nouveau_vma *vma;
+ 		struct nvif_object ctxdma;
+ 		u64 addr;
++		u64 plength;
++		u64 ioffset;
++		u64 ilength;
+ 	} push;
  
- struct nouveau_channel {
-@@ -65,6 +66,17 @@ void nouveau_channel_del(struct nouveau_channel **);
- int  nouveau_channel_idle(struct nouveau_channel *);
- void nouveau_channel_kill(struct nouveau_channel *);
- 
-+/* Maximum GPFIFO entries per channel. */
-+#define NV50_CHANNEL_GPFIFO_ENTRIES_MAX_COUNT (0x02000 / 8)
-+
-+static inline u32 nouveau_channel_get_gpfifo_entries_count(u32 oclass)
-+{
-+	if (oclass < NV50_CHANNEL_GPFIFO)
-+		return 0;
-+
-+	return NV50_CHANNEL_GPFIFO_ENTRIES_MAX_COUNT;
-+}
-+
- extern int nouveau_vram_pushbuf;
- 
- #endif
-diff --git a/drivers/gpu/drm/nouveau/nouveau_dma.h b/drivers/gpu/drm/nouveau/nouveau_dma.h
-index c25ef9a54b9f..7f8445014e4d 100644
---- a/drivers/gpu/drm/nouveau/nouveau_dma.h
-+++ b/drivers/gpu/drm/nouveau/nouveau_dma.h
-@@ -47,9 +47,6 @@ int nouveau_dma_wait(struct nouveau_channel *, int size);
- /* Maximum push buffer size. */
- #define NV50_DMA_PUSH_MAX_LENGTH 0x7fffff
- 
--/* Maximum IBs per ring. */
--#define NV50_DMA_IB_MAX ((0x02000 / 8) - 1)
--
- /* Object handles - for stuff that's doesn't use handle == oclass. */
- enum {
- 	NvDmaFB		= 0x80000002,
+ 	void *fence;
 
 -- 
 2.56.1
