@@ -2,98 +2,123 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5AC5606A320
-	for <nouveau@archiver.kernel.org>; Mon, 30 Nov 2026 12:32:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB58B606A335
+	for <nouveau@archiver.kernel.org>; Mon, 30 Nov 2026 14:24:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=mary.zone header.i=@mary.zone header.a=rsa-sha256 header.s=key1 header.b=zbjqmnfo
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ex143Rmm
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id BBFB210EFAB;
-	Mon, 30 Nov 2026 12:32:47 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id C7B7D10F0F0;
+	Mon, 30 Nov 2026 14:24:24 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 74BB140564;
-	Mon, 30 Nov 2026 12:32:29 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id BAE3A4047E;
+	Mon, 30 Nov 2026 14:24:19 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1796041949;
- b=X3w8BXvwB3yuy6Cuj3OpWCgraY9dQqgz9Y3j34dmhv049oqJ6q9xz5KUTPSxKXJNjEs04
- 3RSwkiztOBhJSnjMh38doClPnRSjcZD5TK8D1mdJos1LKOQr0DJ+8piGptEHKwFQnB5MKhx
- Xe7zNy7As85Tf6id8WBoy40/biaA32slBL5ovxTGUwHUr7KjZfxTVQqTEROalsbQ1Im9YTh
- PXbbUNFQHhCK4STMXlx4TUUjvm8j73z/LQFx0VzEE4hs6FeKMEI57Wp5FtILypPDJr/I5F5
- rb3UMOYNLp3jzO2yDtjuaSpzlo+EGn9p5hiqdeRDZnb53fDlxv58/2DBeC5w==
+ s=20240201; t=1796048659;
+ b=VutB44fU0KlUWlgyg5279nOHXoV97hMPf90TWCPJfD0Lo7alFLI6WofFfk1swIOJplMjX
+ sJPRPSHqPB7c9VUM1Ai28Mj6Limmv/eHXIj+c/22XZaq/gwIygurwU9pftZFQ/PxV8fuRi7
+ giYWcu7OqOi+UeizeXOIg+/QFe4NEZLTvO31rf5JoxSd4Mc3mCBPfcFCJ+oA7UZGpycHtN4
+ EnyMubxxedG9sdsLS5DyEJMIoeZ2sIZykBAPmD9admXS5W2K/x+7QlNCpAQGSomOrfSib/u
+ x6q93OIzZM+QbyfJ8/LIQYdOUa6EHGgvryyL5X730dC5Z6NGzyORMQ1uMqYA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1796041949; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1796048659; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=WbU+FrTOdPHOM5k6sV/VfLvuoMCrVBRWNnL8DmPGzkA=;
- b=B8Wz8rWip+hq0SoDcY2hdef74p6Z1B7Mq3RbrCm9FhVNXRa2421CIeQrE87aSGPE3Pw2F
- jdnnLFf586z87s+Z20CFiFsTPWhR8/0DxaNayLFLlEBbtB1zSgkNuon5nB+qOcmdMhuJV/m
- 1uYTI5dbuLi5UK2oniBe8SHF/RtLQnirTKfxLrrDXmr7iWMjDybDKk+B7F1EFBZp+gAtjzX
- gidg97OF4gIaeSI1tnEWTVMxMCa1lPbfix1Wg9hgyE+9OFKFzjSr7QMHiVesmtKVZUIZC38
- nB1qTqcYauxeEbzRuc3T0bMvpkADbwTkalszLua3ZYOjwAogm8thtReKTuKA==
+ bh=b5kJrgIGMTTVwwZ2Qh2SU5fNtT4UWs588wCJiTA0JRQ=;
+ b=MGbtQm4w4SDeSfDj8grGmhU+qbzVA5obBM1eo5DXIweeCka5J7vkBXpyrMBGJARKOT/BU
+ 08C1YFGSGy3iNhjel2UGKaTucFBJzsMxoF64lN1djwMdghxSEpAqyH0GEVoYb/SaI2qON6i
+ RiYrtW8L/ADfT9usZP2XW7C9BAg8hpNZRVoYhx0gdMP924KLo2xRC0L+1tc4Emf5iAKMng3
+ bw3DER4eirM0YvH8+3+1jjmAIrPm2xFp8ZbsCHTtrUbomTRgzHPNEFvnapkBp3TQybV9n6t
+ PQDGhbi3wkwW5bnqIRJrVozvA71iV8IyXDJ2DJV1bUAA2T/2LSGGwDuUT0YA==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
- dkim=fail header.d=mary.zone;
+ dkim=pass header.d=intel.com header.i=@intel.com;
  arc=none;
- dmarc=fail header.from=mary.zone policy.dmarc=quarantine
-Authentication-Results: mail.freedesktop.org; dkim=fail header.d=mary.zone;
+ dmarc=pass header.from=linux.intel.com policy.dmarc=none
+Authentication-Results: mail.freedesktop.org;
+ dkim=pass header.d=intel.com header.i=@intel.com;
  arc=none (Message is not ARC signed);
- dmarc=fail (Used From Domain Record) header.from=mary.zone
- policy.dmarc=quarantine
+ dmarc=pass (Used Org Domain Record) header.from=linux.intel.com
+ policy.dmarc=none
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 9D782403C3
-	for <nouveau@lists.freedesktop.org>; Mon, 30 Nov 2026 12:32:25 +0000 (UTC)
-Received: from mta1.migadu.com (out-144.mta1.migadu.com [95.215.58.144])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 5144110EF84
-	for <nouveau@lists.freedesktop.org>; Mon, 30 Nov 2026 12:32:20 +0000 (UTC)
-X-Envelope-To: nouveau@lists.freedesktop.org
-DKIM-Signature: a=rsa-sha256; bh=r5FaZq5WmbZZR01L40KqOfuZLUosWm+U/sQO94g3o84=;
- c=simple/simple; d=mary.zone;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796041937; v=1; x=1796646737;
- b=zbjqmnfok9P5NjbC1JULpfr58JfENryFv3Zm9Gx7W6Obvk0DrCAzCC8H7aJ6MVwK/+C5AaEQ
- 18l87JwmoRS6vtFX/bqpu48scYFYyD0V3Un9Ly0INW5GqcZd8L9h81H6kqIBFZUkvuLYXtvz6pZ
- IbUsJ7LkBIRj3ZgI8+zyASbsfcSdN7/sPhASeTZDtWlhXt/Sjg/7pRQo5pAlktTzVjKANmagzjw
- HQZtBssvMbli+j6t9DX2lGJSKV1LNszUb4oi4vJW2cl1/hRvLSDOdZU7WPNQhmeUJbyQYNB6l7H
- Y6aeRM6e4GXNxFRPuNYnbFO9x6jEwENswXuk8cvhzOx2g==
-X-Envelope-To: nouveau@lists.freedesktop.org
-Received: by mta12.migadu.com with ESMTPS id 59403d226d7811f0;
-	Mon, 30 Nov 2026 12:26:12 +0000
-X-Mizu-Trace-ID: 59403d226d7811f0
-X-Migadu-Flow: FLOW_OUT
-From: Mary Guillemard <mary@mary.zone>
-Date: Mon, 30 Nov 2026 13:26:12 +0100
-Subject: [PATCH 3/3] drm/nouveau: Increase GPFIFO ring buffer size on
- Maxwell+
+	by kara.freedesktop.org (Postfix) with ESMTPS id E702340382
+	for <nouveau@lists.freedesktop.org>; Mon, 30 Nov 2026 14:24:15 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id ADC1510E8D1;
+	Mon, 30 Nov 2026 14:24:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796048651; x=1827584651;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=b5kJrgIGMTTVwwZ2Qh2SU5fNtT4UWs588wCJiTA0JRQ=;
+  b=Ex143Rmm8eSmwU2G5zgsPVFPmFkTOBeVip/rHoMIVNHSt0hi7DQ7nJ96
+   1rKFHYwZSYeit+NUnSMM5PfkdKTC4U5h0ZpCHi7ZHtBAEsPb4cu20RJAi
+   wpSSJsWFboKosbifg65R4twXuftl7CL1YS8wEaWxF0g46txx7FJ0LkDXS
+   l6H1gGtKSyGGR93hae1Hhjn1oXXhL8e4YTSgKpv3xIc1ZFn9ghvjSEDdC
+   b70SQ0pk/ldd4K33yR5gNnhLebfp84dHXy/fumsXD6eNX/b0jH5QQnobu
+   s/b6mx/bJnvVK/w9rp4OZqXIh5iq0VSxgnEown2Evd9wjibHaZpu+I7ky
+   A==;
+X-CSE-ConnectionGUID: Mdfx78DTQdeKibdhqu4Rag==
+X-CSE-MsgGUID: uyEhtEZ+STulhDeBvc4oKA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4769167"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400";
+   d="scan'208";a="4769167"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Nov 2026 06:24:10 -0800
+X-CSE-ConnectionGUID: 1EKmnDDDQ2qkITvDppBFlA==
+X-CSE-MsgGUID: uF68sGieSEiZsleTFZikFg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400";
+   d="scan'208";a="12943668"
+Received: from amilburn-desk.amilburn-desk (HELO
+ kvehmane-desk1.ger.corp.intel.com) ([10.245.244.87])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Nov 2026 06:24:05 -0800
+From: Kai Vehmanen <kai.vehmanen@linux.intel.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	dri-devel@lists.freedesktop.org,
+	intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org
+Subject: [PATCH v2 0/2] drm: Populate ELD Port_ID to identify audio endpoints
+Date: Mon, 30 Nov 2026 16:23:50 +0200
+Message-ID: <20261130142352.635531-1-kai.vehmanen@linux.intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-nouveau-gpfifo-increase-v1-3-80aa3e2db253@mary.zone>
-References: <20261130-nouveau-gpfifo-increase-v1-0-80aa3e2db253@mary.zone>
-In-Reply-To: <20261130-nouveau-gpfifo-increase-v1-0-80aa3e2db253@mary.zone>
-To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-X-Mailer: b4 0.14.3
-Message-ID-Hash: L2ENFBDU4A6S6EXPIBURWPJVNPLFWTSY
-X-Message-ID-Hash: L2ENFBDU4A6S6EXPIBURWPJVNPLFWTSY
-X-MailFrom: mary@mary.zone
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Message-ID-Hash: K3DEXZRA4P5J5EL2XILKOFPOLTK2T6AH
+X-Message-ID-Hash: K3DEXZRA4P5J5EL2XILKOFPOLTK2T6AH
+X-MailFrom: kai.vehmanen@linux.intel.com
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
  administrivia; implicit-dest; max-recipients; max-size; news-moderation;
  no-subject; digests; suspicious-header
-CC: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Mary Guillemard <mary@mary.zone>
+CC: kai.vehmanen@linux.intel.com, Jani Nikula <jani.nikula@linux.intel.com>,
+ =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>, Simona Vetter <simona@ffwll.ch>,
+ Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>,
+ linux-sound@vger.kernel.org, Harry Wentland <harry.wentland@amd.com>,
+ Leo Li <sunpeng.li@amd.com>, Alex Deucher <alexander.deucher@amd.com>,
+ amd-gfx@lists.freedesktop.org, Danilo Krummrich <dakr@kernel.org>,
+ =?UTF-8?q?Tom=C3=A1=C5=A1=20Hnyk?= <tomashnyk@gmail.com>,
+ Wim Taymans <wtaymans@redhat.com>, nouveau@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/L2ENFBDU4A6S6EXPIBURWPJVNPLFWTSY/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/K3DEXZRA4P5J5EL2XILKOFPOLTK2T6AH/>
 Archived-At: 
- <https://lore.freedesktop.org/20261130-nouveau-gpfifo-increase-v1-3-80aa3e2db253@mary.zone/>
+ <https://lore.freedesktop.org/20261130142352.635531-1-kai.vehmanen@linux.intel.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -101,85 +126,65 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since Tesla days, the limit has been increased considerably.
+The ELD Port_ID field (bytes 8..15 of the baseline block) is typically
+zero on Linux today: drm_edid_to_eld() leaves it empty and no in-tree driver
+fills it in. amdgpu, radeon and nouveau pass the raw connector->eld to
+the audio component. On the amdgpu DC Azalia register path the value
+is a hardcoded constant, the same for every port.
+Only closed display drivers fill the value.
 
->From the various testing I did, since at least Maxwell, it is safe
-to use up to at least 32768 entries and this should be matching
-NVIDIA proprietary driver behavior.
+Pipewire added support for "Port_ID" in merge request:
+https://gitlab.freedesktop.org/pipewire/pipewire/-/merge_requests/3025
 
-This patch increase the ring buffer to 32768 entries on Maxwell and
-later allowing up to 16382 entries to be used by the userspace.
+As a result, when two identical monitors are connected their ELDs are
+byte-identical, and userspace (e.g. PipeWire/WirePlumber) cannot
+passively tell which HDMI/DP PCM belongs to which DRM connector.
 
-Signed-off-by: Mary Guillemard <mary@mary.zone>
----
- drivers/gpu/drm/nouveau/nouveau_abi16.c | 22 ++++++++++++++++++----
- drivers/gpu/drm/nouveau/nouveau_chan.h  |  6 +++++-
- 2 files changed, 23 insertions(+), 5 deletions(-)
+This series adds a DRM helper that fills Port_ID with a common layout,
+and uses it in i915:
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_abi16.c b/drivers/gpu/drm/nouveau/nouveau_abi16.c
-index 546fd50be7c8..47d19cf06696 100644
---- a/drivers/gpu/drm/nouveau/nouveau_abi16.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_abi16.c
-@@ -233,10 +233,24 @@ static inline int
- getparam_dma_ib_max(struct nvif_device *device)
- {
- 	const struct nvif_mclass hosts[] = {
--		{ NV03_CHANNEL_DMA, 0 },
--		{ NV10_CHANNEL_DMA, 0 },
--		{ NV17_CHANNEL_DMA, 0 },
--		{ NV40_CHANNEL_DMA, 0 },
-+		{ BLACKWELL_CHANNEL_GPFIFO_B, 0 },
-+		{ BLACKWELL_CHANNEL_GPFIFO_A, 0 },
-+		{    HOPPER_CHANNEL_GPFIFO_A, 0 },
-+		{    AMPERE_CHANNEL_GPFIFO_B, 0 },
-+		{    AMPERE_CHANNEL_GPFIFO_A, 0 },
-+		{    TURING_CHANNEL_GPFIFO_A, 0 },
-+		{     VOLTA_CHANNEL_GPFIFO_A, 0 },
-+		{    PASCAL_CHANNEL_GPFIFO_A, 0 },
-+		{   MAXWELL_CHANNEL_GPFIFO_A, 0 },
-+		{    KEPLER_CHANNEL_GPFIFO_B, 0 },
-+		{    KEPLER_CHANNEL_GPFIFO_A, 0 },
-+		{     FERMI_CHANNEL_GPFIFO  , 0 },
-+		{       G82_CHANNEL_GPFIFO  , 0 },
-+		{      NV50_CHANNEL_GPFIFO  , 0 },
-+		{      NV40_CHANNEL_DMA     , 0 },
-+		{      NV17_CHANNEL_DMA     , 0 },
-+		{      NV10_CHANNEL_DMA     , 0 },
-+		{      NV03_CHANNEL_DMA     , 0 },
- 		{}
- 	};
- 	int cid;
-diff --git a/drivers/gpu/drm/nouveau/nouveau_chan.h b/drivers/gpu/drm/nouveau/nouveau_chan.h
-index 294d061497c0..708ded06a859 100644
---- a/drivers/gpu/drm/nouveau/nouveau_chan.h
-+++ b/drivers/gpu/drm/nouveau/nouveau_chan.h
-@@ -67,13 +67,17 @@ int  nouveau_channel_idle(struct nouveau_channel *);
- void nouveau_channel_kill(struct nouveau_channel *);
- 
- /* Maximum GPFIFO entries per channel. */
--#define NV50_CHANNEL_GPFIFO_ENTRIES_MAX_COUNT (0x02000 / 8)
-+#define NV50_CHANNEL_GPFIFO_ENTRIES_MAX_COUNT		(0x02000 / 8)
-+#define MAXWELL_CHANNEL_GPFIFO_ENTRIES_MAX_COUNT	(0x40000 / 8)
- 
- static inline u32 nouveau_channel_get_gpfifo_entries_count(u32 oclass)
- {
- 	if (oclass < NV50_CHANNEL_GPFIFO)
- 		return 0;
- 
-+	if (oclass >= MAXWELL_CHANNEL_GPFIFO_A)
-+		return MAXWELL_CHANNEL_GPFIFO_ENTRIES_MAX_COUNT;
-+
- 	return NV50_CHANNEL_GPFIFO_ENTRIES_MAX_COUNT;
- }
- 
+  bits 63:48 - PCI domain of the DRM device
+  bits 47:32 - PCI bus/device/function of the DRM device
+  bits 31:0  - DRM connector object ID
 
+The upper half follows the layout documented for the AMD Azalia sink
+info registers (dce_audio.c: "PORT_ID1 = 16bit BDF"). The aim is for
+this to become a convention other drivers can opt into. For drivers
+that copy connector->eld to the audio component (amdgpu DM, radeon,
+nouveau), adopting it would be a one-line change. Comments from the
+AMD and nouveau folks on whether the layout works for them are very
+welcome.
+
+An alternative would be to fill Port_ID directly in drm_edid_to_eld(),
+so every driver gets it without changes. I went with an opt-in helper
+to avoid changing the ELD contents seen by all drivers and existing
+userspace at once.
+
+The value is exposed to userspace via the ALSA ELD control and
+/proc/asound/cardX/eld#Y.
+
+Changes in V2:
+- rebased on top of latest drm-misc-next
+- added reviewed/acked-by received so far
+
+Kai Vehmanen (2):
+  drm/eld: Add drm_eld_set_port_id() helper
+  drm/i915/audio: Populate ELD Port_ID
+
+ drivers/gpu/drm/drm_eld.c                  | 42 ++++++++++++++++++++++
+ drivers/gpu/drm/i915/display/intel_audio.c |  2 ++
+ include/drm/drm_eld.h                      |  3 ++
+ 3 files changed, 47 insertions(+)
+
+
+base-commit: 4991c2c80fb984b50c3b405bc4f4472d21dee049
 -- 
-2.56.1
+2.43.0
 
