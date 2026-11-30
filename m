@@ -2,126 +2,124 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EEA1606A32D
-	for <nouveau@archiver.kernel.org>; Mon, 30 Nov 2026 14:24:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77264606A33C
+	for <nouveau@archiver.kernel.org>; Mon, 30 Nov 2026 16:13:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hG2968an
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=Tt1vxL9L
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 62EBA10F10B;
-	Mon, 30 Nov 2026 14:24:45 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 6026A10F25E;
+	Mon, 30 Nov 2026 16:13:00 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id B0B24404BE;
-	Mon, 30 Nov 2026 14:24:36 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 4524F4047E;
+	Mon, 30 Nov 2026 16:12:55 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1796048676;
- b=AldNWkDZRHmtwwOISb6K/XfLuHLMhnfBD2g/EeU7jGTBVrawxrD2DhNkQBimWPUeoZdXU
- 3fsNVDFGoj8hWJxSCLcR6eVVtGMnpNYEP9IZUEsTlhlUdQDrvAeFmOxNSekmD4xUgAmBzyb
- NtQIbqtujH2Rtu5hbZY/2eIa8Wp+xOPddY88G6hucSk7ZdIauY2dfCYG38XIxLPVdpKQCuP
- alf/ih3KokGrqcy+zOe2nB7EKdcrUVBqn+MZVCdd7wfBu2yU7X7b3YAUfdvJB2vmvIQM1VU
- 59WAzsU9gdv8o4VEvc9phzB2tlyaVtpBzEg5FPR+HtMjc4OXiWIx1KXPszrg==
+ s=20240201; t=1796055175;
+ b=DuSTxZ759i0HFAAyZsLWIHvazL3bd7H3u0cgucd5okJkK0LQZYv3H/Vw/eSbN7MCjyIcl
+ ET8lKhU6+rRDMtDDJU/QbyCFK+2zzAuCX0nKXxBvYsnqfwxJrNnXz7DZz57q+BNCobJ2r+N
+ +LRyy5qVE7mNHx70djpvAGAZi4DwOuQW2HxPkkxK1KJfHblRGj3qwW7JbaFr7AJCUUxj7Ei
+ 6fO9X6MOmzVzCRlqyiiHi3kOJg6z330xmpRsIeejogJTO60Ghi2deXSPlDrm7GJhYpEw9IA
+ hOUOJPZTKsI/Zr0pELt+uhFjBAQxLsl3sj2t6DO9r0Yq40OeZorfGRmkhP0A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1796048676; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1796055175; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=8rFO2bhVpjfDhBznIo9zzFELdXr7i1wX9mpGhGnNUuc=;
- b=T3wPFaa40fJhJbBYi5qfYfbbPAVhoWoRJdkHBY5phpUK0QUGc5ea5/JoRHZkLqB58atL+
- xSAHx9ovZLVdd6Xnjd9Dl9LhDvLBHPKcou7O3AoriIpmJAO1hC9OQ4/19YAwP8K2d3JK3iM
- Ok07i92pTxLoFxKOgou0IunJxLglg0ymI297sZI1Nf7xj/mxAszhyzzHnz71crfRPgeM1KT
- 1m5W1gWUl1ClnypwLSbXNKBV3GBth3Z0PF4XFMbvnkDMjhqjif0ZQaU+VreN3wI9rS19y/y
- 8brtqeqEk+Mmj+Oubts4XfRGXPbukcvEaAEsIQpSuzWHxGIteBsWZG83GqEA==
+ bh=9C5T+24zJjZzoi0+Dso1jtGvZbcfFJ56H9AneOS0Uo4=;
+ b=CSLl3Uyj0Ki7rxV9vpvdVVYxJcj83aW0xA8xIIXdhjKO+1pywBGfrziPKVuFm4YRLgzYJ
+ g2j81uQluOYW0dp6Bpfhi6loWVR9Q/SHIfgGeNagipOluUhAi69HIxahx7wZ+nE4j6+YTPK
+ 0ffOEuv4ojiZWIrEhS+5ElB18FaY1E4MCcal/Ld7EnIcRQAohfDimHKSuEF9Xa2ej0AdSrN
+ iXA/zrkaGlSKwz4WDG514Ds8ZF1dRY4QS39bxKghoYBPSH30y83LIlTkJEoTbKdKU7Rf3Qe
+ rrCbuow67dtlXEMuXpBLYE93dVdeiK2SuWaJZq5Rs/uW0+8ucOjjUFIFLWNQ==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
- dkim=pass header.d=intel.com header.i=@intel.com;
+ dkim=pass header.d=leemhuis.info;
  arc=none;
- dmarc=pass header.from=linux.intel.com policy.dmarc=none
+ dmarc=pass header.from=leemhuis.info policy.dmarc=quarantine
 Authentication-Results: mail.freedesktop.org;
- dkim=pass header.d=intel.com header.i=@intel.com;
- arc=none (Message is not ARC signed);
- dmarc=pass (Used Org Domain Record) header.from=linux.intel.com
- policy.dmarc=none
+ dkim=pass header.d=leemhuis.info; arc=none (Message is not ARC signed);
+ dmarc=pass (Used From Domain Record) header.from=leemhuis.info
+ policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id D2E8640382
-	for <nouveau@lists.freedesktop.org>; Mon, 30 Nov 2026 14:24:34 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 9D4A810F0FA;
-	Mon, 30 Nov 2026 14:24:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796048670; x=1827584670;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=8rFO2bhVpjfDhBznIo9zzFELdXr7i1wX9mpGhGnNUuc=;
-  b=hG2968anQrbe7qfsVOZBjDNiVBgCsBNQgsRE+KF+fdAnPVyFBqfIg4HQ
-   nwW5kqrzlHaQFd9vMTKLxidYE2jqOpMFGqWMmtsk8a4SRlh6Xcj5j3Uu6
-   UtGlNUqxiYZa2IQNPCOVoP63EsVULtuVr7JV9AvEEUh++5t8IQ4xiLP1Y
-   kO8OgRohafg/9iKy7oKTNdvxdeyg3iqKRjfNil/mG96wylIL0V7zTWdr4
-   scWNg2bMsRHP3sJezbHM4HB82EkPe1qVyaoHMUmTDtVdYmGbDemVN2BAE
-   sCZbJOoM12ccgTNs1+Mb6s9+z3PLALcB1F6LWr3QMgpuGCo5UI5SU859j
-   A==;
-X-CSE-ConnectionGUID: 9FuPm3aiRGGYlLTQqYji8A==
-X-CSE-MsgGUID: H49EVDNkSw66hy7OnS676Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4769265"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400";
-   d="scan'208";a="4769265"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 06:24:28 -0800
-X-CSE-ConnectionGUID: KnmDJs8yTCODIWdJ2eOCdQ==
-X-CSE-MsgGUID: IMSmQjKMRoKaAel9Jb5e1g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400";
-   d="scan'208";a="12943711"
-Received: from amilburn-desk.amilburn-desk (HELO
- kvehmane-desk1.ger.corp.intel.com) ([10.245.244.87])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 06:24:22 -0800
-From: Kai Vehmanen <kai.vehmanen@linux.intel.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	dri-devel@lists.freedesktop.org,
-	intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org
-Subject: [PATCH v2 2/2] drm/i915/audio: Populate ELD Port_ID
-Date: Mon, 30 Nov 2026 16:23:52 +0200
-Message-ID: <20261130142352.635531-3-kai.vehmanen@linux.intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130142352.635531-1-kai.vehmanen@linux.intel.com>
-References: <20261130142352.635531-1-kai.vehmanen@linux.intel.com>
+	by kara.freedesktop.org (Postfix) with ESMTPS id 6DD4E40382
+	for <nouveau@lists.freedesktop.org>; Mon, 30 Nov 2026 16:12:51 +0000 (UTC)
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de
+ [185.244.194.184])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 335B210E919;
+	Mon, 30 Nov 2026 16:12:46 +0000 (UTC)
+Received: from relay01-mors.netcup.net (localhost [127.0.0.1])
+	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jdTYC0PlMz9L3P;
+	Mon, 30 Nov 2026 17:11:43 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796055103;
+	bh=9C5T+24zJjZzoi0+Dso1jtGvZbcfFJ56H9AneOS0Uo4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Tt1vxL9LhVCfR8tFIlR61X7B2oprRThWk+/7SxtbJJb2ULNjHW/dkd+kUv643kweX
+	 3cdcR0cyxSSWiIx/vkpJ6oeJlSjhuloeY3SMg1QEl8ixzI5cyceDv2g7x7C5xF3yzb
+	 KTgNzD+DtGQfh7ZyznOgUozeneyY9U1gQ6m161joWInkCFuJMhG3bwFEGLErkIsfh+
+	 9ip9OlyNMJ11cMAdAl412lBOen6YVIDyK2/EGYRRb9meNrcTOqpUK6ggQCCGtOGjsl
+	 hTFVdsaXCkQcWrbQRt6e+kQCx2lUzptgbavHqa4ALpITGjWaHlzkKs276csDjjPqBq
+	 vhKiIUnb+7pzA==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jdTYB6pvxz7wGP;
+	Mon, 30 Nov 2026 17:11:42 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Score: -2.901
+X-Spam-Level: 
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits)
+ server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jdTY9310Kz8vKB;
+	Mon, 30 Nov 2026 17:11:41 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown
+ [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 386335F9D4;
+	Mon, 30 Nov 2026 17:11:12 +0100 (CET)
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <87236b94-f411-4599-81a8-4fa55da75cb0@leemhuis.info>
+Date: Mon, 30 Nov 2026 17:11:10 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] 6.12.118: nouveau skips devinit on GM108 (MX110) and
+ hangs the boot since "drm/nouveau/devinit/gf100-: try to avoid double-running
+ vbios scripts"
+To: =?UTF-8?Q?Niccol=C3=B2_Viale?= <xnklp0x@gmail.com>, lyude@redhat.com,
+ dakr@kernel.org
+References: 
+ <CAO7JX3mskTrStdbiLGAoCAfvTEYiuGF-1_nFvvGhZ4WyG8nHyA@mail.gmail.com>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: 
+ <CAO7JX3mskTrStdbiLGAoCAfvTEYiuGF-1_nFvvGhZ4WyG8nHyA@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: X2IVVEIU4JERAMM4BUX2TZE37NMPJDOV
-X-Message-ID-Hash: X2IVVEIU4JERAMM4BUX2TZE37NMPJDOV
-X-MailFrom: kai.vehmanen@linux.intel.com
+X-PPP-Message-ID: <179605507268.2487927.5186312856932544148@mxe9fb.netcup.net>
+X-NC-CID: 84QisF9+S0td475307zVgOj8Y3umWUUBunlOHoKmy00oeVTTsE4=
+Message-ID-Hash: GDRKIY7KG5HMWI77EC4LRA42RTZYOAT7
+X-Message-ID-Hash: GDRKIY7KG5HMWI77EC4LRA42RTZYOAT7
+X-MailFrom: regressions@leemhuis.info
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
  administrivia; implicit-dest; max-recipients; max-size; news-moderation;
  no-subject; digests; suspicious-header
-CC: kai.vehmanen@linux.intel.com, Jani Nikula <jani.nikula@linux.intel.com>,
- =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>, Simona Vetter <simona@ffwll.ch>,
- Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>,
- linux-sound@vger.kernel.org, Harry Wentland <harry.wentland@amd.com>,
- Leo Li <sunpeng.li@amd.com>, Alex Deucher <alexander.deucher@amd.com>,
- amd-gfx@lists.freedesktop.org, Danilo Krummrich <dakr@kernel.org>,
- =?UTF-8?q?Tom=C3=A1=C5=A1=20Hnyk?= <tomashnyk@gmail.com>,
- Wim Taymans <wtaymans@redhat.com>, nouveau@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Takashi Iwai <tiwai@suse.de>,
- Jani Nikula <jani.nikula@intel.com>
+CC: nouveau@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ stable@vger.kernel.org, regressions@lists.linux.dev,
+ Sasha Levin <sashal@kernel.org>, Dave Airlie <airlied@redhat.com>
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/X2IVVEIU4JERAMM4BUX2TZE37NMPJDOV/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/GDRKIY7KG5HMWI77EC4LRA42RTZYOAT7/>
 Archived-At: 
- <https://lore.freedesktop.org/20261130142352.635531-3-kai.vehmanen@linux.intel.com/>
+ <https://lore.freedesktop.org/87236b94-f411-4599-81a8-4fa55da75cb0@leemhuis.info/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -129,49 +127,21 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-i915 never fills in the ELD Port_ID field, so it is always zero, and
-the ELDs of identical monitors connected to different outputs are
-byte-identical. Userspace then cannot tell which HDMI/DP PCM belongs to
-which DRM connector without toggling the connector audio property.
+On 11/28/26 18:59, Niccolò Viale wrote:>
+> after a Debian 13 (LMDE 7) laptop updated from kernel 6.12.117 to
+> 6.12.118, it no longer boots: black screen, recovery mode included.
+> Booting with modprobe.blacklist=nouveau works, and 6.12.117 works.
+> [...]
+> Suspected commit:
+>   3bc8829ce429 ("drm/nouveau/devinit/gf100-: try to avoid double-running
+> vbios scripts")
+>   upstream commit 2139cb633d48ebbbaec88d2e5a8ebe8e774df4fb
+Thx for the report, there were earlier ones and the culprit meanwhile
+was reverted in the latest 6.12.y release.
 
-Use drm_eld_set_port_id() when computing the audio config, so the value
-reaches the audio driver through every path: the audio component
-get_eld() callback, the hardware ELD buffer, SDVO and LPE audio.
+Ciao, Thorsten
 
-The value is fixed for the lifetime of the connector, so it does not
-cause extra audio re-enables when the ELD is compared across commits,
-and state readout stays consistent because it is copied from the
-programmed ELD.
-
-Link: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/16693
-Reviewed-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
-Reviewed-by: Takashi Iwai <tiwai@suse.de>
-Acked-by: Jani Nikula <jani.nikula@intel.com>
-Signed-off-by: Kai Vehmanen <kai.vehmanen@linux.intel.com>
----
- drivers/gpu/drm/i915/display/intel_audio.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/gpu/drm/i915/display/intel_audio.c b/drivers/gpu/drm/i915/display/intel_audio.c
-index 32f8c5e55319..3277e67748ee 100644
---- a/drivers/gpu/drm/i915/display/intel_audio.c
-+++ b/drivers/gpu/drm/i915/display/intel_audio.c
-@@ -881,6 +881,8 @@ bool intel_audio_compute_config(struct intel_encoder *encoder,
- 	crtc_state->eld[6] = drm_av_sync_delay(connector, adjusted_mode) / 2;
- 	mutex_unlock(&connector->eld_mutex);
- 
-+	drm_eld_set_port_id(crtc_state->eld, connector);
-+
- 	return true;
- }
- 
--- 
-2.43.0
 
