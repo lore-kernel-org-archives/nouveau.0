@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27248606A32C
-	for <nouveau@archiver.kernel.org>; Thu,  3 Dec 2026 17:28:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2230C606A333
+	for <nouveau@archiver.kernel.org>; Thu,  3 Dec 2026 17:28:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SWer5xfm
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IzzE18Cp
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 11FBB112ADE;
-	Thu,  3 Dec 2026 17:28:15 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 0A618112ABB;
+	Thu,  3 Dec 2026 17:28:20 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id C19F740545;
-	Thu, 03 Dec 2026 17:28:08 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 21712404A4;
+	Thu, 03 Dec 2026 17:28:18 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1796318888;
- b=I/qoljqCdfZaKmxxkur5zX+heAd5d6DZnl6O87Cb5ew+McTpTTTTGwIU1/NcYglKJ2eXf
- 1g6QjB+eNnsyUqD3KATuoS8gZFfyalB1lN4fqU2Cb53Rf6a6XtTuOCLr981fkMofK2mK1p7
- 7pyv5NrPHzEkLK/XOz3w/0DQshuw65ATTNeXyAloTnZU2m024Qi8xRs8DG8rCNrGHYZfctX
- ONXU/71YOfkaZkBgXQB91i9ZPxf1mJzxVyZtyXmEkH+K9wMYGR5eOgZ4TtOeJWgXkbB2R66
- VsJB5mx5y2x5YoJkj8C2imLEiZ5YOGPLGCJk92pXlHHqFVlZqQTE1WqPpEhw==
+ s=20240201; t=1796318897;
+ b=DE4wj9R4joVIhLcPSLznADJJzoMRBB3HBDyMSGDW+FlR+PYCcmNnPY53YnjErp54V6oAb
+ WDftU14hK1XeDY9M9XacXY33/aWepskZBYpmVOI2q/CodV/on36Du001dKM4YWBNBDCV1H0
+ QRaaGsnytyawVaC0ybH/yJeTiRpAnujE7UGAAqnJq9p3F9G/egcmnxqQ8wbv95GZNS7x0VG
+ mwtoafIoHJS7xn46davE4Ios9q/sa5+v1NR95nlC7TiBKFzcB+8sXLTRru+WeYQRRgRJVIO
+ /oHIUzDpWZiM9SpGYYXjaMuYZggOIC8V37SJR2Ush0PSf+UjKvt9BuT3arUg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1796318888; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1796318897; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=7wDp5SxykF4UpOJsyXuIG7LSPBqX5HHuvN3tmX1cEcw=;
- b=UHFoMjzdh4WqubI1vGZe0rRWlfvegnV9usR/PFvJpxcClbJ6MfCGQal3woK7qWNaSzusL
- FLHTrroB1DFjPGjaYNotqJt4c+oqsU/5Py4nuA/7LzSGhXPCW/qZ97x3m9QLM3hbNbhVDvw
- ej6TntqpEf4VSwkR6lsw06HO2MdXfHOSj5M8v7JB8hXGrdYbFtRWc2Chbe2AZfG/6NCHjFm
- 8/CKFkxHQt3bR0xUBPFB1/+aqoWA7MxXmTy4YnXojgdsmbKhuKq8Cmk7twJpjRZUlaKWwg2
- DjIGfqTRiK2VHnMAVqExznM4kFqG8Av4wC+501+Q1ciIJwrXlxpM8HuhPNCQ==
+ bh=DhsKLmn7JIRmSZGErPbt64SdVu8HMEFq1iyVK7RR6wo=;
+ b=oP3Zwa7CRACcJEy5c91tSk59rDpS6xkWNRHT4G+2KHoOJSyohlAziVTACzMK863yyJ0d+
+ 8WZi/tEsBrbdYBMHYvTDfqRymNJ1lcQ1u4WLTj+Zo6+yCauLMhQ4V4fFfycsDy2a1shrDKg
+ zNty/ZY5LmLHFVEXhIrlQVnhILJ6ibwGa2e4zxNYp4Qqwsr91a0SR5KPQwVvWZKax6oBDj3
+ bhu1z580SjA5gLlayttBg8daYd7t7DpsHS+OpDd1c04hviC0g3NpDg6c1oJZetPQrMOJyH0
+ 3GWS+0QB9AYFeQcjcMEDe790m3LKJfzZ8oaRV68oFaZfN2QVBr0BTCZs0u8Q==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
  dkim=pass header.d=google.com;
  arc=none;
@@ -42,61 +42,62 @@ Authentication-Results: mail.freedesktop.org; dkim=pass header.d=google.com;
  dmarc=pass (Used From Domain Record) header.from=google.com
  policy.dmarc=reject
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 059D74039C
-	for <nouveau@lists.freedesktop.org>; Thu, 03 Dec 2026 17:28:06 +0000 (UTC)
-Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com
- [209.85.161.71])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id F1CB3112A6F
-	for <nouveau@lists.freedesktop.org>; Thu,  3 Dec 2026 17:28:00 +0000 (UTC)
-Received: by mail-oo1-f71.google.com with SMTP id
- 006d021491bc7-71b270fa756so14608946eaf.1
+	by kara.freedesktop.org (Postfix) with ESMTPS id E64134039C
+	for <nouveau@lists.freedesktop.org>; Thu, 03 Dec 2026 17:28:15 +0000 (UTC)
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com
+ [74.125.82.199])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id E0AFD112AB0
+	for <nouveau@lists.freedesktop.org>; Thu,  3 Dec 2026 17:28:10 +0000 (UTC)
+Received: by mail-dy1-f199.google.com with SMTP id
+ 5a478bee46e88-38531c1a566so17968207eec.1
         for <nouveau@lists.freedesktop.org>;
- Thu, 03 Dec 2026 09:28:00 -0800 (PST)
+ Thu, 03 Dec 2026 09:28:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796318880; x=1796923680;
+        d=google.com; s=20260707; t=1796318890; x=1796923690;
  darn=lists.freedesktop.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7wDp5SxykF4UpOJsyXuIG7LSPBqX5HHuvN3tmX1cEcw=;
-        b=SWer5xfmBo0hpDdM10OglvE1ngUl4wb6ay8Ah2VCawkTG1dYNuBRd+d6c4ygYLuS35
-         +UVXhowb634I6mThkUiU9GvUd5FV96AuYBFLreK6KsowJq9Bp0fP+BfsYxEHI/Zj9nqs
-         8l45UbJ33LMakBQRI56kv0fuMq3PEWPsNmK7JnNAM2oL16MPuq4aIOXO6kGnFQKegiVr
-         BMi1gqie6ELwt7i7jHUK9BDvS1t4yTUhkg+qO3kT6enfQyuqhi//LuwQnDPqreNVdHU2
-         v+LMesY/7jFA5+Zikdg8pfPh7+CBZak7TJPpOiQPpZ4/uh6RFcq21chXQoVCu7/HFcqB
-         UETA==
+        bh=DhsKLmn7JIRmSZGErPbt64SdVu8HMEFq1iyVK7RR6wo=;
+        b=IzzE18CplVyEs9xTqDCM6Ac2OTNC2BIp3vWGApojZXVj4TtGp7J8GftPYTSvYyi8Lm
+         UggMP3y9FwS9kN+jD8D9te13i9MorhstanX87y3cJyLpOjZ/n19av1cEiznRCwb6kO7K
+         llIoQBLLWDlrKcU6e48mBKtuNEfUE615rauYMDxY5fqtyhlzB3EeLWbgu35w0XKWFeCZ
+         ISBbys13b4YkiKf2/b1cIZM2by5TQuoyPjHcFqUsiQ64MXy4ygJCSQerK5BA6cMOTb9A
+         XHwLUX8OE/7zhifIh/j/cM6D3bbih29g3Ps3IKw6n9Yogysa2kTcBvjuwh6IKevP8iSb
+         9j7A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796318880; x=1796923680;
+        d=1e100.net; s=20260707; t=1796318890; x=1796923690;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7wDp5SxykF4UpOJsyXuIG7LSPBqX5HHuvN3tmX1cEcw=;
-        b=y4wFzv6tJ0jlCOHB1BmG6CdbOTG+ZthI/+yITZm4aNRnCplvdPMfWox3kSAjM1XF2U
-         5+TC7cOJ8H1ljXlAQwqE3miSVm45E+XI2mcaqP+fdLW9BGGMwYhbJAJUAevSavzbmCGo
-         0+35Y0zuEKsfIIkw511rblWln6uof5s1KfzL+lggpf7KkLJdSUo9CpBl+jtl3lRf9bjS
-         vqERKjyy9oK9ueSkFmL1eItfrW4SsX4YR5PoUUSPWm57CrUiHE4uTypWQdoZo+3ueq+A
-         Kjr8g9PQUAPK4wymD81C7ItgZSfAMfscM5nINqhPBEtMhKT9RJY3X3Vk8HeNAgVGbCoJ
-         seFw==
+        bh=DhsKLmn7JIRmSZGErPbt64SdVu8HMEFq1iyVK7RR6wo=;
+        b=ARNJIKz0Nlyrg5nYa1RUdOYpjEKW8lmXpY6/CKgKmLFSOyDLhfiPLKfGUlUhtjpjfT
+         RMbHcylr9cPBz84eShe2lNqtsdxrA3jCsumr/mJFpBcQJcFTL0nMmqhNmyF52G4LYUhj
+         joF76q+zKZmTWX7+B6H18pfQYUj3XEVf2xoQvH0rulSWe/SxYFbMPrQcOWGRFwMnbyXa
+         ZrGbXB66tB8gYPDZZBQitVbBdO2FgZJM9lDXJD/uwkZytW3f4Ks8IW3XqrlKvNYyUU9S
+         G6M455GFxKGO6mGnFGzFypHTIrWb05rGQTSADFCTprGC8jBML51M17r0uV/Ekxl8IiFC
+         VXVQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErHSAYJ+5Z9QcC/jooQJ1UwrEkctZ6GUl4K433+HMPuLzljBFL4qMyP+Vh4Rs5rbDN2SgsE6kBJw@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+dl6dHY9o1xnzp/KyCIWUT1vtUaJ2f9V5qeCsi1N5mTRrhFvTk
-	kHplLd2UoRdAm49o5SIbz/eYN4NxCuweQEi+8H8+cjz6va6y6V7Q+aqeiYDUM0ujfB3LD95V4V7
-	hCB1R+uW0LA==
-X-Received: from oabms27.prod.google.com
- ([2002:a05:6870:6b9b:b0:49d:e3f5:f8fa])
+ AL+hErFBPa8zaYGFEHHX/dbIppYctkRnNBckpbbzR25cZlS6VBjGzumFfDwbEK0Lc2NUP4qKLOs5P9a4@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+kEgFPfz5UVx8qnQkJwkcAngJFq4HS4EJxUzsXyr3PU8YN8ml/
+	Jurn5n96YRl8WU71xDB6Oe5Vnjik3g1k0IuzVj2CP1y0QK8pHUgXnxwZ9xz3CZIKua97Ibn5AdE
+	imosvEzFReg==
+X-Received: from dybme3.prod.google.com
+ ([2002:a05:7301:1883:b0:381:fb4c:34e1])
  (user=irogers job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:c2cf:10b0:71a:f0cc:94e1
- with SMTP id 006d021491bc7-71b3960c59emr26502429eaf.83.1796318879885; Thu, 03
- Dec 2026 09:27:59 -0800 (PST)
-Date: Thu,  3 Dec 2026 09:27:42 -0800
+ 2002:a05:7300:d941:b0:381:3a24:1be2
+ with SMTP id 5a478bee46e88-3856fd5d566mr45504725eec.13.1796318875089; Thu, 03
+ Dec 2026 09:27:55 -0800 (PST)
+Date: Thu,  3 Dec 2026 09:27:41 -0800
 In-Reply-To: <20261203172742.470932-1-irogers@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261203172742.470932-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261203172742.470932-4-irogers@google.com>
-Subject: [PATCH v2 3/3] drm/nouveau/kms: Initialize primary_crc for RG CRC
- capture on GB20x
+Message-ID: <20261203172742.470932-3-irogers@google.com>
+Subject: [PATCH v2 2/3] drm/nouveau: Fix error cleanup in
+ nouveau_connector_create()
+ default case
 From: Ian Rogers <irogers@google.com>
 To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
 	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
@@ -104,10 +105,10 @@ To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
 	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
  Simona Vetter <simona@ffwll.ch>
 Content-Type: text/plain; charset="UTF-8"
-Message-ID-Hash: CLGZVFBHE5A3G25ZJSRW2A54DQ6YH4KB
-X-Message-ID-Hash: CLGZVFBHE5A3G25ZJSRW2A54DQ6YH4KB
+Message-ID-Hash: GH6PD7GOZZHO3IB62XSZ5DF67A6ZVXLE
+X-Message-ID-Hash: GH6PD7GOZZHO3IB62XSZ5DF67A6ZVXLE
 X-MailFrom: 
- 3n6YRawcKB5I4DA20DE2AA270.yA89AGH0wG74EFE.1D00z0E6FAB.AD2@flex--irogers.bounces.google.com
+ 3m6YRawcKB44096yw9Ay66y3w.u6456CDwsC30ABA.x9wwvwA2B67.69y@flex--irogers.bounces.google.com
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
  administrivia; implicit-dest; max-recipients; max-size; news-moderation;
@@ -120,9 +121,9 @@ X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/CLGZVFBHE5A3G25ZJSRW2A54DQ6YH4KB/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/GH6PD7GOZZHO3IB62XSZ5DF67A6ZVXLE/>
 Archived-At: 
- <https://lore.freedesktop.org/20261203172742.470932-4-irogers@google.com/>
+ <https://lore.freedesktop.org/20261203172742.470932-3-irogers@google.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -138,48 +139,48 @@ X-Spam-Status: No, score=-26.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In crcca7d_set_src(), selecting the "rg" CRC source passes
-NV50_CRC_SOURCE_TYPE_RG, hitting the default case without initializing
-primary_crc before packing it into HEAD_SET_CRC_CONTROL's PRIMARY_CRC
-field.
+In nouveau_connector_create(), the default branch of the connector-type
+switch returns NULL without destroying nv_connector->conn or freeing
+nv_connector. Both callers (nv50_display_create() and
+nv04_display_create()) only check IS_ERR(connector) and immediately
+dereference connector on a NULL return.
 
-Initialize primary_crc to NVCA7D_HEAD_SET_CRC_CONTROL_PRIMARY_CRC_NONE
-in the default branch, matching crcc37d_set_src() where RG CRC capture
-leaves PRIMARY_CRC set to NONE.
+Clean up nv_connector->conn and free nv_connector before returning
+ERR_PTR(-EINVAL).
 
-Found via Clang -Wconditional-uninitialized on an x86_64 allyesconfig
-build; Gemini helped verify the crcc37d_set_src() counterpart and draft
-the patch and commit message. Verified by building
-drivers/gpu/drm/nouveau/dispnv50/crcca7d.o with LLVM=1 W=1 (-Werror) and
--Wconditional-uninitialized; not runtime-tested on NVIDIA Blackwell
-(GB20x) hardware.
+Found by code inspection while reviewing Clang's -Wswitch-enum warning
+in nouveau_connector_create(); Gemini helped draft the patch and commit
+message. Compile-tested on nouveau_connector.o with LLVM=1 W=1
+(-Werror); not runtime-tested on NVIDIA GPU hardware.
 
-Fixes: 6cc6e08d4542 ("drm/nouveau/kms: add support for GB20x")
-Reviewed-by: Lyude Paul <lyude.paul@maintainer.cc>
+Fixes: 8b7d92cad953 ("drm/nouveau/kms/nv50-: create connectors based on nvkm info")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
 
 Notes:
     v2:
-      - Unchanged from v1 patch 2/2; carried Reviewed-by from Lyude Paul.
+      - Split out from v1 patch 1/2 (Lyude Paul).
     
-    v1: https://lore.kernel.org/r/8b8db80fa775d701fc94bf9e4aa4b0cc577febf3.1795106937.git.irogers@google.com
+    v1: https://lore.kernel.org/r/f0db7ca640d19d1021b4031b08be426532425095.1795106937.git.irogers@google.com
 
- drivers/gpu/drm/nouveau/dispnv50/crcca7d.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/drm/nouveau/nouveau_connector.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/crcca7d.c b/drivers/gpu/drm/nouveau/dispnv50/crcca7d.c
-index 912f59aebe87..02db81e5c8a3 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/crcca7d.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/crcca7d.c
-@@ -65,6 +65,7 @@ crcca7d_set_src(struct nv50_head *head, int or, enum nv50_crc_source_type source
- 		primary_crc = NVCA7D_HEAD_SET_CRC_CONTROL_PRIMARY_CRC_SF;
- 		break;
- 	default:
-+		primary_crc = NVCA7D_HEAD_SET_CRC_CONTROL_PRIMARY_CRC_NONE;
- 		break;
- 	}
+diff --git a/drivers/gpu/drm/nouveau/nouveau_connector.c b/drivers/gpu/drm/nouveau/nouveau_connector.c
+index d71a920f0a3d..1e2ce2b46ad4 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_connector.c
++++ b/drivers/gpu/drm/nouveau/nouveau_connector.c
+@@ -1404,7 +1404,9 @@ nouveau_connector_create(struct drm_device *dev, int index)
+ 		case NVIF_CONN_HDMI     : type = DCB_CONNECTOR_HDMI_0; break;
+ 		default:
+ 			WARN_ON(1);
+-			return NULL;
++			nvif_conn_dtor(&nv_connector->conn);
++			kfree(nv_connector);
++			return ERR_PTR(-EINVAL);
+ 		}
  
+ 		nv_connector->type = type;
 -- 
 2.56.1.911.g883d8bcb20-goog
 
