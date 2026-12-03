@@ -2,149 +2,148 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36BF2606A337
-	for <nouveau@archiver.kernel.org>; Thu,  3 Dec 2026 03:51:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05F84606A322
+	for <nouveau@archiver.kernel.org>; Thu,  3 Dec 2026 04:21:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FMOGyTtp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+h7zK3l
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 1E74410F827;
-	Thu,  3 Dec 2026 03:51:34 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 45CD510F7D0;
+	Thu,  3 Dec 2026 04:21:43 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 06A59404B0;
-	Thu, 03 Dec 2026 03:51:29 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 26CE7404BB;
+	Thu, 03 Dec 2026 04:21:38 +0000 (UTC)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1796269888;
- b=a45Ryr4XA7pbMnGeAU4MsyuwN6VmvMHp/nZYkoP72x9d+7bR2elROgwU/EK6dNhNxRcvO
- +W5531qxV4o/psLyEdhZ//qXW1gh6r6IfZ5hAbdiHgrvgg7DatfC6AjpYvxW3pY4q0gx3wK
- Oo4vr6XdO8SMZ4lSNe7syj3h4TzNJ8bivMNZiiGGpPepJjHUgOTg744Wvt2/H7bkwSO5tLf
- eLFabVeDFKhzWcbaETWgpyE53WdhnkC3y86bAnfVY0VqPfHT2+aJ1QfHXPZ6HhWQuhu0PxW
- GXzOWUKTJK5Kg3OEi+ROr0lxQVzH4Vxa4JI1qMLjmyGcHYhoCLiwbUL8fT6g==
+ s=20240201; t=1796271697;
+ b=VdYuvOMEzcPim8CEkCdDLnDcg1ARHnIvp90Va0x3EEe3mTmypLXhF+w/L0Z1pwCoaHiRL
+ vSp210n7dESfJOuAX/qezFbjnspypTe6moG0ELRrqka6HMBzFAZ5yaKM1zQNjmIi7+Tjshw
+ RDu538+E5bx+I0f6XUR8bWS12VNsaHP1WXvUwd4vwfWGCCAIyL9d7fInNOWcbGdgkgZLrBC
+ HqNWNG//Fj1fbBByHjN2HakbK1AMKCwa/EkSIriHHsIABqoz9703LSQGSsDAKgWI8OTHMoJ
+ rYqeAl7Tn966h6qVeIvbBFkm+FVLB/mMo+kFqAgh3oK2pJ+arpOnDWfCRNog==
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1796269888; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1796271697; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=gYXJ4lwbEzdhLF7lUBUkXJyBgpkbLDHcaSknjEIYFoE=;
- b=FPkSyVy+qJ+8owyKrqmOH45DweTBrtzRxbMy6E3C7CqspHZaIgkxQHHwTsm/yEBShMKa2
- GZLVy/gwdCWwuZorwg2K5uN/X9FyZSe9yycFvX28bgKJW0C6S2MzVDVw9Ntjgb3HTADTReW
- yhb/7No5rzBplUB75Bs+UnHC6EBJdC/e2b0AFpzmKtmRsWUgm3ISggZIJQGNSS7haX/P+0U
- eN7/t3BJuoXrYXA7EQoy006v7XKJI8fW6H0bXd7z35t5sGiYX1q6Cg004ikUezBVW+UIEBE
- FmXHtT6+cVFTMD9K+znK+Q/1JxZB3wW4hWCjef3JBCvj0RyGLP/uuB+Lb9Sw==
+ bh=uMDaav3dnaOALem6MnBbjAZFZDnv7tQEJTD5wLw3Zhc=;
+ b=Js/rt+Hi1BHNJJJ+xgUGGqoxncOuu61B//dzUFy1JR7+nsz62k5L/P/66Y/Uk/i16uvEj
+ L+5MmpZrLfhGngWl71lZY3IT9RgQRfOCivEADUcfwGgH+3+VYryMfnwtK0poOl3b4IbKHj8
+ kkvjPsBYLuKhb1hWGCkBUA1ugCcaUL0YrS6RGH8qCTqh8E3Ikm1HBXUDCL7aSN2Y7Kpu9o6
+ W6/j5SlTiCm2fIGddHMqDdE3/0hfrAZrflZRAgY1Rh/jhFIZ9rq8yGAVur2rma9bvZavD/b
+ M59wcDfg9UsKEM5IHK/waozkohOW56if7v/R7oaVUxLj0jyArT7+TfYYQXng==
 ARC-Authentication-Results: i=2; mail.freedesktop.org;
- dkim=pass header.d=gmail.com;
+ dkim=pass header.d=kernel.org;
  arc=pass;
- dmarc=pass header.from=gmail.com policy.dmarc=quarantine
-Authentication-Results: mail.freedesktop.org; dkim=pass header.d=gmail.com;
+ dmarc=pass header.from=kernel.org policy.dmarc=quarantine
+Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
  arc=pass;
- dmarc=pass (Used From Domain Record) header.from=gmail.com policy.dmarc=quarantine
+ dmarc=pass (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id AE831403A3
-	for <nouveau@lists.freedesktop.org>; Thu, 03 Dec 2026 03:51:25 +0000 (UTC)
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com
- [209.85.222.181])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 9CE8E10EA34
-	for <nouveau@lists.freedesktop.org>; Thu,  3 Dec 2026 03:51:20 +0000 (UTC)
-Received: by mail-qk1-f181.google.com with SMTP id
- af79cd13be357-94999a08973so1256536285a.0
-        for <nouveau@lists.freedesktop.org>;
- Wed, 02 Dec 2026 19:51:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796269879; cv=none;
-        d=google.com; s=arc-20260327;
-        b=P+A9704pny4o9CF39xlX9bHu9lMd1zLF50Y6h/KZc+moakwQDwu1gnJ7ySg8U4Lntq
-         kzeVqad0ddoVR7hWxiY4kW2BQCKJG0P8Rb/FTDejCCiqM557kA9TZfFFto59ddzVMY5H
-         so3568hvPGZzTjI2sl0yjVfXA42yORm2ATbdDYWDzzF3/ldhERZZth7WAjZnCR5xIAzz
-         wSSYJIfyBofxYLaKR7HrQ+4KZLM1CtboLNmg/fN+DtO23CER5nEuY+qh9pmCG++eNDuC
-         H7K3ck3s7SS0jkePiqG0+oWR7bowKxu/HlD12MLXQNeOwvMK+7UGsvE2FL3WPsdZG0yR
-         b5Fg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=gYXJ4lwbEzdhLF7lUBUkXJyBgpkbLDHcaSknjEIYFoE=;
-        fh=77OefeeRWEZImZ223ZF4U9IzZ+6BQiSmgi+sRNPSmmQ=;
-        b=TAslq5JgUe+q7tOfP9GDzn11Nu3mWnD7NfTwYe91t6qsep2bz1kqKcxTZiB64P0MWo
-         I98yZ/mCxGXBzyx5Vm2NyZKcarJ2lLbuuDrJ3B0nN3fw5B7dbIHRgkD7N5Lh2AoCRSxw
-         gOuUWN8bzEJOmYejPI8M9smex0swpvg1c3hghch4Cbc+tK8peX/u48podw9DfNdBwGJU
-         Tq/2X7M0Mpp1uiAARZCza79rd+sjpbPavox6xl3uZWHGLlCIxrd9JYa56VddcV+4ozCw
-         74+PJp1Xj6w/gE4PYQh7CCnOmlYNHcNTNQnH4BJSGEI2BiUT14z13nO/3eCFu8a9Kv8u
-         TWQw==;
-        darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796269879; x=1796874679;
- darn=lists.freedesktop.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gYXJ4lwbEzdhLF7lUBUkXJyBgpkbLDHcaSknjEIYFoE=;
-        b=FMOGyTtpwkLwl7hzWVGWLw7X8UrQa2ZXHqQ8yRYDGqGgAJsCyVG9TfmGH0+2ABa+KJ
-         5JYtJXaodwU0kaF7G/pRLtA6rPmZSMeJxI1zbWWJAgdLzJm0v16HztdHziLqLY5enlUD
-         18cyjM4Iyft4pzX0FimkU4CjGXU+A+E2e1oiwRANAXZkobzvbRPRFjKRpYUF0LPg5mar
-         96KrBtUwOwvUp5qq2Tq+H2XO1Bd3AzSPTCGkEdogL7E25MfvYcP2UcnydxXArKufch8T
-         90IAIuNR26fD/ZjkEJyPfa3F53e4LmtGpIvcWAsSJ+I4h4zL8Se90SAkkR/7iBsLAOnn
-         e9eA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796269879; x=1796874679;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=gYXJ4lwbEzdhLF7lUBUkXJyBgpkbLDHcaSknjEIYFoE=;
-        b=r4NHfqk01KXJcHReu8XZtL0FrAnCsQq0nHuOIy0rkpMDfwzfiaCx2l+20RjuMe8Qie
-         uQ6ORmwT9cELcO+sXqI4V3YmZzam5uDlgH+EKhIcq4NK/+7995oXd7bZjqFolV/bfdBw
-         rRaIJsYY/8Rq9dRH+v09iu4Mo+4lO74pvcKaEu+I7RjF+wMiiVLekxZ/NXafair4tZv0
-         ysSciyAiOJIM6QOWIL05xdeySfV0XXlAuuweY0ty/enVoK9w5Zy85ifH8Umg9cy+7nJ3
-         p+3BBrLUZ/Z3RkfHRWxWEQtx6+Q2qHXPkFCSgPnUdFPeAb625xuPececwxE61N9CGt6P
-         qagw==
-X-Forwarded-Encrypted: i=1;
- AL+hErFFd39l8Ja2kry25JHSjTS4hnvH6Kg3VYjeYy4GvRPwxalCbuNY8L3NMFmqHWevd3Pa8ZYZxxQ3@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z8nKVS7prMTCT/Fn4hd/Tngn4y13Xn98hmPJtQz5II/wjA4WqvY
-	6PTwll5XPN4EDkSY1wcWCQa+/QDwssKsc4o2Llyzt+GabQLyIOJKxOYoFhSMn4/RKsJOkRUyPCw
-	WnjfXw6cBGokhOUXbk9jaZ8LHDGidKQM=
-X-Gm-Gg: AZFdTZeRyUjILICx4VYpLmV+4rLetf+GRdHsFPiHddHbg6xD8OgSdViJzojmLSfFupB
-	xK7rHJWSfMmFtaupxHNoM81sucAkWq3qHXHP8S0GOIcexkB2ID4NFxlESPId7Z6zhdP1HOX7Bbo
-	ZCNGT/JM/KLXqtfKLbMwxKaLxQovbhstIhTOuN8xtuXj727eiaKCa0JRpOE77WIgmXI1Y+pjgZW
-	OC9p2RWJMuCFyUHfPuQ/L1PF6bzoptrn72yJQOPcu3ZZDNmy2oD1uG90AncVlTo4U/zN0NPeofQ
-	4KcnLNIwH+t4PmDFY0TpsfkEYax8Joclmj216C46HCs07ykyJniJfE/DL+4nXUqz3TVXvtDEVR1
-	lXIgPJIS1P0+biSQtjtwWsvAaxnKw/8WHbkwav1jcnGdmXs3g+xBQq0rMVKCrb2QKZIipMPy40c
-	dTsQTW5yrk5jtkynKuuepBAA==
-X-Received: by 2002:a05:6214:f09:b0:921:167f:740 with SMTP id
- 6a1803df08f44-92134988d40mr818989006d6.2.1796269879273; Wed, 02 Dec 2026
- 19:51:19 -0800 (PST)
+	by kara.freedesktop.org (Postfix) with ESMTPS id 505864044C
+	for <nouveau@lists.freedesktop.org>; Thu, 03 Dec 2026 04:21:35 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 3BE7510E0E4;
+	Thu,  3 Dec 2026 04:21:30 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id E9158450A4;
+	Thu,  3 Dec 2026 04:21:29 +0000 (UTC)
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796271689;
+	b=VzyphKWN9UwzXUzmnSkdWHfLM0EglBDt3Jljx5m8TXTUKs9IWQVgfRccvH30I+WAjZuM
+	 BoP34VKNz0Zs7sIDWj06fMLfsucO3VSa1swU1JUf6QmywUDQch46/2FD9wjbOqtlSVpxF
+	 zG2WQJa3lgMqoxkIBuWPOgN+L/1WNkwzckhJ98en+2BA1KsUBAe0QJpME58eYZ5lkZxoS
+	 lNKN3FUnqyGzuv9zuKjdMKTPGVAD020hgTZFb71Rmv1F15WmKMUtJUhItg/0iVr40hWQm
+	 6ZPdnph1dCQLOna8eoD6Dj1QS4XM9ZMiPRuw/ErIMgd0WDbMz+kfyDo73ZNpP83KuEg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796271689;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=uMDaav3dnaOALem6MnBbjAZFZDnv7tQEJTD5wLw3Zhc=;
+	b=V6mZ4UoWV53upu48H+REQ0jg9QN9o5v3QMqPiPSJvL0mMId/Jfgm+SS13OGtNsnLYfHX
+	 NEvPrWAdEzGHGb7mlHFAzqoxTpGo8b93Ll1IVJ88DNOjqxJuM9x9UnlzG9GuSDvXYhvl0
+	 fZGfC9t9vJ2F6vRyyu9gjwJlroLiYPivFX0pS9GIQABVTdbVbGIVm5sErM34wwqnqzQ4Z
+	 MVDWD2eq4kIUtH9JLxIevzM/OTLaUcGZoSbjMA5BHA5UpveM6pwV59t9kBjDzaDNA7dYY
+	 ucLbiOtOvT7Tngfr+1kHQE7AhgyTLX49Nn0ECGWp034MCrWqEPKdJjlBKzDB7itM6xw==
+ARC-Authentication-Results: i=1; smtp.kernel.org;
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
+ SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3C3D31F00893;
+	Thu,  3 Dec 2026 04:21:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796271689;
+	bh=uMDaav3dnaOALem6MnBbjAZFZDnv7tQEJTD5wLw3Zhc=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Z+h7zK3lnphpJqo5Y/TyPg+u7wKUDirWczcUe7xB2beXyAkSD4qOz/PfqkujesKJ3
+	 lYTESCwPz/X5+NSLBYZp0TbgXCEjKV6s2F8P5QQ6mMykf8phdFGJphWZiU2Q7SCQ6E
+	 GC6KdlWjbXc20jnOPdsboT2ViPID4w9xE0I5W4ZHXySnEV6goPFKlg7eXKcGSBqxMj
+	 VcYJgz2IHfRalHn2MqLx9UWlr8rKdqQjwt83SXVQu2yX+ZUYJ29KHyYtY9xrFsB+Kp
+	 HBMCI04tGuYHFlVtiLV7YQJB96EdpeguMPL2jC+wdJl35ccC3sCdFbM8QzAbsR9huy
+	 zQJlGK3w458zg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8C8004F7B5;
+	Thu,  3 Dec 2026 04:21:28 +0000 (UTC)
+From: Dave Airlie via B4 Relay <devnull+airlied.redhat.com@kernel.org>
+Subject: [PATCH v4 0/2] nova/nouveau: add configs/module options to control
+ binding behaviour
+Date: Thu, 03 Dec 2026 14:21:10 +1000
+Message-Id: <20261203-nova-nouveau-gsp-v4-0-eb3e5e111968@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261124-nova-nouveau-gsp-v3-0-e1440479ded6@redhat.com>
- <20261124-nova-nouveau-gsp-v3-2-e1440479ded6@redhat.com>
- <DN3IDZ94G4NN.1FUTSE7B4G1ZK@garyguo.net>
-In-Reply-To: <DN3IDZ94G4NN.1FUTSE7B4G1ZK@garyguo.net>
-From: Dave Airlie <airlied@gmail.com>
-Date: Thu, 3 Dec 2026 13:51:07 +1000
-X-Gm-Features: Aa3M54r3ocOznxEaGi59s1nEsP2qp8V3bcSuDoPzJ7li1ecScFdceZUZgXMiLa4
-Message-ID: 
- <CAPM=9ty4D=Puo4C5-B9fDtGNSu52h-ZUQgaiNBcw0LeXxfh6Dg@mail.gmail.com>
-Subject: Re: [PATCH v3 2/2] nova-core: only bind to GPUs when explicitly
- requested
-To: Gary Guo <gary@garyguo.net>
-Content-Type: text/plain; charset="UTF-8"
-Message-ID-Hash: GKPY6ZEDQQVYAYHVI4LHDG5SLDNMF4OC
-X-Message-ID-Hash: GKPY6ZEDQQVYAYHVI4LHDG5SLDNMF4OC
-X-MailFrom: airlied@gmail.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33NwQ7CIAyA4VcxnMXQrnPMk+9hPCBUx8FhwBHNs
+ neX7aTReGnyN+nXUSSOnpPYrUYROfvkQ1+C1ithO9NfWHpXWqDCLQC0sg/ZlDFkNoO8pJsEdda
+ NRmo1kyhnt8hn/1jIw7F059M9xOfyIcO8/YNlkEqSdYwnSwAV7iO7ztw3NlzFrGV8E7D6IWARa
+ tYWG2N0XddfQvUu0A+hKgIDkaKmdey2H8I0TS+9XPidNQEAAA==
+X-Change-ID: 20261119-nova-nouveau-gsp-10f8782498e4
+To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
+ Alexandre Courbot <acourbot@nvidia.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2006; i=airlied@redhat.com;
+ h=from:subject:message-id;
+ bh=MZkvzd5iXf9ug/YIl7dnOhRpEvCWTPVy8CHuyLdGDEk=;
+ b=kA0DAAoBDHTzWXnEhr4ByyZiAGsQ7jyjqOVD5MbY9TtWleewx1/gSt60WzWwLzxaTxIQwopLR
+ YkCMwQAAQoAHRYhBBCm2R2hsFvSn23rrAx081l5xIa+BQJrEO48AAoJEAx081l5xIa+GKYP/03f
+ 3TIYXiRq7HkmB5+VxtIatjQpNfDPhm6crrhgB7qVkI7Vh9auWVNX7MDnFj2O56kMcp5H8ZkDpNI
+ hPL/vhLIbFIGu7qtJEkyOi7FRg68f5aL91pz6G3MXgKX4v/CfPM1tUL+t1/poIqyk4WINhhWsFT
+ 8ONDQZOrF2FU1hgm6V0p0MAbTp4K+8f53/pH2IPAHYjWPxpIAi8cRY0YNOSAYcuna3rjiExhsW6
+ WeoMEhuENKud7hazb7NAhPhzw8e4Th1c+FZWd8ygXOl9DEgssR9BldHQEQRqTns09jNeee3E08p
+ DwKfaButwTJBdi7jpW/OTsfPFA3+wS5+W25I9ShCqYg99WQC5Eyp9wrX0vOlncpMyE/HFIlz6wB
+ vpCmIueS+BYFBXHJKJsHWA38U1mQc6Jbb5T1gcxL/C4Q16gHUmTLyPectAk2IxEieyU4G5oLNEn
+ a+Zpy13QBMvpsFJNVwnwXTkWwA55+d3jkrDoJSAnMHCA05rlXbO4ohdcuOhVwxu1bbEtSGr2bhS
+ w4Yr6fVkdYkTwexghyMZ4EjqP3WjV0NEuGcbgyBWqif8WGL+N2YuOJFTFPLkUSLkiObOS3AYnBd
+ ObXcts3hCbOJnJ91872vr9HYdVS3szpjvwRjHMz0GU0K0emlH9ZA8a/HIxUk1GeXUmtzajYxL+d
+ zCAjf
+X-Developer-Key: i=airlied@redhat.com; a=openpgp;
+ fpr=10A6D91DA1B05BD29F6DEBAC0C74F35979C486BE
+X-Endpoint-Received: by B4 Relay for airlied@redhat.com/default with
+ auth_id=1321
+X-Original-From: Dave Airlie <airlied@redhat.com>
+Message-ID-Hash: U7FXSC2TMSXM3DGAHZGHBPWXD2Y3UHMR
+X-Message-ID-Hash: U7FXSC2TMSXM3DGAHZGHBPWXD2Y3UHMR
+X-MailFrom: devnull+airlied.redhat.com@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
  administrivia; implicit-dest; max-recipients; max-size; news-moderation;
  no-subject; digests; suspicious-header
-CC: airlied@redhat.com, Danilo Krummrich <dakr@kernel.org>,
- Alexandre Courbot <acourbot@nvidia.com>, dri-devel@lists.freedesktop.org,
- nouveau@lists.freedesktop.org, nova-gpu@lists.linux.dev
+CC: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ nova-gpu@lists.linux.dev, Dave Airlie <airlied@redhat.com>
 X-Mailman-Version: 3.3.10
 Precedence: list
+Reply-To: airlied@redhat.com
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/GKPY6ZEDQQVYAYHVI4LHDG5SLDNMF4OC/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/U7FXSC2TMSXM3DGAHZGHBPWXD2Y3UHMR/>
 Archived-At: 
- <https://lore.freedesktop.org/CAPM=9ty4D=Puo4C5-B9fDtGNSu52h-ZUQgaiNBcw0LeXxfh6Dg@mail.gmail.com/>
+ <https://lore.freedesktop.org/20261203-nova-nouveau-gsp-v4-0-eb3e5e111968@redhat.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -152,118 +151,61 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_INVALID,DKIM_SIGNED,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 25 Nov 2026 at 00:26, Gary Guo <gary@garyguo.net> wrote:
->
-> On Tue Nov 24, 2026 at 5:50 AM GMT, Dave Airlie via B4 Relay wrote:
-> > From: Dave Airlie <airlied@redhat.com>
-> >
-> > nova-core currently binds to every NVIDIA GPU it supports
-> > (GSP-capable, Turing and later GPUs), competing with nouveau for the
-> > same devices.
-> >
-> > Add the NOVA_CORE_BIND_GSP Kconfig option (default n) and a bind_gsp
-> > module parameter, defaulting to the Kconfig value and able to override
-> > it in both directions. Unless one of them requests binding, probe()
-> > rejects the GPU with -ENODEV and leaves the device to other drivers,
-> > such as nouveau. The PCI driver still registers, so module autoloading
-> > via modalias keeps working when binding is disabled.
-> >
-> > Signed-off-by: Dave Airlie <airlied@redhat.com>
-> > ---
-> >  drivers/gpu/nova-core/Kconfig      | 21 +++++++++++++++++++++
-> >  drivers/gpu/nova-core/driver.rs    |  4 ++++
-> >  drivers/gpu/nova-core/nova_core.rs | 23 +++++++++++++++++++++++
-> >  3 files changed, 48 insertions(+)
-> >
-> > diff --git a/drivers/gpu/nova-core/Kconfig b/drivers/gpu/nova-core/Kconfig
-> > index 2e11e46c99c7..058742d50692 100644
-> > --- a/drivers/gpu/nova-core/Kconfig
-> > +++ b/drivers/gpu/nova-core/Kconfig
-> > @@ -30,3 +30,24 @@ config NOVA_CORE_SELFTESTS
-> >         logs its failure and lets the probe continue.
-> >
-> >         If unsure, say N.
-> > +
-> > +config NOVA_CORE_BIND_GSP
-> > +     bool "Make nova-core the default driver for GSP-capable GPUs"
-> > +     depends on NOVA_CORE
-> > +     default n
->
-> Quite a few distros have script that automatically select Y regardless defaults.
-> What about just using !NOUVEAU_CORE_BIND_GSP?
->
-> > +     help
-> > +       Make nova-core bind to all NVIDIA GPUs it supports by default.
-> > +
-> > +       By default nova-core does not bind to any GPU and leaves NVIDIA
-> > +       GPUs to other drivers, such as nouveau. Say Y here, or boot with
-> > +       nova-core.bind_gsp=1, to make nova-core claim NVIDIA GPUs
-> > +       instead.
-> > +
-> > +       nova-core is work in progress and may not be functional, so this
-> > +       is intended for nova developers and testers only. When enabled,
-> > +       nouveau must not bind to the same (GSP-capable) GPUs, i.e.
-> > +       CONFIG_DRM_NOUVEAU_BIND_GSP=N or nouveau.bind_gsp=0 is required.
-> > +       Otherwise both drivers compete for the same devices and
-> > +       whichever is loaded first wins.
-> > +
-> > +       If unsure, say N.
-> > diff --git a/drivers/gpu/nova-core/driver.rs b/drivers/gpu/nova-core/driver.rs
-> > index d6bc972d47c7..e89967ef0cd5 100644
-> > --- a/drivers/gpu/nova-core/driver.rs
-> > +++ b/drivers/gpu/nova-core/driver.rs
-> > @@ -105,6 +105,10 @@ fn probe<'bound>(
-> >          dev_dbg!(pdev, "Probe Nova Core GPU driver.\n");
-> >
-> >          try_pin_init!(NovaCore {
-> > +            _: {
-> > +                crate::NovaCoreModule::check_bind_allowed(pdev)?;
-> > +            },
-> > +
-> >              _: {
-> >                  pdev.enable_device_mem()?;
-> >                  pdev.set_master();
-> > diff --git a/drivers/gpu/nova-core/nova_core.rs b/drivers/gpu/nova-core/nova_core.rs
-> > index 84f777844592..483e5c1d427b 100644
-> > --- a/drivers/gpu/nova-core/nova_core.rs
-> > +++ b/drivers/gpu/nova-core/nova_core.rs
-> > @@ -68,6 +68,25 @@ pub(crate) fn debugfs_data<'a>(_dev: &'a device::Device<device::Bound>) -> &'a D
-> >      }
-> >  }
-> >
-> > +impl NovaCoreModule {
-> > +    /// Check whether nova-core is allowed to bind to GPUs.
-> > +    ///
-> > +    /// Binding needs to be requested explicitly, either through the
-> > +    /// NOVA_CORE_BIND_GSP Kconfig option or the `bind_gsp` module parameter.
-> > +    /// Otherwise, NVIDIA GPUs are left to other drivers, such as nouveau.
-> > +    pub(crate) fn check_bind_allowed(pdev: &pci::Device<device::Core<'_>>) -> Result {
-> > +        if crate::module_parameters::bind_gsp.value() {
-> > +            return Ok(());
-> > +        }
->
-> This will reject binding via sysfs, which I think should still be allowed
-> despite CONFIG_NOVA_CORE_BIND_GSP. I wonder if we can support such cases just by
-> setting ID table to override_only if the config option is set?
->
-> If module parameter is set, then we can pci_add_dynid to add a match without
-> override_only being set.
->
+We want to be able to build both nova and nouveau and maintain the
+status quo for now of nouveau binding to all GSP enabled GPUs.
 
-While I think it "should" be allowed, it's not a simple case to just make work,
+In the future we may suggest switching the default to nova, but
+for now the default is to let users use command line options for testing
+and developers building their own kernel can set the kconfig.
 
-the current override stuff is vfio only so we'd need to extend the PCI
-override, which I think if this is something we want people can do it
-later, it's over complicating this series, whose main goal is stop
-distros doing stupid things, not enable users to do more stupid
-things.
+This version isn't exactly what Danilo asked for, but I think it does
+the same thing, a single option that is NOVA only, and nouveau still respects
+it.
 
-Dave.
+Signed-off-by: Dave Airlie <airlied@redhat.com>
+---
+Changes in v4:
+- use a single Kconfig option (Danilo)
+- Link to v3: https://lore.kernel.org/r/20261124-nova-nouveau-gsp-v3-0-e1440479ded6@redhat.com
+
+Changes in v3:
+- back to single nouveau patch
+  - fixes ctor teardown path (Danilo)
+  - fixes passing bind_gsp flag (John)
+- nova
+  - move to using a function (Danilo)
+- Link to v2: https://lore.kernel.org/r/20261123-nova-nouveau-gsp-v2-0-5e8c27aa8555@redhat.com
+
+Changes in v2:
+- nouveau dtor path is broken, so fix that before adding the new code. (Sashiko)
+- Link to v1: https://lore.kernel.org/r/20261119-nova-nouveau-gsp-v1-0-4cde2bc41132@redhat.com
+
+---
+Dave Airlie (2):
+      drm/nouveau: leave GSP-capable GPUs to nova-core when requested
+      nova-core: only bind to GPUs when explicitly requested
+
+ drivers/gpu/drm/nouveau/include/nvkm/core/pci.h   |  6 +-
+ drivers/gpu/drm/nouveau/nouveau_drm.c             | 10 +++-
+ drivers/gpu/drm/nouveau/nvkm/engine/device/base.c | 67 ++++++++++++++++++-----
+ drivers/gpu/drm/nouveau/nvkm/engine/device/pci.c  | 11 +++-
+ drivers/gpu/nova-core/Kconfig                     | 21 +++++++
+ drivers/gpu/nova-core/driver.rs                   |  4 ++
+ drivers/gpu/nova-core/nova_core.rs                | 24 ++++++++
+ 7 files changed, 124 insertions(+), 19 deletions(-)
+---
+base-commit: bf3cac4a67a95ccd99763cf6e367fcbff93e0142
+change-id: 20261119-nova-nouveau-gsp-10f8782498e4
+
+Best regards,
+-- 
+Dave Airlie <airlied@redhat.com>
+
+
