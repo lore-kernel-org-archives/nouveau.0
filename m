@@ -2,38 +2,38 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E8C8606A322
-	for <nouveau@archiver.kernel.org>; Fri,  4 Dec 2026 21:36:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84F4B606A322
+	for <nouveau@archiver.kernel.org>; Fri,  4 Dec 2026 21:42:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=hs20+1iH;
-	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=oOxpQ+87
+	dkim=pass (1024-bit key) header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=MJCX4ixI;
+	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=AmLrhBmz
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id E13D011319E;
-	Fri,  4 Dec 2026 21:36:34 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 6BDBA10ECC1;
+	Fri,  4 Dec 2026 21:42:07 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id CAFDA4049B;
-	Fri, 04 Dec 2026 21:36:24 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 524C64049D;
+	Fri, 04 Dec 2026 21:41:57 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1796420184;
- b=dHHUlmmenYMvkPjddA05z4C3SgAM0S8FtLTwrakNYRgFz90DRh+Tm6++mg6+VkIkwgFGx
- 6KWEff/8wJrmbgHfXH2BSNw2tRPH7Rknr5/P38nRqLAe2ZI+YXHEuMCvwaLA+r4elOjtfnh
- bA85/FAavBovEh2xeFnF8GJouYYCTbuoBfHieXkGkviH8vjTCDNs637O/akFH4KtN8URyhQ
- 3wy5Jvz0C9XVxBaiVmBMY6HN7NkIxolPjo8/fX84ywaATzM/PpiUeptX8WMUfc+faVD+O2r
- qTU77w7Ef9x5Cy9rWkN/yPFgwn8Xa4/4VuP2ttH/YJx+xCxNLf/i4z23BDtg==
+ s=20240201; t=1796420517;
+ b=zQnXvM/DAZWZR0ZBTNkqaR5arFoFGYzaYON88A7tXn5t1bpMCn20Cxj5elurWYaa0lUHa
+ 0BYb3LAis4nV6NWxJojknh40y+JSR3mcqVLAert+rdD8Ft81mLMSxCrGfdIHiaWYaBx+tg9
+ lLRTwtl6/3WMsf6DxAb24JZm8mN8/RdG+TsLYwcUAdG95s3mrN01XeOmCDE3GA/jn00jqJT
+ vNrzsPN2c+0k1VUoTYQ6UdKlZF/378LEmzI3WjMR7nPf1JwbQNJVUm0MbJY1um1BuO31URn
+ HimFN/xUrefMea6uAYx5ZhSry+GzDPpaqS0N3hr7B0s3CXQpUBjKz0Yx4yxQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1796420184; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1796420517; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=XOrMFQXYsaQKNyTutgELF+ukJDcZFYhTDLcmrP5QcKI=;
- b=0+6bfKWPZ7ga7x/kpZGS9NecnB0wz1zPx3oPcqAeOm06ZjU9KopubCp4W7zNtQ+n8/2b+
- Dqq6CQpN0jRFP80w5YnkNPS7RYgZuOC2sdzpvwooASvB1ogJeFXJa/3LkgkE5ofJpo578G1
- geCrupCUTDVghEMJsuUpXC6G6gME4o5ELPELVDCX5pnu/HZHkNwSTmWfn9RS4NIKtO05Cz/
- r/SvWO6wDlaXxeZO/WK1CIsp+LZ8UQXnWI7hgSbcqRy9I2H1MpFcYVDHcy+M4clWeVJYcRi
- ZKTwtEnJ8XUIl02P4jUa71qJlKTFWpyur2QKDXMbLYjeUoC/w44PwMN3ZX9A==
+ bh=odXyZ2HtR1BVbEHK9BG2RidEfYOScztcaZEz049aZFw=;
+ b=Iy84kFtmEZ8xKj7xPg+Deeb28GRiQGQad5APWOabDyz0jsxKNLdhFAewxZfnj3bxfXRDN
+ eqhRcZ1TAnprTCxD2VIcFxv1iP34+viT4+/F/HvQFY4UxadvKxOIHGpkD2uyYimkB60vpUS
+ sjWNI2QlbSsaFVIW0V4TkcK0s2m3yuaXkq/6MV2A+hX59vrP8Bn++bYMnePuOjSxebZHBX3
+ iRXmbBSJxXY5BllwJ315953sc5gD0bdTT8V07rj8V3zK2SFQMFg40Hvih9ajgJsbqTuXrZF
+ 3lDSi7BYA09QIOVLeEMCGufFakYpSevuqCUKGZ2zPsouRDjFy5jxyBsmTs2w==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
  dkim=pass header.d=maintainer.cc;
  arc=none;
@@ -43,71 +43,67 @@ Authentication-Results: mail.freedesktop.org;
  dmarc=pass (Used From Domain Record) header.from=maintainer.cc
  policy.dmarc=reject
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 93A84403A3
-	for <nouveau@lists.freedesktop.org>; Fri, 04 Dec 2026 21:36:21 +0000 (UTC)
-X-Greylist: delayed 1537 seconds by postgrey-1.36 at gabe;
- Fri, 04 Dec 2026 21:36:11 UTC
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 7B6FE10E790
-	for <nouveau@lists.freedesktop.org>; Fri,  4 Dec 2026 21:36:11 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTPS id E9A83403A3
+	for <nouveau@lists.freedesktop.org>; Fri, 04 Dec 2026 21:41:54 +0000 (UTC)
+Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.66])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id CCDBA10ECA3
+	for <nouveau@lists.freedesktop.org>; Fri,  4 Dec 2026 21:41:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maintainer.cc;
  h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
  In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=fe-54a0ea1b23; t=1796420171;
- bh=XOrMFQXYsaQKNyTutgELF+ukJDcZFYhTDLcmrP5QcKI=;
- b=hs20+1iHvf9zoEjpZ+ZwMWrl8v9YwEME09unhNQ9XIC8thi8QmgIBWxx1Av4rBvEckNk2Y6ur
- o4u8tPv7XgEGdGfPkFzVrLSD2RN/uFuHlDvOb4IxYwGlhK8AlhPRuOl6DsB9IDyo5fzXQ2U1rMN
- 5yjpPy/r33g/VtWJC7t7kGw=
+ CFBL-Feedback-ID; q=dns/txt; s=fe-54a0ea1b23; t=1796420504;
+ bh=odXyZ2HtR1BVbEHK9BG2RidEfYOScztcaZEz049aZFw=;
+ b=MJCX4ixIOWfLJDnM9FPiJ8FytU87MTByzl7aksRI9FOfuNlkTzBDmqYDnl6pI3mDHmDpa4+Qx
+ 1znPOPEkw1/YGEKwY5GwzRS7VI9OQro91LpndbM1QD0jlOgj7Q/6O4Qm+QlRUPxsu3Tk/SsvCA1
+ oKdekncQP3VIRnWi+OWjF4I=
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
  h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
  In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=default; t=1796420171;
- bh=XOrMFQXYsaQKNyTutgELF+ukJDcZFYhTDLcmrP5QcKI=;
- b=oOxpQ+87ibkk6fQwI9IWSADLBAeYs9S87x1l0Vv0YJrrcc6/8RQXq8dUGin6YiPsJ1fDBaUrH
- 6eRgWpcUux4bXK9LOgKtZV9xVWHeoXPDTPh/tpGeSaSGYdqUlO6pr47pYTVYNsNz5EPVHO9YQNB
- +XsSgxct8ZkEaftn6V/Ll84=
-CFBL-Feedback-ID: 6b133246b6ab394d097fd262:8538425a2ac88e9f36f3775fd88c7417
+ CFBL-Feedback-ID; q=dns/txt; s=default; t=1796420504;
+ bh=odXyZ2HtR1BVbEHK9BG2RidEfYOScztcaZEz049aZFw=;
+ b=AmLrhBmzwO0eH8kvkw/q4ODUzyucOXNJ6aWufBQp1wG1UQqWd8wS+S/qUJVFeBe4kPS1fwXmt
+ k8dS1GHU/wZt93iHtsWAJcLsqtHOdeIm2nt/lP8oS8Yzk5GBz6imKPvku1y+Beb2hAYectBI/4T
+ h9zvp3jwEl3XtN+nmQ8aOLY=
+CFBL-Feedback-ID: 6b133397c4bd187740cb0202:bf05151085599f5882c4bfefad762d50
 CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b133246b6ab394d097fd262
+X-Forward-Email-ID: 6b133397c4bd187740cb0202
 X-Forward-Email-Sender: rfc822; lyude.paul@maintainer.cc,
- smtp.forwardemail.net, 149.28.215.223
+ smtp.forwardemail.net, 121.127.44.66
 X-Forward-Email-Version: 2.19.47
 X-Forward-Email-Website: https://forwardemail.net
 X-Complaints-To: abuse@forwardemail.net
 X-Report-Abuse: abuse@forwardemail.net
 X-Report-Abuse-To: abuse@forwardemail.net
-Message-ID: <31134d457b20a014ab833c6bb17f9560d0bf4def.camel@maintainer.cc>
-Subject: Re: [PATCH v2 0/3] drm/nouveau: Three fixes from Clang warning audit
+Message-ID: <e2b54c629b13d179d7ebd60a9ec5d324f052ebd7.camel@maintainer.cc>
+Subject: Re: [PATCH] drm/nouveau/dispnv50: use exponential backoff when
+ polling display notifiers
 From: Lyude Paul <lyude.paul@maintainer.cc>
-To: Ian Rogers <irogers@google.com>, Danilo Krummrich <dakr@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann	 <tzimmermann@suse.de>, David
- Airlie <airlied@gmail.com>, Simona Vetter	 <simona@ffwll.ch>
-Date: Fri, 04 Dec 2026 16:36:05 -0500
-In-Reply-To: <20261203172742.470932-1-irogers@google.com>
-References: <20261203172742.470932-1-irogers@google.com>
+To: Munique Feitoza <muniquefeitoz4@gmail.com>, Danilo Krummrich
+	 <dakr@kernel.org>
+Date: Fri, 04 Dec 2026 16:41:42 -0500
+In-Reply-To: <20261201194223.3802-1-muniquefeitoz4@gmail.com>
+References: <20261201194223.3802-1-muniquefeitoz4@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-ID-Hash: S6LWAWWYBV4XJMHOJMC7IB3HZ5X4EAMF
-X-Message-ID-Hash: S6LWAWWYBV4XJMHOJMC7IB3HZ5X4EAMF
+Message-ID-Hash: W3PRZZLGUR4CBCR4U3WIFGOYO2URICI7
+X-Message-ID-Hash: W3PRZZLGUR4CBCR4U3WIFGOYO2URICI7
 X-MailFrom: SRS0=9626=JY=maintainer.cc=lyude.paul@fe-bounces.maintainer.cc
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
  administrivia; implicit-dest; max-recipients; max-size; news-moderation;
  no-subject; digests; suspicious-header
-CC: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
- Elkin Cruz <elkin@google.com>
+CC: nouveau@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/S6LWAWWYBV4XJMHOJMC7IB3HZ5X4EAMF/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/W3PRZZLGUR4CBCR4U3WIFGOYO2URICI7/>
 Archived-At: 
- <https://lore.freedesktop.org/31134d457b20a014ab833c6bb17f9560d0bf4def.camel@maintainer.cc/>
+ <https://lore.freedesktop.org/e2b54c629b13d179d7ebd60a9ec5d324f052ebd7.camel@maintainer.cc/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -118,47 +114,252 @@ List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-For the whole series:
+JFYI - it's been delayed quite a bit because I've been busy working on
+nova and rust KMS, but we actually do have a plan for fixing this issue
+which involves actually adding proper support for awaken interrupts
+which removes the need for busy-waiting entirely. I already have
+patches written up for this, there's just a few kinks around GSP I need
+to workout before getting it upstream.
 
-Reviewed-by: Lyude Paul <lyude.paul@maintainer.cc>
+So NAK on this for the time being.
 
-Will push to drm-misc-next in just a moment
-
-On Thu, 2026-12-03 at 09:27 -0800, Ian Rogers wrote:
-> Three fixes in drm/nouveau found while auditing Clang warnings
-> (-Wswitch-enum and -Wconditional-uninitialized) on an x86_64
-> allyesconfig build:
+On Tue, 2026-12-01 at 16:42 -0300, Munique Feitoza wrote:
+> The dispnv50 notifier wait helpers (base507c_ntfy_wait_begun(),
+> core507d_ntfy_wait_done(), corec37d_ntfy_wait_done(),
+> ovly827e_ntfy_wait_begun(), and the core507d/core907d caps_init
+> waits)
+> poll in a nvif_msec(..., 2000ULL, ...) loop using a fixed
+> usleep_range(1, 2).
 >=20
-> 1. Map NVIF_CONN_TV to DCB_CONNECTOR_TV_0 in
-> nouveau_connector_create().
-> 2. Clean up nv_connector and return ERR_PTR(-EINVAL) instead of NULL
-> on
-> =C2=A0=C2=A0 the default branch in nouveau_connector_create().
-> 3. Initialize primary_crc in crcca7d_set_src() for GB20x RG CRC
-> capture.
+> Because display flip/update notifiers can take milliseconds (up to a
+> full
+> vblank interval), waking every 1-2 us causes excessive hrtimer churn,
+> context switches, and repeated nvif_device_time() ->
+> nvkm_udevice_mthd()
+> -> nv04_timer_read() PCIe MMIO reads on pre-Volta GPUs.
 >=20
-> Changes in v2:
-> - Split v1 patch 1/2 into two patches (NVIF_CONN_TV mapping and
-> default
-> =C2=A0 error-path cleanup) and aligned the NVIF_CONN_TV case with the
-> =C2=A0 surrounding switch formatting (Lyude Paul).
-> - Carried Reviewed-by from Lyude Paul on patch 3/3 (unchanged from v1
-> =C2=A0 patch 2/2).
+> Introduce nv50_disp_ntfy_wait() in disp.h using exponential backoff
+> starting at 10 us and doubling up to 500 us. The fast path (notifier
+> already signaled on the first check) remains unchanged with zero
+> sleeps.
 >=20
-> v1: https://lore.kernel.org/r/cover.1795106937.git.irogers@google.com
+> Measured on an AMD Ryzen 5 5500 + NVIDIA GeForce GT 730 (GF108)
+> running
+> v7.4.0-rc1 with clocksource=3Dtsc during 10s of 'vblank_mode=3D0 glmark2'
+> (perf record -F 999 -a -g; perf stat -e cycles,context-
+> switches,timer:hrtimer_start):
 >=20
-> Ian Rogers (3):
-> =C2=A0 drm/nouveau: Handle NVIF_CONN_TV in nouveau_connector_create()
-> =C2=A0 drm/nouveau: Fix error cleanup in nouveau_connector_create()
-> default
-> =C2=A0=C2=A0=C2=A0 case
-> =C2=A0 drm/nouveau/kms: Initialize primary_crc for RG CRC capture on GB20=
-x
+> =C2=A0 Metric=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0 Before=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Afte=
+r
+> =C2=A0 nv50_disp_atomic_commit_tail=C2=A0=C2=A0 35.02%=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 1.50%
+> =C2=A0 base507c_ntfy_wait_begun=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 31.62=
+%=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 0.66%
+> =C2=A0 nvkm_udevice_mthd=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 2.46%=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 0.04%
+> =C2=A0 Total CPU cycles (10s)=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0 27,233,642,404=C2=A0 13,252,205,119 (-
+> 51.3%)
+> =C2=A0 context-switches (10s)=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0 895,686=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 138,650=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 (-
+> 84.5%)
+> =C2=A0 timer:hrtimer_start (10s)=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 504,206=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 129,581=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 (-
+> 74.3%)
 >=20
-> =C2=A0drivers/gpu/drm/nouveau/dispnv50/crcca7d.c=C2=A0 | 1 +
-> =C2=A0drivers/gpu/drm/nouveau/nouveau_connector.c | 5 ++++-
-> =C2=A02 files changed, 5 insertions(+), 1 deletion(-)
+> Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
+> ---
+> =C2=A0drivers/gpu/drm/nouveau/dispnv50/base507c.c |=C2=A0 7 ++-----
+> =C2=A0drivers/gpu/drm/nouveau/dispnv50/core507d.c | 16 +++++-----------
+> =C2=A0drivers/gpu/drm/nouveau/dispnv50/core907d.c |=C2=A0 9 +++------
+> =C2=A0drivers/gpu/drm/nouveau/dispnv50/corec37d.c |=C2=A0 7 ++-----
+> =C2=A0drivers/gpu/drm/nouveau/dispnv50/disp.h=C2=A0=C2=A0=C2=A0=C2=A0 | 1=
+9 +++++++++++++++++++
+> =C2=A0drivers/gpu/drm/nouveau/dispnv50/ovly827e.c |=C2=A0 7 ++-----
+> =C2=A06 files changed, 33 insertions(+), 32 deletions(-)
+>=20
+> diff --git a/drivers/gpu/drm/nouveau/dispnv50/base507c.c
+> b/drivers/gpu/drm/nouveau/dispnv50/base507c.c
+> index 41b648ab3c5e57..2f7ac655db898d 100644
+> --- a/drivers/gpu/drm/nouveau/dispnv50/base507c.c
+> +++ b/drivers/gpu/drm/nouveau/dispnv50/base507c.c
+> @@ -147,11 +147,8 @@ int
+> =C2=A0base507c_ntfy_wait_begun(struct nouveau_bo *bo, u32 offset,
+> =C2=A0			 struct nvif_device *device)
+> =C2=A0{
+> -	s64 time =3D nvif_msec(device, 2000ULL,
+> -		if (NVBO_TD32(bo, offset, NV_DISP_BASE_NOTIFIER_1,
+> _0, STATUS, =3D=3D, BEGUN))
+> -			break;
+> -		usleep_range(1, 2);
+> -	);
+> +	s64 time =3D nv50_disp_ntfy_wait(device,
+> +		NVBO_TD32(bo, offset, NV_DISP_BASE_NOTIFIER_1, _0,
+> STATUS, =3D=3D, BEGUN));
+> =C2=A0	return time < 0 ? time : 0;
+> =C2=A0}
+> =C2=A0
+> diff --git a/drivers/gpu/drm/nouveau/dispnv50/core507d.c
+> b/drivers/gpu/drm/nouveau/dispnv50/core507d.c
+> index 46c94548052259..afd6fb87eeb5cb 100644
+> --- a/drivers/gpu/drm/nouveau/dispnv50/core507d.c
+> +++ b/drivers/gpu/drm/nouveau/dispnv50/core507d.c
+> @@ -62,11 +62,8 @@ int
+> =C2=A0core507d_ntfy_wait_done(struct nouveau_bo *bo, u32 offset,
+> =C2=A0			struct nvif_device *device)
+> =C2=A0{
+> -	s64 time =3D nvif_msec(device, 2000ULL,
+> -		if (NVBO_TD32(bo, offset, NV_DISP_CORE_NOTIFIER_1,
+> COMPLETION_0, DONE, =3D=3D, TRUE))
+> -			break;
+> -		usleep_range(1, 2);
+> -	);
+> +	s64 time =3D nv50_disp_ntfy_wait(device,
+> +		NVBO_TD32(bo, offset, NV_DISP_CORE_NOTIFIER_1,
+> COMPLETION_0, DONE, =3D=3D, TRUE));
+> =C2=A0	return time < 0 ? time : 0;
+> =C2=A0}
+> =C2=A0
+> @@ -115,12 +112,9 @@ core507d_caps_init(struct nouveau_drm *drm,
+> struct nv50_disp *disp)
+> =C2=A0	if (ret < 0)
+> =C2=A0		return ret;
+> =C2=A0
+> -	time =3D nvif_msec(core->chan.base.device, 2000ULL,
+> -			 if (NVBO_TD32(bo, NV50_DISP_CORE_NTFY,
+> -				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 NV_DISP_CORE_NOTIFIER_1,
+> CAPABILITIES_1, DONE, =3D=3D, TRUE))
+> -				 break;
+> -			 usleep_range(1, 2);
+> -			 );
+> +	time =3D nv50_disp_ntfy_wait(core->chan.base.device,
+> +		NVBO_TD32(bo, NV50_DISP_CORE_NTFY,
+> +			=C2=A0 NV_DISP_CORE_NOTIFIER_1, CAPABILITIES_1,
+> DONE, =3D=3D, TRUE));
+> =C2=A0	if (time < 0)
+> =C2=A0		NV_ERROR(drm, "core caps notifier timeout\n");
+> =C2=A0
+> diff --git a/drivers/gpu/drm/nouveau/dispnv50/core907d.c
+> b/drivers/gpu/drm/nouveau/dispnv50/core907d.c
+> index 8564d4dffaff0a..ca5f9692ef9df6 100644
+> --- a/drivers/gpu/drm/nouveau/dispnv50/core907d.c
+> +++ b/drivers/gpu/drm/nouveau/dispnv50/core907d.c
+> @@ -44,12 +44,9 @@ core907d_caps_init(struct nouveau_drm *drm, struct
+> nv50_disp *disp)
+> =C2=A0	if (ret < 0)
+> =C2=A0		return ret;
+> =C2=A0
+> -	time =3D nvif_msec(core->chan.base.device, 2000ULL,
+> -			 if (NVBO_TD32(bo, NV50_DISP_CORE_NTFY,
+> -				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 NV907D_CORE_NOTIFIER_3,
+> CAPABILITIES_4, DONE, =3D=3D, TRUE))
+> -				 break;
+> -			 usleep_range(1, 2);
+> -			 );
+> +	time =3D nv50_disp_ntfy_wait(core->chan.base.device,
+> +		NVBO_TD32(bo, NV50_DISP_CORE_NTFY,
+> +			=C2=A0 NV907D_CORE_NOTIFIER_3, CAPABILITIES_4,
+> DONE, =3D=3D, TRUE));
+> =C2=A0	if (time < 0)
+> =C2=A0		NV_ERROR(drm, "core caps notifier timeout\n");
+> =C2=A0
+> diff --git a/drivers/gpu/drm/nouveau/dispnv50/corec37d.c
+> b/drivers/gpu/drm/nouveau/dispnv50/corec37d.c
+> index 83eec2f091f02e..ccf3e441ee8dca 100644
+> --- a/drivers/gpu/drm/nouveau/dispnv50/corec37d.c
+> +++ b/drivers/gpu/drm/nouveau/dispnv50/corec37d.c
+> @@ -82,11 +82,8 @@ int
+> =C2=A0corec37d_ntfy_wait_done(struct nouveau_bo *bo, u32 offset,
+> =C2=A0			struct nvif_device *device)
+> =C2=A0{
+> -	s64 time =3D nvif_msec(device, 2000ULL,
+> -		if (NVBO_TD32(bo, offset, NV_DISP_NOTIFIER, _0,
+> STATUS, =3D=3D, FINISHED))
+> -			break;
+> -		usleep_range(1, 2);
+> -	);
+> +	s64 time =3D nv50_disp_ntfy_wait(device,
+> +		NVBO_TD32(bo, offset, NV_DISP_NOTIFIER, _0, STATUS,
+> =3D=3D, FINISHED));
+> =C2=A0	return time < 0 ? time : 0;
+> =C2=A0}
+> =C2=A0
+> diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.h
+> b/drivers/gpu/drm/nouveau/dispnv50/disp.h
+> index 5d998f0319dcc2..b98e183d4e12a8 100644
+> --- a/drivers/gpu/drm/nouveau/dispnv50/disp.h
+> +++ b/drivers/gpu/drm/nouveau/dispnv50/disp.h
+> @@ -1,8 +1,11 @@
+> =C2=A0#ifndef __NV50_KMS_H__
+> =C2=A0#define __NV50_KMS_H__
+> +#include <linux/delay.h>
+> +#include <linux/minmax.h>
+> =C2=A0#include <linux/workqueue.h>
+> =C2=A0#include <nvif/mem.h>
+> =C2=A0#include <nvif/push.h>
+> +#include <nvif/timer.h>
+> =C2=A0
+> =C2=A0#include "nouveau_display.h"
+> =C2=A0
+> @@ -105,4 +108,20 @@ extern const u64 disp50xx_modifiers[];
+> =C2=A0extern const u64 disp90xx_modifiers[];
+> =C2=A0extern const u64 wndwc57e_modifiers[];
+> =C2=A0extern const u64 wndwca7e_modifiers[];
+> +
+> +/*
+> + * Display notifiers (flip/update completion) can take up to a full
+> frame
+> + * (~16 ms) to signal. Back off the sleep interval exponentially
+> instead of
+> + * polling every 1-2 us, avoiding excessive hrtimer churn and PTIMER
+> MMIO
+> + * reads on pre-Volta GPUs.
+> + */
+> +#define nv50_disp_ntfy_wait(device, cond)
+> ({					\
+> +	unsigned long _delay_us =3D
+> 10;						\
+> +	nvif_msec((device),
+> 2000ULL,						\
+> +		if
+> (cond)							\
+> +			break;				=09
+> 		\
+> +		usleep_range(_delay_us, _delay_us *
+> 2);				\
+> +		_delay_us =3D min(_delay_us * 2,
+> 500UL);				\
+> +	);						=09
+> 		\
+> +})
+> =C2=A0#endif
+> diff --git a/drivers/gpu/drm/nouveau/dispnv50/ovly827e.c
+> b/drivers/gpu/drm/nouveau/dispnv50/ovly827e.c
+> index a5ae22ed663d7d..06d6a74b0e3cbb 100644
+> --- a/drivers/gpu/drm/nouveau/dispnv50/ovly827e.c
+> +++ b/drivers/gpu/drm/nouveau/dispnv50/ovly827e.c
+> @@ -69,11 +69,8 @@ int
+> =C2=A0ovly827e_ntfy_wait_begun(struct nouveau_bo *bo, u32 offset,
+> =C2=A0			 struct nvif_device *device)
+> =C2=A0{
+> -	s64 time =3D nvif_msec(device, 2000ULL,
+> -		if (NVBO_TD32(bo, offset, NV_DISP_NOTIFICATION_1,
+> _3, STATUS, =3D=3D, BEGUN))
+> -			break;
+> -		usleep_range(1, 2);
+> -	);
+> +	s64 time =3D nv50_disp_ntfy_wait(device,
+> +		NVBO_TD32(bo, offset, NV_DISP_NOTIFICATION_1, _3,
+> STATUS, =3D=3D, BEGUN));
+> =C2=A0	return time < 0 ? time : 0;
+> =C2=A0}
+> =C2=A0
