@@ -2,38 +2,38 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 839BD606A322
-	for <nouveau@archiver.kernel.org>; Fri,  4 Dec 2026 21:49:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2EF0606A322
+	for <nouveau@archiver.kernel.org>; Fri,  4 Dec 2026 21:51:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=CwlP3We1;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=cS7eHYtb
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=MJklagKj;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=KmFPvLPu
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 611F81131B2;
-	Fri,  4 Dec 2026 21:48:53 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id D79131131BA;
+	Fri,  4 Dec 2026 21:51:31 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 57380404D5;
-	Fri, 04 Dec 2026 21:48:43 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id C46C1404B9;
+	Fri, 04 Dec 2026 21:51:21 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1796420923;
- b=bd/2MjetM9fFL4eh6t2oSmdkGGR8j2Xhuy5v7gyWKbr0f58q1dVRNsC/NdKPRcBbbH2Bl
- eL6fwICi6Yt/BSx+1pxkrNVG8cDj6Fln19B3fTTwF0pP2HT3GpkQ41Cikhtz5LWtQD237Ty
- Zj+l/x4ZwmUTUx09Sj8tsbrYoH12IpLHYWeEXTSt+GW/QXX0Mo+hOqor5RJ0eqFg6gZg+Wp
- kfLeqLFqePYILPmvMJKyt6LcLvhsZtrJOMEzwq0kkrNnFvrQkKcSOaw9Kk2jVOdSEzv1eiK
- l8GlhPh8hClGM8fS6fvq0QlQ18gbWuIWrCQVOp8xiXM5x7ITkeBaIbn0KxTQ==
+ s=20240201; t=1796421081;
+ b=qPQhiZqnam670ZTP22KKXzLkP7/w17acEwcy2cT6hus9Y+hb3XLuNakgmKavS4cBGbUjY
+ ozZLnaac+3gW1HZn8Vd4MA1ZnfVTa4Glkt8NTFzn8x5lNr63omDo28ipUY5n3bJuYggQd/R
+ FBDvCTit2CdnXlRZBsUKslhghTa9SyUWgyS56ZdoBg/kdpzXymzOGomhL5/CFuXloXSCZ8x
+ 51gMcvqn4sAb4JYWa68gqAoydhRoMYoUp/5EIcy8vcksCEDfu8zA8cim6K0NcKN4JWpYSjN
+ k58eA6peBfKaXEmRYKZG06/hLpLsv5GWtbkahXYezWlvQ/qw5kBtewtJv1eA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1796420923; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1796421081; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=OK8Kik2sTAKVdSv7WsIGKBMjtXPhjgQ1nLbFbNTzlM0=;
- b=qIoW2CO6TsP4RLodufDHQ8qq7P7uza/bDiUC3X/v9XJNDGjpaaLJYy4PHGOuBCY168/bA
- vKDvzD9l2+stnIKdtFRqjcZ5vR4X+sOjxF8t3EpsoRtkdiIwOPdiWzqN8mo9/4IpRySIm9o
- 4tuj23+PV7LVX+L7X7qpb4L/AG1eys+G7O8dVIXodD3kvMJ5ctMNnkAVw0pwaxRQpgClOiA
- v2vUJS8YkVHyRlJPjOPsIhFfMTCDqSCVArVy8FJofBlpxJ9DEetdMb5vuO3OlDMAjsSxiYd
- 4A62qUqEUkwN8uCd2QA49vuV5v+xeKISDwAYw6COU3pd+CINzh0svZTJdepg==
+ bh=5Uif40KZjNghxqsrA3Bl0KvFPN0YNUyolGcKf4wU4E8=;
+ b=NntJDQ4pHo+9sCuvN1DlyvpPX4X5iem2A/FFsC5pa42QPgXTBK0/+tsZNyyf29nvbqsg9
+ 4Aw9tQoKtJj+a7kUdrkPsxxAd96BweFWtRhcCnWMw4rRzCQYePfbc/+kbiqJs91fZVjHKzr
+ tE8vL6cNwKMTW1QcI0mZ6mYZdW5Po+ilEYS4h2nGIL87eiPYtysaHYnXTuI4d4cmRFTupzt
+ wUmkjvkicYXx+5YZ/VnTwQnKVl4Vu4rqQhCZwD2sIgBDnTCzu2uTdObognR/x+GOtbbjv0M
+ Sbv35ehk10lnetF7+ZcE1PExQZyLX6e9J1K8go/XyhWxBpEcEOEZW++d25vg==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
  dkim=pass header.d=maintainer.cc;
  arc=none;
@@ -43,30 +43,30 @@ Authentication-Results: mail.freedesktop.org;
  dmarc=pass (Used From Domain Record) header.from=maintainer.cc
  policy.dmarc=reject
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id A3637403A3
-	for <nouveau@lists.freedesktop.org>; Fri, 04 Dec 2026 21:48:41 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTPS id 4318340460
+	for <nouveau@lists.freedesktop.org>; Fri, 04 Dec 2026 21:51:18 +0000 (UTC)
 Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 9774010EC9B
-	for <nouveau@lists.freedesktop.org>; Fri,  4 Dec 2026 21:48:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 2F1D110ECD1
+	for <nouveau@lists.freedesktop.org>; Fri,  4 Dec 2026 21:51:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maintainer.cc;
  h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
  In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=fe-54a0ea1b23; t=1796420911;
- bh=OK8Kik2sTAKVdSv7WsIGKBMjtXPhjgQ1nLbFbNTzlM0=;
- b=CwlP3We14w93jDU+fTB88ReW9l/NsNMvM5RxtsPdU+MsI3MW0IeKhzq06/gnCDcPlbRtyOdiC
- 7aTVW3ypw9yfuHnW3cMdlYvcPHkthXeM2FN2m4BgkcrEbECJq5O2lkKHItyszmlC4bkvX2cLycH
- m+BcfphcLTtyq4dth47W0iA=
+ CFBL-Feedback-ID; q=dns/txt; s=fe-54a0ea1b23; t=1796421067;
+ bh=5Uif40KZjNghxqsrA3Bl0KvFPN0YNUyolGcKf4wU4E8=;
+ b=MJklagKjflYmPAYw4T7w0gbY8CtRfuHqjWoSSW/nV+jPIl8EbMPKz5vdy20g8W6B8RvsW+LJS
+ ZxUw3CihijhjU+rfDwklqsoabu2d5I/MQX2Xjw4kNKZwcv9TmpZ0LH4vB/S544VRG3LDWmuKAPU
+ wr1TRI6LFWned9+fvpCaT2g=
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
  h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
  In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=default; t=1796420911;
- bh=OK8Kik2sTAKVdSv7WsIGKBMjtXPhjgQ1nLbFbNTzlM0=;
- b=cS7eHYtbaHfKNIN9dgUAYuOAJf3wi26Xon11TNZiaLs3U0aAeSSb7nUaZ1wD9tFbNXaSLP97Q
- Df2PHyfbWl5ada21RgBz+BC+vxbRxlEyUHjP6tsx3SUdA+s0ke8oXxH1vV4T20VFpjhqNLrN8pg
- OLtuE6iwaR3QOXzq6Csp/Vs=
-CFBL-Feedback-ID: 6b13352dbdf6700a868ff8a1:752b450d98e3391abd1de7e206e2ef49
+ CFBL-Feedback-ID; q=dns/txt; s=default; t=1796421067;
+ bh=5Uif40KZjNghxqsrA3Bl0KvFPN0YNUyolGcKf4wU4E8=;
+ b=KmFPvLPuq1lmWNTQBJNlg55gByCibg1kAq/cFeGfz90myvH8lu7wmFf89RG2HTSezkiUzIKJ+
+ R1HK7tlMRtqZzPxSN0eoScoJrYt83YtA1AWjnEy0VtjRhc3qja860cOGCr9B4vj05pwVwfMHiPd
+ J1jC+51txl8Djzg8LAA6doQ=
+CFBL-Feedback-ID: 6b1335c773a2af1dac97f6c1:0bc0fe2524a1ad6e145617189a78540f
 CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b13352dbdf6700a868ff8a1
+X-Forward-Email-ID: 6b1335c773a2af1dac97f6c1
 X-Forward-Email-Sender: rfc822; lyude.paul@maintainer.cc,
  smtp.forwardemail.net, 149.28.215.223
 X-Forward-Email-Version: 2.19.47
@@ -74,42 +74,42 @@ X-Forward-Email-Website: https://forwardemail.net
 X-Complaints-To: abuse@forwardemail.net
 X-Report-Abuse: abuse@forwardemail.net
 X-Report-Abuse-To: abuse@forwardemail.net
-Message-ID: <19567e04deaeac6d444ccc9fc0ca61a8dd348d47.camel@maintainer.cc>
-Subject: Re: [PATCH] Revert "nouveau: pci: quiesce GPU on shutdown"
+Message-ID: <13c1438d479b292a81db412766a499a771ff7a85.camel@maintainer.cc>
+Subject: Re: [PATCH] drm/nouveau: handle nouveau_hw_get_clock() return value
 From: Lyude Paul <lyude.paul@maintainer.cc>
-To: Thorsten Leemhuis <regressions@leemhuis.info>, David Airlie
-	 <airlied@gmail.com>
-Date: Fri, 04 Dec 2026 16:48:28 -0500
-In-Reply-To: <b27e10f8-840b-47ca-a5e6-50db3a73313d@leemhuis.info>
-References: <20261025213027.842978-1-marex@nabladev.com>
-	 <b27e10f8-840b-47ca-a5e6-50db3a73313d@leemhuis.info>
+To: =?UTF-8?Q?=D0=9C=D0=B0=D1=80=D0=BA_=D0=91=D1=83=D0=BB=D0=B0=D1=82?=
+ =?UTF-8?Q?=D0=BE=D0=B2?=
+	 <ms.bulatov7@gmail.com>
+Date: Fri, 04 Dec 2026 16:51:01 -0500
+In-Reply-To: 
+ <CAEyM3Y1QBGHedKixcW7o+9F=p7wQfDow6p2vzaK3fS4ZWP5Fxg@mail.gmail.com>
+References: <20260514174008.4515-1-ms.bulatov7@gmail.com>
+	 <CAEyM3Y1QBGHedKixcW7o+9F=p7wQfDow6p2vzaK3fS4ZWP5Fxg@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-ID-Hash: FP52A3GY2SIBZ5ZQF6IJBTEEMBMNHVXA
-X-Message-ID-Hash: FP52A3GY2SIBZ5ZQF6IJBTEEMBMNHVXA
+Message-ID-Hash: LDWNI5ZBTELFP37HBWRMZJ54KPYIJN65
+X-Message-ID-Hash: LDWNI5ZBTELFP37HBWRMZJ54KPYIJN65
 X-MailFrom: SRS0=9626=JY=maintainer.cc=lyude.paul@fe-bounces.maintainer.cc
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
  administrivia; implicit-dest; max-recipients; max-size; news-moderation;
  no-subject; digests; suspicious-header
-CC: dri-devel@lists.freedesktop.org, Danilo Krummrich <dakr@kernel.org>,
- Marek Vasut <marex@nabladev.com>, Li Chen <me@linux.beauty>,
+CC: Danilo Krummrich <dakr@kernel.org>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Ole Carlsen <ole.carlsen@tutamail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Uwe =?ISO-8859-1?Q?Kleine-K=F6nig?= <ukleinek@debian.org>,
- linux-kernel@vger.kernel.org, nouveau@lists.freedesktop.org,
- Linux kernel regressions list <regressions@lists.linux.dev>
+ Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>,
+ Ben Skeggs <bskeggs@redhat.com>, Dave Airlie <airlied@redhat.com>,
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/FP52A3GY2SIBZ5ZQF6IJBTEEMBMNHVXA/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/LDWNI5ZBTELFP37HBWRMZJ54KPYIJN65/>
 Archived-At: 
- <https://lore.freedesktop.org/19567e04deaeac6d444ccc9fc0ca61a8dd348d47.camel@maintainer.cc/>
+ <https://lore.freedesktop.org/13c1438d479b292a81db412766a499a771ff7a85.camel@maintainer.cc/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -124,133 +124,67 @@ X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi - did Dave ever pick this up? I'm back so I can look at this if not
+Sorry about the delay btw! I spent pretty much all of November moving
+into a new house so I'm only just catching up with the huge patch queue
+for nouveau. Will review this in one moment
 
-On Thu, 2026-11-26 at 08:58 +0100, Thorsten Leemhuis wrote:
-> On 10/25/26 22:30, Marek Vasut wrote:
-> > This reverts commit 310326bb7df4bba094a3fc60364c641c547fd923.
+On Wed, 2026-11-25 at 15:46 +0300, =D0=9C=D0=B0=D1=80=D0=BA =D0=91=D1=83=D0=
+=BB=D0=B0=D1=82=D0=BE=D0=B2 wrote:
+> Hi,
+> Gentle ping on this patch. Please let me know if any changes or
+> further
+> information are needed.
+> Thanks,
+> Mark.
+>=20
+>=20
+> On Thu, 14 May 2026 at 20:41, Bulatov Mark <ms.bulatov7@gmail.com>
+> wrote:
 > >=20
-> > This breaks shutdown on ThinkPad W510, without the offending commit
-> > the system normally powers off, with the offending commit the
-> > system
-> > ends up spinning indefinitely and the CPU fan goes full throttle on
-> > shutdown.
+> > From: Mark Bulatov <ms.bulatov7@gmail.com>
 > >=20
-> > The behavior was already reported in debian bugtracker multiple
-> > times
-> > for various other computers too, and git bisect lands as this
-> > commit.
-> > https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=3D1141969
-> > https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=3D1146033
->=20
-> @airlied: given that you recently applied a few nouveau bugfixes,
-> could
-> you maybe pick this one up, too?
->=20
-> I'd even say it's eligible for -fixes, as I'd say this is still a
-> somewhat recent regressions and the fix hence "should be expedited",
-> as
-> Linus said some time ago[1].
->=20
-> And to make it obvious: this will reintroduce warnings during kexec
-> the
-> commit being reverted tried to fix. YMMV, but that seems like the
-> smaller problem.
->=20
-> Ciao, Thorsten
->=20
-> [1]
-> https://lore.kernel.org/all/CAHk-=3Dwis_qQy4oDNynNKi5b7Qhosmxtoj1jxo5wmB6=
-SRUwQUBQ@mail.gmail.com/
->=20
-> > I tested the revert with Linux 7.2.12 from debian unstable, not
-> > next
-> > or drm trees, mainly because it was easier with debian test-patches
-> > script on that machine.
+> > In the nv04_update_arb() function, MClk and NVClk are passed to
+> > nv04_calc_arb() or nv10_calc_arb(), where they are used as
+> > divisors.
+> > MClk and NVClk are calculated using nouveau_hw_get_clock(), which,
+> > via
+> > nouveau_hw_pllvals_to_clk(), can return 0, resulting in division by
+> > 0.
 > >=20
-> > Signed-off-by: Marek Vasut <marex@nabladev.com>
+> > The result of nouveau_hw_get_pllvals() in the
+> > nouveau_hw_get_clock()
+> > function can also return -ENOENT, which is not checked anywhere.
+> >=20
+> > Fix all this by adding a check.
+> >=20
+> > Found by Linux Verification Center (linuxtesting.org) with SVACE.
+> >=20
+> > Fixes: 6ee738610f41 ("drm/nouveau: Add DRM driver for NVIDIA GPUs")
+> > Signed-off-by: Mark Bulatov <ms.bulatov7@gmail.com>
 > > ---
-> > Cc: Danilo Krummrich <dakr@kernel.org>
-> > Cc: David Airlie <airlied@gmail.com>
-> > Cc: Li Chen <me@linux.beauty>
-> > Cc: Lyude Paul <lyude@redhat.com>
-> > Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-> > Cc: Maxime Ripard <mripard@kernel.org>
-> > Cc: Ole Carlsen <ole.carlsen@tutamail.com>
-> > Cc: Simona Vetter <simona@ffwll.ch>
-> > Cc: Thomas Zimmermann <tzimmermann@suse.de>
-> > Cc: Uwe Kleine-K=C3=B6nig <ukleinek@debian.org>
-> > Cc: dri-devel@lists.freedesktop.org
-> > Cc: linux-kernel@vger.kernel.org
-> > Cc: nouveau@lists.freedesktop.org
-> > ---
-> > NOTE: Maybe the revert is not the ideal solution, but it does fix
-> > my
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 problem, and I think being able to shut =
-computer down is a
-> > good
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 functionality to have.
-> > ---
-> > =C2=A0drivers/gpu/drm/nouveau/nouveau_drm.c | 32 ----------------------=
--
-> > ----
-> > =C2=A01 file changed, 32 deletions(-)
+> > =C2=A0drivers/gpu/drm/nouveau/dispnv04/arb.c | 3 +++
+> > =C2=A01 file changed, 3 insertions(+)
 > >=20
-> > diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c
-> > b/drivers/gpu/drm/nouveau/nouveau_drm.c
-> > index 5e1336615cf6d..36c74f9edaa83 100644
-> > --- a/drivers/gpu/drm/nouveau/nouveau_drm.c
-> > +++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
-> > @@ -1090,37 +1090,6 @@ nouveau_pmops_resume(struct device *dev)
-> > =C2=A0	return ret;
-> > =C2=A0}
-> > =C2=A0
-> > -static void
-> > -nouveau_drm_shutdown(struct pci_dev *pdev)
-> > -{
-> > -	struct nouveau_drm *drm =3D pci_get_drvdata(pdev);
-> > -	int ret;
-> > -
-> > -	if (!drm)
-> > -		return;
-> > -
-> > -	if (drm->dev->switch_power_state =3D=3D DRM_SWITCH_POWER_OFF
-> > ||
-> > -	=C2=A0=C2=A0=C2=A0 drm->dev->switch_power_state =3D=3D
-> > DRM_SWITCH_POWER_DYNAMIC_OFF)
-> > -		return;
-> > -
-> > -	ret =3D nouveau_do_suspend(drm, false);
-> > -	if (ret)
-> > -		NV_ERROR(drm, "shutdown suspend failed with:
-> > %d\n", ret);
-> > -
-> > -	pci_save_state(pdev);
-> > -	pci_disable_device(pdev);
-> > -	pci_set_power_state(pdev, PCI_D3hot);
-> > -	/*
-> > -	 *=C2=A0 This is just to give the pci power transition time to
-> > settle
-> > -	 *=C2=A0 before an immediate kexec jump. it=E2=80=99s mirroring the
-> > existing
-> > -	 *=C2=A0 nouveau_pmops_suspend() behavior, which already does
-> > -	 *=C2=A0 udelay(200) right after pci_set_power_state(...,
-> > pci_d3hot). In
-> > -	 *=C2=A0 ->shutdown() we=E2=80=99re allowed to sleep, so I used
-> > usleep_range()
-> > -	 *=C2=A0 instead of a busy-wait udelay().
-> > -	 */
-> > -	usleep_range(200, 400);
-> > -}
-> > -
-> > =C2=A0static int
-> > =C2=A0nouveau_pmops_freeze(struct device *dev)
-> > =C2=A0{
-> > @@ -1480,7 +1449,6 @@ nouveau_drm_pci_driver =3D {
-> > =C2=A0	.id_table =3D nouveau_drm_pci_table,
-> > =C2=A0	.probe =3D nouveau_drm_probe,
-> > =C2=A0	.remove =3D nouveau_drm_remove,
-> > -	.shutdown =3D nouveau_drm_shutdown,
-> > =C2=A0	.driver.pm =3D &nouveau_pm_ops,
-> > =C2=A0};
-> > =C2=A0
+> > diff --git a/drivers/gpu/drm/nouveau/dispnv04/arb.c
+> > b/drivers/gpu/drm/nouveau/dispnv04/arb.c
+> > index 1d3542d6006b..2f59b8739fc1 100644
+> > --- a/drivers/gpu/drm/nouveau/dispnv04/arb.c
+> > +++ b/drivers/gpu/drm/nouveau/dispnv04/arb.c
+> > @@ -202,6 +202,9 @@ nv04_update_arb(struct drm_device *dev, int
+> > VClk, int bpp,
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 uint32_t cfg1 =3D nvif_rd32(=
+device, NV04_PFB_CFG1);
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct pci_dev *pdev =3D to_=
+pci_dev(dev->dev);
+> >=20
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (MClk <=3D 0 || NVClk <=3D 0)
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0 return;
+> > +
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 sim_data.pclk_khz =3D VClk;
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 sim_data.mclk_khz =3D MClk;
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 sim_data.nvclk_khz =3D NVClk=
+;
+> > --
+> > 2.39.5
+> >=20
