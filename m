@@ -2,95 +2,111 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4CA3606A31F
-	for <nouveau@archiver.kernel.org>; Sat,  5 Dec 2026 23:01:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E411C606A31F
+	for <nouveau@archiver.kernel.org>; Sun,  6 Dec 2026 01:45:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OvMYx9Ic
+	dkim=pass (2048-bit key, unprotected) header.d=sudmix.de header.i=@sudmix.de header.a=rsa-sha256 header.s=rsa1 header.b=hzFl+ihd;
+	dkim=pass header.d=sudmix.de header.i=@sudmix.de header.a=ed25519-sha256 header.s=ed1 header.b=37DATN5f
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 9105710E35B;
-	Sat,  5 Dec 2026 23:01:07 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 8CFA510EE00;
+	Sun,  6 Dec 2026 01:45:02 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 5F587404BB;
-	Sat, 05 Dec 2026 23:01:02 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 2C041404D9;
+	Sun, 06 Dec 2026 01:44:57 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1796511662;
- b=frK1WhQUcYprl5e7bQekCEDQ8V716+ZO3WcE1+IgUMwIfsUJGCX1T5wfRRCBy14tneCiY
- wcdd+nooLE7EDvQonz62hNLNlC7XSX3/dMdmzGMhf1WBz79NLznwXFChmALNlw3DxbXYtU9
- 2mhKyp7CaqefTPtoAuiKIDKFiaWZxQxY3ErsHmTCSm/Yz+fL2PqfGPja1tCOr0blmIatR2Q
- dgZa95Bkw+lL71j5LSvHsM7Qy3FDt6Jk17+NjljYubrniwa/qUYXwFLcna9JmbQ1G+EAxch
- nUsuM9an99hhCxn8R28dE/9KbT3L+Puy/kXixyLS23DV+4JpHZ0KjlUSZfOg==
+ s=20240201; t=1796521496;
+ b=wsd7ofyAEgOjlL3pnKR8oJZSp5mcs6kO+1yH7Hue/rImLpQf6fOm5GzpLeuHTxSwCcx/G
+ ia1zTSbPe+X2b6h7EDTg5EOpojFO74QvcCg0SyMxDSaMmTGsYXpQVqoWZxt8vcd16GhZKlD
+ a5wVt+DS76Y30COcJ/B/WrHXYw17D6NTzEIVmKnHgRx4ENQzRgM9B+5s/1+aMAVH1SyFDOB
+ JaHsAZR9jhy8+/C4uAp3eYozPpQzd4ErIh3aZC10sZcSn7Ij0eoP2A8VCan13n5tRfMav2w
+ hFCzM9UIIxXQ+BnwnuJjHboHl817c4psuTeID4LHK+4LP8LXl3j+PBiN8Skw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1796511662; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1796521496; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=V73Wd8AgxAhIU13up9c7Xmfq3i75X824IPMtdlWxenU=;
- b=PVaOHF+D5JPd2ATj3k5LXJ8OZHyqLvgZm6cliy+Yb3F+xdPrYVplnJBkax8Eh3kvznKxG
- DLypwg3d3yztz5pC7iGja/vcGesznsOKpNesnxMymEkrHURVjF6fb08/5iXQWOUkeBhJqKD
- BgzPzKMt+ABQXFqRxGg+WLwKdRpR+e0IEhwFr/bjVFaW5tw6ZsIOGzqdMks6WbAVyGa8TpD
- cG1aJdfIKALoyAOQtjo1lR+/GE+wiHpwAoe511zCUuTQF949EipCBZZafkZFYf/k3fjehL1
- 2HVRsymMp2i9AsTBshtJz9oxaJVfPDwLeikxYFqGxez4d9NfLCVENm/5292g==
+ bh=18HTqtYLNTWeZjV1qRXOPqd8GyhG1RdDePN71JSDdy8=;
+ b=wsjdlqTklSKPyOliA4h5+f/MGFxgThJgDCo6f0BxMceSY2XZxF+louDsd6VAMXqxWadIt
+ vtemMGZO1UYnbxwVkkP//pPZtunnJJikrrN06ovsRYeyMUYblODnbgct3tUXkSR1inBI6L/
+ Cajr3UphTHmIAdUar5+TEwiFkj6tSoGVco2SKly+n9lHwSZ1s20fvCRx6ZbDYfChtieEiU6
+ S7i52V70PyzTDjAdVw94Z+6rOUI7wiAi3ihGvuwvvEXxXK212jpzWD8yWRkOBFEO+0XbiHP
+ TFgJjYKHv0sm/BGzTFOR0Ohd9idYuTJ7EMsQtw0kOfl3JJAUVHY7MGklme2g==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
- dkim=pass header.d=kernel.org;
+ dkim=fail header.d=sudmix.de;
  arc=none;
- dmarc=pass header.from=kernel.org policy.dmarc=quarantine
-Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
- arc=none (Message is not ARC signed);
- dmarc=pass (Used From Domain Record) header.from=kernel.org
- policy.dmarc=quarantine
+ dmarc=none
+Authentication-Results: mail.freedesktop.org; dkim=fail header.d=sudmix.de;
+ arc=none (Message is not ARC signed); dmarc=none
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 1A86B40188
-	for <nouveau@lists.freedesktop.org>; Sat, 05 Dec 2026 23:01:00 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id EAB6510E144;
-	Sat,  5 Dec 2026 23:00:54 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id EF1B86025A;
-	Sat,  5 Dec 2026 23:00:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 201021F00A07;
-	Sat,  5 Dec 2026 23:00:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796511653;
-	bh=V73Wd8AgxAhIU13up9c7Xmfq3i75X824IPMtdlWxenU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OvMYx9Icd8sFW77IANzwHBbX5wMfEQ+yxzQ8WqUEJknsItqDlePQvUIQ8LnMker4B
-	 6Uh2PidM7Ah1zMOlafBaA/tz0fJiL5gkrgkF9PZtjUBX6ociWfetL9xJ4cPwFvnmI1
-	 o+lf2CHkFobY4OgO+7678HxmrXbOEvQR2kL9GfLidum/JNRwwjOYpYmsCK53eZcBnO
-	 kIX3mhdP9LRvETJZq240t2v5PTlPH3+XwyDbG7xwqX0yvfjIVCm0gIbG6Z5HRZb0ax
-	 XAtrkk5Ef1IhJqMs4Fbat2tmXRoVwtMpY5mnCUD0REg7C2mLJT23AI9KNdZSYedG8c
-	 iiepIyTPBC0Jw==
-From: Danilo Krummrich <dakr@kernel.org>
-To: =?UTF-8?q?Lud=C4=9Bk=20Habarta?= <habarta.ludek@gmail.com>
-Subject: Re: [PATCH] drm/nouveau: fix 64-bit divisor truncation in DP SST
- calculation
-Date: Sun,  6 Dec 2026 00:00:49 +0100
-Message-ID: <20261205230049.46732-1-dakr@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261127234126.4539-1-habarta.ludek@gmail.com>
-References: <20261127234126.4539-1-habarta.ludek@gmail.com>
-X-Patch-Reply: applied
+	by kara.freedesktop.org (Postfix) with ESMTPS id 6A46740188
+	for <nouveau@lists.freedesktop.org>; Sat, 05 Dec 2026 11:59:17 +0000 (UTC)
+X-Greylist: delayed 963 seconds by postgrey-1.36 at gabe;
+ Sat, 05 Dec 2026 11:59:12 UTC
+Received: from mailrelay-egress1.pub.mailoutpod2-cph3.one.com
+ (mailrelay-egress1.pub.mailoutpod2-cph3.one.com [46.30.211.176])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 3611310E0BF
+	for <nouveau@lists.freedesktop.org>; Sat,  5 Dec 2026 11:59:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796470986;
+ x=1797075786;
+	d=sudmix.de; s=rsa1;
+	h=content-transfer-encoding:content-type:in-reply-to:from:references:cc:to:
+	 subject:mime-version:date:message-id:from;
+	bh=18HTqtYLNTWeZjV1qRXOPqd8GyhG1RdDePN71JSDdy8=;
+	b=hzFl+ihdSa3P0TsWw9/azXRlwHPxKmAajznmu+nxdsz3+0QePmW/rTI33R2OiWVRDTu317JhsPtmb
+	 g485+VVBAv2eHBw2rGY/YPxXPs7ftuGUY3nSKKDRR9Cr4pxgAfDHf7W6S8TvZK9NoQC9Q8RTKnX24d
+	 BXm52RMJda70a6/HvlJESTlc3wk7IZ0ZoSoz+1bbeuQvKvhtaSjIFle/waY3dXsMkXwORBu1HE03po
+	 FcsavrZG0bsu/BmBFl24u45AjTZciGs09PeZ9JGGTYz89hx9mdR9XT11RRdX/DUvAKYWFv3q+pUB6O
+	 XWodg9+WyA4cqAweqIp7ve8MvnaloVA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796470986;
+ x=1797075786;
+	d=sudmix.de; s=ed1;
+	h=content-transfer-encoding:content-type:in-reply-to:from:references:cc:to:
+	 subject:mime-version:date:message-id:from;
+	bh=18HTqtYLNTWeZjV1qRXOPqd8GyhG1RdDePN71JSDdy8=;
+	b=37DATN5fEA3w0WoO08b+OpNbfRZW8xnn275lXXc/8nYr6Yq++4asBwBOzm/Bi0P31A5VWaAK6lW4v
+	 p6QBYzaDg==
+X-HalOne-ID: 08cb66a7-f0a1-11f1-9410-2383db88516b
+Received: from [192.168.0.225] (unknown [94.31.108.188])
+	by mailrelay1.pub.mailoutpod2-cph3.one.com (Halon) with ESMTPSA
+	id 08cb66a7-f0a1-11f1-9410-2383db88516b;
+	Sat, 05 Dec 2026 11:43:06 +0000 (UTC)
+Message-ID: <c6120042-0982-4a19-a90b-6459e3ae4ad9@sudmix.de>
+Date: Sat, 5 Dec 2026 12:43:07 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Message-ID-Hash: WSZ7LSKXEDR6FLCTQ6CXVWDF7BYHCHHE
-X-Message-ID-Hash: WSZ7LSKXEDR6FLCTQ6CXVWDF7BYHCHHE
-X-MailFrom: dakr@kernel.org
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/nouveau/gsp: skip address-only I2C starts with MOT on
+ GSP-RM
+To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Dave Airlie <airlied@redhat.com>, Ben Skeggs <bskeggs@nvidia.com>
+References: <20261021-nouveau-edid-segment-v1-1-101dd5aa3ecd@sudmix.de>
+Content-Language: en-US
+From: Joe Finzel <joe@sudmix.de>
+In-Reply-To: <20261021-nouveau-edid-segment-v1-1-101dd5aa3ecd@sudmix.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-MailFrom: joe@sudmix.de
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation
-CC: dakr@kernel.org, airlied@redhat.com, nouveau@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, stable@vger.kernel.org
+Message-ID-Hash: CZD2UABZMWAAOWFI4ANSWBS2XE57IPH7
+X-Message-ID-Hash: CZD2UABZMWAAOWFI4ANSWBS2XE57IPH7
+X-Mailman-Approved-At: Sun, 06 Dec 2026 01:44:54 +0000
+CC: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/WSZ7LSKXEDR6FLCTQ6CXVWDF7BYHCHHE/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/CZD2UABZMWAAOWFI4ANSWBS2XE57IPH7/>
 Archived-At: 
- <https://lore.freedesktop.org/20261205230049.46732-1-dakr@kernel.org/>
+ <https://lore.freedesktop.org/c6120042-0982-4a19-a90b-6459e3ae4ad9@sudmix.de/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -98,25 +114,19 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 28 Nov 2026 00:41:26 +0100, Luděk Habarta wrote:
-> [PATCH] drm/nouveau: fix 64-bit divisor truncation in DP SST calculation
+Hi,
 
-Applied, thanks!
+gentle ping on this one. It still applies to drm-misc-next and mainline,
+and it has been running on my machine (RTX 3070 Ti, Dell AW2723DF) for
+the past month without problems. Happy to change or test anything if
+needed.
 
-  Branch: drm-misc-fixes
-  Tree:   https://gitlab.freedesktop.org/drm/misc/kernel.git
-
-[1/1] drm/nouveau: fix 64-bit divisor truncation in DP SST calculation
-      commit: 55a36ac33a2c
-
-The patch will appear in the next linux-next integration (typically within 24
-hours on weekdays).
-
-The patch is queued up for Linus's tree and should land in the next -rc release.
+thanks,
+Joe
