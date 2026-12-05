@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E6E606A31F
-	for <nouveau@archiver.kernel.org>; Sat,  5 Dec 2026 22:53:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4CA3606A31F
+	for <nouveau@archiver.kernel.org>; Sat,  5 Dec 2026 23:01:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m5+wPevt
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OvMYx9Ic
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id D3E7E10E3B2;
-	Sat,  5 Dec 2026 22:53:16 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 9105710E35B;
+	Sat,  5 Dec 2026 23:01:07 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id AB78E404BD;
-	Sat, 05 Dec 2026 22:53:11 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 5F587404BB;
+	Sat, 05 Dec 2026 23:01:02 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1796511191;
- b=rUIU8r8RLcylsF2oCHmIrrXl7DxdzLgnKPrMckrL36p3aeZwWaI9hR2uhAHdFzCIoiPT8
- 1I4+E7rQvyF9RjTHYAoYKJRsIP14ebgkf88oFrMd9+2bPm5nhAexuwXxxWBkNR+Z0KDri5W
- KeqU1obUcczkpqq8B7HW3+nMzn+nBPGwc+3VbSKIcqT6t+1HX7jHgOzvXLGS0UJduRbVIxP
- PgVpOEl6lpX4Pa9puMQxCK/eUie+v272FoyxtsT6ojviIyGnVHPzcssSoyixjo5A+3Pyy5j
- fF6uGee9oNh1jtpvoM9M31skkLmB6PsGYSbloueX+Sfcmg2O6QVHvc+dIGZA==
+ s=20240201; t=1796511662;
+ b=frK1WhQUcYprl5e7bQekCEDQ8V716+ZO3WcE1+IgUMwIfsUJGCX1T5wfRRCBy14tneCiY
+ wcdd+nooLE7EDvQonz62hNLNlC7XSX3/dMdmzGMhf1WBz79NLznwXFChmALNlw3DxbXYtU9
+ 2mhKyp7CaqefTPtoAuiKIDKFiaWZxQxY3ErsHmTCSm/Yz+fL2PqfGPja1tCOr0blmIatR2Q
+ dgZa95Bkw+lL71j5LSvHsM7Qy3FDt6Jk17+NjljYubrniwa/qUYXwFLcna9JmbQ1G+EAxch
+ nUsuM9an99hhCxn8R28dE/9KbT3L+Puy/kXixyLS23DV+4JpHZ0KjlUSZfOg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1796511191; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1796511662; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=+xouL1DmrAkxmpmYXso6qdpzM1FTAkUlCxaQHfard5M=;
- b=x9wA27DgSBjawK/K3cWeTAVbB6fOf+IycrFZweVJRfM9kcE+h4s7zY+6/QmnTjrgzio/L
- F34CRHwosWAl31QQO7hOHQ65PfhKE+fUS+m5belTqOFtvof1dpJymNJbKGTJS6zwQGg4v1N
- sAc+48QHFdlu6geggecHpGJ/EZqqXQS/Erx2CHZUDlCeErTxY3vMzbz729oTjcP/8FF0WRD
- +VzeYQVKQoVcDKC7pZoXzNc1T4KzcincuKHNSufwCaogNbLnRJqlXOZ3yKyj3k6oGpsUvkm
- FAFUuXiDfZGhmaAtWBv2OfzRzaoDZHT6ejDLVPevsu5MTcYGwg3rjzTIQHMw==
+ bh=V73Wd8AgxAhIU13up9c7Xmfq3i75X824IPMtdlWxenU=;
+ b=PVaOHF+D5JPd2ATj3k5LXJ8OZHyqLvgZm6cliy+Yb3F+xdPrYVplnJBkax8Eh3kvznKxG
+ DLypwg3d3yztz5pC7iGja/vcGesznsOKpNesnxMymEkrHURVjF6fb08/5iXQWOUkeBhJqKD
+ BgzPzKMt+ABQXFqRxGg+WLwKdRpR+e0IEhwFr/bjVFaW5tw6ZsIOGzqdMks6WbAVyGa8TpD
+ cG1aJdfIKALoyAOQtjo1lR+/GE+wiHpwAoe511zCUuTQF949EipCBZZafkZFYf/k3fjehL1
+ 2HVRsymMp2i9AsTBshtJz9oxaJVfPDwLeikxYFqGxez4d9NfLCVENm/5292g==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
  dkim=pass header.d=kernel.org;
  arc=none;
@@ -42,53 +42,55 @@ Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
  dmarc=pass (Used From Domain Record) header.from=kernel.org
  policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 16D3D40188
-	for <nouveau@lists.freedesktop.org>; Sat, 05 Dec 2026 22:53:09 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id F206A10E0C7;
-	Sat,  5 Dec 2026 22:53:03 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTPS id 1A86B40188
+	for <nouveau@lists.freedesktop.org>; Sat, 05 Dec 2026 23:01:00 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id EAB6510E144;
+	Sat,  5 Dec 2026 23:00:54 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A80CE409A3;
-	Sat,  5 Dec 2026 22:53:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78C2F1F0092B;
-	Sat,  5 Dec 2026 22:53:02 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id EF1B86025A;
+	Sat,  5 Dec 2026 23:00:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 201021F00A07;
+	Sat,  5 Dec 2026 23:00:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796511183;
-	bh=+xouL1DmrAkxmpmYXso6qdpzM1FTAkUlCxaQHfard5M=;
-	h=Date:Cc:To:From:Subject:References:In-Reply-To;
-	b=m5+wPevtx0u+B96VcBrOu8b6muuYSRGY9oakF2cBVBLsgbW1nsW8V7zBQ3tXoiCWQ
-	 purxrcU0VXlrXQL+ZRqk8H3Yrhgsru66NY1yiQdrmIlENFmXrBxvYa9iie/bYUFQKS
-	 T6BHyXxwMqFBC39EdgWLcLIUxjDJ+wWIyyfUPqoJMuWXjXuPH/943BdDpkmfpfDaBX
-	 j6cE6wF9yql/kc/oKjUePwVUxFhGPHHdYm4RAY6ntBReM0ASmcNuvx8UOLeVqUbfN2
-	 ymEhrSkrCNR9iaAkstfByKYhTOXdTr3AFHm/duXQHWHVi9SDa1x2Iy4y3qE1TkAzm5
-	 dXWJaDmlJchCw==
+	s=k20260515; t=1796511653;
+	bh=V73Wd8AgxAhIU13up9c7Xmfq3i75X824IPMtdlWxenU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=OvMYx9Icd8sFW77IANzwHBbX5wMfEQ+yxzQ8WqUEJknsItqDlePQvUIQ8LnMker4B
+	 6Uh2PidM7Ah1zMOlafBaA/tz0fJiL5gkrgkF9PZtjUBX6ociWfetL9xJ4cPwFvnmI1
+	 o+lf2CHkFobY4OgO+7678HxmrXbOEvQR2kL9GfLidum/JNRwwjOYpYmsCK53eZcBnO
+	 kIX3mhdP9LRvETJZq240t2v5PTlPH3+XwyDbG7xwqX0yvfjIVCm0gIbG6Z5HRZb0ax
+	 XAtrkk5Ef1IhJqMs4Fbat2tmXRoVwtMpY5mnCUD0REg7C2mLJT23AI9KNdZSYedG8c
+	 iiepIyTPBC0Jw==
+From: Danilo Krummrich <dakr@kernel.org>
+To: =?UTF-8?q?Lud=C4=9Bk=20Habarta?= <habarta.ludek@gmail.com>
+Subject: Re: [PATCH] drm/nouveau: fix 64-bit divisor truncation in DP SST
+ calculation
+Date: Sun,  6 Dec 2026 00:00:49 +0100
+Message-ID: <20261205230049.46732-1-dakr@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261127234126.4539-1-habarta.ludek@gmail.com>
+References: <20261127234126.4539-1-habarta.ludek@gmail.com>
+X-Patch-Reply: applied
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Date: Sat, 05 Dec 2026 23:53:00 +0100
-Message-Id: <DND62B27W9NO.1M2Q9ZJY393GP@kernel.org>
-To: =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?= <frederic.mahe@cirad.fr>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v2] drm/nouveau/fifo/gf100-: reset the faulting engine
- even if it switched channels
-References: <20261127113005.981725-1-frederic.mahe@cirad.fr>
-In-Reply-To: <20261127113005.981725-1-frederic.mahe@cirad.fr>
-Message-ID-Hash: LMOBBUIZ2F7F3JJRSGACOGFY5D2DOD4I
-X-Message-ID-Hash: LMOBBUIZ2F7F3JJRSGACOGFY5D2DOD4I
+Content-Transfer-Encoding: 8bit
+Message-ID-Hash: WSZ7LSKXEDR6FLCTQ6CXVWDF7BYHCHHE
+X-Message-ID-Hash: WSZ7LSKXEDR6FLCTQ6CXVWDF7BYHCHHE
 X-MailFrom: dakr@kernel.org
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation
-CC: nouveau@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- stable@vger.kernel.org
+CC: dakr@kernel.org, airlied@redhat.com, nouveau@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, stable@vger.kernel.org
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/LMOBBUIZ2F7F3JJRSGACOGFY5D2DOD4I/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/WSZ7LSKXEDR6FLCTQ6CXVWDF7BYHCHHE/>
 Archived-At: 
- <https://lore.freedesktop.org/DND62B27W9NO.1M2Q9ZJY393GP@kernel.org/>
+ <https://lore.freedesktop.org/20261205230049.46732-1-dakr@kernel.org/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -96,66 +98,25 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri Nov 27, 2026 at 12:30 PM CET, Fr=C3=A9d=C3=A9ric Mah=C3=A9 wrote:
-> When an engine reports an MMU fault, recovery flags the faulting
-> channel group and nvkm_runl_rc() resets only the engines whose current
-> context (cxid) belongs to a flagged group.  On Fermi the fault can be
-> reported after GR has started switching to another channel: the engine
-> status then reads e.g. 0x01140003 (not busy, chid 3) while channel 4
-> faulted, so GR is not reset, stays stalled on the fault, and the
-> runlist update never completes:
->
->   fifo: fault 01 [WRITE] at 0 engine 00 [PGRAPH] client 0f [GPC0/PROP] re=
-ason 02 [PAGE_NOT_PRESENT] on channel 4
->   object-namespac[1768]: channel 4 killed!
->   fifo:000000:00[      gr]: 01140003: busy 0 save 1 unk0 0 unk1 0 chid 3
->   fifo:000000:00[      gr]: cxid not valid
->   WARNING: drivers/gpu/drm/nouveau/nvkm/engine/fifo/nv50.c:228 at nv50_ru=
-nl_wait+0xe8/0x100 [nouveau]
->   fifo: SCHED_ERROR 0d []
->   WARNING: drivers/gpu/drm/nouveau/nvkm/engine/fifo/runl.c:251 at nvkm_ru=
-nl_preempt_wait+0xf7/0x110 [nouveau]
->
-> After that no channel makes progress: the whole GPU is dead until a
-> reboot, and processes using it hang in D state.
->
-> Record in the channel group which engines reported a fault for it.  The
-> recovery pass that takes the group from pending to running collects
-> that mask, and resets those engines regardless of what their status
-> says.  Resetting GR may discard the context being switched in, but that
-> is far better than losing the GPU.
+On Sat, 28 Nov 2026 00:41:26 +0100, Luděk Habarta wrote:
+> [PATCH] drm/nouveau: fix 64-bit divisor truncation in DP SST calculation
 
-I think this was already the case before commit 4d60100a23ec ("drm/nouveau/=
-fifo:
-add common channel recovery"), but now this would also affect Kepler GPUs,
-right?
+Applied, thanks!
 
-> Faults reported for a group whose recovery is already running are
-> recorded but never acted on: as before, such a group is not recovered
-> again, and keeping the mask with the group means a later recovery of
-> another group cannot reset an engine on its behalf.
->
-> Tested on a Quadro 600 (GF108): a program that faults (piglit
-> "object-namespace-pollution glClearTexSubImage texture") while three
-> other processes keep GR busy hangs the GPU within one to three faults
-> without this patch.  With it, 20 of 20 faults recovered (17 of them hit
-> the state above), with no runlist timeouts, and the GPU kept working.
-> On an NVS 315 (GF119) the same test hangs the GPU at the first fault
-> without this patch; with it, 20 of 20 rounds completed, every fault was
-> recovered, and the GPU kept working.
->
-> Written with help from Claude (Anthropic); reviewed and tested on hardwar=
-e.
+  Branch: drm-misc-fixes
+  Tree:   https://gitlab.freedesktop.org/drm/misc/kernel.git
 
-This shouldn't be part of the commit message, please move it below the '---=
-'
-separator.
+[1/1] drm/nouveau: fix 64-bit divisor truncation in DP SST calculation
+      commit: 55a36ac33a2c
 
-Thanks,
-Danilo
+The patch will appear in the next linux-next integration (typically within 24
+hours on weekdays).
+
+The patch is queued up for Linus's tree and should land in the next -rc release.
