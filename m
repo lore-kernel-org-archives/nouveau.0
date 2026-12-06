@@ -2,23 +2,23 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A4C4606A31F
-	for <nouveau@archiver.kernel.org>; Sun,  6 Dec 2026 14:38:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E704606A31F
+	for <nouveau@archiver.kernel.org>; Sun,  6 Dec 2026 14:38:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnVMqenD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bLwcbvgA
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id E5FD610EE10;
-	Sun,  6 Dec 2026 14:38:29 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id E7A6D10ED68;
+	Sun,  6 Dec 2026 14:38:34 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 8BC4740576;
+	by kara.freedesktop.org (Postfix) with ESMTP id E20224059D;
 	Sun, 06 Dec 2026 14:38:15 +0000 (UTC)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
  s=20240201; t=1796567895;
- b=JlQuUj/36JdiPQFYno02tK3EoyswM5lQWbQ5ifo/+I9sTxK3MT78yNIYp1cTxkVhezEZF
- FFL+xVw59mbGHKTcGa6TYjyvYmIZoxwyX+ZeXPQ6yNRwukDNdi6gd3ri8A+qf0gj2srTHPr
- KaHUH/V1XpjN8K09EE2lX82T0T/ybNe3uORn28Pte1CifEwmp5N7lS4nvpG281EbsJ/cwR7
- sH3VyNTWlDl8TkeK10evsZTDn79xUZkV4xtAktxHybX6uh315V3wOqSd2DaUYivFyZj47XD
- 0n5jmVLpiA9tfIQFNzY6ABvdtPxGQIGVZ2y9JawbIA73g5hkRh67hp5DNbkQ==
+ b=F7gr7CwOG0EfQBuOeyI0d/Lib0oH+ipCE3qg856pongLAkjpPvjFJ2BJswotAKDksBY3l
+ adQbUEXbyJYdAxSm0ycLNxy/YTfGmLcmbQ3X1VQrt30anf4bmLXjdxmrye4YQ/eNaBDoZ+1
+ DlM3DqPfQOsFnhKYAAr2KgQxw4+Rwhf2N1JwxhdAYoMnU7d8pm35EQq4z3Un4e7nLL7vvzF
+ CqT+9fE/NmNIlPbdmliU5sHDe1adUvzZXF+0LmLZX5InSD2STXoA26dn9CVIAn1ePLx3gzj
+ Tp8rognGYzqExQpI4q8Oy56PzCVUOKuZJwN1Q5MtsNdNrBncfoTYz0kGVq/g==
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
  d=lists.freedesktop.org; s=20240201; t=1796567895; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
@@ -27,12 +27,12 @@ ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=1ahvoh/yBIIAnxdxYWoPH0nsu+gUsmB8U/vfBA9iH4U=;
- b=OYArMnAcSUo3vPwH7kOOGQ2OyP/J0CPt8jVi/Z6DoVItvLhLL0PhYQANNSii9oqLy1Pej
- Z5oqq+ZzwE/IFuHgoD59RORlK/doBWZqSf6PCDR0Vg7EvBjIj9J9QtcT+wa39QewT70E7gx
- YW5FMSjuOz9x/lsSbdkPQtFSCjU74TRKwFpcr21XWzjlxxtGaErWpy37K9qgjdQ67YrNhVG
- LntM2fdu+pv9mgxpfUFBIiFb3WT5vDS9jtD1uRwl3HoEmJ1IoxfSTqOkyLVEhvyJNAsOJaR
- e2GiJgFKSoJwvpwCccDy0QboydkZ+a7hlmgeTTiyf47MLl9clU9hP+QUKFow==
+ bh=ORsdfXePsAzGDsD94fGN8pMIFCsiXwEiE26xnVAt4QA=;
+ b=n1VmjmyK61yCC1CBBIsgMlnJ11/ouo+ckTuJZ0rggRNu241R93dfNZE+qLl/1cLCnPBtu
+ mjBTFdjlP+p6KExcsLBrRl4shz+3EvMXQSWGWrJN9VJ23/8HpwzJzns2WUOxq0YfPQgYKbO
+ 7JVUn63A1uk9kAcITQvDUznh/IvEdUBnk/75Fy7UQgXWdgsRRVr+djBlTuLCDCHHOEAN9uz
+ Q45hVFcY53x2IYjbSdK5J2J72FyjRdZD513tTIzwAvaNYwwTvBiOKWMBfgicVJzptycHT6W
+ HBMK1QTABIx/UK6FpqNqQXX/8jd9lZeD4Zf6yuLpEhHzXBsxmZkc8lAjte7A==
 ARC-Authentication-Results: i=2; mail.freedesktop.org;
  dkim=pass header.d=kernel.org;
  arc=pass;
@@ -41,33 +41,33 @@ Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
  arc=pass;
  dmarc=pass (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id F2C29404A4
-	for <nouveau@lists.freedesktop.org>; Sun, 06 Dec 2026 14:38:10 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTPS id 892F7404A4
+	for <nouveau@lists.freedesktop.org>; Sun, 06 Dec 2026 14:38:11 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id DE97210E3FD;
-	Sun,  6 Dec 2026 14:38:05 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 8080910E40E;
+	Sun,  6 Dec 2026 14:38:06 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BC14044D41;
-	Sun,  6 Dec 2026 14:38:05 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5BCB7450BC;
+	Sun,  6 Dec 2026 14:38:06 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796567885;
-	b=oyQZyIlWMCKmq5tDaZqu7MLDRZsIgAGhzJpo4nWDBZSXYTDbBkV/zROWTmhnPs3pOLvX
-	 mXcyaX4dbS/rCIIwrh5kSopIMqah/V9zG5B5UaSl0Nl7xqUbz5ct3DitcPEyzPnf5mjAv
-	 srXdrp0QqB3FJI4LEUyldAqZD7eNL3k6lm8l3gPbejHbHKRXAumvj6TF9gYpmT6t0uM4j
-	 wLEq+ydmFh9jYvHSXrj1SFxz7QiKs9wVUcWusf17XuB1OJAyKmExLy0Ayyf9DgjW+atX6
-	 jC5PeThGvg2lJvEIDqUD0ncN+I7aEXKYYq3n9IrO0FVa2Zl9+SVwgmYmB3J7ebQjKig==
+	t=1796567886;
+	b=ztgJjg/YgXIM1EwL3pwr0AyUI9fHauvhFIZTxXQRp6fmd/fcNnE9LvEHg4CX7TF4rD2n
+	 pE2ydWzh5iS9hz44qdgKcnUk8WcQcQQJh5DS+xAJ6uagm6t/PuR7odMDtSs/O3x5kJiZu
+	 IvGF6ncgyT/fdhciBJsXtAdHEADVafkTEBt6N/dW8kxyF6PNDlqEu+0oxkqmMnkMf0Qus
+	 38jXh1jn48sK1bJ2HPlLWUbb06fk4VuKPe74FrRMjclIT6bJC6p5r2tdu09onNzW5D1ja
+	 Md2FEVXOQ5TyUCxU28Nzj+2K7oHKP30abJ0QvGNYYdc6ThXWLuwMspw4V1dNA/5xEaA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796567885;
+	c=relaxed/relaxed; t=1796567886;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1ahvoh/yBIIAnxdxYWoPH0nsu+gUsmB8U/vfBA9iH4U=;
-	b=dvCjyiI9Ny/7WM5dtmRUfSWI+qg5cPhzW+VVgd+USFUFrAOcjAqME3PMDyyyiEb9Wom7
-	 Iwo79JarpkHtIcjJFhK6xZC2Dj5Y9t03tNG5r/uYi6+RqeBOTgZP0LXlID33oPR2Vky5e
-	 5CN+CRmiyFxcTtrEEQTc7J4w57ggoU6zFFyzmLWFI7b0clcW1lQcW52h2zJ1UxGBYrC7s
-	 ynaUieucv/lJXcZDksnadu7JCEvdpzJnM64oijslmyeUhE0kee5H6PZ5llHagu3ha3e8F
-	 C5cw8ThwQozu/DmoIo81x7whvSC2Al7GM8+unHFfLcTB166Zu+wS6l1GbJ47FQ/FsSA==
+	bh=ORsdfXePsAzGDsD94fGN8pMIFCsiXwEiE26xnVAt4QA=;
+	b=J6nmGHASZOcOJ4cOasi99Hu5w52fuS3IDNJI24Qe4zAdthMzDojgIlEcoiIcX/PzXWnU
+	 VGz+42nBvebSOI0qbLC4jGnzZ3b2GYTZ0HiI+JeUjbKaAjhL30JLyim8gLu6PoMjTu3kt
+	 FFmuOwpppUU+JstsQVLoo7D1KUV/W0926P4rF94sFKfG8tWTMlf4llOCHVk7cTPP0/Num
+	 Y/2QsdN6K6CQM9UsvsZ0tL4eDIgiqyYVyNoo0m3GbH5nJgTnmlnrI+bLB8++KqHpCZdLt
+	 kiXfmTjP7TSm5nk+uGfV8j6uG5/wSs6Eec5LqlxcqBKKoJl7GHWcQQhT+xrQdsTe1Qw==
 ARC-Authentication-Results: i=1; smtp.kernel.org;
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
@@ -75,29 +75,29 @@ Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
  SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DCF4D1F00A18;
+	by smtp.kernel.org (Postfix) with ESMTPS id 8C62A1F00A14;
 	Sun,  6 Dec 2026 14:38:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796567885;
-	bh=1ahvoh/yBIIAnxdxYWoPH0nsu+gUsmB8U/vfBA9iH4U=;
+	s=k20260515; t=1796567886;
+	bh=ORsdfXePsAzGDsD94fGN8pMIFCsiXwEiE26xnVAt4QA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=PnVMqenDp24BAwHOtajj+OCvZkAHI90IGcKMl5vrbA0jiVz7rk8bs5hhnsRvBYIiD
-	 DQiuyHm3SE1EVK9jjeECZyw50+ldU/2I5tW1KXQkLGpfRbTism4PxlQ5kT4ys+j5R7
-	 ZzRI39u+t7Y7SbuLB2baaiI6smFX7WPa+BkubidG84Kv7gSWusrTqNtjnfUUtqgKVw
-	 pqK7Q0i2KP15LvtiGgPwhb+lLGonxRDtwBYz3p/oY/M9QDydpHOMGgSEZoEBrjYFNh
-	 znzavXnCUW31jAdcCox10RyR1X2Fe7BkuaLvC0LiIjOtqb0cARz1gb/y6p9zmQK87i
-	 B9R7CDK4zbNCA==
+	b=bLwcbvgAO8Y2n8OKOpVXx0sJz5VJe9mHHywlmZ8NM7sm3jCibFAsLm9WlF2mk/6Oy
+	 nmTFct3cvrbMiRNVQCyp4k/UxEPSjcFhmLbiXu2xlHjnOsBF8qtRf75L8r1M++PYVD
+	 oUYv62bbN3PolZfIe8tFjdhLeP9rdmkIsMQBnlx4I0U5NKTUS+x1BhNXnk+oBrzXoG
+	 1JjOrtPlTXMuqgqFfGLQxqGq+Eetox4PY42HNBV1EnjURF3YLvYYuSIAdCZjvd1sJF
+	 yIieEZ/J6frLg7CUh+zAT+TljHGNFrbE2H3CDxTezKWlLB381328M8y4eLiWpOGUq8
+	 FrLt5fIEp+hKA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6CFB5507BE;
+	by lkml.kernel.org (Postfix) with ESMTP id 1B78A507B9;
 	Sun,  6 Dec 2026 14:38:03 +0000 (UTC)
 From: Jakub Ludera via B4 Relay <devnull+jakub_ludera.tuta.io@kernel.org>
-Date: Sun, 06 Dec 2026 04:30:04 +0100
-Subject: [PATCH v2 3/3] drm/nouveau/hwmon: hide pwm1_enable and make pwm1
- read-only when PMU controls fan
+Date: Sun, 06 Dec 2026 04:30:02 +0100
+Subject: [PATCH v2 1/3] drm/nouveau/therm: guard fanboost against PMU
+ control and split gv100_therm
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-fix-gp100-hwmon-pwm-v2-3-701cd99b3585@tuta.io>
+Message-Id: <20261206-fix-gp100-hwmon-pwm-v2-1-701cd99b3585@tuta.io>
 References: <20261206-fix-gp100-hwmon-pwm-v2-0-701cd99b3585@tuta.io>
 In-Reply-To: <20261206-fix-gp100-hwmon-pwm-v2-0-701cd99b3585@tuta.io>
 To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
@@ -105,19 +105,19 @@ To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796527802; l=2590;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796527802; l=6249;
  i=jakub_ludera@tuta.io; s=20261205; h=from:subject:message-id;
- bh=stK9i2961opbZ+T0u8LFR7oMhGaCpmBFzzqjIrd1+gc=;
- b=Q2D1IydpGMp8dIEz7PiT7ZZ8WsI/sJDlrTXksXA1t9TE3Pe6wW1/vYNCopD7AecNH5iTa78BN
- Ny6c0fsCPMgDbiDMHXLNL9UUlsA1ygjyqKPXoBG+7Qo72GBMGi5XJ9A
+ bh=OFh03Gt4kav4ekkvXBtzDTgaZ78XHu/en3qiim+QzI0=;
+ b=eb8+H+h38MVC5JBoUWKZXHVJrxwTiTYVMAUUQNRWvdLdv7DSkYqy/bH7H0g0EyVTyPaSVu4Ze
+ bpThg3X3BZuANKNJT+Rp+h50gouxJHGOSJx1waTRGRJpjsJRMcPG4oj
 X-Developer-Key: i=jakub_ludera@tuta.io; a=ed25519;
  pk=PUqucmFLe292OYjR65M4jI5TnRJKljObf0+4MHb+N7c=
 X-Endpoint-Received: by B4 Relay for jakub_ludera@tuta.io/20261205 with
  auth_id=1760
 X-Original-From: Jakub Ludera <jakub_ludera@tuta.io>
 Content-Transfer-Encoding: 7bit
-Message-ID-Hash: LDVFGMCNRLRRK7FEQQII5HXLVTK4QTAL
-X-Message-ID-Hash: LDVFGMCNRLRRK7FEQQII5HXLVTK4QTAL
+Message-ID-Hash: GLQCWEQQLUKDDQ5IEGHFNDSYJLV44HJK
+X-Message-ID-Hash: GLQCWEQQLUKDDQ5IEGHFNDSYJLV44HJK
 X-MailFrom: devnull+jakub_ludera.tuta.io@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
@@ -130,9 +130,9 @@ Precedence: list
 Reply-To: jakub_ludera@tuta.io
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/LDVFGMCNRLRRK7FEQQII5HXLVTK4QTAL/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/GLQCWEQQLUKDDQ5IEGHFNDSYJLV44HJK/>
 Archived-At: 
- <https://lore.freedesktop.org/20261206-fix-gp100-hwmon-pwm-v2-3-701cd99b3585@tuta.io/>
+ <https://lore.freedesktop.org/20261206-fix-gp100-hwmon-pwm-v2-1-701cd99b3585@tuta.io/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -150,71 +150,142 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jakub Ludera <jakub_ludera@tuta.io>
 
-When fan management is controlled by the GPU's VBIOS/PREOS PMU
-firmware, nvkm_pmu_fan_controlled() returns true and
-nvkm_therm_fan_mode() rejects software transitions to manual or
-automatic fan control with -EINVAL.
+When fan management is controlled by VBIOS/PREOS PMU firmware,
+NVKM_THERM_THRS_FANBOOST should not invoke nvkm_therm_fan_set(), which
+would issue unsynchronized PWM MMIO writes and potentially zero the
+fan duty cycle when VBIOS fan tables are unparsed. Skip fanboost
+fan updates when nvkm_pmu_fan_controlled() is true.
 
-Fall back to NVKM_THERM_CTRL_NONE (0) in nvkm_therm_oneinit() when
-NVKM_THERM_CTRL_AUTO fails so therm->mode does not remain at its
-uninitialized -1 value, and check nvkm_pmu_fan_controlled() in
-nouveau_pwm_is_visible() to hide pwm1_enable and expose pwm1 as
-read-only (0444) on PMU-controlled GPUs while preserving manual fan
-control on legacy GPUs without an internal thermal sensor.
+Also split out gv100_therm_new() for Volta (GV100) and Turing
+(TU102-TU117) so subsequent Pascal PWM register wiring in gp100_therm
+does not apply 0x10eb10-0x10eb24 offsets to Volta+ chipsets where the
+PGC6_SCI block moved to 0x118f00.
 
 Signed-off-by: Jakub Ludera <jakub_ludera@tuta.io>
 ---
- drivers/gpu/drm/nouveau/nouveau_hwmon.c          | 7 ++++++-
- drivers/gpu/drm/nouveau/nvkm/subdev/therm/base.c | 3 ++-
- 2 files changed, 8 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/nouveau/include/nvkm/subdev/therm.h |  1 +
+ drivers/gpu/drm/nouveau/nvkm/engine/device/base.c   | 12 ++++++------
+ drivers/gpu/drm/nouveau/nvkm/subdev/therm/gp100.c   | 16 ++++++++++++++++
+ drivers/gpu/drm/nouveau/nvkm/subdev/therm/temp.c    |  4 +++-
+ 4 files changed, 26 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_hwmon.c b/drivers/gpu/drm/nouveau/nouveau_hwmon.c
-index 726397ab035d..549b3c3d80b0 100644
---- a/drivers/gpu/drm/nouveau/nouveau_hwmon.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_hwmon.c
-@@ -33,6 +33,7 @@
- #include "nouveau_hwmon.h"
+diff --git a/drivers/gpu/drm/nouveau/include/nvkm/subdev/therm.h b/drivers/gpu/drm/nouveau/include/nvkm/subdev/therm.h
+index bd04f49272a6..eb416f36f60a 100644
+--- a/drivers/gpu/drm/nouveau/include/nvkm/subdev/therm.h
++++ b/drivers/gpu/drm/nouveau/include/nvkm/subdev/therm.h
+@@ -116,4 +116,5 @@ int gk104_therm_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struc
+ int gm107_therm_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struct nvkm_therm **);
+ int gm200_therm_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struct nvkm_therm **);
+ int gp100_therm_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struct nvkm_therm **);
++int gv100_therm_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struct nvkm_therm **);
+ #endif
+diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/device/base.c b/drivers/gpu/drm/nouveau/nvkm/engine/device/base.c
+index a2ed8c4fe52a..bf8efb15f324 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/engine/device/base.c
++++ b/drivers/gpu/drm/nouveau/nvkm/engine/device/base.c
+@@ -2320,7 +2320,7 @@ nv140_chipset = {
+ 	.pci      = { 0x00000001, gp100_pci_new },
+ 	.pmu      = { 0x00000001, gp102_pmu_new },
+ 	.privring = { 0x00000001, gm200_privring_new },
+-	.therm    = { 0x00000001, gp100_therm_new },
++	.therm    = { 0x00000001, gv100_therm_new },
+ 	.timer    = { 0x00000001, gk20a_timer_new },
+ 	.top      = { 0x00000001, gk104_top_new },
+ 	.vfn      = { 0x00000001, gv100_vfn_new },
+@@ -2355,7 +2355,7 @@ nv162_chipset = {
+ 	.pci      = { 0x00000001, gp100_pci_new },
+ 	.pmu      = { 0x00000001, gp102_pmu_new },
+ 	.privring = { 0x00000001, gm200_privring_new },
+-	.therm    = { 0x00000001, gp100_therm_new },
++	.therm    = { 0x00000001, gv100_therm_new },
+ 	.timer    = { 0x00000001, gk20a_timer_new },
+ 	.top      = { 0x00000001, gk104_top_new },
+ 	.vfn      = { 0x00000001, tu102_vfn_new },
+@@ -2390,7 +2390,7 @@ nv164_chipset = {
+ 	.pci      = { 0x00000001, gp100_pci_new },
+ 	.pmu      = { 0x00000001, gp102_pmu_new },
+ 	.privring = { 0x00000001, gm200_privring_new },
+-	.therm    = { 0x00000001, gp100_therm_new },
++	.therm    = { 0x00000001, gv100_therm_new },
+ 	.timer    = { 0x00000001, gk20a_timer_new },
+ 	.top      = { 0x00000001, gk104_top_new },
+ 	.vfn      = { 0x00000001, tu102_vfn_new },
+@@ -2425,7 +2425,7 @@ nv166_chipset = {
+ 	.pci      = { 0x00000001, gp100_pci_new },
+ 	.pmu      = { 0x00000001, gp102_pmu_new },
+ 	.privring = { 0x00000001, gm200_privring_new },
+-	.therm    = { 0x00000001, gp100_therm_new },
++	.therm    = { 0x00000001, gv100_therm_new },
+ 	.timer    = { 0x00000001, gk20a_timer_new },
+ 	.top      = { 0x00000001, gk104_top_new },
+ 	.vfn      = { 0x00000001, tu102_vfn_new },
+@@ -2460,7 +2460,7 @@ nv167_chipset = {
+ 	.pci      = { 0x00000001, gp100_pci_new },
+ 	.pmu      = { 0x00000001, gp102_pmu_new },
+ 	.privring = { 0x00000001, gm200_privring_new },
+-	.therm    = { 0x00000001, gp100_therm_new },
++	.therm    = { 0x00000001, gv100_therm_new },
+ 	.timer    = { 0x00000001, gk20a_timer_new },
+ 	.top      = { 0x00000001, gk104_top_new },
+ 	.vfn      = { 0x00000001, tu102_vfn_new },
+@@ -2495,7 +2495,7 @@ nv168_chipset = {
+ 	.pci      = { 0x00000001, gp100_pci_new },
+ 	.pmu      = { 0x00000001, gp102_pmu_new },
+ 	.privring = { 0x00000001, gm200_privring_new },
+-	.therm    = { 0x00000001, gp100_therm_new },
++	.therm    = { 0x00000001, gv100_therm_new },
+ 	.timer    = { 0x00000001, gk20a_timer_new },
+ 	.top      = { 0x00000001, gk104_top_new },
+ 	.vfn      = { 0x00000001, tu102_vfn_new },
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/gp100.c b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/gp100.c
+index 5392833d3614..25de5889119e 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/gp100.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/gp100.c
+@@ -50,6 +50,22 @@ gp100_therm = {
+ 	.program_alarms = nvkm_therm_program_alarms_polling,
+ };
  
- #include <nvkm/subdev/iccsense.h>
-+#include <nvkm/subdev/pmu.h>
- #include <nvkm/subdev/volt.h>
- 
- #if defined(CONFIG_HWMON) || (defined(MODULE) && defined(CONFIG_HWMON_MODULE))
-@@ -297,15 +298,19 @@ nouveau_pwm_is_visible(const void *data, u32 attr, int channel)
- {
- 	struct nouveau_drm *drm = nouveau_drm((struct drm_device *)data);
- 	struct nvkm_therm *therm = nvxx_therm(drm);
-+	bool pmu_fan;
- 
- 	if (!therm || !therm->attr_get || !therm->fan_get ||
- 	    therm->fan_get(therm) < 0)
- 		return 0;
- 
-+	pmu_fan = nvkm_pmu_fan_controlled(therm->subdev.device);
++static const struct nvkm_therm_func
++gv100_therm = {
++	.temp_get = gp100_temp_get,
++	.program_alarms = nvkm_therm_program_alarms_polling,
++};
 +
- 	switch (attr) {
- 	case hwmon_pwm_enable:
-+		return pmu_fan ? 0 : 0644;
- 	case hwmon_pwm_input:
--		return 0644;
-+		return pmu_fan ? 0444 : 0644;
- 	default:
- 		return 0;
- 	}
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/base.c b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/base.c
-index 224222914f1c..6b3fd1644665 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/base.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/base.c
-@@ -366,7 +366,8 @@ nvkm_therm_oneinit(struct nvkm_subdev *subdev)
- 	nvkm_therm_sensor_ctor(therm);
- 	nvkm_therm_ic_ctor(therm);
- 	nvkm_therm_fan_ctor(therm);
--	nvkm_therm_fan_mode(therm, NVKM_THERM_CTRL_AUTO);
-+	if (nvkm_therm_fan_mode(therm, NVKM_THERM_CTRL_AUTO))
-+		nvkm_therm_fan_mode(therm, NVKM_THERM_CTRL_NONE);
- 	nvkm_therm_sensor_preinit(therm);
- 	nvkm_therm_clkgate_oneinit(therm);
- 	return 0;
++int
++gv100_therm_new(struct nvkm_device *device, enum nvkm_subdev_type type, int inst,
++		struct nvkm_therm **ptherm)
++{
++	if (nvkm_gsp_rm(device->gsp))
++		return -ENODEV;
++
++	return nvkm_therm_new_(&gv100_therm, device, type, inst, ptherm);
++}
++
+ int
+ gp100_therm_new(struct nvkm_device *device, enum nvkm_subdev_type type, int inst,
+ 		struct nvkm_therm **ptherm)
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/temp.c b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/temp.c
+index b828dec2e3e7..f1017f8b966e 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/temp.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/temp.c
+@@ -23,6 +23,8 @@
+  */
+ #include "priv.h"
+ 
++#include <subdev/pmu.h>
++
+ static void
+ nvkm_therm_temp_set_defaults(struct nvkm_therm *therm)
+ {
+@@ -102,7 +104,7 @@ nvkm_therm_sensor_event(struct nvkm_therm *therm, enum nvkm_therm_thrs thrs,
+ 	active = (dir == NVKM_THERM_THRS_RISING);
+ 	switch (thrs) {
+ 	case NVKM_THERM_THRS_FANBOOST:
+-		if (active) {
++		if (active && !nvkm_pmu_fan_controlled(subdev->device)) {
+ 			nvkm_therm_fan_set(therm, true, 100);
+ 			nvkm_therm_fan_mode(therm, NVKM_THERM_CTRL_AUTO);
+ 		}
 
 -- 
 2.56.1
