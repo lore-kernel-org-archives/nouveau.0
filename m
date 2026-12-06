@@ -2,129 +2,132 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F25B2606A31F
-	for <nouveau@archiver.kernel.org>; Sun,  6 Dec 2026 18:51:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB4F3606A31F
+	for <nouveau@archiver.kernel.org>; Sun,  6 Dec 2026 20:15:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=HNbsAOyl;
-	dkim=pass (2048-bit key) header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=WNIjp5N3
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Drf2FUJ0
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id DC4B910EED6;
-	Sun,  6 Dec 2026 18:51:08 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 0731110EEF0;
+	Sun,  6 Dec 2026 20:15:18 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id BA473404D6;
-	Sun, 06 Dec 2026 18:50:58 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id E51B9404D6;
+	Sun, 06 Dec 2026 20:15:12 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1796583058;
- b=fUvhIn6nFBvny/ifkqfSjYb3CVVLxeDk9rB8yJD/5eEatw55DsePmistIEPIwas5SXOvH
- bstk/EdLhmUrHfGEzak/roaZbEQuDEOuvEqtmHUP9l3bdHmWqFeTRteoPQ09rvSa9QsqhRi
- la4HOp0caIbKugCW2r78JD1WUDNRYa4aiQ3QWLRyVH1SZ/DWk19rrjzQDkddtKtCEEVLYTm
- 8i+dHlHqtSH89HgTwLzVjtxfttTKYAXZ2QjPszBm/DEm6H2g8g9zkpA2R2YVTh93tm2Qbrm
- bNCKey/7U4XNDhpziwqJwwGiGrfY0Ge3FMk4+wwczORig3azSjR4ygz9mq6Q==
+ s=20240201; t=1796588112;
+ b=MCtJl0LTPp48F9JiViiWHvDG13QrSubUiVR6wgAuFYjv+cdobRyH9cF8R8D9c4f23MdnR
+ Z8UHmM4QCPeycjnltCCEKePSAskxbRwPtwg+uD6iArRm2VAf4gljIsrivjyWWDsfoWWeFAS
+ oQco0F5SbxWaI2UsJTW3BAmCJQehbdIWVsD62xI35Yd6A2uvOoyWBeg4TgJAzVpT8R8NzFc
+ HpCZOdQKQL+yKFvpDhCsgxbRgzXDMe+NxqcUpedGU4i1vMufD1SJfix8OddDZ62yTSCZTJ9
+ cbm8tPm9OlslFbiW2Qv8uAZBL9WhocpSio5STK2Jcw+BfJm2193kS54RkH+w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1796583058; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1796588112; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=5fNskGVSJO4wFJvDX87oJRSCKtHmu6zrUY7l7EY31rs=;
- b=oYRhgOSo4p7nC21DSfxmfxJ4lrEGYT6aFqqxZC51WbfnBC8nNTIujjvsJg06iyMgG42V+
- ZKplwPPdiBfbcfcMpDqKk1B0w3vTIv3DafI+e95yFCAqSgJ4sUwQgv4rWUBG6oDHyvZhJbs
- NDNBR+2a5ocn+8OoxhDXlt0srT/70Ssz0UPmjvDcet8OkvP9WY6rMFwfyAiYCd49JD0NBGr
- zQi5U+q4+vCg54VM+b7RCUKk54FIyM9hewNg7S3IrTZwLaqLUXaf3UJ3WqQfpz1hkonPKGT
- zglfdz/Q9Y/GPpP+OkJI7EufZWT0okfj7CXwDbzxetBFzp8H20VdefX1erPg==
+ bh=M6IS1OkHggk5ErkYI8jXSClsU9S/OU95n7HpucUgVCo=;
+ b=YqusR0QmO2Xxkr2iZrhWGl3kTiBool9SJExUkXNUWPYTDjCd4IB5YdMhK+SLGTIp3pnoR
+ PPrOrfxBIv/WoGYtttVH6GeyKJH+xxd4TbXb4J1qM0l0CxMaxx7AQdYORz9B/p7gXRc5ecg
+ zejrwAKyLuCFy5MKrbVw3L3FZ1kOldeSBwGNKNRtOzLAF+u4rL+gmJoP2XxPq6IRaB1J1zr
+ hRMFhaoPiRQ7Vau5eCdInWwpBqXfYO8SFAXXFZK1137lUGLdeYqsDR0jxSfKzrI6FQi9PPu
+ wvqc71gBsRi/+vHBnJu61c7ssU1k7v+D+DJ+CXuv6odStetKAyE2NBsNe31A==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
- dkim=pass header.d=cirad.fr;
+ dkim=pass header.d=gmail.com;
  arc=none;
- dmarc=pass header.from=cirad.fr policy.dmarc=none
-Authentication-Results: mail.freedesktop.org; dkim=pass header.d=cirad.fr;
+ dmarc=pass header.from=gmail.com policy.dmarc=quarantine
+Authentication-Results: mail.freedesktop.org; dkim=pass header.d=gmail.com;
  arc=none (Message is not ARC signed);
- dmarc=pass (Used From Domain Record) header.from=cirad.fr policy.dmarc=none
+ dmarc=pass (Used From Domain Record) header.from=gmail.com
+ policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id EB78F402ED
-	for <nouveau@lists.freedesktop.org>; Sun, 06 Dec 2026 18:50:54 +0000 (UTC)
-Received: from retz.cirad.fr (retz.cirad.fr [194.199.235.221])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id B2E1F10EE9D;
-	Sun,  6 Dec 2026 18:50:44 +0000 (UTC)
-Received: from retz.cirad.fr (localhost [127.0.0.1])
-	by retz.cirad.fr (Postfix) with ESMTPS id 6C67D20DD91E;
-	Sun,  6 Dec 2026 19:50:42 +0100 (CET)
-Received: from localhost (localhost [127.0.0.1])
-	by retz.cirad.fr (Postfix) with ESMTP id 45D6C20DD90E;
-	Sun,  6 Dec 2026 19:50:42 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.10.3 retz.cirad.fr 45D6C20DD90E
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirad.fr;
-	s=573E3878-7916-11F1-BF4B-F68474317960; t=1796583042;
-	bh=5fNskGVSJO4wFJvDX87oJRSCKtHmu6zrUY7l7EY31rs=;
-	h=Message-ID:Date:MIME-Version:To:From;
-	b=HNbsAOylV7hTt25kc8MPmQBPOSQqDF4mE1DKXhEEBnweImXxh9gcTeakjJu9l/6D5
-	 3Jb6yP7uJcOrLt8ogzidi1RtbMMB5aYnSLw64BB1kFW9s3kCPWrP6hTWyIVayycOJW
-	 huDja0Wlh4vsO/jlmjaJRNYjVHtiwbX/brxgWqEK/ju1QJZYBXYktpKkdP/9lw2wIZ
-	 e7grxaJPAbf8nQzWZ1fXO/Poa0b2voS6AHZ5aiDU5luN7crN/Z7spsLvvFCTDIsi6X
-	 N4fSmuC/EA/IdPIj170WkTSxo2anafyQRWMziPIM89ka3hDjVx0+lwhvvbNqg4ueyQ
-	 oAc02kAGeWhGg==
-X-Virus-Scanned: amavis at retz.cirad.fr
-Received: from retz.cirad.fr ([127.0.0.1])
- by localhost (retz.cirad.fr [127.0.0.1]) (amavis, port 10026) with ESMTP
- id bWTnX70dzrmh; Sun,  6 Dec 2026 19:50:42 +0100 (CET)
-Received: from pourlet.cirad.fr (pourlet.cirad.fr [195.221.175.82])
-	by retz.cirad.fr (Postfix) with ESMTPS id C821320DD91E;
-	Sun,  6 Dec 2026 19:50:41 +0100 (CET)
-Received: from pourlet.cirad.fr (localhost [127.0.0.1])
-	by pourlet.cirad.fr (Postfix) with ESMTPS id B6BB940E8442;
-	Sun,  6 Dec 2026 19:50:41 +0100 (CET)
-Received: from localhost (localhost [127.0.0.1])
-	by pourlet.cirad.fr (Postfix) with ESMTP id 9424C40E846C;
-	Sun,  6 Dec 2026 19:50:41 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.10.3 pourlet.cirad.fr 9424C40E846C
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirad.fr;
-	s=573E3878-7916-11F1-BF4B-F68474317960; t=1796583041;
-	bh=5fNskGVSJO4wFJvDX87oJRSCKtHmu6zrUY7l7EY31rs=;
-	h=Message-ID:Date:MIME-Version:To:From;
-	b=WNIjp5N3ADmrBSXogeixPrApXMC0IqF8ofgNX5cSUv+dZTYM1E6UjMOFfoHmN15vx
-	 8tDnM6XWsY7guyidQJK112SzEb49RqDlB3ZlEJDtUnXu2odHn2HbiitsNbPzJMFLWH
-	 DKBQc7mf1mvpYKJMWjN+6ZTZKEDcGLM34tIX7WdM67/Ci77QCT83APkwmohUX0/Dcr
-	 TOgH2rr7HYzXdznM+uP5sCQSfAA4AJGOlEBz8kksqcrV14cuU9oscJErYt62jp8Meu
-	 YmXXD4RxaGHShMBjcvk+dYovhexQ+zW5sR9/87zznDhTr4dIG9jCM4EzOD16vicF7Q
-	 i/ciEHYuSTEKQ==
-X-Virus-Scanned: amavis at pourlet.cirad.fr
-Received: from pourlet.cirad.fr ([127.0.0.1])
- by localhost (pourlet.cirad.fr [127.0.0.1]) (amavis, port 10026) with ESMTP
- id 1o7-GMMLLMIo; Sun,  6 Dec 2026 19:50:41 +0100 (CET)
-Received: from [0.0.0.0] (pcbatk-192.cirad.fr [194.254.138.192])
-	by pourlet.cirad.fr (Postfix) with ESMTPSA id 420B940E8442;
-	Sun,  6 Dec 2026 19:50:41 +0100 (CET)
-Message-ID: <730145bf-b0d6-4cfe-8ab1-3eab4d71c2f8@cirad.fr>
-Date: Sun, 6 Dec 2026 19:50:40 +0100
+	by kara.freedesktop.org (Postfix) with ESMTPS id 371F2402ED
+	for <nouveau@lists.freedesktop.org>; Sun, 06 Dec 2026 20:15:10 +0000 (UTC)
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com
+ [74.125.82.45])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 25F0510E9F8
+	for <nouveau@lists.freedesktop.org>; Sun,  6 Dec 2026 20:15:05 +0000 (UTC)
+Received: by mail-dl1-f45.google.com with SMTP id
+ a92af1059eb24-1a2af4c8d00so2825655c88.0
+        for <nouveau@lists.freedesktop.org>;
+ Sun, 06 Dec 2026 12:15:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796588104; x=1797192904;
+ darn=lists.freedesktop.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=M6IS1OkHggk5ErkYI8jXSClsU9S/OU95n7HpucUgVCo=;
+        b=Drf2FUJ0gu0/XdiAd5zq3FSyxlnDJpLIvsQF4IY78kkpc9q7F2+C8vaUAHS6ISrw8K
+         VLRkUWytBFokXp3TZWfpjip5aqL+YY1Ydj0Jv/NnOkZBbxUA/3tmXmsRn4VB1Pn+p5c9
+         NU5WYQE37A9T9gFaqR4sD9Tl9fufAYcuFgmfoQ3tZ22sdOBeLnQvzdCgWOBau3lgV3R3
+         K2FnDd8jY4wouuHC9azEsOrznH88pKjsndmEE8VdemGd/bCg/mIkqb/VDEj/TCY9/Tv4
+         hRQiqz5Q+bPIAVcHckc8smv0GKlTxL6NZJVJmZzi6U10nAA3h9UCQfGrY1ikK7tDMYUr
+         8VwA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796588104; x=1797192904;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=M6IS1OkHggk5ErkYI8jXSClsU9S/OU95n7HpucUgVCo=;
+        b=Kc8oKL/mcH5bXoCzYfGZrsw/8STGxN3polu5F8l9KOmRyT2FDN6c+zaLNJZ/l2/DWK
+         MN4khioOvwqf1/F/D0NIu8+SO18jC5JBuP60Ri2Xa0R0zA5v0JO/IV73fHpkONrI1koB
+         shiXMmJL2v+4IkxELn7uxlnWcaCvhBUbhvlTaO92t7Jcg/7QX545ai/GuK3j6or7hg5j
+         YsSPlqgMbf58V2tIZuppwGQ9nDvkg99H8qJz4M2XtM1b/LnPasTCwZ4/s0frmIX0TNI/
+         x+sBqVKW46xT9znFBLIz2jIExzGI2dsX3gsCxOO/KjrvAKBY9JQo6Uy0r6JsGFHDOMJ5
+         epnA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGHTslescTiI+bza5tVkobpEC6yAJvh90ivcgGpy5qn+UTiJg1fTBzutv7ngiIQXcFmMUlO6+iz@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uF8DUCKfKLjc00BcbSpMTd0R4MCfGrWo2lsumDleMVdym+VR7iy
+	9SOK4DnyFqVsS1dsCNKVnu0Ri2oXqlNVMpNcivZqZDIDDAYYVmoagMmN
+X-Gm-Gg: AZFdTZdQamRcDUxDP1emjp+6eU9DyrALlYhbl1L0P1BPYnBG6gYpQSTl7tHtxUiGH9u
+	y4pR4SmAtvJojpBhDC05yKQ0yCNkTq0HAW0JC7wVKSlv9dciCCW7zIjH4lmPHZpc+Cf+872bMt/
+	zfQ/vBppfBbr/H1//EGq4XX5YzcRqhrey5XcknQEbhPvcC2N7qiEFWc/4tng1hOVZEly0MtmPlb
+	7MvWzeXcDkTCudDPajepo8LdTjL/Y6wOfTY+rZ7Tt98yGsXnsG3EvQI9qD7I29II2oYURIXFM/X
+	eOTj3jfxJdzHSz+nPu7mWQLQI5fERH5lfxAUXrmw+LVUWi2qkLibAC/34LOrxH2ipltm1n/Z+it
+	XK0Y9aKTkMwNi1UPKCWLU4JQcDG4xkIdwYeC328q1z2yp+bLXx2uByXOXYsGHUSoIinV446qhJe
+	KVSfl26KqMTl4UXnBVvu37rmgGMn3ZZ2y82eDNF5gw7GeYyy7DyoIV6Ys4zExStyNRN91pP01jZ
+	x1SIWzWE0oM5j4W1HXRLoi3JW3L1Z7UtueJHWfMSKB2X2vmPAP/uJMLmqFH0twGAaxxeVDxeyq1
+	TY1jJ0bhV5k8tB3ETIOESTf5lK9rQsS5lpxa5ka7oKwgA0xTulzrsFOFNBU=
+X-Received: by 2002:a05:7300:188b:b0:387:2030:3894 with SMTP id
+ 5a478bee46e88-38752198ff5mr12962933eec.35.1796588104163;
+        Sun, 06 Dec 2026 12:15:04 -0800 (PST)
+Received: from archlinux ([2804:3bf0:fe29:9971:51dd:8f81:692c:925a])
+        by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-387521e5e7dsm37576780eec.19.2026.12.06.12.15.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 12:15:03 -0800 (PST)
+From: Munique Feitoza <muniquefeitoz4@gmail.com>
+To: Lyude Paul <lyude.paul@maintainer.cc>,
+	Danilo Krummrich <dakr@kernel.org>
+Subject: [PATCH v6 0/2] drm/nouveau/dispnv50: read back inherited firmware
+ head mode timings
+Date: Sun,  6 Dec 2026 17:14:55 -0300
+Message-ID: <20261206201457.19052-1-muniquefeitoz4@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261206180008.3847-1-muniquefeitoz4@gmail.com>
+References: <20261206180008.3847-1-muniquefeitoz4@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] drm/nouveau/fifo/gf100-: reset the faulting engine
- even if it switched channels
-To: Danilo Krummrich <dakr@kernel.org>
-References: <20261127113005.981725-1-frederic.mahe@cirad.fr>
- <DND62B27W9NO.1M2Q9ZJY393GP@kernel.org>
-Content-Language: en-US, fr-FR
-From: =?UTF-8?B?RnLDqWTDqXJpYyBNYWjDqQ==?= <frederic.mahe@cirad.fr>
-In-Reply-To: <DND62B27W9NO.1M2Q9ZJY393GP@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-Message-ID-Hash: Z2Q2RL72PKLSXT3JL7WZSD24GCYGJFKN
-X-Message-ID-Hash: Z2Q2RL72PKLSXT3JL7WZSD24GCYGJFKN
-X-MailFrom: frederic.mahe@cirad.fr
+Content-Transfer-Encoding: 8bit
+Message-ID-Hash: A6PEB2MHETGCY2IQQM7ROM7WUF3JJW5N
+X-Message-ID-Hash: A6PEB2MHETGCY2IQQM7ROM7WUF3JJW5N
+X-MailFrom: muniquefeitoz4@gmail.com
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation
-CC: nouveau@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- stable@vger.kernel.org
+CC: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>,
+ nouveau@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Munique Feitoza <muniquefeitoz4@gmail.com>
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/Z2Q2RL72PKLSXT3JL7WZSD24GCYGJFKN/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/A6PEB2MHETGCY2IQQM7ROM7WUF3JJW5N/>
 Archived-At: 
- <https://lore.freedesktop.org/730145bf-b0d6-4cfe-8ab1-3eab4d71c2f8@cirad.fr/>
+ <https://lore.freedesktop.org/20261206201457.19052-1-muniquefeitoz4@gmail.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -132,92 +135,41 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Le 05/12/2026 =C3=A0 23:53, Danilo Krummrich a =C3=A9crit=C2=A0:
-> On Fri Nov 27, 2026 at 12:30 PM CET, Fr=C3=A9d=C3=A9ric Mah=C3=A9 wrote=
-:
->> When an engine reports an MMU fault, recovery flags the faulting
->> channel group and nvkm_runl_rc() resets only the engines whose current
->> context (cxid) belongs to a flagged group.  On Fermi the fault can be
->> reported after GR has started switching to another channel: the engine
->> status then reads e.g. 0x01140003 (not busy, chid 3) while channel 4
->> faulted, so GR is not reset, stays stalled on the fault, and the
->> runlist update never completes:
->>
->>    fifo: fault 01 [WRITE] at 0 engine 00 [PGRAPH] client 0f [GPC0/PROP=
-] reason 02 [PAGE_NOT_PRESENT] on channel 4
->>    object-namespac[1768]: channel 4 killed!
->>    fifo:000000:00[      gr]: 01140003: busy 0 save 1 unk0 0 unk1 0 chi=
-d 3
->>    fifo:000000:00[      gr]: cxid not valid
->>    WARNING: drivers/gpu/drm/nouveau/nvkm/engine/fifo/nv50.c:228 at nv5=
-0_runl_wait+0xe8/0x100 [nouveau]
->>    fifo: SCHED_ERROR 0d []
->>    WARNING: drivers/gpu/drm/nouveau/nvkm/engine/fifo/runl.c:251 at nvk=
-m_runl_preempt_wait+0xf7/0x110 [nouveau]
->>
->> After that no channel makes progress: the whole GPU is dead until a
->> reboot, and processes using it hang in D state.
->>
->> Record in the channel group which engines reported a fault for it.  Th=
-e
->> recovery pass that takes the group from pending to running collects
->> that mask, and resets those engines regardless of what their status
->> says.  Resetting GR may discard the context being switched in, but tha=
-t
->> is far better than losing the GPU.
->=20
-> I think this was already the case before commit 4d60100a23ec ("drm/nouv=
-eau/fifo:
-> add common channel recovery"), but now this would also affect Kepler GP=
-Us,
-> right?
+Changes in v6:
+- Apply ADJ1000DIV1001 only to custom pixel clocks before nvkm_head_clk_hz().
+- Decode all valid PIXEL_DEPTH encodings and track depth_valid/sync_valid in nvif_head_state so PIXEL_DEPTH_DEFAULT and pre-GF119 sync polarity are not misclassified.
+- Iterate core->disp->disp->head_mask in corec37d_init()/corec57d_init() instead of hardcoding 4 heads.
+- Drop nvif_outp_release() on readback error to avoid disrupting other live ORs or GSP-RM DP state.
 
-You are right on both points. Checking against the code that=20
-4d60100a23ec removed:
+Munique Feitoza (2):
+  drm/nouveau/nvif: add NVIF_HEAD_V0_STATE method for head timing
+    readback
+  drm/nouveau/dispnv50: read back hardware mode timings on probe
 
-- Fermi: before that commit, gf100_fifo_recover() always reset the=20
-engine that reported the fault, without checking its status.=20
-4d60100a23ec replaced this with a check on the engine status, and that=20
-is what broke Fermi. On Fermi, the patch brings the old behaviour back.
+ drivers/gpu/drm/nouveau/dispnv50/corec37d.c   |  16 +-
+ drivers/gpu/drm/nouveau/dispnv50/corec57d.c   |  17 ++-
+ drivers/gpu/drm/nouveau/dispnv50/disp.c       | 142 +++++++++++++++++-
+ drivers/gpu/drm/nouveau/dispnv50/head.c       |   2 +-
+ drivers/gpu/drm/nouveau/dispnv50/head.h       |   2 +
+ drivers/gpu/drm/nouveau/include/nvif/head.h   |  18 +++
+ drivers/gpu/drm/nouveau/include/nvif/if0013.h |  22 +++
+ drivers/gpu/drm/nouveau/nvif/head.c           |  29 ++++
+ .../gpu/drm/nouveau/nvkm/engine/disp/gb202.c  |  40 +++--
+ .../gpu/drm/nouveau/nvkm/engine/disp/gf119.c  |  48 +++++-
+ .../gpu/drm/nouveau/nvkm/engine/disp/gv100.c  |  35 ++++-
+ .../gpu/drm/nouveau/nvkm/engine/disp/head.h   |  33 +++-
+ .../gpu/drm/nouveau/nvkm/engine/disp/nv50.c   |  17 ++-
+ .../gpu/drm/nouveau/nvkm/engine/disp/uhead.c  |  30 ++++
+ 14 files changed, 416 insertions(+), 35 deletions(-)
 
-- Kepler and later: before 4d60100a23ec they already reset only the=20
-engines whose status named the faulting channel, the same check as=20
-today. So there the patch is *new behaviour*, and it has never been=20
-tested on any Kepler-or-later card.
+-- 
+2.56.1
 
-- Which chips it reaches: all pre-GSP chips from gf100 on (gk104/gk110=20
-gk208/gk20a, gm107/gm200, gp100, gv100, tu102 and ga10x without GSP).=20
-The changed function is shared by all of them, and so is the recovery=20
-code in runl.c. The v2 notes below the --- said this ("also used by=20
-gk104, gm107, gv100 and tu102 (non-GSP) ... feedback welcome").
-
-- Exceptions: faults nouveau triggers itself to recover from a=20
-CTXSW_TIMEOUT still take the old path. An engine on a different runlist=20
-from the faulting channel is not added to the reset list.
-
-I can run tests on a Pascal GPU (GP108) during the winter break, but=20
-Kepler/Maxwell/Volta/Turing cards are untested.
-
-Thanks for your feedback,
-
-
---=20
-Fr=C3=A9d=C3=A9ric Mah=C3=A9
-b=C3=A2timent K, bureau 122
-=C3=A9quipe MicroQuar
-UMR PHIM
-CIRAD - TA A-120/K
-Campus International de Baillarguet
-34398 MONTPELLIER CEDEX 5
-France
-
-T=C3=A9l : +33 4 99 62 48 27
-Fax : +33 4 99 62 48 48
-https://umr-phim.cirad.fr/
