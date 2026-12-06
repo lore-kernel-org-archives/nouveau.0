@@ -2,132 +2,137 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68C88606A322
-	for <nouveau@archiver.kernel.org>; Sun,  6 Dec 2026 08:51:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 126F4606A31F
+	for <nouveau@archiver.kernel.org>; Sun,  6 Dec 2026 11:25:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OoQprz1+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8X0Pp50
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 5254C10EC20;
-	Sun,  6 Dec 2026 08:51:14 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id F091F10EC20;
+	Sun,  6 Dec 2026 11:25:07 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 059BA404F3;
-	Sun, 06 Dec 2026 08:51:10 +0000 (UTC)
-ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1796547069;
- b=TjofNuY7AD+157imfWalGDpy11VHuEq/65LH9KUTQ9cnpSNbSAdK7hiyZFUZ3tMAPUKn7
- jKWZLWvH88PoHcZBKvNDSOA4UyUiOxaUQWzVf/E+8m0eRhT02lUlFjP7BD4hxXzo43SoV0J
- YtgcK9jfgxQsXq7SKaG7H604NqtrfLZN0rhcP+n+mEsPA7hwFWw9ujX9kLXCmZ89Vaxlu4F
- yrw1B0H4+Px54T8GTWW2avhK1KLsl2LyQauVfYIuG2ZDZIAPwSGU9LtLCzzZuMl5hWdNZ3W
- TDW1wXhnEuBAcNyLFHAqeDqCBCyMKEzwGnGtTmNq0IBBipiBEbzVSP+YagpA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1796547069; h=from : sender :
+	by kara.freedesktop.org (Postfix) with ESMTP id D8A20404E8;
+	Sun, 06 Dec 2026 11:25:02 +0000 (UTC)
+ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
+ s=20240201; t=1796556302;
+ b=QaGEhguTlQsIzZ5+/HwD2rQAUl4whPUc4MDuNCmd52hWTZ/V4ta7J8fsL8QTFSfI7msEk
+ wwCemhRF2ZEbQgPbzYPHfZHUme+tP1OYjkIX4gmqGmzhzlFqhb8QA02CWldnBwuZgbf00Ul
+ NYOaefeemYk6rseqtgRg/d24ITrI4/I3/E6Y8oRM/j03c/BguhzwxFpS5npugNS3o5WUibG
+ b3/XSQfPkr+Zkyql7vvJCxyQyeBeCkusIzcyZZT/AobQiq0Ayn1jUmgZx6Np8IqtJ9A9r6v
+ o+iq5BymVZOYb86HMEHBDsC7g8Wztsbb7yoAPhqamZMLhrEnJl3NuqrfY2tg==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+ d=lists.freedesktop.org; s=20240201; t=1796556302; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=esaepCumoB9ApicWO//R0waopYTDgQb4t7zGOw3j7bI=;
- b=Qm6lleAJYa0bQ1ONUT9f5ojMMu+xtQsRGqO30k4UdLHta9UdTjATm7R4gSSlEjRGrMB5w
- eRfQyt17tF5UlXCDYagXMDkJf8ULKmxUf6Dg/pW9VktuFDUwGA/QcD+g8aCETe9tUE4NEDO
- anEcRSiqw3WCVPOGKZiUHN1hEmJwcuYBILBiGDUPi3UJJtjQaLc5igoHel6Xpa95JDuKJ0r
- 7XYBCd5OHzKXUnmQXUwyMYPKyv16+aAIKvkLBKNA5S1fCUde4pABfs+D5DG8OwKqXCOrM3j
- lRo4GV63Cdo3wYHU7vBuhlqPzMpi6l60E2xlNxrskgEDXMHVbX3omiYEmtww==
-ARC-Authentication-Results: i=1; mail.freedesktop.org;
- dkim=pass header.d=gmail.com;
- arc=none;
- dmarc=pass header.from=gmail.com policy.dmarc=quarantine
-Authentication-Results: mail.freedesktop.org; dkim=pass header.d=gmail.com;
- arc=none (Message is not ARC signed);
- dmarc=pass (Used From Domain Record) header.from=gmail.com
- policy.dmarc=quarantine
+ bh=qUbhRECLm5AZ6sv5AjUwrsmmI9bcKuWs4NFnD39Yacw=;
+ b=Jup5jt21ventgvx/CeuJWhR36hh//qsm1QlbHEv9tWAXFcetWhP3Jcp6FrdIImv+Ybf/o
+ wu07285wEWpdA+9TbmgcrZANUsyQh+tL2QMdo9M3SsBEa3GA8ueXG37Y8DSRpQNVt4/5eI9
+ XAT8UvbwY/oCwpetHOwqiPHfKbEoXoW24EWN2laPLKlobTsyltneWOry7UOv8rROItWG6DS
+ sij9TWboULsYmCQvA5lTnQy3H2X4impJGp8QatYZf+tp/qPHSCSycaP6Y1Q6xYFheQlosTz
+ +9fpxX9cXEfN31rqBqlGXPqd1JmkyFtU5BiCz1E+aWLJH30674ySxRlJ7Auw==
+ARC-Authentication-Results: i=2; mail.freedesktop.org;
+ dkim=pass header.d=kernel.org;
+ arc=pass;
+ dmarc=pass header.from=kernel.org policy.dmarc=quarantine
+Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
+ arc=pass;
+ dmarc=pass (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 7D046404ED
-	for <nouveau@lists.freedesktop.org>; Sun, 06 Dec 2026 08:51:06 +0000 (UTC)
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com
- [74.125.82.170])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 778D810E73D
-	for <nouveau@lists.freedesktop.org>; Sun,  6 Dec 2026 08:51:01 +0000 (UTC)
-Received: by mail-dy1-f170.google.com with SMTP id
- 5a478bee46e88-38190551625so2873506eec.1
-        for <nouveau@lists.freedesktop.org>;
- Sun, 06 Dec 2026 00:51:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796547061; x=1797151861;
- darn=lists.freedesktop.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=esaepCumoB9ApicWO//R0waopYTDgQb4t7zGOw3j7bI=;
-        b=OoQprz1+FVIJmY55qA/thdq7uiaMBsPTQFwHheJbbsnhJleH95VhhkP8AfQ8W+P8ol
-         cGalrGB+7YwXaoI/11DRDcNk7q3ZgdP+C0V25MHGNNHzHMDVBBien3LHyFiDV40P4INP
-         RJ0oUPzl9RejxAgQnUyaXbgFV8S6/iC0hSZv3Utp9hgU+y9ndQrAW94fEQp6UMUS+Mzg
-         aa7A1UX1zyH0BlvJUYnj8dfKDF4dWyVx9SgBr2HebcyO1OQ0HiTZJTCNjJOLDtlG/j4N
-         k4IU+2X3JoXcFJemvAAiTOuEb9K06pqq/IUQmG0kroqM9qZJRNYlpDPe2SACTHZTevd5
-         Ju2w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796547061; x=1797151861;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=esaepCumoB9ApicWO//R0waopYTDgQb4t7zGOw3j7bI=;
-        b=u1D10afQFF8IZHIUNeVXHSe1S7dXhLPQo+03XI8SfkUNWAbvp6pUWDGURnqZcWhaZD
-         2CLyWFDsaG2WnZy8Ce9ZwSxNFVPrQFrsPPhi7BaGBEFPCWPR9DXdUF2JUnBp2NYkZsKu
-         2ZlHxMNAY8dao5rOH2EaopOHWJRHa1KpK/RJY2a1KGiARNj6fR2MvmbS7w8eSFnKQ7zK
-         fWu1m5TAnWYdPdKv5G34mkbM5mx942Bnk1EW1YQMXztorM3s/YV5Xmwsi3yM2MqjC9ed
-         DYjSBdPUaaM/O8GLWUqL41dZbAEJXgLvmfmYRBgurqH8QtRSGfPd9lZUQARHVz0W468K
-         rDpA==
-X-Forwarded-Encrypted: i=1;
- AL+hErFGALuLpe7tByD/kF5Y4ZQ4ltButAyqVDKnEE/eXS+KKlAx2T6jc6/XDLIyhaD+MGeZ25ZPOXGr@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHHuDg9aTuM6tAjEQqaoPn7VTjcoqrVJw/AlSNBcoHXz/lUj1nN
-	Mar5nCS0WDEj7gQGOp7ZEyBz5++AQIYm6Pl9LwDiX/aAMBJtu0OEATzH
-X-Gm-Gg: AZFdTZc/aY+ij0iu9pr8T6TWxs/uiiswsthK6k7WjDhehKax/3GbeU1YfnHa+gGfHtm
-	hUlwWBhC6qi4hGAoMwOZcbV26xQVeF0pSq+rI1bMeJZUczv8U9cwGpZ6K1zLwTX17XJHP/flrFL
-	nqweuodkFyWyH1a6j2BLYgTBqttD9qZ1ovVOkqfwtQ+hVlMG/2FkF7WZkDeMaJHU8PoJ9E3Fd3+
-	e7y131R5ZTNjA5hhwKQ/mDyjRWcMtgBHvRXEulidEqr+saPYCS8jZX5NImzrhzRN0DTNElzN7td
-	5txCNgVpeu4MF0clF7G6iPjzWZ8lmlGdbOmUJ5bkSF1SI8QdSx2+NJ3DhSCcTsPEEG4UIKGTRaM
-	fCoeZNDCQF00eiqEzWzYQbfgJXpMIIxZta72NWgWiHe5mnB/LCE0FU3cdSC4auCc+ZAmWhPZgNd
-	k09YDKnZo5C7U3lQaj1MXuoY20QnYb4MEOy+UdOnehcwB3gWCcZ6/65NTnEbmZtIW9TVUlxL0Xp
-	88FQw2NcWl59nQvQD0nT50aV39Jq8Wolrtf14NrzzpEXvh1bMxK6a0elamJnTgo0GoHPv5YeaNz
-	O3jEvkBQ2ycc9lPMqH5k3BojAnSizpw92p4+MuztkNf7xvE92qEGVqo0zaI=
-X-Received: by 2002:a05:7300:fe45:b0:387:58bf:9f7f with SMTP id
- 5a478bee46e88-38758bfa0f9mr5621644eec.35.1796547060428;
-        Sun, 06 Dec 2026 00:51:00 -0800 (PST)
-Received: from archlinux ([2804:3bf0:fe29:9971:51dd:8f81:692c:925a])
-        by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38752211137sm29570328eec.23.2026.12.06.00.50.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 00:51:00 -0800 (PST)
-From: Munique Feitoza <muniquefeitoz4@gmail.com>
-To: Lyude Paul <lyude.paul@maintainer.cc>,
-	Danilo Krummrich <dakr@kernel.org>
-Subject: [PATCH 2/2] drm/nouveau: add KUnit tests for gt215_pll_calc()
-Date: Sun,  6 Dec 2026 05:50:43 -0300
-Message-ID: <20261206085043.76059-3-muniquefeitoz4@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261206085043.76059-1-muniquefeitoz4@gmail.com>
-References: <20261206085043.76059-1-muniquefeitoz4@gmail.com>
+	by kara.freedesktop.org (Postfix) with ESMTPS id 1CB284044C
+	for <nouveau@lists.freedesktop.org>; Sun, 06 Dec 2026 11:24:59 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 079B510E95A;
+	Sun,  6 Dec 2026 11:24:54 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id B4E7940B08;
+	Sun,  6 Dec 2026 11:24:53 +0000 (UTC)
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796556293;
+	b=Yyps7MiLpz12EyeVcqk/BEAX9r0jq34s2unFZlNA5eWku36GB4c2qVC5kVqN1CvQmkR4
+	 GW5SuWnke+1bJT5havqdSgawP5tsIF9tR+2GOYMrUxM1HKMXfo9i0Xh4ZJX0Lyzizfs+X
+	 aXUg1LqGqEWEWJsoNrUJjT93x/fY3Va6xnaplJAYGQXz7JDYGqoj+fTZv4skpCqkp+K2U
+	 5YHKfCOADfD84PWUkdCZvhUJP39ebRAappenvscrbRUbyerwMXemp7c0XqtMhAKdzJY8O
+	 DrUGT8kwjD4CFk5z93NVeqbYeUKWN+FQWlB8hrdwU7lVImD2av+kzxMlWBYD9hv95Iw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796556293;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qUbhRECLm5AZ6sv5AjUwrsmmI9bcKuWs4NFnD39Yacw=;
+	b=RRkoPEFRdVKfYX3iNpea9IsR/CvpCWYJYUD4DTQ1wnXYcnpDPmexBipCF9F3qxToEKEv
+	 ZsFkOCj9AeXj1dRD96eElIuvxW/eyF1y6twVfyoVtZQaL0MZyDsDF8maKI/D46wqGbW0z
+	 yUX2sBYrwZfGBP7RNVaYqEH5/t9KGp/GGcWmsXP9AcquoLxdTkC0DTfaCxGEqPMVT8y/S
+	 a1L7dWbFqkrtRJ9ZJNNKuuFO5kZzDoMysdClnU2TxONUuNpXZ6sA15SiQ/V4D4PDFEDfD
+	 Gz1nZRZQvWabKG/8FlQBYK7JwSM4C02rGWBfkQGlhqxf2rAe+N74+mqvtVk5CsY9tGQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org;
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
+ SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E210E1F00A07;
+	Sun,  6 Dec 2026 11:24:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796556293;
+	bh=qUbhRECLm5AZ6sv5AjUwrsmmI9bcKuWs4NFnD39Yacw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=L8X0Pp50dpo19meLFxRtp/Fni++exD/x4C9gq+iBH0HDphkf6KPxwpgFsT0QcZMhc
+	 91qaoaJgz53qLAsowWZ6skU+iRDuKBSz6Odjjt4i47i1vZxLPoRwPlJ1Fup1QplIwT
+	 Tc/9pKeUWdJTKlgKw84M2Tv8GdjJ4LGu7kufAVz/M3315IeeJ6oDpFZ4DcbCe/g6d9
+	 /vEmkmLo038ZTh/hJyKmV6MsxbxTHVWKf32/WpaASMzl2oSKxes+D0y1+ZhTJ13snv
+	 nEmmMEbT8L4bhvxiHndK3idoVEObeawcM1S3MGTBknefnLSYgEtLk336X62Bt5ei2D
+	 kbARw/iDWk5bw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6EDC55074C;
+	Sun,  6 Dec 2026 11:24:52 +0000 (UTC)
+From: Jakub Ludera via B4 Relay <devnull+jakub_ludera.tuta.io@kernel.org>
+Date: Sun, 06 Dec 2026 01:16:44 +0100
+Subject: [PATCH 1/2] drm/nouveau/therm/gp100: wire up fan PWM and
+ tachometer callbacks
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Message-ID-Hash: XJO2GM6FNPVCI24HTU25LATHYCCVFGTP
-X-Message-ID-Hash: XJO2GM6FNPVCI24HTU25LATHYCCVFGTP
-X-MailFrom: muniquefeitoz4@gmail.com
-X-Mailman-Rule-Hits: nonmember-moderation
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261206-fix-gp100-hwmon-pwm-v1-1-62f07d557329@tuta.io>
+References: <20261206-fix-gp100-hwmon-pwm-v1-0-62f07d557329@tuta.io>
+In-Reply-To: <20261206-fix-gp100-hwmon-pwm-v1-0-62f07d557329@tuta.io>
+To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796516212; l=3513;
+ i=jakub_ludera@tuta.io; s=20261205; h=from:subject:message-id;
+ bh=0PRPeWwdD2tmmE46Kde0sgdxdAptcMkTmlD8dLzlIYc=;
+ b=cR3Rh+Lcrb9hE9Q17PDtwiYl/Zva4sw1190ZCZhn6twx5duxTXWtlCf+8knbjg2Sacr7SvTEh
+ rq0QDkVhLIzDpdnPXv0hLVTJkP8m+hp5eIaRY9DjFIKBL2x0oc8mmyI
+X-Developer-Key: i=jakub_ludera@tuta.io; a=ed25519;
+ pk=PUqucmFLe292OYjR65M4jI5TnRJKljObf0+4MHb+N7c=
+X-Endpoint-Received: by B4 Relay for jakub_ludera@tuta.io/20261205 with
+ auth_id=1760
+X-Original-From: Jakub Ludera <jakub_ludera@tuta.io>
+Content-Transfer-Encoding: 7bit
+Message-ID-Hash: X6DR3T2MA3QPOK25OJ57ATOZLKE42K5P
+X-Message-ID-Hash: X6DR3T2MA3QPOK25OJ57ATOZLKE42K5P
+X-MailFrom: devnull+jakub_ludera.tuta.io@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
- banned-address; emergency; member-moderation
-CC: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>,
- nouveau@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- kunit-dev@googlegroups.com, linux-kernel@vger.kernel.org,
- Munique Feitoza <muniquefeitoz4@gmail.com>
+ banned-address; emergency; member-moderation; nonmember-moderation;
+ administrivia; implicit-dest; max-recipients; max-size; news-moderation;
+ no-subject; digests; suspicious-header
+CC: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Jakub Ludera <jakub_ludera@tuta.io>
 X-Mailman-Version: 3.3.10
 Precedence: list
+Reply-To: jakub_ludera@tuta.io
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/XJO2GM6FNPVCI24HTU25LATHYCCVFGTP/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/X6DR3T2MA3QPOK25OJ57ATOZLKE42K5P/>
 Archived-At: 
- <https://lore.freedesktop.org/20261206085043.76059-3-muniquefeitoz4@gmail.com/>
+ <https://lore.freedesktop.org/20261206-fix-gp100-hwmon-pwm-v1-1-62f07d557329@tuta.io/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -135,161 +140,108 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_INVALID,DKIM_SIGNED,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DATE_IN_PAST_06_12,
+	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Export gt215_pll_calc() for KUnit testing and add unit tests covering
-integer mode, fractional mode, and post-divider P clamping.
+From: Jakub Ludera <jakub_ludera@tuta.io>
 
-Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
+gp100_therm currently omits the PWM and fan tachometer callbacks,
+causing nvkm_therm_fan_ctor() to fail creating a PWM fan instance and
+fall back to the dummy fannil implementation (reporting a hardcoded
+100% duty cycle).
+
+Pascal uses the same 0x10eb10/0x10eb14/0x10eb20/0x10eb24 PWM register
+interface and GPIO tachometer sensing as GM107. Export the gm107 PWM
+callbacks in priv.h and wire them up alongside gt215_therm_fan_sense
+in gp100_therm so hwmon can read the actual hardware fan PWM duty
+cycle and RPM.
+
+Signed-off-by: Jakub Ludera <jakub_ludera@tuta.io>
 ---
- .../drm/nouveau/nvkm/subdev/clk/pllgt215.c    |  2 +
- drivers/gpu/drm/nouveau/tests/Makefile        |  3 +-
- drivers/gpu/drm/nouveau/tests/nvkm_pll_test.c | 99 +++++++++++++++++++
- 3 files changed, 103 insertions(+), 1 deletion(-)
- create mode 100644 drivers/gpu/drm/nouveau/tests/nvkm_pll_test.c
+ drivers/gpu/drm/nouveau/nvkm/subdev/therm/gm107.c | 8 ++++----
+ drivers/gpu/drm/nouveau/nvkm/subdev/therm/gp100.c | 5 +++++
+ drivers/gpu/drm/nouveau/nvkm/subdev/therm/priv.h  | 5 +++++
+ 3 files changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/clk/pllgt215.c b/drivers/gpu/drm/nouveau/nvkm/subdev/clk/pllgt215.c
-index c6fccd600db4d0..b236d50d627ffc 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/clk/pllgt215.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/clk/pllgt215.c
-@@ -23,6 +23,7 @@
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/gm107.c b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/gm107.c
+index c845fd392f58..080f88fe569d 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/gm107.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/gm107.c
+@@ -23,14 +23,14 @@
   */
- #include "pll.h"
+ #include "priv.h"
  
-+#include <kunit/visibility.h>
- #include <subdev/bios.h>
- #include <subdev/bios/pll.h>
- 
-@@ -85,3 +86,4 @@ gt215_pll_calc(struct nvkm_subdev *subdev, struct nvbios_pll *info,
- 
- 	return info->refclk * *pN / *pM / *P;
+-static int
++int
+ gm107_fan_pwm_ctrl(struct nvkm_therm *therm, int line, bool enable)
+ {
+ 	/* nothing to do, it seems hardwired */
+ 	return 0;
  }
-+EXPORT_SYMBOL_IF_KUNIT(gt215_pll_calc);
-diff --git a/drivers/gpu/drm/nouveau/tests/Makefile b/drivers/gpu/drm/nouveau/tests/Makefile
-index e9e16933295a6a..d050e70fde61ad 100644
---- a/drivers/gpu/drm/nouveau/tests/Makefile
-+++ b/drivers/gpu/drm/nouveau/tests/Makefile
-@@ -6,6 +6,7 @@ ccflags-y += -I $(src)/../nvkm
- ccflags-y += -I $(src)/..
  
- nouveau-kunit-tests-y := \
--	nv50_head_test.o
-+	nv50_head_test.o \
-+	nvkm_pll_test.o
+-static int
++int
+ gm107_fan_pwm_get(struct nvkm_therm *therm, int line, u32 *divs, u32 *duty)
+ {
+ 	struct nvkm_device *device = therm->subdev.device;
+@@ -39,7 +39,7 @@ gm107_fan_pwm_get(struct nvkm_therm *therm, int line, u32 *divs, u32 *duty)
+ 	return 0;
+ }
  
- obj-$(CONFIG_DRM_NOUVEAU_KUNIT_TEST) += nouveau-kunit-tests.o
-diff --git a/drivers/gpu/drm/nouveau/tests/nvkm_pll_test.c b/drivers/gpu/drm/nouveau/tests/nvkm_pll_test.c
-new file mode 100644
-index 00000000000000..72ea1831deef6f
---- /dev/null
-+++ b/drivers/gpu/drm/nouveau/tests/nvkm_pll_test.c
-@@ -0,0 +1,99 @@
-+// SPDX-License-Identifier: GPL-2.0-only
+-static int
++int
+ gm107_fan_pwm_set(struct nvkm_therm *therm, int line, u32 divs, u32 duty)
+ {
+ 	struct nvkm_device *device = therm->subdev.device;
+@@ -48,7 +48,7 @@ gm107_fan_pwm_set(struct nvkm_therm *therm, int line, u32 divs, u32 duty)
+ 	return 0;
+ }
+ 
+-static int
++int
+ gm107_fan_pwm_clock(struct nvkm_therm *therm, int line)
+ {
+ 	return therm->subdev.device->crystal * 1000;
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/gp100.c b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/gp100.c
+index 5392833d3614..f0d37fd4ff1c 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/gp100.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/gp100.c
+@@ -46,7 +46,12 @@ gp100_temp_get(struct nvkm_therm *therm)
+ 
+ static const struct nvkm_therm_func
+ gp100_therm = {
++	.pwm_ctrl = gm107_fan_pwm_ctrl,
++	.pwm_get = gm107_fan_pwm_get,
++	.pwm_set = gm107_fan_pwm_set,
++	.pwm_clock = gm107_fan_pwm_clock,
+ 	.temp_get = gp100_temp_get,
++	.fan_sense = gt215_therm_fan_sense,
+ 	.program_alarms = nvkm_therm_program_alarms_polling,
+ };
+ 
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/priv.h b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/priv.h
+index 54e960589411..d573aa74f71b 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/priv.h
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/priv.h
+@@ -131,6 +131,11 @@ void gk104_therm_init(struct nvkm_therm *);
+ void gk104_clkgate_enable(struct nvkm_therm *);
+ void gk104_clkgate_fini(struct nvkm_therm *, bool);
+ 
++int gm107_fan_pwm_ctrl(struct nvkm_therm *, int, bool);
++int gm107_fan_pwm_get(struct nvkm_therm *, int, u32 *, u32 *);
++int gm107_fan_pwm_set(struct nvkm_therm *, int, u32, u32);
++int gm107_fan_pwm_clock(struct nvkm_therm *, int);
 +
-+#include <kunit/test.h>
-+
-+#include <subdev/bios.h>
-+#include <subdev/bios/pll.h>
-+#include <subdev/clk/pll.h>
-+
-+MODULE_IMPORT_NS("EXPORTED_FOR_KUNIT_TESTING");
-+
-+static struct nvbios_pll make_gf108_vpll(void)
-+{
-+	return (struct nvbios_pll) {
-+		.refclk = 27000,
-+		.min_p = 1,
-+		.max_p = 16,
-+		.vco1 = {
-+			.min_freq = 400000,
-+			.max_freq = 1000000,
-+			.min_inputfreq = 1000,
-+			.max_inputfreq = 27000,
-+			.min_m = 1,
-+			.max_m = 14,
-+			.min_n = 8,
-+			.max_n = 255,
-+		},
-+	};
-+}
-+
-+static void nvkm_pll_test_gt215_integer(struct kunit *test)
-+{
-+	struct nvbios_pll info = make_gf108_vpll();
-+	int N = 0, M = 0, P = 0;
-+	int ret;
-+
-+	ret = gt215_pll_calc(NULL, &info, 148500, &N, NULL, &M, &P);
-+
-+	KUNIT_EXPECT_GT(test, ret, 0);
-+	KUNIT_EXPECT_GE(test, P, (int)info.min_p);
-+	KUNIT_EXPECT_LE(test, P, (int)info.max_p);
-+	KUNIT_EXPECT_GE(test, M, (int)info.vco1.min_m);
-+	KUNIT_EXPECT_LE(test, M, (int)info.vco1.max_m);
-+	KUNIT_EXPECT_GE(test, N, (int)info.vco1.min_n);
-+	KUNIT_EXPECT_LE(test, N, (int)info.vco1.max_n);
-+	KUNIT_EXPECT_EQ(test, ret, (int)(info.refclk * N / M / P));
-+	/* 148500 kHz from 27000 kHz refclk: exact match with N=66, M=2, P=6 */
-+	KUNIT_EXPECT_EQ(test, ret, 148500);
-+}
-+
-+static void nvkm_pll_test_gt215_fractional(struct kunit *test)
-+{
-+	struct nvbios_pll info = make_gf108_vpll();
-+	int N = 0, fN = 0, M = 0, P = 0;
-+	int ret;
-+
-+	ret = gt215_pll_calc(NULL, &info, 106500, &N, &fN, &M, &P);
-+
-+	KUNIT_EXPECT_EQ(test, ret, 106500);
-+	KUNIT_EXPECT_GE(test, P, (int)info.min_p);
-+	KUNIT_EXPECT_LE(test, P, (int)info.max_p);
-+	KUNIT_EXPECT_GE(test, M, (int)info.vco1.min_m);
-+	KUNIT_EXPECT_LE(test, M, (int)info.vco1.max_m);
-+	KUNIT_EXPECT_GE(test, N, (int)info.vco1.min_n);
-+	KUNIT_EXPECT_LE(test, N, (int)info.vco1.max_n);
-+}
-+
-+static void nvkm_pll_test_gt215_p_clamping(struct kunit *test)
-+{
-+	struct nvbios_pll info = make_gf108_vpll();
-+	int N = 0, M = 0, P = 0;
-+	int ret;
-+
-+	/* High frequency forces P down to min_p (1) */
-+	ret = gt215_pll_calc(NULL, &info, 1200000, &N, NULL, &M, &P);
-+	KUNIT_EXPECT_GT(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, P, (int)info.min_p);
-+
-+	/* Low frequency forces P up to max_p (16) */
-+	ret = gt215_pll_calc(NULL, &info, 25175, &N, NULL, &M, &P);
-+	KUNIT_EXPECT_GT(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, P, (int)info.max_p);
-+}
-+
-+static struct kunit_case nvkm_pll_test_cases[] = {
-+	KUNIT_CASE(nvkm_pll_test_gt215_integer),
-+	KUNIT_CASE(nvkm_pll_test_gt215_fractional),
-+	KUNIT_CASE(nvkm_pll_test_gt215_p_clamping),
-+	{ }
-+};
-+
-+static struct kunit_suite nvkm_pll_test_suite = {
-+	.name = "nouveau-nvkm-pll",
-+	.test_cases = nvkm_pll_test_cases,
-+};
-+
-+kunit_test_suite(nvkm_pll_test_suite);
-+
-+MODULE_DESCRIPTION("KUnit tests for Nouveau nvkm PLL helpers");
-+MODULE_LICENSE("GPL");
+ int nvkm_fanpwm_create(struct nvkm_therm *, struct dcb_gpio_func *);
+ int nvkm_fantog_create(struct nvkm_therm *, struct dcb_gpio_func *);
+ int nvkm_fannil_create(struct nvkm_therm *);
+
 -- 
 2.56.1
+
 
