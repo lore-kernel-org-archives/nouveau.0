@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D12AA606A322
-	for <nouveau@archiver.kernel.org>; Sun,  6 Dec 2026 16:03:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2E93606A31F
+	for <nouveau@archiver.kernel.org>; Sun,  6 Dec 2026 16:03:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z3SxqNx6
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UQJR2V0K
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id AF0E010EE2D;
-	Sun,  6 Dec 2026 16:03:10 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id C4E1110EE21;
+	Sun,  6 Dec 2026 16:03:15 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 036A240564;
-	Sun, 06 Dec 2026 16:03:04 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 5544540586;
+	Sun, 06 Dec 2026 16:03:05 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1796572983;
- b=W4B+/3UyGdpSr2HO1g718YH/dmi7lJH8sWq2LXfcRkvwsSRwmGk8AkFmxwKaW/pJzUxRf
- dheAm0NhcVYwyAIe4bPSSBkvCb5Mhck15BltbdgIIJlJjivU0TJXL3FBDnhxRcNm7Nbvr+K
- o6PDIITTkLxza53on0zbeIh/iXWa2DoS6W6EqUuBXIZRQmFZnAuN02G9pEOEMuL9lTUYUXj
- qa+39As6q9ei3dKxodSZdII4IcToMuZsfv5tAhOBMLJhoy8jddLFH1Drlqk0owmTOB62hU9
- JmHSiHW3a1QozdAHbOF08ibuuyh8d2AZPAmoQkQV1BKMlNTEU10pm06+6TaQ==
+ s=20240201; t=1796572985;
+ b=R7gCCh2fFazaEsKuHH093S/Wux1GhRjHCJvd+RaqY+8I2BIm1AYhhKNRBcgmEzBcaVMP9
+ LLy9luAI85oAmEd/Y/phnbywrdNIinAhHIKrPsMChyg4+eHUcEXwN8CxY4jpRgTcp7ea8/V
+ M3mxwDVzJ3stafsy1QNaXDVDdDqm0RqmkJb5v/+Sct6s+xZMuQYoM4vVFzM7I93kbtUvZmd
+ TMEllwPdKp6UUpBbv3FZ8dr4fvL4glk9956oWUMlerp6elSawDw4dru15P8QsMzN/Xkwknv
+ m9jgBm3jcUur47xLYZKajudBdJ6K9zipGrV2ofJmXH0XkYq4azFYsIkzYCaw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1796572983; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1796572985; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=/qVBuLMVjpxuxPwbriYPnsIvDFt8Rr2Ms+pgnahFH90=;
- b=jDn30FZPmMW9588LVP/KLvi4QIvBDTEPbzAPQP8CA++vxRDx+ElpCV5o1/b0p534kqN3P
- lLXOR42aIiZ/IfBC6zhjOQvOe4i/byA5uCJRhfXOs8PpE6ftDhlsyxFmXu08JfE2QmdhV4u
- w8ZEosj1w+6hCRsQEUXtJdrmj3bs5bhPkc/SxeYmVPV+EcMgjK3lZpxHmrdCmv/QBKWwIli
- S+woDp/IzfkwLscKlRHGbQC4jlcHAzIxjJ+mFevNqgw5ujZXxhySYL5mNrf/6R20yx48+lo
- iP8uganXmNbXyYQqUrTA2CGzZ91cqTA8fPhgOG5W9sFsZ8T8jgfN9z00JX/w==
+ bh=jrHxII+xmNOg/BToE4jhAAPbmpSiG3OgIpIApfEBI/s=;
+ b=qJKgUjEv5nSyJWFeHZmzhSiirAyJUeGYDKBdpNUBdfCYz8JIz/dHwEY3XuOO1D30VB8Rv
+ nPIzK28Q9qBNr9BNsu7YIX4CBaS8XvHFFJAOMRqjgbHxrBzhJ7CaLjJrINmZkEwLIsi3YlB
+ NA5G7oGxtgNg63BINd193EeH9Qik99m+Ztn3h03p48ivgGAniMoAmtbrqbzQE+VaBNaqYgh
+ I8Cn+Db8FO3FIcESVU0nB6ut/J10JLM9cFsaG5Wm6DVEnv0xznITaCKVcZEY8cAp8eHljkU
+ WVsb8zr3QMfP0bPwgkd8Eku3ZVWOqmKVNk/Q2BEJx2T14BWdRw6maPT7bRyQ==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
  dkim=pass header.d=gmail.com;
  arc=none;
@@ -42,69 +42,69 @@ Authentication-Results: mail.freedesktop.org; dkim=pass header.d=gmail.com;
  dmarc=pass (Used From Domain Record) header.from=gmail.com
  policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id F0083404D5
-	for <nouveau@lists.freedesktop.org>; Sun, 06 Dec 2026 16:03:00 +0000 (UTC)
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com
- [74.125.82.176])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id E96CC10EA39
-	for <nouveau@lists.freedesktop.org>; Sun,  6 Dec 2026 16:02:55 +0000 (UTC)
-Received: by mail-dy1-f176.google.com with SMTP id
- 5a478bee46e88-387486ad5abso4196253eec.0
+	by kara.freedesktop.org (Postfix) with ESMTPS id CD51140532
+	for <nouveau@lists.freedesktop.org>; Sun, 06 Dec 2026 16:03:03 +0000 (UTC)
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com
+ [74.125.82.180])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id C304010E9C3
+	for <nouveau@lists.freedesktop.org>; Sun,  6 Dec 2026 16:02:58 +0000 (UTC)
+Received: by mail-dy1-f180.google.com with SMTP id
+ 5a478bee46e88-386c336eab8so4319448eec.0
         for <nouveau@lists.freedesktop.org>;
- Sun, 06 Dec 2026 08:02:55 -0800 (PST)
+ Sun, 06 Dec 2026 08:02:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796572975; x=1797177775;
+        d=gmail.com; s=20260707; t=1796572978; x=1797177778;
  darn=lists.freedesktop.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/qVBuLMVjpxuxPwbriYPnsIvDFt8Rr2Ms+pgnahFH90=;
-        b=z3SxqNx6/BA5ndDtle5SIJ0jXZRCBEv5gSCiIlyo1vTtcmbRI6+JK+h4GDB8NGEZCx
-         7DuGyuIEw/uAiQNbT0rDsvxTrVxhD1oehzJRIbNmytXU6lWCvzlw5nTzbdtQI0IYb3bZ
-         QJrUCnrofrAZyl984bq9wk0M46La63RlGejWUtKv1oYSohjPBUmdQg7zRGXDPG5iipOv
-         DjO2VGseG13OjugCYsZYISfb5ooMJJKQNQ3p2yjrwBTHrC0VX4X96XBKhKa5YycdOlJ9
-         Nlph+eDHSk5C3S+OTlLmr57eCibTfT2KK0JdW10IMEVAu97AZXCcDIqzlSYHd76yvMwa
-         CZcw==
+        bh=jrHxII+xmNOg/BToE4jhAAPbmpSiG3OgIpIApfEBI/s=;
+        b=UQJR2V0KVi2O9aRNoUQ0mBwjrWARhG6yu7WiZhIXNMXWstJ5FTgUZ9Y5IQquvptKFS
+         wgcMQBm4zsgB96b3BTQsePVxrqoBxTqkJ25aFbJET4Yh449Sn0Zg2kYKcrLnpy6RxShK
+         j2fvYAhWgr10FtEBc8dDuRSJXH5qG17LEzWstSezF2JJDEkiacHJ5XHCYJqL3mZ4FZPs
+         uI2H8pDbYg855SrsDVXBqgrNLP9Y/URpre1rsc67GgKXMh6d4NSJIDoC/a6SoxjYOXTb
+         52LeA2MQZZODIv0UUPLVWjcOxub5MRmms8BmAM/hvQq2kcXnqjW5ONgGJg0+VM25P5Y6
+         s+ZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796572975; x=1797177775;
+        d=1e100.net; s=20260707; t=1796572978; x=1797177778;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/qVBuLMVjpxuxPwbriYPnsIvDFt8Rr2Ms+pgnahFH90=;
-        b=oamaZwqEMaXtrCjyTOkAKswDGIoY8DPCNKX6MdJU5BeJmAgeYAErJBeV8maSylflmB
-         9HcW5PI6xobB61uPhzUj0YSRJQF3Scp+dVIz5J62fmjVi+SWrSctu7StV9wH0ez8ShMd
-         hi5a75w6uRlWd8rV7Zf70oXLktC63BYmMRX26pcKjAbKRk+fefs9lIP3AAUajxHXdnzq
-         eLXgqdle+FfJDt4+xoMhqWibY5tcyygLu9ASA2FlC0v8MWjYcHSLC9utwbCYViu87yC1
-         Xo3eVUjdia/EcH7X4W+6wQ1EAasEaSNYvlJFOZh+BrIiycYmI3w0Vq6GnfpAN3INiGVl
-         d63A==
+        bh=jrHxII+xmNOg/BToE4jhAAPbmpSiG3OgIpIApfEBI/s=;
+        b=V15fwvX5LFfEd09hvIOZoenTe8KlsUI+dN6LNuA7OkckM9CXQldvPn+gXasJVdr47G
+         oYatswrpbhWoFKx8sUNnAxH4ngSHBzbtMB7KmEqPKuvMWfl0NMqe6W2rBy/GpDZUjldX
+         RD3vkN/BkJ8TLEN82Cy6IqZilhP6SaQ+LbVwavwwvbi+4g1C9Lz2u3MufIYjPIA6UhOG
+         7KhSXprRbFC+ChoFbmJiCpoXoy2AB9QOweFWTJauvkvcHEgfNv9U+eMTJTIstRxbf1Hm
+         T3iuw6GfNHOT5E7YlWdhjKOleMxHUNeJSgV3AEJjxnlzrox8eFzrFIK+JN+4tC6er4S6
+         Ev3A==
 X-Forwarded-Encrypted: i=1;
- AL+hErHcGu/gGGF7xEghdBOxw21tqwdjfFxSlmOqnhVOaWizuiHFKkBhpBRK/SRaqr+hYisEakI/b7S2@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGDYpRH2LsiYD7TmBawc7cHgl3tUPfXX8zpZuiaJbaSduL16VhU
-	t3lqjZ2NB2oxDlCvJ7ICnm5JWYBPPSt/nLFTPOuegCjm7igPNFFBlNf3
-X-Gm-Gg: AZFdTZdLLRrMuDqY46TLX5FnNe6nhqEB7qgoBiQmD4NYhjoPm9cRLOqt88IMQ9Grc9o
-	8FuFrKYJjKTrNBzrxrCbuxXdPSNm0Ecx+HlVGJDfS9zrHmmMS3Yr2ekPcr9zouYMA8O2C82ttJl
-	1Ei8V0FCYT/Hi+OrOjgd5sT7sKKPz31ZpJ85RqDqABAEVcLp6uAXk7FEr3BUUpF4uP73Oca5sat
-	B0yjtDsaFsaV4eL32d5D0JDxUCQEHZF2UYUV5nKmTncyfamG68oGzNkqRLwk7g7RXBEqdlGDePB
-	6S66mk4uVJ/qX1QlwwaWasaK8Zm9H3HLBu0z13goiX79EqNPw7R47JvpbLcEz/HSCPFK1UsH6Gh
-	ZjljjrGxJL2NBvlqW/7hgiE2fFiUmtZeyEYKYs6URi3+yBKntFQiqcGEcz1aSLSi4mjIMzt86cw
-	tM0ASv0dDmo0DmVzXq7R5jL/6Gsy1yGY96bvoODkufRnQIXYGXnXkWpEe0fP45YVR1vKT208GgH
-	K1iQYfit5PSjZphtzNZe589p5cuAmGCQy25+xuX5UeUGiNwb1Ff0FxDb73NYUw2G+EY8eo8s1uz
-	OcTpkn/kP3EQk8+hCU2TGczAz/N3C/TA7BEDa4U9koXfRg466n/+E1iY6nw=
-X-Received: by 2002:a05:7300:56a7:b0:374:ba43:ae2e with SMTP id
- 5a478bee46e88-38752162d3cmr8896927eec.14.1796572974907;
-        Sun, 06 Dec 2026 08:02:54 -0800 (PST)
+ AL+hErEDSX1vhryBPo6lNSPvkikFC4IfAE72et0yNsIHFhWg1TSthheB9F4x6U8GkNdlCfwLhw2tMNKF@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uH5w80Z0Kh8/bRy8qSOBsMsDWR/no9EWxl7Qu7fPYkjcLdsFZlf
+	3E9lhcqysZ8Gk/PTi1LLrzz8+kCTpaAYHP6fHy/5n7PK3T0rXkR5P2t2
+X-Gm-Gg: AZFdTZfv0N1hLJ3BAa9ZQyf31cjNtiiXMtNDl2Dt7/+6BdFbyAI2/c5u3GAUPBPLuym
+	nMfFw0UaG82/Gpw+BEcL1EcaOH1CfrfX+7V98G0n+189VCWc5d8SN7fz+rASQzZp7GUurCp2Lcb
+	HeK7Y/PGOv+71MMa0Ebjc9CRFlMrCwAZxJp+vzetE3BrWNIi8nColLj6zackmKr4kSUJ30D74Jl
+	a6VqqO2R2eahuOjmY14FLPd0CBNl9sbt2D1YYfooon0brNgeSV4GIq5kBPMGaqZJSUS/JBTGcKW
+	xsUfB9Lq/fKiPeEPgJldbeGlIVkMeCA/LbQHAbusqzBTOsV6k/M/2jEgKSfSx2449tBjh00Sy2j
+	TDJpvQaxECgC2Jr3arQtKsUzD80gaRwZSjW1hbJOr67pTfxGHMysdc05in0e3yZ/hWncj4PjQ5w
+	Zz1QSIPdZpZXn7cMOxiS4NExEBnHBxpBFowqntKtNqqvlGVuiFNU9mMMxTe/Ve08m7LrT6+qdKf
+	O1o+OUAm9m3zAbSaagY9jmC/gL5mlMFHUY6r/dNAVeFyaNj9yz5BSWL59dQi3LgGbBMXR5Rf7Qi
+	K3yCocAkN4flGD492c3tZUu77C34b6qB0LA9qQ==
+X-Received: by 2002:a05:7300:881c:b0:387:174a:3905 with SMTP id
+ 5a478bee46e88-38742cf7d3emr11698810eec.9.1796572977745;
+        Sun, 06 Dec 2026 08:02:57 -0800 (PST)
 Received: from archlinux ([2804:3bf0:fe29:9971:51dd:8f81:692c:925a])
         by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-3875207adecsm35775940eec.3.2026.12.06.08.02.52
+ 5a478bee46e88-3875207adecsm35775940eec.3.2026.12.06.08.02.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 08:02:54 -0800 (PST)
+        Sun, 06 Dec 2026 08:02:57 -0800 (PST)
 From: Munique Feitoza <muniquefeitoz4@gmail.com>
 To: Lyude Paul <lyude.paul@maintainer.cc>,
 	Danilo Krummrich <dakr@kernel.org>
-Subject: [PATCH v3 1/2] drm/nouveau/nvif: add NVIF_HEAD_V0_STATE method for
- head timing readback
-Date: Sun,  6 Dec 2026 13:02:44 -0300
-Message-ID: <20261206160245.108965-2-muniquefeitoz4@gmail.com>
+Subject: [PATCH v3 2/2] drm/nouveau/dispnv50: read back hardware mode timings
+ on probe
+Date: Sun,  6 Dec 2026 13:02:45 -0300
+Message-ID: <20261206160245.108965-3-muniquefeitoz4@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261206160245.108965-1-muniquefeitoz4@gmail.com>
 References: <20261206083134.6503-1-muniquefeitoz4@gmail.com>
@@ -112,8 +112,8 @@ References: <20261206083134.6503-1-muniquefeitoz4@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: TY2SNVL5JKKZYXUI33AD5VDPDKZOIKOW
-X-Message-ID-Hash: TY2SNVL5JKKZYXUI33AD5VDPDKZOIKOW
+Message-ID-Hash: NL3R67YYC7ICIOMKYRMMDWZ6JTMC36VG
+X-Message-ID-Hash: NL3R67YYC7ICIOMKYRMMDWZ6JTMC36VG
 X-MailFrom: muniquefeitoz4@gmail.com
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
@@ -126,9 +126,9 @@ X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/TY2SNVL5JKKZYXUI33AD5VDPDKZOIKOW/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/NL3R67YYC7ICIOMKYRMMDWZ6JTMC36VG/>
 Archived-At: 
- <https://lore.freedesktop.org/20261206160245.108965-2-muniquefeitoz4@gmail.com/>
+ <https://lore.freedesktop.org/20261206160245.108965-3-muniquefeitoz4@gmail.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -145,235 +145,115 @@ X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add NVIF_HEAD_V0_STATE and nvif_head_state() to expose the hardware head
-timings and pixel clock already read by nvkm_head_func.state() to the
-DRM client layer.
+When inheriting an active firmware display output in
+nv50_display_read_hw_or_state(), reconstruct the CRTC's mode and
+adjusted_mode from the hardware head timings via nvif_head_state(),
+install mode_blob via drm_atomic_set_mode_for_crtc(), initialize
+timestamping constants, and enable vblank state.
 
-Widen nvkm_head_state.hz to 64 bits for Blackwell+ clocks, mask and
-apply the ADJ1000DIV1001 bit in gf119_head_state()/gv100_head_state(),
-and drop the spurious WARN_ON(1) on valid non-18/24/30-bit PIXEL_DEPTH
-encodings during firmware readout.
+Avoid u16 wraparound and zero-clock gaps during validation, and skip
+re-running readout when armh->state.active is already set on cloned
+firmware heads.
 
+Tested on NVIDIA GF108 (Fermi, dispnv50).
+
+Fixes: 1b477f42285e ("drm/nouveau/kms: Add INHERIT ioctl to nvkm/nvif for reading IOR state")
 Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
 ---
- drivers/gpu/drm/nouveau/include/nvif/head.h   | 13 ++++++++++
- drivers/gpu/drm/nouveau/include/nvif/if0013.h | 17 +++++++++++++
- drivers/gpu/drm/nouveau/nvif/head.c           | 24 ++++++++++++++++++
- .../gpu/drm/nouveau/nvkm/engine/disp/gb202.c  |  1 -
- .../gpu/drm/nouveau/nvkm/engine/disp/gf119.c  |  6 +++--
- .../gpu/drm/nouveau/nvkm/engine/disp/gv100.c  |  6 +++--
- .../gpu/drm/nouveau/nvkm/engine/disp/head.h   |  2 +-
- .../gpu/drm/nouveau/nvkm/engine/disp/uhead.c  | 25 +++++++++++++++++++
- 8 files changed, 88 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/nouveau/dispnv50/disp.c | 66 +++++++++++++++++++++++--
+ 1 file changed, 63 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/nouveau/include/nvif/head.h b/drivers/gpu/drm/nouveau/include/nvif/head.h
-index 3ec36999e9560d..387db1fe907cd2 100644
---- a/drivers/gpu/drm/nouveau/include/nvif/head.h
-+++ b/drivers/gpu/drm/nouveau/include/nvif/head.h
-@@ -18,6 +18,19 @@ nvif_head_id(struct nvif_head *head)
- 	return head->object.handle;
+diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/nouveau/dispnv50/disp.c
+index e91130f93db670..3c4244571401d3 100644
+--- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
++++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
+@@ -38,6 +38,7 @@
+ #include <drm/display/drm_scdc_helper.h>
+ #include <drm/drm_atomic.h>
+ #include <drm/drm_atomic_helper.h>
++#include <drm/drm_atomic_uapi.h>
+ #include <drm/drm_edid.h>
+ #include <drm/drm_eld.h>
+ #include <drm/drm_fixed.h>
+@@ -2685,6 +2686,62 @@ nv50_display_fini(struct drm_device *dev, bool runtime, bool suspend)
+ 		cancel_work_sync(&drm->hpd_work);
  }
  
-+struct nvif_head_state {
-+	u64 hz;
-+	u16 htotal;
-+	u16 hsynce;
-+	u16 hblanke;
-+	u16 hblanks;
-+	u16 vtotal;
-+	u16 vsynce;
-+	u16 vblanke;
-+	u16 vblanks;
-+};
-+
-+int nvif_head_state(struct nvif_head *head, struct nvif_head_state *state);
- int nvif_head_vblank_event_ctor(struct nvif_head *, const char *name, nvif_event_func, bool wait,
- 				struct nvif_event *);
- #endif
-diff --git a/drivers/gpu/drm/nouveau/include/nvif/if0013.h b/drivers/gpu/drm/nouveau/include/nvif/if0013.h
-index 6756c7467ae4ef..39feafd1fed479 100644
---- a/drivers/gpu/drm/nouveau/include/nvif/if0013.h
-+++ b/drivers/gpu/drm/nouveau/include/nvif/if0013.h
-@@ -16,6 +16,7 @@ union nvif_head_event_args {
- };
- 
- #define NVIF_HEAD_V0_SCANOUTPOS 0x00
-+#define NVIF_HEAD_V0_STATE      0x01
- 
- union nvif_head_scanoutpos_args {
- 	struct nvif_head_scanoutpos_v0 {
-@@ -32,4 +33,20 @@ union nvif_head_scanoutpos_args {
- 		__u16 hline;
- 	} v0;
- };
-+
-+union nvif_head_state_args {
-+	struct nvif_head_state_v0 {
-+		__u8  version;
-+		__u8  pad01[7];
-+		__u64 hz;
-+		__u16 htotal;
-+		__u16 hsynce;
-+		__u16 hblanke;
-+		__u16 hblanks;
-+		__u16 vtotal;
-+		__u16 vsynce;
-+		__u16 vblanke;
-+		__u16 vblanks;
-+	} v0;
-+};
- #endif
-diff --git a/drivers/gpu/drm/nouveau/nvif/head.c b/drivers/gpu/drm/nouveau/nvif/head.c
-index f00e01d232db43..e751f73e56f2df 100644
---- a/drivers/gpu/drm/nouveau/nvif/head.c
-+++ b/drivers/gpu/drm/nouveau/nvif/head.c
-@@ -26,6 +26,30 @@
- #include <nvif/class.h>
- #include <nvif/if0013.h>
- 
-+int
-+nvif_head_state(struct nvif_head *head, struct nvif_head_state *state)
++static void
++nv50_head_read_hw_mode(struct drm_crtc *crtc, struct nv50_head_atom *armh)
 +{
-+	struct nvif_head_state_v0 args;
++	struct drm_display_mode mode = { };
++	struct nvif_head_state hw;
++	u32 hsync_start, hsync_end, vsync_start, vsync_end;
++	u64 clock;
 +	int ret;
 +
-+	args.version = 0;
-+
-+	ret = nvif_object_mthd(&head->object, NVIF_HEAD_V0_STATE, &args, sizeof(args));
++	ret = nvif_head_state(&nv50_head(crtc)->base.head, &hw);
 +	if (ret)
-+		return ret;
++		return;
 +
-+	state->hz      = args.hz;
-+	state->htotal  = args.htotal;
-+	state->hsynce  = args.hsynce;
-+	state->hblanke = args.hblanke;
-+	state->hblanks = args.hblanks;
-+	state->vtotal  = args.vtotal;
-+	state->vsynce  = args.vsynce;
-+	state->vblanke = args.vblanke;
-+	state->vblanks = args.vblanks;
-+	return 0;
++	if (!hw.htotal || !hw.vtotal || !hw.hz ||
++	    hw.hblanks <= hw.hblanke || hw.vblanks <= hw.vblanke ||
++	    hw.hblanks >= hw.htotal || hw.vblanks >= hw.vtotal ||
++	    hw.hblanke + 1 >= hw.htotal || hw.vblanke + 1 >= hw.vtotal)
++		return;
++
++	hsync_start = hw.htotal - hw.hblanke - 1;
++	hsync_end = hsync_start + hw.hsynce + 1;
++	vsync_start = hw.vtotal - hw.vblanke - 1;
++	vsync_end = vsync_start + hw.vsynce + 1;
++
++	if (hsync_end > hw.htotal || vsync_end > hw.vtotal)
++		return;
++
++	clock = DIV_ROUND_CLOSEST_ULL(hw.hz, 1000);
++	if (!clock || clock > INT_MAX)
++		return;
++
++	mode.hdisplay = hw.hblanks - hw.hblanke;
++	mode.hsync_start = hsync_start;
++	mode.hsync_end = hsync_end;
++	mode.htotal = hw.htotal;
++
++	mode.vdisplay = hw.vblanks - hw.vblanke;
++	mode.vsync_start = vsync_start;
++	mode.vsync_end = vsync_end;
++	mode.vtotal = hw.vtotal;
++
++	mode.clock = clock;
++	mode.type = DRM_MODE_TYPE_DRIVER;
++	drm_mode_set_name(&mode);
++	drm_mode_set_crtcinfo(&mode, CRTC_INTERLACE_HALVE_V | CRTC_STEREO_DOUBLE);
++
++	ret = drm_atomic_set_mode_for_crtc(&armh->state, &mode);
++	if (ret)
++		return;
++
++	armh->state.mode_changed = false;
++	drm_mode_copy(&armh->state.adjusted_mode, &mode);
++	drm_calc_timestamping_constants(crtc, &armh->state.adjusted_mode);
++	drm_crtc_vblank_on(crtc);
 +}
 +
- int
- nvif_head_vblank_event_ctor(struct nvif_head *head, const char *name, nvif_event_func func,
- 			    bool wait, struct nvif_event *event)
-diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/gb202.c b/drivers/gpu/drm/nouveau/nvkm/engine/disp/gb202.c
-index d0360610f9fad3..96c62063dd154e 100644
---- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/gb202.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/gb202.c
-@@ -119,7 +119,6 @@ gb202_head_state(struct nvkm_head *head, struct nvkm_head_state *state)
- 	case 1: state->or.depth = 18; break;
- 	default:
- 		state->or.depth = 18;
--		WARN_ON(1);
- 		break;
- 	}
- }
-diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/gf119.c b/drivers/gpu/drm/nouveau/nvkm/engine/disp/gf119.c
-index 83a1323600ae78..c8123382b53c44 100644
---- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/gf119.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/gf119.c
-@@ -438,7 +438,10 @@ gf119_head_state(struct nvkm_head *head, struct nvkm_head_state *state)
- 	data = nvkm_rd32(device, 0x640420 + hoff);
- 	state->vblanks = (data & 0xffff0000) >> 16;
- 	state->hblanks = (data & 0x0000ffff);
--	state->hz = nvkm_rd32(device, 0x640450 + hoff);
-+	data = nvkm_rd32(device, 0x640450 + hoff);
-+	state->hz = data & 0x7fffffff;
-+	if (data & BIT(31))
-+		state->hz = DIV_ROUND_CLOSEST_ULL(state->hz * 1000, 1001);
+ static inline void
+ nv50_display_read_hw_or_state(struct drm_device *dev, struct nv50_disp *disp,
+ 			      struct nouveau_encoder *outp)
+@@ -2749,9 +2806,12 @@ nv50_display_read_hw_or_state(struct drm_device *dev, struct nv50_disp *disp,
  
- 	data = nvkm_rd32(device, 0x640404 + hoff);
- 	switch ((data & 0x000003c0) >> 6) {
-@@ -448,7 +451,6 @@ gf119_head_state(struct nvkm_head *head, struct nvkm_head_state *state)
- 	case 0: state->or.depth = 18; break; /*XXX: "default" */
- 	default:
- 		state->or.depth = 18;
--		WARN_ON(1);
- 		break;
- 	}
- }
-diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/gv100.c b/drivers/gpu/drm/nouveau/nvkm/engine/disp/gv100.c
-index 0608266188d3ea..f6250220c9d1bb 100644
---- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/gv100.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/gv100.c
-@@ -282,7 +282,10 @@ gv100_head_state(struct nvkm_head *head, struct nvkm_head_state *state)
- 	data = nvkm_rd32(device, 0x682070 + hoff);
- 	state->vblanks = (data & 0xffff0000) >> 16;
- 	state->hblanks = (data & 0x0000ffff);
--	state->hz = nvkm_rd32(device, 0x68200c + hoff);
-+	data = nvkm_rd32(device, 0x68200c + hoff);
-+	state->hz = data & 0x7fffffff;
-+	if (data & BIT(31))
-+		state->hz = DIV_ROUND_CLOSEST_ULL(state->hz * 1000, 1001);
+ 	armh->state.encoder_mask = encoder_mask;
+ 	armh->state.connector_mask = drm_connector_mask(conn);
+-	armh->state.active = true;
+-	armh->state.enable = true;
+-	pm_runtime_get_noresume(dev->dev);
++	if (!armh->state.active) {
++		nv50_head_read_hw_mode(crtc, armh);
++		armh->state.active = true;
++		armh->state.enable = true;
++		pm_runtime_get_noresume(dev->dev);
++	}
  
- 	data = nvkm_rd32(device, 0x682004 + hoff);
- 	switch ((data & 0x000000f0) >> 4) {
-@@ -291,7 +294,6 @@ gv100_head_state(struct nvkm_head *head, struct nvkm_head_state *state)
- 	case 1: state->or.depth = 18; break;
- 	default:
- 		state->or.depth = 18;
--		WARN_ON(1);
- 		break;
- 	}
- }
-diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/head.h b/drivers/gpu/drm/nouveau/nvkm/engine/disp/head.h
-index 5976498da90947..bc244b56bf9d68 100644
---- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/head.h
-+++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/head.h
-@@ -20,7 +20,7 @@ struct nvkm_head {
- 		u16 vsynce;
- 		u16 vblanke;
- 		u16 vblanks;
--		u32 hz;
-+		u64 hz;
- 
- 		/* Prior to GF119, these are set by the OR. */
- 		struct {
-diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/uhead.c b/drivers/gpu/drm/nouveau/nvkm/engine/disp/uhead.c
-index f072cec1604028..4181713fabb6f7 100644
---- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/uhead.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/uhead.c
-@@ -71,6 +71,30 @@ nvkm_uhead_mthd_scanoutpos(struct nvkm_head *head, void *argv, u32 argc)
- 	return 0;
- }
- 
-+static int
-+nvkm_uhead_mthd_state(struct nvkm_head *head, void *argv, u32 argc)
-+{
-+	union nvif_head_state_args *args = argv;
-+
-+	if (argc != sizeof(args->v0) || args->v0.version != 0)
-+		return -ENOSYS;
-+
-+	if (!head->func->state)
-+		return -EOPNOTSUPP;
-+
-+	head->func->state(head, &head->arm);
-+	args->v0.hz      = head->arm.hz;
-+	args->v0.htotal  = head->arm.htotal;
-+	args->v0.hsynce  = head->arm.hsynce;
-+	args->v0.hblanke = head->arm.hblanke;
-+	args->v0.hblanks = head->arm.hblanks;
-+	args->v0.vtotal  = head->arm.vtotal;
-+	args->v0.vsynce  = head->arm.vsynce;
-+	args->v0.vblanke = head->arm.vblanke;
-+	args->v0.vblanks = head->arm.vblanks;
-+	return 0;
-+}
-+
- static int
- nvkm_uhead_mthd(struct nvkm_object *object, u32 mthd, void *argv, u32 argc)
- {
-@@ -78,6 +102,7 @@ nvkm_uhead_mthd(struct nvkm_object *object, u32 mthd, void *argv, u32 argc)
- 
- 	switch (mthd) {
- 	case NVIF_HEAD_V0_SCANOUTPOS: return nvkm_uhead_mthd_scanoutpos(head, argv, argc);
-+	case NVIF_HEAD_V0_STATE:      return nvkm_uhead_mthd_state(head, argv, argc);
- 	default:
- 		return -EINVAL;
- 	}
+ 	outp->crtc = crtc;
+ 	outp->ctrl = NVVAL(NV507D, SOR_SET_CONTROL, PROTOCOL, proto) | BIT(crtc->index);
 -- 
 2.56.1
 
