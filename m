@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62DB6606A31F
-	for <nouveau@archiver.kernel.org>; Sun,  6 Dec 2026 16:41:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86238606A31F
+	for <nouveau@archiver.kernel.org>; Sun,  6 Dec 2026 16:42:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KMHcMxKm
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V0vlvnO5
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 48E9D10EE63;
-	Sun,  6 Dec 2026 16:41:49 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 682A810EE58;
+	Sun,  6 Dec 2026 16:42:33 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id B721D40545;
-	Sun, 06 Dec 2026 16:41:46 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 54B7C404EA;
+	Sun, 06 Dec 2026 16:42:28 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1796575306;
- b=TdPipHr9/Ct0T9yNna6nv7Nqub7wwCgkMy5n4cOlwCIkcIspAZXM4MrKJh1zSOpuoh27g
- RpE+g1VGBj5MqpcYE7BBW2bBqum8Aa1AHdLqNoH0tCbM9aSPxhI86cZIISUtXLjPMcQAgki
- GKWnPyCJd1W8YABM2ZQOC38NBJXUaDjPk5xVuHPVaw4A6N8RaNHa6WY4S/kzqnk1PRxNybN
- GCG8Nov+TrR/XUpwR/NrrLc4QFRQCZbF5Mm0TUAyCW59egY+kKtNXiXDeFDmQBVUkf4dOQM
- iawyxR1CUMou3ReVig5Z+5uVa6otgTJU1kaNe4DQ3VAML2mEo4Q6Ny4cCzYg==
+ s=20240201; t=1796575348;
+ b=k+uYgE3X83vxOc+Wzr2UoR6sCKEWY89+ALB6pPg8RkeLI4urYzFic8X2M4n4uxVUfmIXj
+ 3+FtjqNtTJtv3gdi0FVZITLJN0y/ZhPhUCPngPh+g2tnmKMHTSDFuNj0a6jR/Seoi0QomjR
+ qxiDT8d+5Gchtktl+Iuix0ct/7+REGfZzJ9DZfq5vIBIQLPiqahebyuhn/dRxel+eSBBdlf
+ rftG+N+pinKm1BWqQwvJlia1kSGaHv2ne2S6jrkuA9+U8kbnTAR746XkiiRLJ/5ShjT3qtF
+ Z2oh7QK+T9/5vsTsDcJiV5P8R/fpveuUx1XpefO/iW7+tfuAhYPH6sxSouuw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1796575306; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1796575348; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=A3z4tImTdi0e9XNIlOHcxB9NKYQEDlqKrXPRREhq1w8=;
- b=PxpZWKPLEfaDYWWqDk2Srv6a/LhBh6hQlAIXJBtjy6/POGMTtX7akmcrRiQk6CqqF4RWJ
- UwLxCAZa2ccYDOHSb+pHAS6y7vQFqT8MAITMMpofWR/fnYdDPeqZXmJ6ddhLGhnmEg0xUcV
- LI41zvwvptroQsvi6Oe8JaiiEuw4No0iaZnH6QBakvjflrPHQMhhCkRCbGkojOrk8OpcJT0
- ZbnoGNT2xy4eQmoXDwmtAkf4j+6v29hqNRvGz2wVTpFGVkR+4rtIuRz5a05DekHEvNrc0mj
- mrGMBTD/CMrIWO88NWWFP3NX95uYuiUUdwDGyoOoRBzmvGSfU0izo2/t6nLA==
+ bh=jyScFJJ6B7hmENjphWDbhcDvooz1GD5CcA6dQ0iDWlQ=;
+ b=otLy7cFx3+RxuQ25WiQ6+PeOFsLsRUT2tEA0amuLZcAMv9uGL8/rnvOFpasx97MKMfrCj
+ w1p8tbvXyaRxkjx/ZHHdCoNSMFylNWUGA+dXeEmUMDOeVTsiJ30GuG65DpHVBmcbSDseDXf
+ lBlhR9jJ8GELo9qs+RLr5QuivYjnRGbzcye70m7LlaAvq67XYQFTAiBc/4LaOPoY9g10dJN
+ SkUv0UO8xoNKv/eQ3fEE5mUIoDGvomY151OOgOPK//ZrvzyCcblCn1wJt4M6/a/3CKhcZKM
+ sTPpp5iW19i1lzStPQ7aKXoMg2lNLlG6Ygwk6pIbu5y+02b9tPbbvQAQdo8w==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
  dkim=pass header.d=gmail.com;
  arc=none;
@@ -42,78 +42,76 @@ Authentication-Results: mail.freedesktop.org; dkim=pass header.d=gmail.com;
  dmarc=pass (Used From Domain Record) header.from=gmail.com
  policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 2D9E24047E
-	for <nouveau@lists.freedesktop.org>; Sun, 06 Dec 2026 16:41:43 +0000 (UTC)
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com
- [74.125.82.47])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 2748310EE3C
-	for <nouveau@lists.freedesktop.org>; Sun,  6 Dec 2026 16:41:38 +0000 (UTC)
-Received: by mail-dl1-f47.google.com with SMTP id
- a92af1059eb24-1b5d5f5a5adso4933434c88.1
+	by kara.freedesktop.org (Postfix) with ESMTPS id 69C25404A4
+	for <nouveau@lists.freedesktop.org>; Sun, 06 Dec 2026 16:42:25 +0000 (UTC)
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com
+ [74.125.82.179])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 63D0D10EE26
+	for <nouveau@lists.freedesktop.org>; Sun,  6 Dec 2026 16:42:20 +0000 (UTC)
+Received: by mail-dy1-f179.google.com with SMTP id
+ 5a478bee46e88-3866a784546so3550259eec.0
         for <nouveau@lists.freedesktop.org>;
- Sun, 06 Dec 2026 08:41:38 -0800 (PST)
+ Sun, 06 Dec 2026 08:42:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796575297; x=1797180097;
+        d=gmail.com; s=20260707; t=1796575340; x=1797180140;
  darn=lists.freedesktop.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=A3z4tImTdi0e9XNIlOHcxB9NKYQEDlqKrXPRREhq1w8=;
-        b=KMHcMxKmayqgiYXS8F6wbsR0DxrWgNuw8ivnTJzo4hF16LHC/rjYDQWF5+saAMcMBH
-         s0r1Z0a+zE1FDAJV43efP6tf6hSfkV3wcYOcs5iDpSCnaPYsnbJDZfyOWjTX7ePryXZ9
-         8muGNXf35UIoJJ9w1S/+jOmML/z4jeSUwNSeTkIlJc5zdMJu1L9q18ejGro4kU30YHo6
-         QWzYFluTf08Wm+rhRDRl6LUYf+Y4cv4/tMd+WmD4eTDr0UaovuTpmRwB497oSj1Br/NK
-         LzojtCcF9JF/MGsgs+SORwh0L+gmN0TvlPd3xTTcbgQ8JkASvbLETqomYrF3vPWFuDrt
-         J7Jg==
+        bh=jyScFJJ6B7hmENjphWDbhcDvooz1GD5CcA6dQ0iDWlQ=;
+        b=V0vlvnO5pSpVZPhEJgqB55L6U/Db3+3pKJiuRTva7Ct9kGB/xCN8i741n3Lf+u5Dzw
+         rFH92cmhl4kHWgMJ3HwUMH2Za5xKlHZgdPA+/v3FHq9Mr4Hsmvq7/+FTx/Un4e8ZBMGq
+         ZmoeWfYfE2Yan2dxgTiq9vFRqHCA+5yCm3TIjXe3vI0GCnVBQbR1VpHnzAWor6Jjy+hT
+         mfPb5fOlUs/UgtrUFzA/EzhLqtEi4t8rvdfcHh3ZVN8GnlvojSH4s1RwmSszoi+sZ5Or
+         xfIcvubanFyO2FtOJ2mdo/BcVszkgBET8xw+ihIiAbaAo9kzR1rKQvayrSUe/zKjz08+
+         jyFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796575297; x=1797180097;
+        d=1e100.net; s=20260707; t=1796575340; x=1797180140;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=A3z4tImTdi0e9XNIlOHcxB9NKYQEDlqKrXPRREhq1w8=;
-        b=HH5VGPfTK7R8jGku7JpRVpy8cBvcKFAg7pdc+2b9ZTVNNeCaxFKPvF2Vwc8z5ZdM8V
-         MycEQGLlZk3R5idTdWI3Sp+3BtbKAzKXpPF3Y0d8aIfuZaAMVsvoIjyzxxHVl4GERM2t
-         aDhq9K5R/4eW+67Jx/jIHqT8linN39zSHyV9jpbMV4i8CWp07G+QXOZsoHIbglff90VS
-         JRBVlUJ3TIpDpY8X1RHVii8XODzzgHRYiz+4CnkImLxQHmvBo0gCSyynbNKMYHABuF67
-         y3s8DPqa3EU5Jd6s1tyOSM3DQF1JP2y1pjgbLfud9DPxzqE60UfRYbywWIqj+TrVpo82
-         8TFg==
+        bh=jyScFJJ6B7hmENjphWDbhcDvooz1GD5CcA6dQ0iDWlQ=;
+        b=BJ2TStlRAR7A6yL4oAxA/538hDhWqy3JGLGcJC6AUQThU2WukqOWfTzuhfTW8m0E0q
+         UMii3Xn6M99XGhckkS+h/M2YaklWAaSgr1S5zMpLXbnryV2SJaS3NzuRqOOW2/eI/K7x
+         ijSPSlfIgkkD/w18wF+9IYAqRKnKsh82IFNR0rN2bN2PPa3rARI9eVRdaM2IWvu0X5Pi
+         PYs7eIdcfl6pc94GU420nROV53THm7C5GRhJ3cdt/CV8Z8c3PlBovhR0Pga/dHY7ckTA
+         igS6ru1BKUeNU2ff1zpZQQxhIL+E/Grzrb4ZTfcDPVieGyKCk4c0irQaE+ZcLl6ilqmm
+         IpLA==
 X-Forwarded-Encrypted: i=1;
- AL+hErFnXUH816nde0j2biPo8JYreyFNk/xNCnzhvjWIjhWlhD0lTNNBWyFYDNGuwW6t4ZFwfezSG4j+@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+Mkjr6pfVorKaGHjaKODs/iH/b/WgQXyk9Cvu6FdAlV1C9m9YO
-	lvjZA5K0xRNDhubiC2uFrifvjb54DO+oROhfCvRwijeVjmVVdlOQguYw
-X-Gm-Gg: AZFdTZcx/vI8qBWTFhIHnBI66anOawKJS3eeATeU1kIFrXxPQRyZMpMsI2blDFFjtXD
-	jVx2obUTnUf6kQh+j0M7h3ODAsZkw8zxBsiq7HX7qN2G3CnvL8L39uWziFuqIfq7YODecGcqOx/
-	cSg1Zq+TpDr6FAVkyLmzgihU5+As/JgLKqvCKwxlvWVbKECrhA6weRAEmr87a3mx6u1ydv+dsFq
-	H7mcVGSYJ203NY4hN02zYKE9VrlQ34EZpzuYjtd3q0PZNu45TF1KIOp5Q60hoXnw7fsuNlndPjz
-	BBIz3UDn1k6Wq70F3bBx6KcSPDPKBnccIopUILCkvWWVrx7Ht1i1OcgcUTkTV5/JYwm4Ab2jGs5
-	VVdHmgz3HAEesKLjMCxzMjMnO7fbAqaSi7/2otw0pT8A5DIZRS8Wr/10K4OVdGCls0BhcFUAFTe
-	ARJMhAUhaK/rWvfYmakJqxf4/OhF4ovn1o+yYGxMaSioyca2CesEFVC0FpYCsDxr6C2wi+S9DDA
-	WvP7pzigZKreMo5RemAIRa7rqoE22Xfe1zgfxsxd4S3eiKkQejDN4hBlL+qWqPpZbQqS1cxs23m
-	gkA0T635nhP4JNv1cPduGALRCbwV7lwTxtc9RZXq641yIeEOkBnxhQlT7AE=
-X-Received: by 2002:a05:701b:2509:b0:1ac:91b6:8dfd with SMTP id
- a92af1059eb24-1b5d710622dmr9978597c88.31.1796575297208;
-        Sun, 06 Dec 2026 08:41:37 -0800 (PST)
+ AL+hErGotN49on8NBGByf3YbHx43NSSk3fPXGB/WeavA/GSTNGzbZkbuBcmBTXPfzrNS3qir5pvXDF+N@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHVH27VUz8P1703etUArxh0vBi9rLEPN8tC6Y3z4jQt83eifFuL
+	7PQPnsJzaXOdeqfto7qB8/MWopr0UNrWRjmwtV1RbIdGf/QdKe8DhxFr
+X-Gm-Gg: AZFdTZeeZDlXpyoXC56dMaTvUoOj9YdxqN9ZERYmFBghSOupBgCl0GhOW0ZRXubOCfq
+	2bt7Ka6ClWHvOKImtDNTmuNDTy3VxEQ2a0vbd/Gg8FQL2LUrTWpByizkTOkKym1FxaNC89mAIxO
+	eeNF0skxYnysRApvY5zqIdFOhdaO5pb0B9txgsXDwwJZ0KYUxc9lw/Ja9jI5IrS8GAGKk0Sy+hq
+	2v8yhGKtyc8fOOUTNha05zTcUYgXhypuM3h2ryaEPIFGLUd6HP+QXNw1GoTjE0kIlqZnkVgWCWj
+	HD3Icds+OMreWxaTH3oL4VczbzybcTs/05ARMxAkFYObZ9/98YYsg+wfbz5wXrNi5KEhSQgxGCr
+	jDi5E7O9xm51vVAsfSyi63zhPmSycu+rLlzMRRG2432ZzpMTBu7Fv92FUDrct80j3p9ElghnmKC
+	whffjzjdT5gggWsTb6O2VzssWBvyRQW777i2KQTEN+77vu8h7z41dSrOabmadegovJW5o91spXf
+	EaXIEpuazEICjdFQkggpYk2Lxl1NA8lPWMy9eDYWEFBMpBxinp+DlhmurVY2KDfQ6TiJIfpZ8LT
+	6nHXl2hvrYv2aVmA2UpiQgDO1RGNWZl9T9x1vg==
+X-Received: by 2002:a05:693c:83da:20b0:385:cbc5:7eeb with SMTP id
+ 5a478bee46e88-387520dc6a0mr7719806eec.15.1796575339429;
+        Sun, 06 Dec 2026 08:42:19 -0800 (PST)
 Received: from archlinux ([2804:3bf0:fe29:9971:51dd:8f81:692c:925a])
         by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b5d6451976sm25245799c88.10.2026.12.06.08.41.34
+ 5a478bee46e88-387522491dasm34069654eec.28.2026.12.06.08.42.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 08:41:36 -0800 (PST)
+        Sun, 06 Dec 2026 08:42:19 -0800 (PST)
 From: Munique Feitoza <muniquefeitoz4@gmail.com>
 To: Lyude Paul <lyude.paul@maintainer.cc>,
 	Danilo Krummrich <dakr@kernel.org>
-Subject: [PATCH v4 2/2] drm/nouveau/dispnv50: read back hardware mode timings
- on probe
-Date: Sun,  6 Dec 2026 13:41:16 -0300
-Message-ID: <20261206164116.172555-3-muniquefeitoz4@gmail.com>
+Subject: [PATCH v4 0/2] drm/nouveau: add initial KUnit test suite
+Date: Sun,  6 Dec 2026 13:42:03 -0300
+Message-ID: <20261206164205.172896-1-muniquefeitoz4@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261206164116.172555-1-muniquefeitoz4@gmail.com>
-References: <20261206160245.108965-1-muniquefeitoz4@gmail.com>
- <20261206164116.172555-1-muniquefeitoz4@gmail.com>
+In-Reply-To: <20261206162110.136454-1-muniquefeitoz4@gmail.com>
+References: <20261206162110.136454-1-muniquefeitoz4@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: BK43N65F4LZOVBTNWKMAQBV4VN3BS3NI
-X-Message-ID-Hash: BK43N65F4LZOVBTNWKMAQBV4VN3BS3NI
+Message-ID-Hash: KWZTEH24BYK6JJKVZT5DISJZHSHUDBIK
+X-Message-ID-Hash: KWZTEH24BYK6JJKVZT5DISJZHSHUDBIK
 X-MailFrom: muniquefeitoz4@gmail.com
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
@@ -121,14 +119,15 @@ X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
 CC: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>,
  nouveau@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Munique Feitoza <muniquefeitoz4@gmail.com>
+ kunit-dev@googlegroups.com, linux-kernel@vger.kernel.org,
+ Munique Feitoza <muniquefeitoz4@gmail.com>
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/BK43N65F4LZOVBTNWKMAQBV4VN3BS3NI/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/KWZTEH24BYK6JJKVZT5DISJZHSHUDBIK/>
 Archived-At: 
- <https://lore.freedesktop.org/20261206164116.172555-3-muniquefeitoz4@gmail.com/>
+ <https://lore.freedesktop.org/20261206164205.172896-1-muniquefeitoz4@gmail.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -136,187 +135,34 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_INVALID,DKIM_SIGNED,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When inheriting an active firmware display output in
-nv50_display_read_hw_or_state(), reconstruct the CRTC's mode and
-adjusted_mode from the hardware head timings via nvif_head_state(),
-install mode_blob via drm_atomic_set_mode_for_crtc(), initialize
-timestamping constants, and enable vblank state.
+Changes in v4:
+- Prefix test modules as nouveau_*_kunit and use underscores in KUnit suite names per Documentation/dev-tools/kunit/style.rst.
 
-Avoid u16 wraparound and zero-clock gaps during validation, and skip
-re-running readout when armh->state.active is already set on cloned
-firmware heads.
+Munique Feitoza (2):
+  drm/nouveau: add KUnit tests for dispnv50 head helpers
+  drm/nouveau: add KUnit tests for gt215_pll_calc()
 
-Tested on NVIDIA GF108 (Fermi, dispnv50).
+ drivers/gpu/drm/nouveau/Kbuild                |   1 +
+ drivers/gpu/drm/nouveau/Kconfig               |  11 +
+ drivers/gpu/drm/nouveau/dispnv50/head.c       |   7 +-
+ drivers/gpu/drm/nouveau/dispnv50/head.h       |  10 +
+ .../drm/nouveau/nvkm/subdev/clk/pllgt215.c    |   2 +
+ drivers/gpu/drm/nouveau/tests/Makefile        |  12 +
+ .../gpu/drm/nouveau/tests/nv50_head_test.c    | 260 ++++++++++++++++++
+ drivers/gpu/drm/nouveau/tests/nvkm_pll_test.c | 124 +++++++++
+ 8 files changed, 425 insertions(+), 2 deletions(-)
+ create mode 100644 drivers/gpu/drm/nouveau/tests/Makefile
+ create mode 100644 drivers/gpu/drm/nouveau/tests/nv50_head_test.c
+ create mode 100644 drivers/gpu/drm/nouveau/tests/nvkm_pll_test.c
 
-Fixes: 1b477f42285e ("drm/nouveau/kms: Add INHERIT ioctl to nvkm/nvif for reading IOR state")
-Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
----
- drivers/gpu/drm/nouveau/dispnv50/disp.c | 100 +++++++++++++++++++++++-
- drivers/gpu/drm/nouveau/dispnv50/head.c |   2 +-
- drivers/gpu/drm/nouveau/dispnv50/head.h |   1 +
- 3 files changed, 99 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-index e91130f93db670..a4a99b1e00fcd7 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-@@ -38,6 +38,7 @@
- #include <drm/display/drm_scdc_helper.h>
- #include <drm/drm_atomic.h>
- #include <drm/drm_atomic_helper.h>
-+#include <drm/drm_atomic_uapi.h>
- #include <drm/drm_edid.h>
- #include <drm/drm_eld.h>
- #include <drm/drm_fixed.h>
-@@ -2685,6 +2686,93 @@ nv50_display_fini(struct drm_device *dev, bool runtime, bool suspend)
- 		cancel_work_sync(&drm->hpd_work);
- }
- 
-+static int
-+nv50_head_read_hw_mode(struct drm_crtc *crtc, struct nv50_head_atom *armh,
-+		       struct drm_connector *conn, struct drm_encoder *encoder)
-+{
-+	struct drm_display_mode mode = { };
-+	struct nvif_head_state hw;
-+	u32 vtotal, vdisplay;
-+	u32 hsync_start, hsync_end, vsync_start, vsync_end;
-+	u64 clock, frame_size;
-+	int ret;
-+
-+	ret = nvif_head_state(&nv50_head(crtc)->base.head, &hw);
-+	if (ret)
-+		return ret;
-+
-+	if (hw.interlaced) {
-+		if (hw.vtotal <= 1 || !(hw.vtotal & 1))
-+			return -EINVAL;
-+		vtotal = (hw.vtotal - 1) / 2;
-+	} else {
-+		vtotal = hw.vtotal;
-+	}
-+
-+	if (!hw.htotal || !vtotal || !hw.hz ||
-+	    hw.hblanks <= hw.hblanke || hw.vblanks <= hw.vblanke ||
-+	    hw.hblanks >= hw.htotal || hw.vblanks >= vtotal ||
-+	    hw.hblanke + 1 >= hw.htotal || hw.vblanke + 1 >= vtotal)
-+		return -EINVAL;
-+
-+	hsync_start = hw.htotal - hw.hblanke - 1;
-+	hsync_end = hsync_start + hw.hsynce + 1;
-+	vsync_start = vtotal - hw.vblanke - 1;
-+	vsync_end = vsync_start + hw.vsynce + 1;
-+
-+	if (hsync_end > hw.htotal || vsync_end > vtotal)
-+		return -EINVAL;
-+
-+	clock = DIV_ROUND_CLOSEST_ULL(hw.hz, 1000);
-+	frame_size = (u64)hw.htotal * vtotal;
-+	if (!clock || clock > INT_MAX || frame_size > INT_MAX ||
-+	    div_u64(frame_size * 1000000ULL, clock) > INT_MAX)
-+		return -EINVAL;
-+
-+	mode.hdisplay = hw.hblanks - hw.hblanke;
-+	mode.hsync_start = hsync_start;
-+	mode.hsync_end = hsync_end;
-+	mode.htotal = hw.htotal;
-+
-+	vdisplay = hw.vblanks - hw.vblanke;
-+	if (hw.interlaced) {
-+		mode.vdisplay = vdisplay * 2;
-+		mode.vsync_start = vsync_start * 2;
-+		mode.vsync_end = vsync_end * 2;
-+		mode.vtotal = vtotal * 2;
-+		mode.flags |= DRM_MODE_FLAG_INTERLACE;
-+	} else {
-+		mode.vdisplay = vdisplay;
-+		mode.vsync_start = vsync_start;
-+		mode.vsync_end = vsync_end;
-+		mode.vtotal = vtotal;
-+	}
-+
-+	mode.clock = clock;
-+	mode.type = DRM_MODE_TYPE_DRIVER;
-+	drm_mode_set_name(&mode);
-+	drm_mode_set_crtcinfo(&mode, CRTC_INTERLACE_HALVE_V | CRTC_STEREO_DOUBLE);
-+
-+	ret = drm_atomic_set_mode_for_crtc(&armh->state, &mode);
-+	if (ret)
-+		return ret;
-+
-+	drm_mode_copy(&armh->state.adjusted_mode, &mode);
-+	nv50_head_atomic_check_mode(nv50_head(crtc), armh);
-+	armh->view.iW = mode.hdisplay;
-+	armh->view.iH = mode.vdisplay;
-+	armh->view.oW = mode.hdisplay;
-+	armh->view.oH = mode.vdisplay;
-+	armh->or.bpc = conn->display_info.bpc ?: 8;
-+	nv50_outp_atomic_fix_depth(encoder, &armh->state);
-+	armh->set.mask = 0;
-+	armh->state.mode_changed = false;
-+
-+	drm_calc_timestamping_constants(crtc, &armh->state.adjusted_mode);
-+	drm_crtc_vblank_on(crtc);
-+	return 0;
-+}
-+
- static inline void
- nv50_display_read_hw_or_state(struct drm_device *dev, struct nv50_disp *disp,
- 			      struct nouveau_encoder *outp)
-@@ -2747,11 +2835,17 @@ nv50_display_read_hw_or_state(struct drm_device *dev, struct nv50_disp *disp,
- 	if (drm_WARN_ON(dev, !found_conn))
- 		return;
- 
-+	if (!armh->state.active) {
-+		ret = nv50_head_read_hw_mode(crtc, armh, conn, &outp->base.base);
-+		if (ret)
-+			return;
-+		armh->state.active = true;
-+		armh->state.enable = true;
-+		pm_runtime_get_noresume(dev->dev);
-+	}
-+
- 	armh->state.encoder_mask = encoder_mask;
- 	armh->state.connector_mask = drm_connector_mask(conn);
--	armh->state.active = true;
--	armh->state.enable = true;
--	pm_runtime_get_noresume(dev->dev);
- 
- 	outp->crtc = crtc;
- 	outp->ctrl = NVVAL(NV507D, SOR_SET_CONTROL, PROTOCOL, proto) | BIT(crtc->index);
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/head.c b/drivers/gpu/drm/nouveau/dispnv50/head.c
-index 6a3a93de0cbfe7..265cd3784442a1 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/head.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/head.c
-@@ -279,7 +279,7 @@ nv50_head_atomic_check_lut(struct nv50_head *head,
- 	return 0;
- }
- 
--static void
-+void
- nv50_head_atomic_check_mode(struct nv50_head *head, struct nv50_head_atom *asyh)
- {
- 	struct drm_display_mode *mode = &asyh->state.adjusted_mode;
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/head.h b/drivers/gpu/drm/nouveau/dispnv50/head.h
-index 8bd2fcb1eff5eb..b1f6a9338305e3 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/head.h
-+++ b/drivers/gpu/drm/nouveau/dispnv50/head.h
-@@ -26,6 +26,7 @@ void nv50_head_flush_set(struct nv50_head *head, struct nv50_head_atom *asyh);
- void nv50_head_flush_set_wndw(struct nv50_head *head, struct nv50_head_atom *asyh);
- void nv50_head_flush_clr(struct nv50_head *head,
- 			 struct nv50_head_atom *asyh, bool flush);
-+void nv50_head_atomic_check_mode(struct nv50_head *, struct nv50_head_atom *);
- 
- struct nv50_head_func {
- 	int (*view)(struct nv50_head *, struct nv50_head_atom *);
 -- 
 2.56.1
 
