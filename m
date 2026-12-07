@@ -2,23 +2,23 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F828606A31D
-	for <nouveau@archiver.kernel.org>; Mon,  7 Dec 2026 03:29:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B33DA606A31D
+	for <nouveau@archiver.kernel.org>; Mon,  7 Dec 2026 03:29:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zg0NI9lZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N+D9l+6r
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 92DEF10EAFA;
-	Mon,  7 Dec 2026 03:29:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 9542910E9A6;
+	Mon,  7 Dec 2026 03:29:11 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 3FCC94057C;
+	by kara.freedesktop.org (Postfix) with ESMTP id 93B8C405AA;
 	Mon, 07 Dec 2026 03:28:52 +0000 (UTC)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
  s=20240201; t=1796614132;
- b=NdSnFxl+6E4+1sSMdl1w6jG6v3Ro8A+ABBsLCl8u2LTVjg2O3AW1rWgmysB3JYVbQHPWs
- naQRHVT+Eg8QFg1iiCigTPwP8eK1joYqtqnjOAEzpLzFmAnXs3JaLWYIXakZbyZkH2CIjZ4
- 6hiSHwkbtK+V3O8kqXv8ksO5O4IDPxtQzA0+oG9XxsLiWdTXD2xcvq1Ieu0CCTHAmK9sUJe
- iHxINEE68sKBkqhDeC71n1F/RazUprO3VkQBAHehbqTRubYMk4lZnQDAHixkXicJ6Uh9PUG
- O9Fv/MQMAuUp21Ccqhq2QWWTxcF0HLamMnfg4bENKC+z4X3cRe+BO+z7PSsg==
+ b=mqLTjeM//DJnIQXd5Q4PTODIQMq3CaHxbACZq9F1IwArR5awm/04lrXrjB05MeV0ikrhu
+ d8/+k654BlbfPpK6maGit/1w5YjiCS0b8CufZvdnc46YThHWOLDud0sYD4qhK34z3ObZEu4
+ GpeZNQrA1kbCXV5He172f1UyQFAIi3IdNxryfpFbjNI4knbCkn4ehDY6ZMc0ABT/n45/BKS
+ ZgN7Hnh3mDTKF/10CmZ+nDv0sqGtmsL5miKtckBSavGYDauMwj7PjkBYIo72e+jZNgzxkXN
+ MzorNZMeM6ZjUkrd96wz3AGWQXAQY1mmrUpIxjCQNWzBNAtz4u60SDhfK8hw==
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
  d=lists.freedesktop.org; s=20240201; t=1796614132; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
@@ -27,12 +27,12 @@ ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=08F4y5NvqzALRnRuOzWW+/MhoYNwJQ+cJDdkpvpjoLA=;
- b=zTN5pdURDtlLQ7jf/tReILCRBsq6ZvM1jUlGhN97ofGDCqWWhsQ3T9B99d7zIrfHFhEJj
- i5741FivvPbiq+bnRtdy+jNa+jTo/kL25x4JavUApVZBMIpsv1RdgsMSESuWWtsmOIQcdSI
- Me8gmOwUVVs9dx0wRkzQajmpGllARbKd54HBMbcTZPOZLGmx2NSPgLTzk2VUpZZeqgf4MLh
- W475yR+aNFNlHUPHlPQO++OqD7BqqkvIBwhefiqEGvY38qLpgrlJVgIib77Vfp+HzZ5/XQh
- J8PUj677KbCHXh3UxHGBfsAN4YN/SzIJvGgDFtEFBibthcpKj26MXp8UMIUQ==
+ bh=7byzUSrrSNTkhJavwuhGuLj1tW++IFj7uqNezWP5yMM=;
+ b=K/dpPuoy/ACAs7bnmr7xgbdU6ZuUhNHnGYzD/dFaYYtoME45X9+AnoEAEBmU2D4tJO47F
+ OdRgOZ2zDFJlaUReXpvgEWWg4jMHl824dMYxonZ6S5m36OfEzN0Mpsl74CxqXYSYsl/JNJM
+ 2s/zEwB58WBMd/8yDnl5m5lz48dXmWB5P7oMatupZJfqOYYjm+6r1nmHrif3YVq2vMO/RVp
+ Q2z+2WvQSCzQI6EdxnBxUPE4O5QIGZxwNLULPZy0dBL2FbvRg2menXX5aodSlf2x9pDoUoB
+ CjszYaRlicecnRtcHfUXp1g5YXIshRzAkaqc1AkXSME04P8trxMo6AlGtPqg==
 ARC-Authentication-Results: i=2; mail.freedesktop.org;
  dkim=pass header.d=kernel.org;
  arc=pass;
@@ -41,33 +41,33 @@ Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
  arc=pass;
  dmarc=pass (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 70BE74047E
-	for <nouveau@lists.freedesktop.org>; Mon, 07 Dec 2026 03:28:48 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 67E7410E163;
-	Mon,  7 Dec 2026 03:28:43 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTPS id A02AA4047E
+	for <nouveau@lists.freedesktop.org>; Mon, 07 Dec 2026 03:28:50 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 7CAA810E251;
+	Mon,  7 Dec 2026 03:28:45 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5015944F07;
-	Mon,  7 Dec 2026 03:28:43 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id F121761B18;
+	Mon,  7 Dec 2026 03:28:44 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796614123;
-	b=AOW/LwfJ/ZkaHCC2JyrdhM3lOaHyEI1sCs1UivmDp/qRRVqn+AaZf7HwQzRbuLwF/aU6
-	 xALGAnYwD3srRYTJ2yCC1QQiKt6BTZUHE29Pc7Qy/+ZsgJhTOTpSu0bnr1G+kIk+qMNBy
-	 usWPoe7bCOPD5aQ6nEhl76UDWBNTYrcWPhabhDNXgnt0XNfhVqjGT7guj08Dy2yIY6Kno
-	 bypJSlCN/t0vs2U0w17IuMpy5OGrUtnsRDIMZYTXQGWwbWoAB/xt/+HUuJrlPIz4lSgk8
-	 G/r9lcpWN2tA6Q9FmFIDQYjG/CEMKMx5aJiLK7I4VyI1lT6XCqm177bzxt6857+kxYQ==
+	t=1796614124;
+	b=GUuIejGcIR331r1dm+/CyS10kHEC475CGp3YwwllH65ejz6RnzBBoxKoH/wm9X/WW2o+
+	 GG80UabIOpPgmsZbd4Zbmewh/qmbYwRW1eyxO/YgzZBsJF8NHE4a7VGzu66bjZUREPP9m
+	 J03AsLQe+67mywodJKtP4JBKOBAx3ePgSGuZ6VLB7oJiHvoR5j+D5oTy0CPOcwDYFa9TX
+	 T2k+oXnP/F/v2oolkRdbUhf+URDGZgyTkrSql+KzPg+nHYzwfLpe87ZJw37h6uvXLqZhB
+	 gs8rNmPHUZ1olxB433gAWNDiyYfdIvd+Su9ATxEKmWcfhtykel12PfOlRxuIdH3+bqA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796614123;
+	c=relaxed/relaxed; t=1796614124;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=08F4y5NvqzALRnRuOzWW+/MhoYNwJQ+cJDdkpvpjoLA=;
-	b=VUz47l/UZjmYgn9lDq6a9pWr/+bjhkKYiMFwIpUNukj/HreOYrib8cCjuWhbHpsVsKMX
-	 IGBIK1JUaaQDGmhfaz6OACcKtIHUAV3rc+Ch+ptFPAswdGjndK9Nyv6IJPX6yHhMUuN4O
-	 Cp92qxj8KItGJSUNXmhLUKrGnrQHVGcr8zdusisXwSWV6+zeDs0rfq49Lnng0tHUXZ4Pu
-	 G3leQ4dFGsQ1U6tWNZ1c+wC8n8185xZ+4iQDed3oowR5z1UJ5+z+rYa2iyax/0NbN+keG
-	 kP0zOltp24MAfSlnGV6p/Jvmwc4JKe0UqHx/OTLDUti0rTBsCDueJ0rbq9KHGeDgWwA==
+	bh=7byzUSrrSNTkhJavwuhGuLj1tW++IFj7uqNezWP5yMM=;
+	b=JkWhdG9lDEXXU/2AqnpCCZRZGa4vRn3kiN/55TUl6pC5TxjhysHO735lGs38MY2yDBFK
+	 3NHI1QKcwtHxnbgE4m342xB7JhNBGSqtnCQgzRKatj6NPDHzM55WlXZVjFwNWGEH73gHF
+	 bDV38XCy3oajXNzsUE+udv2GuzdRih2JxDvnUO03mNntUwvDFgDOFUm+V4Va6EMKQNj8d
+	 zcIl5FRN7xnMs11dzAwjrCmKz2LdnS4bNwb3feF1T+nyWudiMjKJ+3ITPZUyEU9B12ldp
+	 f3YbCb49mVVhsXUyC6JpmqEQ1LtBgP/khA3kbTKF8du5HKu6JGwXgocmJwi7k2mLe3A==
 ARC-Authentication-Results: i=1; smtp.kernel.org;
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
@@ -75,56 +75,57 @@ Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
  SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F34461F00A13;
-	Mon,  7 Dec 2026 03:28:41 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DE7DC1F00A17;
+	Mon,  7 Dec 2026 03:28:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796614123;
-	bh=08F4y5NvqzALRnRuOzWW+/MhoYNwJQ+cJDdkpvpjoLA=;
+	s=k20260515; t=1796614124;
+	bh=7byzUSrrSNTkhJavwuhGuLj1tW++IFj7uqNezWP5yMM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Zg0NI9lZC5CHa/vIYXj7pMkr/cdVmRRVd8iaDwUAVc/R0lH4VY6TEP0sXVS+Bbmi5
-	 cRvgSl4/hb69AIS9i3lsu1WzVs6gZR7D1P8H/A7Jj26IhrXNTV2nwZe36AXUKp3TVr
-	 KRj3a6NEs9YXIi4lovHH3jfqt179Be49ET6sBjsHqiWkyFvgWi2GurDt9+SQk5/9bJ
-	 99k2kTs/DpqJur09Xk4OR/h9hbt13i9W8s9/QMFx6ZAx5TD94GQpBloMQGhzANV1Bq
-	 1TD1j4p6/7AtNRYmRZG87O+QJu010FMQR57XWRCymx4wMDC99W90AfK/je4vX/eE7I
-	 5N+b3sHtpKbUw==
+	b=N+D9l+6rUbJCzrtTzHBu1jODguZAoV6I/Q9NimGFotebFyX8iXCNxdL4MO+birdiy
+	 JSM0tIKAdjZhTfo/u/TwR7fwgxvYdSM+sL+DwORld27ZsioZJfp88r1dQ61E6NOxiz
+	 A2Buq/mD9YKvgDdLAV1AIdSodPTE+tpI6go+4EG+d5sDEPMOtVOYbsQFEEi1nW1N+y
+	 wEBVRyPwnSuhFJs6xA0ORzSNE+U9SS5EgTZ946EYkWRTxYAOZh3Bakyrf79cO/c37H
+	 lE3bq9zTPKKHWfn852KBwRqh1LCxYQiIdUsxq3/fK7aF+h+gEahvAgA3iOOluSHM9+
+	 xGm7A/SfQf/1A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 407F650AAD;
+	by lkml.kernel.org (Postfix) with ESMTP id E9B6650ABC;
 	Mon,  7 Dec 2026 03:28:41 +0000 (UTC)
 From: Dave Airlie via B4 Relay <devnull+airlied.redhat.com@kernel.org>
-Date: Mon, 07 Dec 2026 13:28:32 +1000
-Subject: [PATCH 2/8] nouveau/gsp: make libos init per-gsp version.
+Date: Mon, 07 Dec 2026 13:28:34 +1000
+Subject: [PATCH 4/8] nouveau/gsp: add non-vram support to the vmm/gr
+ handling
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-nouveau-cleanups-v1-2-8f214108993f@redhat.com>
+Message-Id: <20261207-nouveau-cleanups-v1-4-8f214108993f@redhat.com>
 References: <20261207-nouveau-cleanups-v1-0-8f214108993f@redhat.com>
 In-Reply-To: <20261207-nouveau-cleanups-v1-0-8f214108993f@redhat.com>
 To: Lyude Paul <lyude.paul@maintainer.cc>,
  Danilo Krummrich <dakr@kernel.org>, David Airlie <airlied@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8129; i=airlied@redhat.com;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3229; i=airlied@redhat.com;
  h=from:subject:message-id;
- bh=sLm9xQgLDHR1NKIpYj3+g5MyVzJL0kwsN/TV7wxGXe4=;
- b=owEBbQKS/ZANAwAKAQx081l5xIa+AcsmYgBrFiflmyYJYTMccbLBXmM+l9lolYlE3xBCI/sm/
- 1+spVx+jEiJAjMEAAEKAB0WIQQQptkdobBb0p9t66wMdPNZecSGvgUCaxYn5QAKCRAMdPNZecSG
- vkB3D/4k8/3kGcFq2dHJE5A8yXNImiSQhKxZ/px9zMwC1Ks6nXb81LRlI7NVKfyJ9laOuGgdSX4
- QWL853oWBPrlpTNwukPoQFMRAzuTYeNoUqLujW18VZbR8ndgYNVbW1fvMmOOsLAYPn5iSr6f7mf
- DqVLvUxEo0Lagisfde4YGwvO1+q3z/09uG3QRkLFTemQBWvIjpPnxpzfmiQmva8lDGydG+CSRXG
- fDh5fqFOzEnbBBlCrhGQkbuVgEIlKSVA2gSGFHx6q9H8qgz+jv5AjKAwoCVcTgD4CIrOls6e+in
- 29IBdVCuXXw35OzqLGBAeSwz2SOHaUSlg7GztvR4qWpGtmFRt2b5kmeS/i/VtkZ6FqWgLz/fteS
- sTV5RNXSsCiB8G4FspPiV8diucnYmOh76BdjLP0Zvpt5R/WlCYILvO0IHNK0dzB5KcitRdqMgBT
- QIXYpvN2c7PGyFJ29MD4CsaUcduUaINUh6fgF/Zae8cgMsSj2ETDtYPbWqC5DKl+J0Hjwb0FqVJ
- rzkbU+0oipAh/lPFCUdbnoFP5aSeATJFdVS0DFkaGy9JVfGfLa/eaNxLeyQ1CYvIlyjzLCq38Qr
- ABxyI3CVsE/iXa8pTm2d0wkLLnkLadncXqWmzZOq/aWaLUK6iy1hS3Nkq/ezpmt0hzcNOz984Ss
- wuBw5q71HZ59OUg==
+ bh=4EQihLmsaJCr72/wTGNvignVd2ABwPi90drIgP7efAA=;
+ b=owEBbQKS/ZANAwAKAQx081l5xIa+AcsmYgBrFifmalv9MlpayOoWCSOXWm3yFy1l9OHUWzZBb
+ Y4ejeGZ3LCJAjMEAAEKAB0WIQQQptkdobBb0p9t66wMdPNZecSGvgUCaxYn5gAKCRAMdPNZecSG
+ voUAD/9Ey95TmMClh0NmTsrCQTun/CDX7EZvc7aGoKYUOY2pEiE0SXh0FGazZA5FBBYtJ9YzKhV
+ fEgGpxuiWGDCj8OWjSkO112e5pBC33Cf4LKAnvZNwTl8K/eKrbJFOd7ahtsxiYvgmJGKorHbEVJ
+ sAQSc53g86D8nIb4Y9yknPPzxoxBbGSo2x9Ef/JCPgHsY3gpoY1z8kQp/nLjwXcPgR/H3tID1zd
+ FnB5hkQMkZChJD+lSEHQI0MWR36+WwMPTntHiT+lh6kQQBACYyWCbqfvjy/PInp3oPaS97+gM2l
+ 4YswDtQQqXZJ5W56uLxmj6ddR1/IXaEFNUv3OFnvy823B2UlNUiRb1vduiDtEtDlA60I1aFy0Pg
+ isg3IsYiUKjuUKXPdq5ui9Dh2igkpgs/shkPsTAnB+MSyBv9IcWfDJQbbaNmtqVZNrKEtUYiAPT
+ wQBtbUq/7QZ5RZCC3QjxUhWPDQFkGoe0pICXspVwHnZyLGRDp6h5mgWVYuUyiId44BdsvWAENhD
+ nzad886E1mW4+9y22xR62RB7by8rYsGTK/hEkC5z9pRaBN6uKePdzppHeXoGRGPtGSVzrTb3L++
+ UBkuv2GTKLQiFfMv3oCB0G9n957QrSAFop33XrSf6Y86KQNdfH5kMXlYGkUowRtvykSGzxs7vkB
+ mFNBqEssjKbHmkg==
 X-Developer-Key: i=airlied@redhat.com; a=openpgp;
  fpr=10A6D91DA1B05BD29F6DEBAC0C74F35979C486BE
 X-Endpoint-Received: by B4 Relay for airlied@redhat.com/default with
  auth_id=1321
 X-Original-From: Dave Airlie <airlied@redhat.com>
 Content-Transfer-Encoding: 7bit
-Message-ID-Hash: T3EFQHE5BFDBNYOLSIHQGYWOLPVNIB4R
-X-Message-ID-Hash: T3EFQHE5BFDBNYOLSIHQGYWOLPVNIB4R
+Message-ID-Hash: 2AXN4JDNY47MMP24TBIEWXASN7ACTU65
+X-Message-ID-Hash: 2AXN4JDNY47MMP24TBIEWXASN7ACTU65
 X-MailFrom: devnull+airlied.redhat.com@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
@@ -137,9 +138,9 @@ Precedence: list
 Reply-To: airlied@redhat.com
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/T3EFQHE5BFDBNYOLSIHQGYWOLPVNIB4R/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/2AXN4JDNY47MMP24TBIEWXASN7ACTU65/>
 Archived-At: 
- <https://lore.freedesktop.org/20261207-nouveau-cleanups-v1-2-8f214108993f@redhat.com/>
+ <https://lore.freedesktop.org/20261207-nouveau-cleanups-v1-4-8f214108993f@redhat.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -156,249 +157,76 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Dave Airlie <airlied@redhat.com>
 
-This makes it a per-gsp thing, but just adds r570 as a copy of r535
-for now.
-
-r570 will be enhanced next.
+This shouldn't change any current behaviour, it just enhances
+the code to allow other behaviour later.
 
 Signed-off-by: Dave Airlie <airlied@redhat.com>
 ---
- .../gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c  | 23 +++-----
- .../gpu/drm/nouveau/nvkm/subdev/gsp/rm/r570/gsp.c  | 67 ++++++++++++++++++++++
- .../drm/nouveau/nvkm/subdev/gsp/rm/r570/nvrm/gsp.h | 23 ++++++++
- drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/rm.h    | 16 ++++++
- 4 files changed, 113 insertions(+), 16 deletions(-)
+ drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gr.c  |  6 +++++-
+ drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/vmm.c | 19 +++++++++++++++++--
+ 2 files changed, 22 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c
-index 56f8e25dcaa5..2986011063e2 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c
-@@ -1207,7 +1207,7 @@ r535_gsp_set_rmargs(struct nvkm_gsp *gsp, bool resume)
- 	}
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gr.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gr.c
+index 4bec793a2caf..a36de4e5633b 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gr.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gr.c
+@@ -125,7 +125,11 @@ r535_gr_promote_ctx(struct r535_gr *gr, bool golden, struct nvkm_vmm *vmm,
+ 		if (entry->bInitialize) {
+ 			entry->gpuPhysAddr = nvkm_memory_addr(pmem[i]);
+ 			entry->size = gr->ctxbuf[i].size;
+-			entry->physAttr = 4;
++			entry->physAttr = 4; // GPU CACHEABLE NO
++			if (nvkm_memory_target(pmem[i]) == NVKM_MEM_TARGET_HOST)
++				entry->physAttr |= 1;
++			else if (nvkm_memory_target(pmem[i]) == NVKM_MEM_TARGET_NCOH)
++				entry->physAttr |= 2;
+ 		}
+ 
+ 		nvkm_debug(subdev,
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/vmm.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/vmm.c
+index 1ff42f1a8486..d2c788d23dad 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/vmm.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/vmm.c
+@@ -49,6 +49,10 @@ r535_mmu_vaspace_del(struct nvkm_vmm *vmm)
+ 	nvkm_vmm_put(vmm, &vmm->rm.rsvd);
  }
  
--static int
-+int
- r535_gsp_rmargs_init(struct nvkm_gsp *gsp, bool resume)
++#define GMMU_APERTURE_VIDEO 1
++#define GMMU_APERTURE_SYS_NONCOH 3
++#define GMMU_APERTURE_SYS_COH 4
++
+ int
+ r535_mmu_vaspace_new(struct nvkm_vmm *vmm, u32 handle, bool external)
  {
- 	int ret;
-@@ -1364,7 +1364,7 @@ static struct dentry *create_debugfs(struct nvkm_gsp *gsp, const char *name,
-  * r535_gsp_booter_load() is called, so that if GSP-RM fails to initialize,
-  * there could still be a log to capture.
-  */
--static void
-+void
- r535_gsp_libos_debugfs_init(struct nvkm_gsp *gsp)
- {
- 	struct device *dev = gsp->subdev.device->dev;
-@@ -1435,17 +1435,6 @@ r535_gsp_libos_debugfs_init(struct nvkm_gsp *gsp)
+@@ -122,7 +126,13 @@ r535_mmu_vaspace_new(struct nvkm_vmm *vmm, u32 handle, bool external)
  
- #endif
+ 			ctrl->levels[i].physAddress = pd->pt[0]->addr;
+ 			ctrl->levels[i].size = BIT_ULL(desc->bits) * desc->size;
+-			ctrl->levels[i].aperture = 1;
++			if (nvkm_memory_target(pd->pt[0]->memory) == NVKM_MEM_TARGET_VRAM)
++				ctrl->levels[i].aperture = GMMU_APERTURE_VIDEO;
++			else if (nvkm_memory_target(pd->pt[0]->memory) == NVKM_MEM_TARGET_HOST)
++				ctrl->levels[i].aperture = GMMU_APERTURE_SYS_COH;
++			else
++				ctrl->levels[i].aperture = GMMU_APERTURE_SYS_NONCOH;
++
+ 			ctrl->levels[i].pageShift = page_shift;
  
--static inline u64
--r535_gsp_libos_id8(const char *name)
--{
--	u64 id = 0;
--
--	for (int i = 0; i < sizeof(id) && *name; i++, name++)
--		id = (id << 8) | *name;
--
--	return id;
--}
--
- /**
-  * create_pte_array() - creates a PTE array of a physically contiguous buffer
-  * @ptes: pointer to the array
-@@ -1463,7 +1452,8 @@ r535_gsp_libos_id8(const char *name)
-  *
-  * See memdescGetPhysAddrsForGpu()
-  */
--static void create_pte_array(u64 *ptes, dma_addr_t addr, size_t size)
-+void
-+r535_gsp_create_pte_array(u64 *ptes, dma_addr_t addr, size_t size)
- {
- 	unsigned int num_pages = DIV_ROUND_UP_ULL(size, GSP_PAGE_SIZE);
- 	unsigned int i;
-@@ -1490,7 +1480,7 @@ gsp_fill_libos_entry(struct nvkm_gsp *gsp,
- 	arg->size = mem->size;
- 	arg->kind = LIBOS_MEMORY_REGION_CONTIGUOUS;
- 	arg->loc  = LIBOS_MEMORY_REGION_LOC_SYSMEM;
--	create_pte_array(mem->data + sizeof(u64), mem->addr, mem->size);
-+	r535_gsp_create_pte_array(mem->data + sizeof(u64), mem->addr, mem->size);
- 	return 0;
- }
+ 			pd = pd->pde[0];
+@@ -140,7 +150,12 @@ r535_mmu_vaspace_new(struct nvkm_vmm *vmm, u32 handle, bool external)
  
-@@ -2210,7 +2200,7 @@ r535_gsp_oneinit(struct nvkm_gsp *gsp)
- 	/* Release FW images - we've copied them to DMA buffers now. */
- 	nvkm_gsp_dtor_fws(gsp);
+ 		ctrl->physAddress = vmm->pd->pt[0]->addr;
+ 		ctrl->numEntries = 1 << vmm->func->page[0].desc->bits;
+-		ctrl->flags = NVDEF(NV0080_CTRL_DMA_SET_PAGE_DIRECTORY, FLAGS, APERTURE, VIDMEM);
++		if (nvkm_memory_target(vmm->pd->pt[0]->memory) == NVKM_MEM_TARGET_VRAM)
++			ctrl->flags = NVDEF(NV0080_CTRL_DMA_SET_PAGE_DIRECTORY, FLAGS, APERTURE, VIDMEM);
++		else if (nvkm_memory_target(vmm->pd->pt[0]->memory) == NVKM_MEM_TARGET_HOST)
++			ctrl->flags = NVDEF(NV0080_CTRL_DMA_SET_PAGE_DIRECTORY, FLAGS, APERTURE, SYSMEM_COH);
++		else
++			ctrl->flags = NVDEF(NV0080_CTRL_DMA_SET_PAGE_DIRECTORY, FLAGS, APERTURE, SYSMEM_NONCOH);
+ 		ctrl->hVASpace = vmm->rm.object.handle;
  
--	ret = r535_gsp_libos_init(gsp);
-+	ret = rmapi->gsp->libos_init(gsp);
- 	if (WARN_ON(ret))
- 		return ret;
- 
-@@ -2229,6 +2219,7 @@ r535_gsp_oneinit(struct nvkm_gsp *gsp)
- 
- const struct nvkm_rm_api_gsp
- r535_gsp = {
-+	.libos_init = r535_gsp_libos_init,
- 	.set_rmargs = r535_gsp_set_rmargs,
- 	.set_system_info = r535_gsp_set_system_info,
- 	.get_static_info = r535_gsp_get_static_info,
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r570/gsp.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r570/gsp.c
-index ea38a94211f4..9272898028af 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r570/gsp.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r570/gsp.c
-@@ -249,9 +249,76 @@ r570_gsp_gcx_ready(struct nvkm_gsp *gsp)
- 	return ret;
- }
- 
-+static int
-+gsp_fill_libos_entry(struct nvkm_gsp *gsp,
-+		     LibosMemoryRegionInitArgument *arg,
-+		     size_t size,
-+		     struct nvkm_gsp_mem *mem,
-+		     const char *name)
-+{
-+	int ret;
-+
-+	ret = nvkm_gsp_mem_ctor(gsp, size, mem);
-+	if (ret)
-+		return ret;
-+
-+	arg->id8  = r535_gsp_libos_id8(name);
-+	arg->pa   = mem->addr;
-+	arg->size = mem->size;
-+	arg->kind = LIBOS_MEMORY_REGION_CONTIGUOUS;
-+	arg->loc  = LIBOS_MEMORY_REGION_LOC_SYSMEM;
-+	r535_gsp_create_pte_array(mem->data + sizeof(u64), mem->addr, mem->size);
-+	return 0;
-+}
-+
-+/**
-+ * r570_gsp_libos_init() -- create the libos arguments structure
-+ * @gsp: gsp pointer
-+ */
-+static int
-+r570_gsp_libos_init(struct nvkm_gsp *gsp)
-+{
-+	LibosMemoryRegionInitArgument *args;
-+	int ret;
-+
-+	ret = nvkm_gsp_mem_ctor(gsp, 0x1000, &gsp->libos);
-+	if (ret)
-+		return ret;
-+
-+	args = gsp->libos.data;
-+
-+	ret = gsp_fill_libos_entry(gsp, &args[0], 0x10000, &gsp->loginit, "LOGINIT");
-+	if (ret)
-+		return ret;
-+
-+	ret = gsp_fill_libos_entry(gsp, &args[1], 0x10000, &gsp->logintr, "LOGINTR");
-+	if (ret)
-+		return ret;
-+
-+	ret = gsp_fill_libos_entry(gsp, &args[2], 0x10000, &gsp->logrm, "LOGRM");
-+	if (ret)
-+		return ret;
-+
-+	ret = r535_gsp_rmargs_init(gsp, false);
-+	if (ret)
-+		return ret;
-+
-+	args[3].id8  = r535_gsp_libos_id8("RMARGS");
-+	args[3].pa   = gsp->rmargs.addr;
-+	args[3].size = gsp->rmargs.size;
-+	args[3].kind = LIBOS_MEMORY_REGION_CONTIGUOUS;
-+	args[3].loc  = LIBOS_MEMORY_REGION_LOC_SYSMEM;
-+
-+#ifdef CONFIG_DEBUG_FS
-+	r535_gsp_libos_debugfs_init(gsp);
-+#endif
-+
-+	return 0;
-+}
- 
- const struct nvkm_rm_api_gsp
- r570_gsp = {
-+	.libos_init = r570_gsp_libos_init,
- 	.set_rmargs = r570_gsp_set_rmargs,
- 	.set_system_info = r570_gsp_set_system_info,
- 	.get_static_info = r570_gsp_get_static_info,
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r570/nvrm/gsp.h b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r570/nvrm/gsp.h
-index 2814629fddd2..524f75919d16 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r570/nvrm/gsp.h
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r570/nvrm/gsp.h
-@@ -530,6 +530,29 @@ typedef struct
- #define GPU_STATE_FLAGS_PM_HIBERNATE       BIT(4)
- #define GPU_STATE_FLAGS_GC6_TRANSITION     BIT(5)  // To be used with GPU_STATE_FLAGS_PRESERVING.
- #define GPU_STATE_FLAGS_FAST_UNLOAD        BIT(6)  // Used during windows restart, skips stateDestroy steps
-+						   //
-+typedef NvU64 LibosAddress;
-+
-+typedef struct
-+{
-+    LibosAddress          id8;  // Id tag.
-+    LibosAddress          pa;   // Physical address.
-+    LibosAddress          size; // Size of memory area.
-+    NvU8                  kind; // See LibosMemoryRegionKind above.
-+    NvU8                  loc;  // See LibosMemoryRegionLoc above.
-+} LibosMemoryRegionInitArgument;
-+
-+typedef enum {
-+    LIBOS_MEMORY_REGION_NONE,
-+    LIBOS_MEMORY_REGION_CONTIGUOUS,
-+    LIBOS_MEMORY_REGION_RADIX3
-+} LibosMemoryRegionKind;
-+
-+typedef enum {
-+    LIBOS_MEMORY_REGION_LOC_NONE,
-+    LIBOS_MEMORY_REGION_LOC_SYSMEM,
-+    LIBOS_MEMORY_REGION_LOC_FB
-+} LibosMemoryRegionLoc;
- 
- typedef struct
- {
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/rm.h b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/rm.h
-index 17480d4e527a..c46a37694b29 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/rm.h
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/rm.h
-@@ -33,6 +33,7 @@ struct nvkm_rm_wpr {
- 
- struct nvkm_rm_api {
- 	const struct nvkm_rm_api_gsp {
-+		int (*libos_init)(struct nvkm_gsp *);
- 		void (*set_rmargs)(struct nvkm_gsp *, bool resume);
- 		int (*set_system_info)(struct nvkm_gsp *);
- 		int (*get_static_info)(struct nvkm_gsp *);
-@@ -150,6 +151,9 @@ void r535_gsp_acpi_caps(acpi_handle, CAPS_METHOD_DATA *);
- struct NV2080_CTRL_CMD_FB_GET_FB_REGION_INFO_PARAMS;
- void r535_gsp_get_static_info_fb(struct nvkm_gsp *,
- 				 const struct NV2080_CTRL_CMD_FB_GET_FB_REGION_INFO_PARAMS *);
-+void r535_gsp_create_pte_array(u64 *ptes, dma_addr_t addr, size_t size);
-+int r535_gsp_rmargs_init(struct nvkm_gsp *gsp, bool resume);
-+void r535_gsp_libos_debugfs_init(struct nvkm_gsp *gsp);
- extern const struct nvkm_rm_api_rpc r535_rpc;
- extern const struct nvkm_rm_api_ctrl r535_ctrl;
- extern const struct nvkm_rm_api_alloc r535_alloc;
-@@ -196,4 +200,16 @@ extern const struct nvkm_rm_api_gr r570_gr;
- int r570_gr_gpc_mask(struct nvkm_gsp *, u32 *mask);
- int r570_gr_tpc_mask(struct nvkm_gsp *, int gpc, u32 *mask);
- extern const struct nvkm_rm_api_engine r570_ofa;
-+
-+static inline u64
-+r535_gsp_libos_id8(const char *name)
-+{
-+	u64 id = 0;
-+
-+	for (int i = 0; i < sizeof(id) && *name; i++, name++)
-+		id = (id << 8) | *name;
-+
-+	return id;
-+}
-+
- #endif
+ 		ret = nvkm_gsp_rm_ctrl_wr(&vmm->rm.device.object, ctrl);
 
 -- 
 2.56.1
