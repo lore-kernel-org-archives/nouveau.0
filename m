@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEA59606A31D
-	for <nouveau@archiver.kernel.org>; Mon,  7 Dec 2026 03:29:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BA4F606A31D
+	for <nouveau@archiver.kernel.org>; Mon,  7 Dec 2026 03:29:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iefZuG75
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HrO15k0V
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 96E0610E697;
-	Mon,  7 Dec 2026 03:29:16 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 004EF10EFC7;
+	Mon,  7 Dec 2026 03:29:17 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 1F522405E7;
-	Mon, 07 Dec 2026 03:28:53 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id E55BC40643;
+	Mon, 07 Dec 2026 03:28:55 +0000 (UTC)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1796614132;
- b=emvuSAxNgUs5OG0YY8FAYch0uD46fjwapfBs7drNfJ2pYBQ8v52dkLrZpQdXO2qz5NQ5w
- jFjT2FlFIWm7OBKZOD/cgNLsqcHBKbRLoScdELxjUf0NzDMapvaKgCW0NR/nWu3h1B1Scxr
- MdvZErVno6y0jB8wFBsgrkwQM6TKFvUliis/bmtYuKgCWkQimirMANHyeEs8w1+HLUZCxTa
- 6qN95wSU7cGzQlDZoHOp18QmL1tBJQP9gHMEbR2IQ7gssJ2W6cvERRH+cu+2Ojyx69v3vQh
- /cUhMOHTPNpz0SzQAVlb+Lz5EZoqEv9HRCwvhc4QerwxYrlNBS6mFkWylNjQ==
+ s=20240201; t=1796614135;
+ b=CJ1Pks7zPcU4HaSJYogv9zh8yxJhtCGb06dyowOzet0UyC2CYzybWGsIcaNqzC+iQwEKG
+ n0OSRaLap4S7gVm/gOMbFA+TI7l4yC44aOaPF4kSkf/LynE8SmX/vNSU8q5MUW7+jEB+tRO
+ JQ/6Lvty/Kp1SOL4490MPT/iaIx5N7E389UhJqmUqHtPmQMj4GaefbBNSCJCPOVqm7mkOzd
+ CDYLvImrWz5xiCGI+B4rSVoMXS68t5MqtyHOsjgtpPdAZMqPqpqNGg5nhCFTk8GXhpcImoK
+ azvYO5dXQIk9e/Jc2XO42EHJWpO+dSqoa2DL7s47S20djNeNVolPr3XgaE8g==
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1796614132; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1796614135; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=cCyU5QDtVBjvU9wY948Wz8vn6JRN7SIbR16ib2TK/EM=;
- b=ApBW1LcwnnPIK6WxITDMf9fiMn6rAf2PomL+VIZjW+cB4tbs+lL+x2k62cZ+8VfglT1Hz
- XCJNosf7GjgNqwM24z6MLXy96cPr1TrGopTLQs3GeFowHxwYi8H07VY+76capX3nMkGkI/k
- O70rWawiUV7brXgAVsdFmvtDpKo3Js5DnJb4nRXe+64+IvqT6ySy/FRMVg2OHlW8Gd9MJO2
- HPmJWqD0XOvJgJv/FDHIG+0j2TCZd1rNySB9o5nPY7L2kVkRUlzvEgUPPLfDl6dT3CL0+mk
- OsixLYoWS/i7Sc0UU7MAKrBQRCWqbUY4EVvU7G7l6KawokoeO+fJwrpfwTEQ==
+ bh=yRpo9fx3+cZpt2Vmnvs4WxK2TRCv3gq5Zu1/7HRWv1w=;
+ b=pkT/uK33O+96DurN1m9/YFCecYmtdUy2V4+wQ2RwFp8qmbEG5L6GfPA+rxkbOjBXD9TTg
+ vZuPurF7MSOaN8QTV3wOsNwEJUHPo7Co3hvLPkb0PG210omKIn8wHIjU55K3EDEbmvT7Xnz
+ ce9DLpTtzgFZT2e4TI+vE5+V8XYEoAVl2+G6cusClZAJL5ktYM0TlAMgYmkUkPpwit7QlSe
+ FFcT8sn3v7rP9p7TwMjXQ4yUF/ZW+Dz9xIKr1ddHeLmb2uLQDZU88b9UAzYtpGdDHM04ho2
+ JfNW2zJRZ/js0FN/cRyoa+FPRev9POvTwYfjW0cXf+fBDLKWCCyEOWCl504g==
 ARC-Authentication-Results: i=2; mail.freedesktop.org;
  dkim=pass header.d=kernel.org;
  arc=pass;
@@ -41,33 +41,33 @@ Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
  arc=pass;
  dmarc=pass (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id D7D574047E
-	for <nouveau@lists.freedesktop.org>; Mon, 07 Dec 2026 03:28:50 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id B566810E2DF;
-	Mon,  7 Dec 2026 03:28:45 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTPS id B9D6C404BE
+	for <nouveau@lists.freedesktop.org>; Mon, 07 Dec 2026 03:28:51 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id A2DC810E3F4;
+	Mon,  7 Dec 2026 03:28:46 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2FF2161B4A;
-	Mon,  7 Dec 2026 03:28:45 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8080444F0A;
+	Mon,  7 Dec 2026 03:28:46 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796614124;
-	b=ZbeDN3pFVjjo1Vlo9JfhhI0in11qLTAK7grEDZ84fYNGorLr7zvv+rTDaqr0qtftzYhw
-	 sKFbzWwyNxm1D1Vd/pA1GYTeBYQxQ9IC0m1fy4w7n2npuOwasPzZwaZTl8A4nGRGaUdJi
-	 ayt9ctjwjlIp/zNNPO9PM1nH7m56ZrrL+ygsN3l19Py5YM2pk4tRhyLl+ICswVdw+n6tq
-	 rGKdINq3jRpxPsRwwnqBDB1Qm3ACY9NRKIlOn0RRPKW7M2K2VwrBu9k/kAFJLtXgh7UTa
-	 dcy3o51T/0UoTudgYnG374ltQA90SawQ5Ypp9QtPOHhN5CqpLKnIRbd3qemVQ18A0Xw==
+	t=1796614126;
+	b=v6xEpCmdIQWf9bLw/72u25WkoO3PNCUvA6Tfg5Hg5zJAt9zEa0Lpu6fbim/rTj+X/5T6
+	 pER3EByz7J/SXojzoivgb8ZEtEM9QM1RiR2Vajjhm6Tepj9MpHjU9bUeMkQbM94EylHNK
+	 f9p4fWSZrZKYXsi/JKzwQBrV4s+hQqRP4T/3hnb343JszJIVMEDNHoVLePedAS1BCMd+V
+	 vFeFgaM6pjVYRW8xTya6sbVY1r3GkyRSiU2jI/ioFl/4BaXWObjhatRWh+M1ShLw+V2+/
+	 TpIQNYJ4/hO8v88r0bdKEbHaR2CrWQUYFv7hkImYTbli1muiAKHqcvADxFtDJMIXHKQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796614124;
+	c=relaxed/relaxed; t=1796614126;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cCyU5QDtVBjvU9wY948Wz8vn6JRN7SIbR16ib2TK/EM=;
-	b=ASnU2ZCGKrcWD7Z/qNhw/3R30bAgZunA8Uc9q7Iau0MH4DYth7rciW7cKiVcqsbcs7m7
-	 95XhyaR4WwCeo0LRB30p7lilnbMkgbbdVzxF2O9D/NtGcdxf8vGhLcIhsS0sMcqjMjJhE
-	 cx66sqFmv/MegL+PS0Fq4otZgBUgRDaPu61hvLnqBhMh3a/qVAdeEsKkoI6ssXxc6bofH
-	 WZKggplkJt65k4iGUhJo7SNLDfVphgw9pVxv3n4pbHhksx9Yvyg0cQQTfK2j3NUBr6o6Z
-	 /tsoZlXrevmx5BQNOXVm4eXjLAEP068IdByng30UzrIwuA3My/PxVDl8MGJl3ZhV+Xw==
+	bh=yRpo9fx3+cZpt2Vmnvs4WxK2TRCv3gq5Zu1/7HRWv1w=;
+	b=MM4y4CsvHUG3AqJQGbB4pWn2tvn4aZCNnFtbuVSJR+YZpu7eLTnhyCFO8jgLHdHvVAju
+	 eRN2329DH4iQuQaSUrheU2cErGB1bK7Cfp/hMrmjaiAxzROhZSO+qmWx1PY+AfwzxPqRJ
+	 cSycFyA4m+m410vXSwYReUslND8ddnnglqLZawpwzWuHxcwF1u/tz6r7cztLdrtKBgUN+
+	 XF5pLSZTP4GYnmmwHmSbh68kwV7jkv0R26BhNyY6083OAoN7sB/qP6cEnw2OzP+fdNAPo
+	 sKKt9GxG6gb5MEWuBHlNietTStRW3KVT5vea5BwElxUFdQEh93IOPpZvC4l0WzkJBLA==
 ARC-Authentication-Results: i=1; smtp.kernel.org;
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
@@ -75,56 +75,57 @@ Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
  SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BE1821F00A11;
-	Mon,  7 Dec 2026 03:28:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796614124;
-	bh=cCyU5QDtVBjvU9wY948Wz8vn6JRN7SIbR16ib2TK/EM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=iefZuG75ivFAw2LUoezJks2MfIRcBHIqPqFFxRgIz72BZTFx7hajB9JkBaiy9C5jI
-	 ewF/o8F0uDeX4s5cIGflPyHnT3s8lvcUqy9KUc2x/7xl8ApSXKhwFxNxyFCNRcATaK
-	 QGJWc8KN32tSOD3lW8qIf4NzPUuUfRWMoPZ1Ur620onE7HbtHRbZ4PDCl9DFUze0xf
-	 jhaMGlaF2z5mpyAkxpm1LLwnRSqIjhrV4tbj5zpKyNK/cUDLRiPcdIo4fKsmT040Cl
-	 bRpSERC1LYgvJ7eIhCBIb0RTqAdc3FTJwK6GW8zY6/p2VkO2EymH/3zg2ksoGMLCEk
-	 6S/dixuCZcwJQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 70B5F50AC5;
+	by smtp.kernel.org (Postfix) with ESMTPS id 90E1C1F00A10;
 	Mon,  7 Dec 2026 03:28:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796614126;
+	bh=yRpo9fx3+cZpt2Vmnvs4WxK2TRCv3gq5Zu1/7HRWv1w=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=HrO15k0V5bhc6i/ohUSvAvHNsXAl7DZufgkIag6AT4LBh9yTsDXloXGwZHbhCrvJd
+	 8KueUUQ/912gE7NCBUuMaoj089gGsoO5lrJOVBTqJ83sXhP5TGaIZK1eoIJTMSlQX0
+	 OZityqZpEDvdrpEwnneOaA6rJnfHd4Gg1pbmbkfxu0nHk9/Zy9ZcrhqYpyl1SjL9Ij
+	 r3ggQLLjl14Jsh5uhrcp0VWWlQXfVoirg0bOOOisw4/JVWT6xWsXPzsD281pqsSJ6f
+	 y7ZQsI8zZREn9qkGFAGoWfrl8YB3CllZGpWspuy8rTwVQZqOc+J1jfPgfW1pfUkqPP
+	 tShy/PQHs1zJw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 96B9350AB5;
+	Mon,  7 Dec 2026 03:28:41 +0000 (UTC)
 From: Dave Airlie via B4 Relay <devnull+airlied.redhat.com@kernel.org>
-Date: Mon, 07 Dec 2026 13:28:36 +1000
-Subject: [PATCH 6/8] nouveau/gsp: disp: add non-vram memory target support
+Date: Mon, 07 Dec 2026 13:28:33 +1000
+Subject: [PATCH 3/8] nouveau/gsp: refactor the chan allocation arguments
+ into a struct
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-nouveau-cleanups-v1-6-8f214108993f@redhat.com>
+Message-Id: <20261207-nouveau-cleanups-v1-3-8f214108993f@redhat.com>
 References: <20261207-nouveau-cleanups-v1-0-8f214108993f@redhat.com>
 In-Reply-To: <20261207-nouveau-cleanups-v1-0-8f214108993f@redhat.com>
 To: Lyude Paul <lyude.paul@maintainer.cc>,
  Danilo Krummrich <dakr@kernel.org>, David Airlie <airlied@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2549; i=airlied@redhat.com;
- h=from:subject:message-id;
- bh=PWu6uwP37RTsg92gZKVHvTDoQGZTSRptQKwiPnxDMRA=;
- b=owEBbQKS/ZANAwAKAQx081l5xIa+AcsmYgBrFifm+1um4qmm8SXo5uXs/sS/oTtC+uKpE+1nI
- 5X9ZwHTumCJAjMEAAEKAB0WIQQQptkdobBb0p9t66wMdPNZecSGvgUCaxYn5gAKCRAMdPNZecSG
- vjrlD/0VUji+hp6Wg35ePtBaxxYK+LSm8WLfEf3mQcH1s+dOrL3q7FFiqKiKLRs7P4jVD3OaEId
- l/rjnb4F4YGyJuXr0gKUAQj1tlGEPH6moTazJ2Xm6SlpPctfGClUr80TcU1UeGD+nWEAIpkREEW
- g/GRyy2We6Jr8o2CY+8u2r57+O7LBtv03rkpBh0QBRziUW4XcvLC6kXFcqTXdHVQwBm9RTNMMb+
- wGji0vV1nUnH2uKISy9klxVVcA+r8DDBPNjLy/8WeYG5Pz67AO+hYIe4zCutPLuowuV4Y31U2Z5
- 5mbR4Yvn5FX+b9XI/AJlwVOFdRJXzOTiT4ricui1ndTXg/r4wuIfWA0JPFBL6Ptx1t9DgdE3UOK
- wl6Hoq/uUeUlwMUjK6E7gnn6juXhM2zKQQZhS78VeBAh4BPXZP+ajjSp9CyOE1W36+OStpFMJc8
- L2hbB4A/hYAmyBoGKtZPtw0CSTQ5T7VB3veXi/5LL+bdKGthgg/t8/Qmxb3CtWcSDfThJDyxWmg
- A5n7PK289F/811FKkhki68mhb7JmeGiw1UO/fjtfj/2LZTjiHS0pnCExbLEAX+fCSxLLjtTMZmG
- FpJGam0Z8mPpRYvvjHGfhz5Wr8VyO3q5/Ia+9GhJKZ+Z0i98wTZM7wkt55J3FFX8BNpQeIC78Dw
- +2ZnWfhvrDbxabQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=12228;
+ i=airlied@redhat.com; h=from:subject:message-id;
+ bh=A/68LnH/GB62X25ETMGMfLk8N06TDvAYgtVzkT2Bcaw=;
+ b=owEBbQKS/ZANAwAKAQx081l5xIa+AcsmYgBrFiflW9lTESR1Cws4cnR1I0aD4EX0jg861/EGE
+ sMX4OxW/XGJAjMEAAEKAB0WIQQQptkdobBb0p9t66wMdPNZecSGvgUCaxYn5QAKCRAMdPNZecSG
+ vvALEACjSmI984cHz9+tSIGQ8ZPX/jLPlQbZirZD50l1fMcrB41wXshUQBuVsRUsXKDbYpiN2NY
+ S/0So8qpK416EQPxauxd1egmKcm+6WTypohgQCaySwhiSfzI4JbHa41C3Fc6PFNgm/GmWnHrKZF
+ X7P4S3FH0JaO2wgZQWuBAiyBB2rwbPjOMe1KNlRXpjANEoynf2chb+oH9/Su8G2jEuXWW2pwVTo
+ PEBU/cFvGs+yAoq1vSy04JiRRkWTIxJ0cJs14CnO7midz+cmWr1lDta9h5BQj3CPqMIA7OjP/Hb
+ SFQLWjxecKZG0lLSX8FoTWoEl0oxGN6yk3PMtfr3pGoEODds3aT3G3nAqXRWdxv8KgLbz65e6N+
+ k2+bJ1riXFfciNWkkeDKUpMd7RJJq6Xdljr9qRCLmexBT38B2+ZNUWkBlCeB/K5hsZuZmUwI7TK
+ D+SipbBg49pQsKumovWoYq2uDZAojCf2yBKvftnb1D+smgBl0PwEp+rPxjcZNyeHdGee5ooS9rl
+ 5i4xmv+PmhNv3LhwT0kUC75hP4qIoqv3Kk/ppCdlmFQ1k3nzh/lWOZdTn5U6cCt0Lwe8YZUX8Oq
+ VNNjMKc8mNymbmsejUfMIzEnoj4dU5aNxgQkbbLgf4Gyg0ve5MSD9FwqWTfBdj/pjn5WChZGTaT
+ pxxcoz5vd2tWnXw==
 X-Developer-Key: i=airlied@redhat.com; a=openpgp;
  fpr=10A6D91DA1B05BD29F6DEBAC0C74F35979C486BE
 X-Endpoint-Received: by B4 Relay for airlied@redhat.com/default with
  auth_id=1321
 X-Original-From: Dave Airlie <airlied@redhat.com>
 Content-Transfer-Encoding: 7bit
-Message-ID-Hash: EJXVUIZUY3A2BF3CT4JWAO5ARYPLUD32
-X-Message-ID-Hash: EJXVUIZUY3A2BF3CT4JWAO5ARYPLUD32
+Message-ID-Hash: NYRUFVD4DVW74JIZJUZSOQGJ2SF2ONDG
+X-Message-ID-Hash: NYRUFVD4DVW74JIZJUZSOQGJ2SF2ONDG
 X-MailFrom: devnull+airlied.redhat.com@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
@@ -137,9 +138,9 @@ Precedence: list
 Reply-To: airlied@redhat.com
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/EJXVUIZUY3A2BF3CT4JWAO5ARYPLUD32/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/NYRUFVD4DVW74JIZJUZSOQGJ2SF2ONDG/>
 Archived-At: 
- <https://lore.freedesktop.org/20261207-nouveau-cleanups-v1-6-8f214108993f@redhat.com/>
+ <https://lore.freedesktop.org/20261207-nouveau-cleanups-v1-3-8f214108993f@redhat.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -156,64 +157,300 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Dave Airlie <airlied@redhat.com>
 
-This just allows for other types of memory to be used,
-it should have no effect on current supported systems.
+this has a lot of args, and it wants to grow more in the future,
+lets just refactor this out and make it cleaner.
 
 Signed-off-by: Dave Airlie <airlied@redhat.com>
 ---
- drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/disp.c | 18 +++++++++++++-----
- .../drm/nouveau/nvkm/subdev/gsp/rm/r535/nvrm/disp.h    |  2 ++
- 2 files changed, 15 insertions(+), 5 deletions(-)
+ .../gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/fifo.c | 48 +++++++++++++---------
+ .../gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gr.c   | 18 +++++---
+ .../gpu/drm/nouveau/nvkm/subdev/gsp/rm/r570/fifo.c | 31 +++++++-------
+ .../gpu/drm/nouveau/nvkm/subdev/gsp/rm/r570/gr.c   | 18 +++++---
+ drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/rm.h    | 17 ++++++--
+ 5 files changed, 83 insertions(+), 49 deletions(-)
 
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/disp.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/disp.c
-index f5f22173fc2c..1bffe0fb346b 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/disp.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/disp.c
-@@ -1482,9 +1482,6 @@ r535_disp_oneinit(struct nvkm_disp *disp)
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/fifo.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/fifo.c
+index 76ee938efea3..6603b1951772 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/fifo.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/fifo.c
+@@ -72,15 +72,14 @@ r535_chan_ramfc_clear(struct nvkm_chan *chan)
+ #define CHID_PER_USERD 8
+ 
+ static int
+-r535_chan_alloc(struct nvkm_gsp_device *device, u32 handle, u32 nv2080_engine_type, u8 runq,
+-		bool priv, int chid, u64 inst_addr, u64 userd_addr, u64 mthdbuf_addr,
+-		struct nvkm_vmm *vmm, u64 gpfifo_offset, u32 gpfifo_length,
++r535_chan_alloc(struct nvkm_gsp_device *device, u32 handle,
++		const struct nvkm_rm_chan_alloc_args *chan_args,
+ 		struct nvkm_gsp_object *chan)
+ {
+ 	struct nvkm_gsp *gsp = device->object.client->gsp;
+ 	struct nvkm_fifo *fifo = gsp->subdev.device->fifo;
+-	const int userd_p = chid / CHID_PER_USERD;
+-	const int userd_i = chid % CHID_PER_USERD;
++	const int userd_p = chan_args->chid / CHID_PER_USERD;
++	const int userd_i = chan_args->chid % CHID_PER_USERD;
+ 	NV_CHANNELGPFIFO_ALLOCATION_PARAMETERS *args;
+ 
+ 	args = nvkm_gsp_rm_alloc_get(&device->object, handle,
+@@ -88,14 +87,14 @@ r535_chan_alloc(struct nvkm_gsp_device *device, u32 handle, u32 nv2080_engine_ty
+ 	if (WARN_ON(IS_ERR(args)))
+ 		return PTR_ERR(args);
+ 
+-	args->gpFifoOffset = gpfifo_offset;
+-	args->gpFifoEntries = gpfifo_length / 8;
++	args->gpFifoOffset = chan_args->gpfifo_offset;
++	args->gpFifoEntries = chan_args->gpfifo_length / 8;
+ 
+ 	args->flags  = NVDEF(NVOS04, FLAGS, CHANNEL_TYPE, PHYSICAL);
+ 	args->flags |= NVDEF(NVOS04, FLAGS, VPR, FALSE);
+ 	args->flags |= NVDEF(NVOS04, FLAGS, CHANNEL_SKIP_MAP_REFCOUNTING, FALSE);
+-	args->flags |= NVVAL(NVOS04, FLAGS, GROUP_CHANNEL_RUNQUEUE, runq);
+-	if (!priv)
++	args->flags |= NVVAL(NVOS04, FLAGS, GROUP_CHANNEL_RUNQUEUE, chan_args->runq);
++	if (!chan_args->priv)
+ 		args->flags |= NVDEF(NVOS04, FLAGS, PRIVILEGED_CHANNEL, FALSE);
+ 	else
+ 		args->flags |= NVDEF(NVOS04, FLAGS, PRIVILEGED_CHANNEL, TRUE);
+@@ -117,30 +116,30 @@ r535_chan_alloc(struct nvkm_gsp_device *device, u32 handle, u32 nv2080_engine_ty
+ 	args->flags |= NVDEF(NVOS04, FLAGS, MAP_CHANNEL, FALSE);
+ 	args->flags |= NVDEF(NVOS04, FLAGS, SKIP_CTXBUFFER_ALLOC, FALSE);
+ 
+-	args->hVASpace = vmm->rm.object.handle;
+-	args->engineType = nv2080_engine_type;
++	args->hVASpace = chan_args->vmm->rm.object.handle;
++	args->engineType = chan_args->nv2080_engine_type;
+ 
+-	args->instanceMem.base = inst_addr;
++	args->instanceMem.base = chan_args->inst_addr;
+ 	args->instanceMem.size = fifo->func->chan.func->inst->size;
+ 	args->instanceMem.addressSpace = 2;
+ 	args->instanceMem.cacheAttrib = 1;
+ 
+-	args->userdMem.base = userd_addr;
++	args->userdMem.base = chan_args->userd_addr;
+ 	args->userdMem.size = fifo->func->chan.func->userd->size;
+ 	args->userdMem.addressSpace = 2;
+ 	args->userdMem.cacheAttrib = 1;
+ 
+-	args->ramfcMem.base = inst_addr;
++	args->ramfcMem.base = chan_args->inst_addr;
+ 	args->ramfcMem.size = 0x200;
+ 	args->ramfcMem.addressSpace = 2;
+ 	args->ramfcMem.cacheAttrib = 1;
+ 
+-	args->mthdbufMem.base = mthdbuf_addr;
++	args->mthdbufMem.base = chan_args->mthdbuf_addr;
+ 	args->mthdbufMem.size = fifo->rm.mthdbuf_size;
+ 	args->mthdbufMem.addressSpace = 1;
+ 	args->mthdbufMem.cacheAttrib = 0;
+ 
+-	if (!priv)
++	if (!chan_args->priv)
+ 		args->internalFlags = NVDEF(NV_KERNELCHANNEL, ALLOC_INTERNALFLAGS, PRIVILEGE, USER);
+ 	else
+ 		args->internalFlags = NVDEF(NV_KERNELCHANNEL, ALLOC_INTERNALFLAGS, PRIVILEGE, ADMIN);
+@@ -180,11 +179,20 @@ r535_chan_ramfc_write(struct nvkm_chan *chan, u64 offset, u64 length, u32 devm,
+ 	if (!chan->rm.mthdbuf.ptr)
+ 		return -ENOMEM;
+ 
++	struct nvkm_rm_chan_alloc_args chan_args = {
++		.nv2080_engine_type = eT,
++		.runq = chan->runq,
++		.priv = priv,
++		.chid = chan->id,
++		.inst_addr = chan->inst->addr,
++		.userd_addr = nvkm_memory_addr(chan->userd.mem) + chan->userd.base,
++		.mthdbuf_addr = chan->rm.mthdbuf.addr,
++		.vmm = chan->vmm,
++		.gpfifo_offset = offset,
++		.gpfifo_length = length
++	};
+ 	ret = rmapi->fifo->chan.alloc(&chan->vmm->rm.device, NVKM_RM_CHAN(chan->id),
+-				      eT, chan->runq, priv, chan->id, chan->inst->addr,
+-				      nvkm_memory_addr(chan->userd.mem) + chan->userd.base,
+-				      chan->rm.mthdbuf.addr, chan->vmm, offset, length,
+-				      &chan->rm.object);
++				      &chan_args, &chan->rm.object);
  	if (ret)
  		return ret;
  
--	if (WARN_ON(nvkm_memory_target(disp->inst->memory) != NVKM_MEM_TARGET_VRAM))
--		return -EINVAL;
--
- 	ctrl = nvkm_gsp_rm_ctrl_get(&gsp->internal.device.subdevice,
- 				    NV2080_CTRL_CMD_INTERNAL_DISPLAY_WRITE_INST_MEM,
- 				    sizeof(*ctrl));
-@@ -1493,8 +1490,19 @@ r535_disp_oneinit(struct nvkm_disp *disp)
- 
- 	ctrl->instMemPhysAddr = nvkm_memory_addr(disp->inst->memory);
- 	ctrl->instMemSize = nvkm_memory_size(disp->inst->memory);
--	ctrl->instMemAddrSpace = ADDR_FBMEM;
--	ctrl->instMemCpuCacheAttr = NV_MEMORY_WRITECOMBINED;
-+
-+	enum nvkm_memory_target target = nvkm_memory_target(disp->inst->memory);
-+
-+	if (target == NVKM_MEM_TARGET_HOST) {
-+		ctrl->instMemAddrSpace = ADDR_SYSMEM;
-+		ctrl->instMemCpuCacheAttr = NV_MEMORY_CACHED;
-+	} else if (target == NVKM_MEM_TARGET_NCOH) {
-+		ctrl->instMemAddrSpace = ADDR_SYSMEM;
-+		ctrl->instMemCpuCacheAttr = NV_MEMORY_UNCACHED;
-+	} else {
-+		ctrl->instMemAddrSpace = ADDR_FBMEM;
-+		ctrl->instMemCpuCacheAttr = NV_MEMORY_WRITECOMBINED;
-+	}
- 
- 	ret = nvkm_gsp_rm_ctrl_wr(&gsp->internal.device.subdevice, ctrl);
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gr.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gr.c
+index 034db286d285..4bec793a2caf 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gr.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gr.c
+@@ -301,12 +301,20 @@ r535_gr_oneinit(struct nvkm_gr *base)
  	if (ret)
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/nvrm/disp.h b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/nvrm/disp.h
-index 7b7539639540..5fb4a5b628a6 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/nvrm/disp.h
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/nvrm/disp.h
-@@ -16,6 +16,8 @@ typedef struct NV2080_CTRL_INTERNAL_DISPLAY_WRITE_INST_MEM_PARAMS {
-     NvU32 instMemCpuCacheAttr;
- } NV2080_CTRL_INTERNAL_DISPLAY_WRITE_INST_MEM_PARAMS;
+ 		goto done;
  
-+#define NV_MEMORY_CACHED             0
-+#define NV_MEMORY_UNCACHED           1
- #define NV_MEMORY_WRITECOMBINED      2
++	struct nvkm_rm_chan_alloc_args chan_args = {
++		.nv2080_engine_type = 1,
++		.runq = 0,
++		.priv = true,
++		.chid = rm->api->fifo->rsvd_chids,
++		.inst_addr = nvkm_memory_addr(golden.inst),
++		.userd_addr = nvkm_memory_addr(golden.inst) + 0x1000,
++		.mthdbuf_addr = nvkm_memory_addr(golden.inst) + 0x2000,
++		.vmm = golden.vmm,
++		.gpfifo_offset = 0,
++		.gpfifo_length = 0x1000
++	};
+ 	ret = rm->api->fifo->chan.alloc(&golden.vmm->rm.device, NVKM_RM_CHAN(0),
+-					1, 0, true, rm->api->fifo->rsvd_chids,
+-					nvkm_memory_addr(golden.inst),
+-					nvkm_memory_addr(golden.inst) + 0x1000,
+-					nvkm_memory_addr(golden.inst) + 0x2000,
+-					golden.vmm, 0, 0x1000, &golden.chan);
++					&chan_args, &golden.chan);
+ 	if (ret)
+ 		goto done;
  
- #define NV04_DISPLAY_COMMON                      (0x00000073)
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r570/fifo.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r570/fifo.c
+index 79132805cfcf..e28c7251ea10 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r570/fifo.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r570/fifo.c
+@@ -17,15 +17,14 @@
+ #define CHID_PER_USERD 8
+ 
+ static int
+-r570_chan_alloc(struct nvkm_gsp_device *device, u32 handle, u32 nv2080_engine_type, u8 runq,
+-	        bool priv, int chid, u64 inst_addr, u64 userd_addr, u64 mthdbuf_addr,
+-		struct nvkm_vmm *vmm, u64 gpfifo_offset, u32 gpfifo_length,
++r570_chan_alloc(struct nvkm_gsp_device *device, u32 handle,
++		const struct nvkm_rm_chan_alloc_args *chan_args,
+ 		struct nvkm_gsp_object *chan)
+ {
+ 	struct nvkm_gsp *gsp = device->object.client->gsp;
+ 	struct nvkm_fifo *fifo = gsp->subdev.device->fifo;
+-	const int userd_p = chid / CHID_PER_USERD;
+-	const int userd_i = chid % CHID_PER_USERD;
++	const int userd_p = chan_args->chid / CHID_PER_USERD;
++	const int userd_i = chan_args->chid % CHID_PER_USERD;
+ 	NV_CHANNELGPFIFO_ALLOCATION_PARAMETERS *args;
+ 
+ 	args = nvkm_gsp_rm_alloc_get(&device->object, handle,
+@@ -33,14 +32,14 @@ r570_chan_alloc(struct nvkm_gsp_device *device, u32 handle, u32 nv2080_engine_ty
+ 	if (WARN_ON(IS_ERR(args)))
+ 		return PTR_ERR(args);
+ 
+-	args->gpFifoOffset = gpfifo_offset;
+-	args->gpFifoEntries = gpfifo_length / 8;
++	args->gpFifoOffset = chan_args->gpfifo_offset;
++	args->gpFifoEntries = chan_args->gpfifo_length / 8;
+ 
+ 	args->flags  = NVDEF(NVOS04, FLAGS, CHANNEL_TYPE, PHYSICAL);
+ 	args->flags |= NVDEF(NVOS04, FLAGS, VPR, FALSE);
+ 	args->flags |= NVDEF(NVOS04, FLAGS, CHANNEL_SKIP_MAP_REFCOUNTING, FALSE);
+-	args->flags |= NVVAL(NVOS04, FLAGS, GROUP_CHANNEL_RUNQUEUE, runq);
+-	if (!priv)
++	args->flags |= NVVAL(NVOS04, FLAGS, GROUP_CHANNEL_RUNQUEUE, chan_args->runq);
++	if (!chan_args->priv)
+ 		args->flags |= NVDEF(NVOS04, FLAGS, PRIVILEGED_CHANNEL, FALSE);
+ 	else
+ 		args->flags |= NVDEF(NVOS04, FLAGS, PRIVILEGED_CHANNEL, TRUE);
+@@ -62,30 +61,30 @@ r570_chan_alloc(struct nvkm_gsp_device *device, u32 handle, u32 nv2080_engine_ty
+ 	args->flags |= NVDEF(NVOS04, FLAGS, MAP_CHANNEL, FALSE);
+ 	args->flags |= NVDEF(NVOS04, FLAGS, SKIP_CTXBUFFER_ALLOC, FALSE);
+ 
+-	args->hVASpace = vmm->rm.object.handle;
+-	args->engineType = nv2080_engine_type;
++	args->hVASpace = chan_args->vmm->rm.object.handle;
++	args->engineType = chan_args->nv2080_engine_type;
+ 
+-	args->instanceMem.base = inst_addr;
++	args->instanceMem.base = chan_args->inst_addr;
+ 	args->instanceMem.size = fifo->func->chan.func->inst->size;
+ 	args->instanceMem.addressSpace = 2;
+ 	args->instanceMem.cacheAttrib = 1;
+ 
+-	args->userdMem.base = userd_addr;
++	args->userdMem.base = chan_args->userd_addr;
+ 	args->userdMem.size = fifo->func->chan.func->userd->size;
+ 	args->userdMem.addressSpace = 2;
+ 	args->userdMem.cacheAttrib = 1;
+ 
+-	args->ramfcMem.base = inst_addr;
++	args->ramfcMem.base = chan_args->inst_addr;
+ 	args->ramfcMem.size = 0x200;
+ 	args->ramfcMem.addressSpace = 2;
+ 	args->ramfcMem.cacheAttrib = 1;
+ 
+-	args->mthdbufMem.base = mthdbuf_addr;
++	args->mthdbufMem.base = chan_args->mthdbuf_addr;
+ 	args->mthdbufMem.size = fifo->rm.mthdbuf_size;
+ 	args->mthdbufMem.addressSpace = 1;
+ 	args->mthdbufMem.cacheAttrib = 0;
+ 
+-	if (!priv)
++	if (!chan_args->priv)
+ 		args->internalFlags = NVDEF(NV_KERNELCHANNEL, ALLOC_INTERNALFLAGS, PRIVILEGE, USER);
+ 	else
+ 		args->internalFlags = NVDEF(NV_KERNELCHANNEL, ALLOC_INTERNALFLAGS, PRIVILEGE, ADMIN);
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r570/gr.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r570/gr.c
+index 8dd4552aeaa5..354562ba9d35 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r570/gr.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r570/gr.c
+@@ -130,12 +130,20 @@ r570_gr_scrubber_init(struct r535_gr *gr)
+ 	if (ret)
+ 		goto done;
+ 
++	struct nvkm_rm_chan_alloc_args chan_args = {
++		.nv2080_engine_type = NV2080_ENGINE_TYPE_GR0,
++		.runq = 0,
++		.priv = false,
++		.chid = gr->scrubber.chid,
++		.inst_addr = nvkm_memory_addr(gr->scrubber.inst),
++		.userd_addr = nvkm_memory_addr(gr->scrubber.inst) + 0x1000,
++		.mthdbuf_addr = nvkm_memory_addr(gr->scrubber.inst) + 0x2000,
++		.vmm = gr->scrubber.vmm,
++		.gpfifo_offset = 0,
++		.gpfifo_length = 0x1000,
++	};
+ 	ret = rm->api->fifo->chan.alloc(&gr->scrubber.vmm->rm.device, KGRAPHICS_SCRUBBER_HANDLE_CHANNEL,
+-					NV2080_ENGINE_TYPE_GR0, 0, false, gr->scrubber.chid,
+-					nvkm_memory_addr(gr->scrubber.inst),
+-					nvkm_memory_addr(gr->scrubber.inst) + 0x1000,
+-					nvkm_memory_addr(gr->scrubber.inst) + 0x2000,
+-					gr->scrubber.vmm, 0, 0x1000, &gr->scrubber.chan);
++					&chan_args, &gr->scrubber.chan);
+ 	if (ret)
+ 		goto done;
+ 
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/rm.h b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/rm.h
+index c46a37694b29..d902a3e12986 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/rm.h
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/rm.h
+@@ -31,6 +31,19 @@ struct nvkm_rm_wpr {
+ 	bool offset_set_by_acr;
+ };
+ 
++struct nvkm_rm_chan_alloc_args {
++	u32 nv2080_engine_type;
++	u8 runq;
++	bool priv;
++	int chid;
++	u64 inst_addr;
++	u64 userd_addr;
++	u64 mthdbuf_addr;
++	struct nvkm_vmm *vmm;
++	u64 gpfifo_offset;
++	u32 gpfifo_length;
++};
++
+ struct nvkm_rm_api {
+ 	const struct nvkm_rm_api_gsp {
+ 		int (*libos_init)(struct nvkm_gsp *);
+@@ -118,9 +131,7 @@ struct nvkm_rm_api {
+ 		int (*rc_triggered)(void *priv, u32 fn, void *repv, u32 repc);
+ 		struct {
+ 			int (*alloc)(struct nvkm_gsp_device *, u32 handle,
+-				     u32 nv2080_engine_type, u8 runq, bool priv, int chid,
+-				     u64 inst_addr, u64 userd_addr, u64 mthdbuf_addr,
+-				     struct nvkm_vmm *, u64 gpfifo_offset, u32 gpfifo_length,
++				     const struct nvkm_rm_chan_alloc_args *chan_args,
+ 				     struct nvkm_gsp_object *);
+ 		} chan;
+ 	} *fifo;
 
 -- 
 2.56.1
