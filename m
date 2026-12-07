@@ -2,133 +2,139 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08F7F606A322
-	for <nouveau@archiver.kernel.org>; Mon,  7 Dec 2026 08:43:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55943606A31D
+	for <nouveau@archiver.kernel.org>; Mon,  7 Dec 2026 12:14:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dOUsiPjo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C0HQJizk
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id E7E0010F089;
-	Mon,  7 Dec 2026 08:43:26 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 3E21C10F2EA;
+	Mon,  7 Dec 2026 12:14:19 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id CC2C140601;
-	Mon, 07 Dec 2026 08:43:21 +0000 (UTC)
-ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1796633001;
- b=cKkISbeLGgzZc6TzfvNKfhvwsi8pHaireM8+X8f5dUgfi/aoaBoPG9lZxC7eEyi1T5ygG
- IpFapDoYfH4l51mJSRYrD4kQRaUfTK9vB8a88tJ1WY9XOc3+UdbZa6GbiXp+lvu0kl+iv7w
- hQEeMBz2QBz8upcbID9vu/cGi5AWNJbyulC6tJ73Xxvv8pOj5wHwBhDSm2bL11ZP041Jog8
- pulAI4VPt1Asr6kfSnYuub0Dfvtl1roIjyvkSw7zxN0l8OSeJRPBM9eMegN+wvDUemZNTIx
- KsTgJ3HOtj/nQsRN9s9kRD3+qz7LLT133oUNo+UVnvbEHrsPG4/jfi47/hjQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1796633001; h=from : sender :
+	by kara.freedesktop.org (Postfix) with ESMTP id 3123240601;
+	Mon, 07 Dec 2026 12:14:14 +0000 (UTC)
+ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
+ s=20240201; t=1796645653;
+ b=Z+2LVUvMKKd8aJbH0KDvuwavAx9y+Ru5BKDT+kG1yL85iMX5HYGLNTFuioYfPlM5j+Nwm
+ epbUItvZSeXXnszxJ1bj1z37GV9QEH2X7HpgS0rOwHGo7hWC0wS1EBHmcfchUh8zaPd+lqY
+ PstJtfPHcnnVt7z2ROMSUb5m+2lm/ZlRXJMSV19OQ4jVBzgnRZBaF6jZ7cpgLzwMF43ECTj
+ jDMYOz+2uczMS/JTVAxz+AfFRC2hL5sK7YXMpGFaZkOjh1XSqTgSDFjP89JJ4Re4rHB84fX
+ cWbqoJKXqG7MEJsEWFYOHkHX7tp01rjOpP6OfpxwlV544zMJkU29VgD5tRxQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+ d=lists.freedesktop.org; s=20240201; t=1796645653; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=YdeZINLDJ1ULpWDuiHRUmRO0KemTwtcIfHInVNC7Am8=;
- b=IeCPcDI5jIYAwqPGiM4wkg+sM9hZ8QRO4vVsenP919KUf6oQIeMYKuTmEmw6WXR1dnLWd
- ZCA+K4kELQjKaZqnzsiF/AHL1+er8VhIxx2tTYNMQizofqhMfRIivmrGmkTSXzALa7zie3C
- wwsxMqAjfw2Gpl62EHa2odYux67JV/tUWrluIqv80bozdNgfl9RekptUiVlsYMcy6yFxCJz
- kx3LxBDwnjVFdjLXs7D8B2WJxwzS0fNfU+mcBXzSm2amnyD38J4iCug+QwGTwHN3EKuc5oF
- tqWAl+SIFvZoFl2irk2m2FHKcRB8xkIg6lUQOimV8x0d5eqxtWDcV8HA/GBw==
-ARC-Authentication-Results: i=1; mail.freedesktop.org;
- dkim=pass header.d=gmail.com;
- arc=none;
- dmarc=pass header.from=gmail.com policy.dmarc=quarantine
-Authentication-Results: mail.freedesktop.org; dkim=pass header.d=gmail.com;
- arc=none (Message is not ARC signed);
- dmarc=pass (Used From Domain Record) header.from=gmail.com
- policy.dmarc=quarantine
+ bh=QhieLhxLXNdBOtZHWuMLpXhuspf1w7sUpkQ/ItBqH3w=;
+ b=glTQOkLv0g2VFeinlBDEMdbMW40DcsISLmLFCC0PysxmnpWPUSdSs31Pd0jW8jUp4x6zy
+ qpWxu9zlbqfpa5jqHtY+wwTKQrQox6MOP7OWPzfqBccAvJYrYFHyYTqD46bImh7rWyPlK9Z
+ QTtRlv2MX84qR6dDslOIXs6V5+S0wjNWZmulM3leAuSskknaxJ/ZoYMcpZnYdZ0/Z4io+s8
+ x3dS5P/q7aQGo0UsQDuq/EgBK4/0EEUwFcdkLpL/ixBId9tzWqB+jgWQLvvRnOL5j3K8iyW
+ tPF51oGdpxC5b75VMCs2Zb9WO3xDoQfPkhuPG5T+ZMyEAga804wts4AQKZdg==
+ARC-Authentication-Results: i=2; mail.freedesktop.org;
+ dkim=pass header.d=kernel.org;
+ arc=pass;
+ dmarc=pass header.from=kernel.org policy.dmarc=quarantine
+Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
+ arc=pass;
+ dmarc=pass (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 4D94A400AB
-	for <nouveau@lists.freedesktop.org>; Mon, 07 Dec 2026 08:43:19 +0000 (UTC)
-Received: from mail-oa2-f10.google.com (mail-oa2-f10.google.com
- [74.125.231.74])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 3964210F075
-	for <nouveau@lists.freedesktop.org>; Mon,  7 Dec 2026 08:43:14 +0000 (UTC)
-Received: by mail-oa2-f10.google.com with SMTP id
- 586e51a60fabf-4b5cae8da04so1128111fac.1
-        for <nouveau@lists.freedesktop.org>;
- Mon, 07 Dec 2026 00:43:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796632993; x=1797237793;
- darn=lists.freedesktop.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YdeZINLDJ1ULpWDuiHRUmRO0KemTwtcIfHInVNC7Am8=;
-        b=dOUsiPjoZiYu5dw6GNisPPFFWR5oW/UvB2F12F0F971w5Iah3M6IttWTRunIK5pALz
-         nnc9GFM8ZGwyPdKvx6Cwqn8M83Kcnvp1e1g5LZby6tN9g477EKcxcEDbpq7IxJeyjV+l
-         78KdrTWl2ZNY6FI3Kbp1FtVHdgYPSGYeAwU4yukrhSx9DO171OiW9mPFi7vGxzQeLWe0
-         Eo75sPyXAHCT+MwuZFXqdF+lGgNLy76WW0pRsOhEWwIB2q9a4hzGAvXbvdkPTUM1k1Jb
-         BJU2PjQ2qfQhL7GrLfioSbDH27HnYneQWm8nh71WVRaQ0fL4budsVCWv6qMyKJtsRLMY
-         tQCA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796632993; x=1797237793;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YdeZINLDJ1ULpWDuiHRUmRO0KemTwtcIfHInVNC7Am8=;
-        b=vcNqWlHAcYZa3gYOLafJkz3EYxA9O2JpPfHP/F+FnSW06UQ5+xzqhAbThbgt1pPyW8
-         wBGii3jBKQL4bYwJmCV8cBhA9qijFoXxMAZzsFtCv+6edvny/E++Oek+34wdjMwdNfKP
-         g2cuDsPDnXO7Wx7g3QWrFxAeCPWO3/CFt1afe+NTWtW/6KaQUPFxNoqhfPlhfMEOG3KK
-         ZhzohkLQLTZt9KYa/awKRbxPROscCQP0IR2q3BvCX8Ki1o4p0cYfpFabSWyHtRZXOmO9
-         UfgmTIhUj2HcPiUefUWcttq/TtuGhcaT3EadmooPvyx+zgeWQhZNmp/PQn3sCmEY1XCE
-         7z6w==
-X-Forwarded-Encrypted: i=1;
- AL+hErGLAXrrHvvYnrOkPE2+ad33AykjMRoZCSIi6gggnJuusv/b0AXziadnkuKjgc8ONFeYr2h+OoQd@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFJOJyOHzs2uL0S3NPGPcFzAoPr1xF5EeBe3dznNIpn3InE4yS9
-	NnW2iJqSxTfU2kgnDhlopqyUDMNsLZqQHMm98lT3lz6MBq4974TDIrwo
-X-Gm-Gg: AZFdTZeXxAbySYCr7tpZKn+bDPcXc1gnthWMpQ/mUM/nwhzXq0Edio0S65LQi8eH1d5
-	pgXcc6u0GWt9IXTMkc2R/slgDb5GlDGk28H7TBhgba6TyT+IlSM0QaPx/BaIhrrTt/R3/TI4kBH
-	y4fz3YaBTfZfkrrkTYKv1vtab9vEm8LZET2MnKEw3F4Ei7ntraqukDj8+RGyJBOTA8NSOAZXaFd
-	e4pYOuPTMGFz+bDO0G4hWtDLB2n+CYVn6vnU/ZEldM4ibGL0B3skSQaPby1sna5B5wUDV7CGapR
-	Q+fonosL+kOxmvJ0Dn3TGG13Z1mGuiN4sCzODrkyGRz7WHeKvBWd2m3wN4EQBLwL+XPNwIlktE5
-	rkdJDbIcesB2iRKj4Vah6nRMmcClO36pC9QMef6I2F0z8fQKopFQkPJep/F2BIpNcPZrEw56JPu
-	t1oaW/dajQzmDkstNwmajC/OWmZEtG/cl526vg8C5BXcOV/tIWAa84/AoDFYbfSJgaDsGkWHM6b
-	NnrhLMvkugAYLB5lEpRVcZnk8jSap0ED15xY43B9nEZb9RCHz+xIA45IivqBuibG+gWvrCYHWZo
-	iGtvDh7diVYqXdb9DsR/Qjgt3sDgfz75G0OLpdOvQ0xAng==
-X-Received: by 2002:a05:6870:2247:b0:48f:e0e5:a1ea with SMTP id
- 586e51a60fabf-4e3d7bc3696mr7935605fac.47.1796632993189;
-        Mon, 07 Dec 2026 00:43:13 -0800 (PST)
-Received: from AERO17 ([2604:a00:101:c:216:3eff:fe2e:ad51])
-        by smtp.gmail.com with ESMTPSA id
- 586e51a60fabf-4e3c0c702dcsm7434387fac.13.2026.12.07.00.43.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 00:43:12 -0800 (PST)
-From: Pufan Jin <cyan2254650260@gmail.com>
-To: Danilo Krummrich <dakr@kernel.org>,
-	David Airlie <airlied@gmail.com>,
-	Lyude Paul <lyude@redhat.com>,
-	Lyude Paul <lyude.paul@maintainer.cc>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Simona Vetter <simona@ffwll.ch>,
-	Thomas Zimmermann <tzimmermann@suse.de>
-Subject: [PATCH] drm/nouveau/clk/gp10b: synchronize initial pstate on clock
- init
-Date: Mon,  7 Dec 2026 16:43:02 +0800
-Message-ID: <20261207084302.72706-1-cyan2254650260@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	by kara.freedesktop.org (Postfix) with ESMTPS id EBF91400AB
+	for <nouveau@lists.freedesktop.org>; Mon, 07 Dec 2026 12:14:10 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id D35F110E4C0;
+	Mon,  7 Dec 2026 12:14:05 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 8B37F44115;
+	Mon,  7 Dec 2026 12:14:05 +0000 (UTC)
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796645645;
+	b=tEu4t7ekt2g5LmLrMHtJki9g4zIOfDHxx1ZJUhyd7LOJhDjCl6k4xz7R06CNr/PyQqwJ
+	 UD/pa4lz704epwAxlXm3B8xoPs79a3LYO+hWGhKZzQfZZQX2O9QFjOA7vjFbV7L0lRY5R
+	 S6+J5BHekdj5hkvacGtk4yGL6h495Gix+wVXaHRKjnvYyrZzHDoH4DAz3ItloSR/IxDKd
+	 6eefb5wvdKc9EZp/U3Fc3jfkgk/o88zJ0rwF8TtHF4xo3pcdPSzJCTfSLsPWc7eg4/7QJ
+	 Tg645BMqfjBROeQdastfUEN9/znR8PtQwSpZathNMnYjOblhUXUoWL6H2MLTFXL7L5g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796645645;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=QhieLhxLXNdBOtZHWuMLpXhuspf1w7sUpkQ/ItBqH3w=;
+	b=S4E7tAaSGCXgqdrFN+joRtg6Rea0P0EZEmL4DlPSWbEl489taAwO2VNXBPKtslWV5yVV
+	 004kDwI63ABpPVVnoHG08xWdowg1fzhpYwP1SDMfCigG1rkKgGP51tXtYL2jVGuq+PAIW
+	 hC8fF+oNg11mcfabS9BxFsKOnVjPcSdCTbEtmdIbppA+Z7gb1iDy1D2N8+Gbf1CylbdeG
+	 hJSGFXLfNRR8yeYXd6DLj+uOplfy9evP9rTOY7kCwWt+7xT3VefoorjpGCqurIjWT2j4O
+	 hkJf5cdyE7gYZrAIzQRZOYJCdi+rbaDrdhy89Ri5L4lYVbzMtKyIbJtQeHHKwDyj6nQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org;
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
+ SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id CD0851F00936;
+	Mon,  7 Dec 2026 12:14:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796645645;
+	bh=QhieLhxLXNdBOtZHWuMLpXhuspf1w7sUpkQ/ItBqH3w=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=C0HQJizkC7joYXkbUYsV0hRiaZjHbszh5zeaCrCGOm9LrfZXOabLGcIa7iVz5ULE6
+	 xQE0WC7pgJXIYg1JbsRFLJBdw2/NMf23ucGwR5qAWL8abn0im9rZmIWSfiwqOgv0fi
+	 Exv1CwTn4kmG08obI7geR1+OubBe6fNcM8phfqU4whbUXzfWTZZn3A1KOHnWmmYZIz
+	 unq+dCLn6M4cqEg5opWN5b4+B5peSn9UhkE3tfjNPh6q5vjGOpMCzZVonrP6zDThkm
+	 CM3vb96byc/MGkHhS7mMBSwMAt728f6DrWyv6cfbKYyDPSAxuCwyjuVhYKeNUsgsKj
+	 Ncs6W1SEKG7Og==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2467E50C7F;
+	Mon,  7 Dec 2026 12:14:04 +0000 (UTC)
+From: Jakub Ludera via B4 Relay <devnull+jakub_ludera.tuta.io@kernel.org>
+Date: Mon, 07 Dec 2026 02:05:59 +0100
+Subject: [PATCH] drm/nouveau/hwmon: propagate error codes from sensor
+ readbacks
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Message-ID-Hash: 5LBW7TZVDSLAJBROEKTDYZRWA5T5OKOD
-X-Message-ID-Hash: 5LBW7TZVDSLAJBROEKTDYZRWA5T5OKOD
-X-MailFrom: cyan2254650260@gmail.com
-X-Mailman-Rule-Hits: nonmember-moderation
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-hwmon-propagate-errors-v1-1-8b66429176fb@tuta.io>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ6CQAxA4auQrm0yVMGEqxAX41ChJs5MWn5MC
+ Hd31OW3eG8HYxU26KodlFcxSbGgPlUQJh9HRhmKgRy1NbkrTtsrRcyash/9zMiqSQ2HpqHzxTs
+ K3EKJs/JD3r9xf/vblvuTw/y9wXF8ADxcEHl6AAAA
+X-Change-ID: 20261207-hwmon-propagate-errors-d55234a02ce6
+To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796605559; l=4170;
+ i=jakub_ludera@tuta.io; s=20261205; h=from:subject:message-id;
+ bh=2tazkLFLp/3849iMqLOTqi8Hb5VPOyWzwFmBt1c3P5A=;
+ b=Leu19WMZ0Mefsqzb3gM2kAfMX2GW5Nf6cAq6xX9I+1Z1zA1y+evXHHY/X+pjUnq//Vv3BCTDA
+ 6eFojzAteORAPa5KgWke0f/d4nILyES/TMHoU69DEIOmTBaaC/1U+pQ
+X-Developer-Key: i=jakub_ludera@tuta.io; a=ed25519;
+ pk=PUqucmFLe292OYjR65M4jI5TnRJKljObf0+4MHb+N7c=
+X-Endpoint-Received: by B4 Relay for jakub_ludera@tuta.io/20261205 with
+ auth_id=1760
+X-Original-From: Jakub Ludera <jakub_ludera@tuta.io>
+Content-Transfer-Encoding: 7bit
+Message-ID-Hash: 2MSRYXJN7IP4ZGG6NBOU63AUCDGBCGAB
+X-Message-ID-Hash: 2MSRYXJN7IP4ZGG6NBOU63AUCDGBCGAB
+X-MailFrom: devnull+jakub_ludera.tuta.io@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
- banned-address; emergency; member-moderation
-CC: Aaron Kling <webgeek1234@gmail.com>, dri-devel@lists.freedesktop.org,
- nouveau@lists.freedesktop.org, linux-kernel@vger.kernel.org
+ banned-address; emergency; member-moderation; nonmember-moderation;
+ administrivia; implicit-dest; max-recipients; max-size; news-moderation;
+ no-subject; digests; suspicious-header
+CC: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Jakub Ludera <jakub_ludera@tuta.io>
 X-Mailman-Version: 3.3.10
 Precedence: list
+Reply-To: jakub_ludera@tuta.io
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/5LBW7TZVDSLAJBROEKTDYZRWA5T5OKOD/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/2MSRYXJN7IP4ZGG6NBOU63AUCDGBCGAB/>
 Archived-At: 
- <https://lore.freedesktop.org/20261207084302.72706-1-cyan2254650260@gmail.com/>
+ <https://lore.freedesktop.org/20261207-hwmon-propagate-errors-v1-1-8b66429176fb@tuta.io/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -136,52 +142,127 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DATE_IN_PAST_06_12,
+	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In gp10b_clk_init(), the GPU clock is initially programmed to the
-highest performance state base->func->nr_pstates - 1, matching the
-BPMP firmware default.
+From: Jakub Ludera <jakub_ludera@tuta.io>
 
-Because gp10b_clk provides a custom .init callback, nvkm_clk_init()
-returns early before setting clk->pstate = -1. Since gp10b_clk_new()
-zero-initializes struct gp10b_clk via kzalloc_obj(), base->pstate is
-left at 0 instead of matching the programmed state.
+The nvkm sensor readback helpers (nvkm_therm_temp_get(),
+nvkm_therm_fan_sense(), nvkm_volt_get(), therm->fan_get(), and
+nvkm_iccsense_read_all()) all return negative errno values on failure.
 
-When gk20a_devfreq_init() initializes devfreq shortly after, an idle
-GPU requests the lowest performance state, pstate index 0, through
-gk20a_devfreq_target() and nvkm_clk_ustate(). In nvkm_pstate_work(),
-pstate != clk->pstate evaluates to 0 != 0, so nvkm_pstate_prog() is
-not called and the GPU clock remains at 1300.5 MHz instead of dropping
-to 114.75 MHz on Tegra186.
+Currently, nouveau_temp_read() and nouveau_in_read() store the negative
+error code directly into *val while still returning 0, and the fan,
+PWM, and power read callbacks assign the negative return value to *val
+without checking for errors. As a result, userspace receives bogus
+negative sensor readings instead of a proper sysfs read error.
 
-Set base->pstate to base->func->nr_pstates - 1 upon successful initial
-clock programming so software state matches the hardware clock and the
-first downclocking transition takes effect.
+Check for negative return values across all sensor input readbacks and
+propagate the error code directly to the hwmon core.
 
-Fixes: d5603737e7ec ("drm/nouveau: Support reclocking on gp10b")
-Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
+Signed-off-by: Jakub Ludera <jakub_ludera@tuta.io>
 ---
- drivers/gpu/drm/nouveau/nvkm/subdev/clk/gp10b.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/drm/nouveau/nouveau_hwmon.c | 26 +++++++++++++++++++++-----
+ 1 file changed, 21 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/clk/gp10b.c b/drivers/gpu/drm/nouveau/nvkm/subdev/clk/gp10b.c
-index 7fa8beb951..1e26b1f962 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/clk/gp10b.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/clk/gp10b.c
-@@ -23,6 +23,7 @@ gp10b_clk_init(struct nvkm_clk *base)
- 		nvkm_error(subdev, "cannot initialize clock\n");
- 		return ret;
- 	}
-+	base->pstate = base->func->nr_pstates - 1;
+diff --git a/drivers/gpu/drm/nouveau/nouveau_hwmon.c b/drivers/gpu/drm/nouveau/nouveau_hwmon.c
+index 726397ab035d..a3787939c3f0 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_hwmon.c
++++ b/drivers/gpu/drm/nouveau/nouveau_hwmon.c
+@@ -378,7 +378,9 @@ nouveau_temp_read(struct device *dev, u32 attr, int channel, long *val)
+ 		if (drm_dev->switch_power_state != DRM_SWITCH_POWER_ON)
+ 			return -EINVAL;
+ 		ret = nvkm_therm_temp_get(therm);
+-		*val = ret < 0 ? ret : (ret * 1000);
++		if (ret < 0)
++			return ret;
++		*val = ret * 1000;
+ 		break;
+ 	case hwmon_temp_max:
+ 		*val = therm->attr_get(therm, NVKM_THERM_ATTR_THRS_DOWN_CLK)
+@@ -417,6 +419,7 @@ nouveau_fan_read(struct device *dev, u32 attr, int channel, long *val)
+ 	struct drm_device *drm_dev = dev_get_drvdata(dev);
+ 	struct nouveau_drm *drm = nouveau_drm(drm_dev);
+ 	struct nvkm_therm *therm = nvxx_therm(drm);
++	int ret;
  
- 	ret = gk20a_devfreq_init(base, &clk->devfreq);
- 	if (ret)
--- 
-2.56.1
+ 	if (!therm)
+ 		return -EOPNOTSUPP;
+@@ -425,7 +428,10 @@ nouveau_fan_read(struct device *dev, u32 attr, int channel, long *val)
+ 	case hwmon_fan_input:
+ 		if (drm_dev->switch_power_state != DRM_SWITCH_POWER_ON)
+ 			return -EINVAL;
+-		*val = nvkm_therm_fan_sense(therm);
++		ret = nvkm_therm_fan_sense(therm);
++		if (ret < 0)
++			return ret;
++		*val = ret;
+ 		break;
+ 	default:
+ 		return -EOPNOTSUPP;
+@@ -450,7 +456,9 @@ nouveau_in_read(struct device *dev, u32 attr, int channel, long *val)
+ 		if (drm_dev->switch_power_state != DRM_SWITCH_POWER_ON)
+ 			return -EINVAL;
+ 		ret = nvkm_volt_get(volt);
+-		*val = ret < 0 ? ret : (ret / 1000);
++		if (ret < 0)
++			return ret;
++		*val = ret / 1000;
+ 		break;
+ 	case hwmon_in_min:
+ 		*val = volt->min_uv > 0 ? (volt->min_uv / 1000) : -ENODEV;
+@@ -471,6 +479,7 @@ nouveau_pwm_read(struct device *dev, u32 attr, int channel, long *val)
+ 	struct drm_device *drm_dev = dev_get_drvdata(dev);
+ 	struct nouveau_drm *drm = nouveau_drm(drm_dev);
+ 	struct nvkm_therm *therm = nvxx_therm(drm);
++	int ret;
+ 
+ 	if (!therm || !therm->attr_get || !therm->fan_get)
+ 		return -EOPNOTSUPP;
+@@ -482,7 +491,10 @@ nouveau_pwm_read(struct device *dev, u32 attr, int channel, long *val)
+ 	case hwmon_pwm_input:
+ 		if (drm_dev->switch_power_state != DRM_SWITCH_POWER_ON)
+ 			return -EINVAL;
+-		*val = therm->fan_get(therm);
++		ret = therm->fan_get(therm);
++		if (ret < 0)
++			return ret;
++		*val = ret;
+ 		break;
+ 	default:
+ 		return -EOPNOTSUPP;
+@@ -497,6 +509,7 @@ nouveau_power_read(struct device *dev, u32 attr, int channel, long *val)
+ 	struct drm_device *drm_dev = dev_get_drvdata(dev);
+ 	struct nouveau_drm *drm = nouveau_drm(drm_dev);
+ 	struct nvkm_iccsense *iccsense = nvxx_iccsense(drm);
++	int ret;
+ 
+ 	if (!iccsense)
+ 		return -EOPNOTSUPP;
+@@ -505,7 +518,10 @@ nouveau_power_read(struct device *dev, u32 attr, int channel, long *val)
+ 	case hwmon_power_input:
+ 		if (drm_dev->switch_power_state != DRM_SWITCH_POWER_ON)
+ 			return -EINVAL;
+-		*val = nvkm_iccsense_read_all(iccsense);
++		ret = nvkm_iccsense_read_all(iccsense);
++		if (ret < 0)
++			return ret;
++		*val = ret;
+ 		break;
+ 	case hwmon_power_max:
+ 		*val = iccsense->power_w_max;
+
+---
+base-commit: b5a1ab58fb6535064d79c26f3d53936e88769339
+change-id: 20261207-hwmon-propagate-errors-d55234a02ce6
+
+Best regards,
+--  
+Jakub Ludera <jakub_ludera@tuta.io>
+
 
