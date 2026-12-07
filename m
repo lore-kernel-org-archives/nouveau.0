@@ -2,129 +2,149 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4463B606A31F
-	for <nouveau@archiver.kernel.org>; Mon,  7 Dec 2026 00:16:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65CD2606A31F
+	for <nouveau@archiver.kernel.org>; Mon,  7 Dec 2026 00:56:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v3i751L8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQxRNBk0
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 2700F10EFCB;
-	Mon,  7 Dec 2026 00:16:47 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 20B7810EFAD;
+	Mon,  7 Dec 2026 00:56:44 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id B886B40573;
-	Mon, 07 Dec 2026 00:16:37 +0000 (UTC)
-ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1796602597;
- b=vyKxpwFPmqoU2gU0f0rbd9m8RFaCcWCxcInPqFKx/ShMPlEwTklPV1OGvpkA2ban0m1Tp
- ioXhXzwIjn/ENNEiwI3ETiDyo0ucm7EifoOJqDjd2RAJtbYNm04niGgm6ddBdniOs4okiYp
- sGcN2dvDJxYTQ7GEm1X/0qKuU0teDboXeM2bn+G2z8U2EKT7YZY0Wmmf8vgUcqf9OeX+fzM
- y970OnFYlKI6p6mOoYGkz3ypUB2WW8RaEPtlr/glhk75nYNwdkQ6Tilrji5QmH7rMN6vFzy
- 9LZxpvMvhvR+fb6ewZWyI6M+b55eDTpTEEKvv3n+IzwrK70LHedsp4vMXg8Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1796602597; h=from : sender :
+	by kara.freedesktop.org (Postfix) with ESMTP id 0CC2A404ED;
+	Mon, 07 Dec 2026 00:56:39 +0000 (UTC)
+ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
+ s=20240201; t=1796604998;
+ b=b0dAwrshfwZVssNlp8yZl8dXsr9Dge4g3hqcKcnPVvtaLcxw1wRHR219FlLktXJ8CVhQM
+ 3eQdC1sYrxf+bOvwcmc6ILSA+2MbBdKG9qw0VuH2oNe36IRAYapeJ4gOGflVg4XJrR2uK01
+ haKqTnAjWAv2emxuJX+L2G3ZK+rNetT7Bjj7BSEFpiM4msCQTcRiiAbj50qDgGzTxCxfW9G
+ elX9WIdF27eV/8JoE8GnF8CmZcJOd6Ij0zZO0t0OqtHUE1gK8Q6+1wNKhikStu0jOdEsEZ9
+ vQ+jPr5Jmv6SprNrYoD1Y0RZUp61C3oZzulKAtgDcLVV/hl3GK6fntQrYf4A==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+ d=lists.freedesktop.org; s=20240201; t=1796604998; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=3Q0UIlCOlh5GGi23eRb1FVBqzS3Dqx6wpIS4I1Sztnk=;
- b=zdU+dAHNbJOJE3jtcTn1591rg3ZZvZDjYgMn4efK136BrYGdUr/2ISPHe3UzfWZZf7q/p
- DLmls0W1I+Hn+d8ankq7PlHf98a6ZXyHztDEY+mizwjAAGq7D7hWOb8bU7NzULxAofhoGq/
- fyKRbHTeQbMEsiy2S1hZKQxIMgaXicrqgy4WumtdhIUA1oW8CeocY7i6RGfGc/JWDjEaMV/
- HWRSaGPBXEDqm9uyhXCKd3V5KJYl5OCoxAJOXZJsXW9eQxbIAmNC8dfjvoZYEIOR4fzLwUl
- jgckSvqcgNRtAKv9BTRuS6N8SHeMjgMYsFS5CB5P7Ti1hSBm2i68sboZkx9g==
-ARC-Authentication-Results: i=1; mail.freedesktop.org;
- dkim=pass header.d=gmail.com;
- arc=none;
- dmarc=pass header.from=gmail.com policy.dmarc=quarantine
-Authentication-Results: mail.freedesktop.org; dkim=pass header.d=gmail.com;
- arc=none (Message is not ARC signed);
- dmarc=pass (Used From Domain Record) header.from=gmail.com
- policy.dmarc=quarantine
+ bh=OPf7EdViF9EDHwBRjNuYfv6SJ/VwqRh6NLvXuASWqf4=;
+ b=MWSfdzfXZN0WFK3rKuQoXyA+MrXgzLrueQVObfoEFvtBVVMvMkbPhd6ZjUu5uhGa2bEaG
+ 0t3O+AVw5hvV7ia5w6Ot6+f/xR9JRQRziwoHf3yMi+HsxJzJU8TSpOKG8NGELkj1wbMlei2
+ 3fbPoBXr8ChkGdNV3uFKezLStDvEiwlx0lEJ9zqcKjHeIGsVxF/vrGFLId+r18KDa3MiwbF
+ jkmFpu5XiNDN9E2Pw/V0pgh3TmoAUUZZU035i5mOY6+qKkfNQ3Mp7Is56sSuk0cTkhkF6yq
+ +8z9BmOZZZUMG64fx5bOhRjScHnSjmLbrC3HnH5Pj9lhN9sjHUf9ahn3gXTQ==
+ARC-Authentication-Results: i=2; mail.freedesktop.org;
+ dkim=pass header.d=kernel.org;
+ arc=pass;
+ dmarc=pass header.from=kernel.org policy.dmarc=quarantine
+Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
+ arc=pass;
+ dmarc=pass (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 580EA404ED
-	for <nouveau@lists.freedesktop.org>; Mon, 07 Dec 2026 00:16:34 +0000 (UTC)
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com
- [74.125.82.42])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 4FB7910E4AC
-	for <nouveau@lists.freedesktop.org>; Mon,  7 Dec 2026 00:16:29 +0000 (UTC)
-Received: by mail-dl1-f42.google.com with SMTP id
- a92af1059eb24-15ea896ddc8so3572893c88.0
-        for <nouveau@lists.freedesktop.org>;
- Sun, 06 Dec 2026 16:16:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796602588; x=1797207388;
- darn=lists.freedesktop.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3Q0UIlCOlh5GGi23eRb1FVBqzS3Dqx6wpIS4I1Sztnk=;
-        b=v3i751L8NnVJ3gzGo28FKOfmu201W2ycm7Gpo7zdjNQnrMI8xp3eTmVI9i4q40/Ikn
-         C6EUlbtB+mkHyM/tDAeUgysxoSdzt6PDgb+ev0JClHPVFpylgTPrgDrACaltAJ98s+AJ
-         FUfUr0ZLNmG4VZ7TuIdHlH+ZM1IEcO2Bwsa//JG5+KxBqoKAh8Ly/tvj7QRVAT/4csk4
-         4TYyjKiGSTqpYPQ9kjQQyKT7et9ooOyZxuNE5mjwHmmXIoCyF72toNRLTVaCRtFYrdbe
-         j/4iMAeVkIfgYAnxYoiQuYsjfWooqmsrqh8JR99tenpDTm4P81NqoBuWZUEnurNDK5MU
-         61Ug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796602588; x=1797207388;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3Q0UIlCOlh5GGi23eRb1FVBqzS3Dqx6wpIS4I1Sztnk=;
-        b=IKSZK1nYEM+BM6SoE/KMXUcZqtWHD34pwwy+XR1z372nRTSWdplA1MTJFVhB4+JCaX
-         cLa4NuPfy+Mu4lgX+VFEK8M2nZwmxSPwFJt+ZPoTp1nOaWxo3eV8cscuDtblm7LfhhL7
-         MecyMb+nj1k1B7PqxlvO8uzvGCG9iA2oY7H+m5FQUhnTRfEYX8+1KG229P4MkOm/6d6H
-         yJgitd8cBXCJ95WpgdZ1eZc33rswlSoe9e4UZpVBhY+wGgxLyCuP7f7r/yd3B+te2OBO
-         beB3wi0c3juYnFAqLJjc8g8IC/zx+X4RE4MCmedV5Jicd9QszdiVe/oFacuLI2eEvNyj
-         EErA==
-X-Gm-Message-State: APuU4Z/rT2xzM/ck85qpFfn4ZYSYBmbCentg68Q4GHM33icTpW2iLgpp
-	Wvky4qZHXs8ZLfN0hIRC62BM3EslvewwgVuLiTlO/MefhUSQBmjSCIA3UDOTPyBC
-X-Gm-Gg: AZFdTZfkpYGAPSntuzcYIhLDej2f+wLRV6d5piP2VoDndKtLj+pNHzPtPSOqUbnISUj
-	+Ed4x9KGMU5oPXNzvmBICDPWBYlOPkTqVHxT3qhQp/8h0UaeU70PNEFoCLTbjyavKvA1waZnmcr
-	XYUXmAx+v3IBKr1Uwur1umehLbsu6nYUpx2qWpAWSkJ0/Vd4qaNxJzA/vpgnmvXnBY7kfh2Qp6R
-	Itzq5E98SurP0W7a6Qv/nuo5GSaogeeHIU9aE6lwrNZaaDYpW9dFx/rMtO/rfzyP6jF7BNrdWf2
-	JCGoa1gWI99QbPVm+Y6MJvfXq0tpEhloMEx36DR5HKFDLLLHCpUV1XgjSuAdnnG/m+aGZ29RS1N
-	9m56o/r/uu6NZyPAtmVxc/XXFGDGSbViZ23u43KqAzieT8DluPa6/Hey6Z7sZYauCiuObpHymKS
-	0ynZRh+C/FLLQkGVsBumhF4oxQJ8PJ3EEkkwkdT1OySU+rEWp7uqCLt/ycaVa3thD1B1pUX1KR6
-	51L5CrE/1eKkO6Zl/SP2Dpjie1VRvygjmA10PXiCRxEUAPy85JCGYYP/w2Q+eJzRpfW1ST1Qy0b
-	TwXFWwgUbXCmNHmWQtR7WS2eSyKypD6lIcP1FQ==
-X-Received: by 2002:a05:701b:4594:20b0:143:5cb4:30 with SMTP id
- a92af1059eb24-1b5d706478amr8344923c88.3.1796602588191;
-        Sun, 06 Dec 2026 16:16:28 -0800 (PST)
-Received: from archlinux ([2804:3bf0:fe29:9971:51dd:8f81:692c:925a])
-        by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b5d644109esm33274004c88.8.2026.12.06.16.16.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 16:16:27 -0800 (PST)
-From: Munique Feitoza <muniquefeitoz4@gmail.com>
-To: nouveau@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org
-Subject: [PATCH v10 2/2] drm/nouveau/dispnv50: read back hardware mode timings
- on probe
-Date: Sun,  6 Dec 2026 21:16:17 -0300
-Message-ID: <20261207001617.7384-3-muniquefeitoz4@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207001617.7384-1-muniquefeitoz4@gmail.com>
-References: <20261206223828.18686-1-muniquefeitoz4@gmail.com>
- <20261207001617.7384-1-muniquefeitoz4@gmail.com>
+	by kara.freedesktop.org (Postfix) with ESMTPS id A99644035E
+	for <nouveau@lists.freedesktop.org>; Mon, 07 Dec 2026 00:56:35 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 79D8A10E463;
+	Mon,  7 Dec 2026 00:56:30 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id CA84460628;
+	Mon,  7 Dec 2026 00:56:29 +0000 (UTC)
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796604989;
+	b=IozS2jPH9dIC7j1JRT4jink4QJZVOB7W8/jHt7CSoPg4DsvFk/fDqJP41ZUkzIJZntAx
+	 q2rLUdt2xOTh5EiY2R29DENQ15x4pEWb4L5g1ZNohDdewLHLPPWS8N5hVg4sBkAY0tTiz
+	 zN/Y5M12OM76ytKmLrDqRePoxRqCshbcn3GIOEpQEL6MfVAncEgB/hCkX/VzhD/tvCvod
+	 SaUr9vCNQ8D18V1YX2UrQ7NkA7qyjrDh0uoJe3iEe6CoNruXXstkij8Ep6Vkb9VXYGj1+
+	 rLRwIaNN31xcqtly3EnoFEDof+UI1EOY6ddhh2D6TDUSw5rSftebjQsQSfMoqJ+3JjQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796604989;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=OPf7EdViF9EDHwBRjNuYfv6SJ/VwqRh6NLvXuASWqf4=;
+	b=EO7njLMw/wSK60EwzEcPNpqR9+MFCa4VISY5cpV/eQAv2LFHLv9pn0vr75p42MoHVFLl
+	 o1tRsaUMnigRaJEQqfwH5haHG/QQ3P/i9Ka8YzcEWbyiVVoJx+xEJ/iW5dlUZz3fC7/7Y
+	 MLVSXXQ0dUeGhFelRj9pegV2zp8PitO9HUzYoP9gmxvRWSLsLRHA+JGztDFeLp3Q9c4pY
+	 cTYt10Y1B1ND3Hl477ytAu+8CLpyBbBY9Gk4M5jD2C32xEurXRjyMKuWFUwCji8hvY09J
+	 x3dpMinReks4veY4LyUPxDysOpGl9iMfAm2YP2qvqUPgn5G/98wq8l2QlJqxsmexm0g==
+ARC-Authentication-Results: i=1; smtp.kernel.org;
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
+ SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 05AF41F00936;
+	Mon,  7 Dec 2026 00:56:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796604989;
+	bh=OPf7EdViF9EDHwBRjNuYfv6SJ/VwqRh6NLvXuASWqf4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=EQxRNBk05K/n7RkEUGCywGLEWkri9ZdoePMv6R9AFkha7TnIAn/tp+smqFCYsGZOY
+	 noxqR3zB/6hKnP9ihpUyOx8JW+igVluPG9xNEUIOmgT36zfnXN466k/uvAahE4nK1g
+	 0hazbZimync3b0h9ieLcw2643aVXJTtKmh0Zu6G6AzgH6QWhWaRo26zlQMIdnlXLfU
+	 C01tk3nLRvO5fDTtKqiOP+CNXeqYFa3Rtiq12jmDlVXC0EqbKFGffYt79oG5sWqeCF
+	 dZ4rCYfHeACFmEwmQcWz9OqeHemx5TbEGSiLPvOk/jwYcJp2K1DtR3vWrwZIa/dnEg
+	 3FR4aqMrgM+dg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5B8B150A16;
+	Mon,  7 Dec 2026 00:56:28 +0000 (UTC)
+From: Dave Airlie via B4 Relay <devnull+airlied.redhat.com@kernel.org>
+Subject: [PATCH v5 0/3] nova/nouveau: add configs/module options to control
+ binding behaviour
+Date: Mon, 07 Dec 2026 10:56:16 +1000
+Message-Id: <20261207-nova-nouveau-gsp-v5-0-44e7c28a72a5@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Message-ID-Hash: ZEZKFKA2ESFWDU6XHAKAJXYFVU26DNEC
-X-Message-ID-Hash: ZEZKFKA2ESFWDU6XHAKAJXYFVU26DNEC
-X-MailFrom: muniquefeitoz4@gmail.com
-X-Mailman-Rule-Hits: nonmember-moderation
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33PwW7CMAwG4FdBOS9T7DhtymnvMXFIE0NzWIsSi
+ ECo707ay5iodrH0W/Jn+yEyp8hZ7HcPkbjEHKexBvOxE35w44llDDULVNgAQCfHqbharoXdVZ7
+ yWYI62tYidZZJ1LFz4mO8reT3oeYh5suU7uuGAkv3H6yAVJJ8YOw9AWj8ShwGd/n0049YtIIvA
+ uoNAatg2HpsnbPGmDdBvwq0IegqMBAparvAoXkT6FdAtXUDLUKv2fDyZmP/CPM8PwFq8y04dwE
+ AAA==
+X-Change-ID: 20261119-nova-nouveau-gsp-10f8782498e4
+To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
+ Alexandre Courbot <acourbot@nvidia.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2396; i=airlied@redhat.com;
+ h=from:subject:message-id;
+ bh=bG+uMCF47qnbJrSR4++m8iDKrGPCbp1eryK843py4B0=;
+ b=owEBbQKS/ZANAwAKAQx081l5xIa+AcsmYgBrFgQ2w9lBkJ9breT3XgPJa8QkgLxsDbKNP9mFt
+ NXFKG4olB+JAjMEAAEKAB0WIQQQptkdobBb0p9t66wMdPNZecSGvgUCaxYENgAKCRAMdPNZecSG
+ vpnxD/4wV7ArsC/moSl9ug2MZG9k/wXKez4iJ531Z2hMDL+1qkvK8iCA0cHGTFoJ4QFqcYhNfrl
+ FwTm60/Hq3EDsnqh+19DYrL8xxUGU5H+qvT1sByu+8yDSN24ymSni+4KNvkByTlCgp58ZUSXCA4
+ TYrAxkuiCl3fQohv25iBe8MoARyqkD6FIppYSnKbi0h79K2hoCXIJF8aCWh7X6jAlq+UHQvRyJX
+ DRTolmzK6t06Ur9plS9J253uwzlqlsWg0737TDTzPlcuKc0ID7MBGIgyzyTi6neaYYmARsiBytd
+ yXqFt/2pTRBPUm7BtQsRzNsUzIZj7fzmBPWJecboyEVxv8EZnF65qFTciwd28w6dDk5fiFffENW
+ +iL2ZEsbxwX16zSTlphXBcgwc2v1Df8MIXXthcJFSOM9wZLeUWlfnKlHiXHc7ww2ozm9rXqcrlK
+ EwGu2Eghf1Z+4KH1w/sEIoOmROiMHRP7Pvv9qao7mrkLHxEeQHnpYmhEvXqLmJpb8Y/ZUEuqQ2X
+ jglea2OcU3jMJM/X/rNqwC0Oi6+kYKhHBKDcngvjZ+lSW+gRDQqVqo/hpSHjYycCw4fSAAfmpAp
+ IY6Qa2LpNfx+/w8hhP9+8X88MpS2ehFVQJKIVbvH/ZXu9nFjiV+wOioNK7GHZDTyg2+ruB2+Rag
+ DQnNtLaKrebrxoQ==
+X-Developer-Key: i=airlied@redhat.com; a=openpgp;
+ fpr=10A6D91DA1B05BD29F6DEBAC0C74F35979C486BE
+X-Endpoint-Received: by B4 Relay for airlied@redhat.com/default with
+ auth_id=1321
+X-Original-From: Dave Airlie <airlied@redhat.com>
+Message-ID-Hash: TR7SVMDRW7UFRWZG6KNXHKLPW76YS7XI
+X-Message-ID-Hash: TR7SVMDRW7UFRWZG6KNXHKLPW76YS7XI
+X-MailFrom: devnull+airlied.redhat.com@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
- banned-address; emergency; member-moderation
-CC: Danilo Krummrich <dakr@kernel.org>, Simona Vetter <simona@ffwll.ch>,
- Munique Feitoza <muniquefeitoz4@gmail.com>
+ banned-address; emergency; member-moderation; nonmember-moderation;
+ administrivia; implicit-dest; max-recipients; max-size; news-moderation;
+ no-subject; digests; suspicious-header
+CC: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ nova-gpu@lists.linux.dev, Dave Airlie <airlied@redhat.com>
 X-Mailman-Version: 3.3.10
 Precedence: list
+Reply-To: airlied@redhat.com
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/ZEZKFKA2ESFWDU6XHAKAJXYFVU26DNEC/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/TR7SVMDRW7UFRWZG6KNXHKLPW76YS7XI/>
 Archived-At: 
- <https://lore.freedesktop.org/20261207001617.7384-3-muniquefeitoz4@gmail.com/>
+ <https://lore.freedesktop.org/20261207-nova-nouveau-gsp-v5-0-44e7c28a72a5@redhat.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -132,484 +152,69 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_INVALID,DKIM_SIGNED,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When inheriting an active firmware display output in
-nv50_display_read_hw_or_state(), reconstruct the CRTC's mode and
-adjusted_mode from the head state reported by nvif_head_state(),
-install mode_blob via drm_atomic_set_mode_for_crtc(), initialize the
-timestamping constants and enable vblank handling. A commit that does
-not modeset and runs before the first modeset therefore no longer sees
-a zero dotclock.
+We want to be able to build both nova and nouveau and maintain the
+status quo for now of nouveau binding to all GSP enabled GPUs.
 
-Fill in the private head atom the way nv50_head_atomic_check() would for
-a modeset (raster timings, view, sync polarities when reported by the
-head, OR depth and bpc), so that later commits that don't modeset don't
-push zeroed state to the hardware. The depth is taken from the head
-itself rather than from the connector, whose display_info and DP link
-parameters are not valid yet this early in probe. Interlaced rasters
-and the fixed VGA clocks are handled, and the readout is validated so
-that the timestamping constants and the vertical blanking duration
-cannot overflow.
+In the future we may suggest switching the default to nova, but
+for now the default is to let users use command line options for testing
+and developers building their own kernel can set the kconfig.
 
-If the readout fails, warn and leave the CRTC inactive instead of
-enabling it without a mode blob. Skip the readout when
-armh->state.active is already set on cloned firmware heads.
+This version isn't exactly what Danilo asked for, but I think it does
+the same thing, a single option that is NOVA only, and nouveau still respects
+it.
 
-Also program HEAD_SET_HEAD_USAGE_BOUNDS for all active heads at init on
-Volta through Ada, as is already done on Blackwell. It was only pushed
-as part of a modeset, but with an inherited mode the first commit can
-use the cursor or the output LUT without one.
-
-Fixes: 1b477f42285e ("drm/nouveau/kms: Add INHERIT ioctl to nvkm/nvif for reading IOR state")
-Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
+Signed-off-by: Dave Airlie <airlied@redhat.com>
 ---
- drivers/gpu/drm/nouveau/dispnv50/corec37d.c |  16 +-
- drivers/gpu/drm/nouveau/dispnv50/corec57d.c |  17 +-
- drivers/gpu/drm/nouveau/dispnv50/disp.c     | 290 +++++++++++++++++---
- drivers/gpu/drm/nouveau/dispnv50/head.c     |   2 +-
- drivers/gpu/drm/nouveau/dispnv50/head.h     |   2 +
- 5 files changed, 293 insertions(+), 34 deletions(-)
+Changes in v5:
+- change nova msg (John)
+- handle ACPI binding for nouveau properly (Sashiko)
+- Link to v4: https://lore.kernel.org/r/20261203-nova-nouveau-gsp-v4-0-eb3e5e111968@redhat.com
 
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/corec37d.c b/drivers/gpu/drm/nouveau/dispnv50/corec37d.c
-index 83eec2f091f02e..80f6f694f9a293 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/corec37d.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/corec37d.c
-@@ -128,10 +128,13 @@ static int
- corec37d_init(struct nv50_core *core)
- {
- 	struct nvif_push *push = &core->chan.push;
-+	const unsigned long head_mask = core->disp->disp->head_mask;
- 	const u32 windows = 8; /*XXX*/
-+	const u32 heads = hweight_long(head_mask);
- 	int ret, i;
- 
--	if ((ret = PUSH_WAIT(push, 2 + windows * 5)))
-+	ret = PUSH_WAIT(push, 2 + windows * 5 + heads * 2);
-+	if (ret)
- 		return ret;
- 
- 	PUSH_MTHD(push, NVC37D, SET_CONTEXT_DMA_NOTIFIER, core->chan.sync.handle);
-@@ -153,6 +156,17 @@ corec37d_init(struct nv50_core *core)
- 			  NVDEF(NVC37D, WINDOW_SET_WINDOW_USAGE_BOUNDS, UPSCALING_ALLOWED, FALSE));
- 	}
- 
-+	/* Head usage bounds must be in place before anything that uses the
-+	 * cursor or output LUT is pushed, which can happen from a commit that
-+	 * doesn't modeset (eg. on a head inherited from firmware).
-+	 */
-+	for_each_set_bit(i, &head_mask, sizeof(head_mask) * 8) {
-+		PUSH_MTHD(push, NVC37D, HEAD_SET_HEAD_USAGE_BOUNDS(i),
-+			  NVDEF(NVC37D, HEAD_SET_HEAD_USAGE_BOUNDS, CURSOR, USAGE_W256_H256) |
-+			  NVDEF(NVC37D, HEAD_SET_HEAD_USAGE_BOUNDS, OUTPUT_LUT, USAGE_1025) |
-+			  NVDEF(NVC37D, HEAD_SET_HEAD_USAGE_BOUNDS, UPSCALING_ALLOWED, TRUE));
-+	}
-+
- 	core->assign_windows = true;
- 	return PUSH_KICK(push);
- }
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/corec57d.c b/drivers/gpu/drm/nouveau/dispnv50/corec57d.c
-index 39be576eadcb79..e56f31af2a62ea 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/corec57d.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/corec57d.c
-@@ -31,10 +31,13 @@ static int
- corec57d_init(struct nv50_core *core)
- {
- 	struct nvif_push *push = &core->chan.push;
-+	const unsigned long head_mask = core->disp->disp->head_mask;
- 	const u32 windows = 8; /*XXX*/
-+	const u32 heads = hweight_long(head_mask);
- 	int ret, i;
- 
--	if ((ret = PUSH_WAIT(push, 2 + windows * 5)))
-+	ret = PUSH_WAIT(push, 2 + windows * 5 + heads * 2);
-+	if (ret)
- 		return ret;
- 
- 	PUSH_MTHD(push, NVC57D, SET_CONTEXT_DMA_NOTIFIER, core->chan.sync.handle);
-@@ -55,6 +58,18 @@ corec57d_init(struct nv50_core *core)
- 			  NVDEF(NVC57D, WINDOW_SET_WINDOW_USAGE_BOUNDS, UPSCALING_ALLOWED, FALSE));
- 	}
- 
-+	/* Head usage bounds must be in place before anything that uses the
-+	 * cursor or output LUT is pushed, which can happen from a commit that
-+	 * doesn't modeset (eg. on a head inherited from firmware).
-+	 */
-+	for_each_set_bit(i, &head_mask, sizeof(head_mask) * 8) {
-+		PUSH_MTHD(push, NVC57D, HEAD_SET_HEAD_USAGE_BOUNDS(i),
-+			  NVDEF(NVC57D, HEAD_SET_HEAD_USAGE_BOUNDS, CURSOR, USAGE_W256_H256) |
-+			  NVDEF(NVC57D, HEAD_SET_HEAD_USAGE_BOUNDS, OLUT_ALLOWED, TRUE) |
-+			  NVDEF(NVC57D, HEAD_SET_HEAD_USAGE_BOUNDS, OUTPUT_SCALER_TAPS, TAPS_2) |
-+			  NVDEF(NVC57D, HEAD_SET_HEAD_USAGE_BOUNDS, UPSCALING_ALLOWED, TRUE));
-+	}
-+
- 	core->assign_windows = true;
- 	return PUSH_KICK(push);
- }
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-index 5a8dbd5c73317b..dd797e672e1a29 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-@@ -38,6 +38,7 @@
- #include <drm/display/drm_scdc_helper.h>
- #include <drm/drm_atomic.h>
- #include <drm/drm_atomic_helper.h>
-+#include <drm/drm_atomic_uapi.h>
- #include <drm/drm_edid.h>
- #include <drm/drm_eld.h>
- #include <drm/drm_fixed.h>
-@@ -2685,45 +2686,196 @@ nv50_display_fini(struct drm_device *dev, bool runtime, bool suspend)
- 		cancel_work_sync(&drm->hpd_work);
- }
- 
--static inline void
--nv50_display_read_hw_or_state(struct drm_device *dev, struct nv50_disp *disp,
--			      struct nouveau_encoder *outp)
-+static int
-+nv50_head_or_depth(u8 depth, u8 *bpc, u8 *or_depth)
- {
--	struct drm_crtc *crtc;
--	struct drm_connector_list_iter conn_iter;
--	struct drm_connector *conn;
--	struct nv50_head_atom *armh;
--	const u32 encoder_mask = drm_encoder_mask(&outp->base.base);
--	bool found_conn = false, found_head = false;
--	struct nvif_outp_inherit_info info;
--	u8 proto;
--	int head_idx;
-+	switch (depth) {
-+	case 30:
-+		*bpc = 10;
-+		*or_depth = NV907D_HEAD_SET_CONTROL_OUTPUT_RESOURCE_PIXEL_DEPTH_BPP_30_444;
-+		return 0;
-+	case 24:
-+		*bpc = 8;
-+		*or_depth = NV907D_HEAD_SET_CONTROL_OUTPUT_RESOURCE_PIXEL_DEPTH_BPP_24_444;
-+		return 0;
-+	case 18:
-+		*bpc = 6;
-+		*or_depth = NV907D_HEAD_SET_CONTROL_OUTPUT_RESOURCE_PIXEL_DEPTH_BPP_18_444;
-+		return 0;
-+	case 0:
-+		*bpc = 8;
-+		*or_depth = 0;
-+		return 0;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int
-+nv50_head_read_hw_mode(struct drm_crtc *crtc, struct nv50_head_atom *armh,
-+		       const struct nvif_outp_inherit_info *info, bool is_pior)
-+{
-+	struct drm_display_mode mode = { };
-+	struct nvif_head_state hw;
-+	u32 vtotal, vdisplay;
-+	u32 hsync_start, hsync_end, vsync_start, vsync_end;
-+	u64 clock, mode_clock, frame_size, blank_px;
-+	u8 bpc, or_depth;
- 	int ret;
- 
-+	ret = nvif_head_state(&nv50_head(crtc)->base.head, &hw);
-+	if (ret)
-+		return ret;
-+
-+	/* Interlaced rasters are programmed as (2 * field vtotal) + 1 lines,
-+	 * with all other vertical values in field units.
-+	 */
-+	if (hw.interlaced) {
-+		if (hw.vtotal <= 1 || !(hw.vtotal & 1))
-+			return -EINVAL;
-+		vtotal = (hw.vtotal - 1) / 2;
-+	} else {
-+		vtotal = hw.vtotal;
-+	}
-+
-+	if (!hw.htotal || !vtotal || !hw.hz ||
-+	    hw.hblanks <= hw.hblanke || hw.vblanks <= hw.vblanke ||
-+	    hw.hblanks >= hw.htotal || hw.vblanks >= vtotal ||
-+	    hw.hblanke + 1 >= hw.htotal || hw.vblanke + 1 >= vtotal)
-+		return -EINVAL;
-+
-+	vdisplay = hw.vblanks - hw.vblanke;
-+
-+	/* nv50_head_atomic_check_mode() needs at least two lines of vertical
-+	 * blanking to compute a non-negative blanking duration.
-+	 */
-+	if (vtotal < vdisplay + 2)
-+		return -EINVAL;
-+
-+	hsync_start = hw.htotal - hw.hblanke - 1;
-+	hsync_end = hsync_start + hw.hsynce + 1;
-+	vsync_start = vtotal - hw.vblanke - 1;
-+	vsync_end = vsync_start + hw.vsynce + 1;
-+
-+	if (hsync_end > hw.htotal || vsync_end > vtotal)
-+		return -EINVAL;
-+
-+	/* drm_calc_timestamping_constants() uses signed 32-bit arithmetic,
-+	 * nv50_head_atomic_check_mode() computes u32 blankus before narrowing
-+	 * to u16 m->v.blankus, and GF119+ HERTZ is a 31-bit field.
-+	 * PIOR runs the head at 2x the display pixel clock.
-+	 */
-+	clock = DIV_ROUND_CLOSEST_ULL(hw.hz, 1000);
-+	mode_clock = is_pior ? DIV_ROUND_CLOSEST_ULL(hw.hz, 2000) : clock;
-+	frame_size = (u64)hw.htotal * vtotal;
-+	blank_px = (u64)(vtotal - vdisplay - 2) * hw.htotal;
-+	if (!clock || !mode_clock || clock > INT_MAX / 1000 ||
-+	    frame_size > INT_MAX ||
-+	    div_u64(frame_size * 1000000ULL, mode_clock) > INT_MAX ||
-+	    blank_px > U32_MAX / 1000 ||
-+	    div_u64(blank_px * 1000ULL, clock) > U16_MAX)
-+		return -EINVAL;
-+
-+	/* Take the output depth from what the head or OR is actually scanning
-+	 * out rather than from the connector, whose display_info and DP link
-+	 * parameters are not yet valid this early in probe.
-+	 */
-+	ret = nv50_head_or_depth(hw.depth ?: info->depth, &bpc, &or_depth);
-+	if (ret)
-+		return ret;
-+
-+	mode.hdisplay = hw.hblanks - hw.hblanke;
-+	mode.hsync_start = hsync_start;
-+	mode.hsync_end = hsync_end;
-+	mode.htotal = hw.htotal;
-+
-+	if (hw.interlaced) {
-+		mode.vdisplay = vdisplay * 2;
-+		mode.vsync_start = vsync_start * 2;
-+		mode.vsync_end = vsync_end * 2;
-+		mode.vtotal = hw.vtotal;
-+		mode.flags |= DRM_MODE_FLAG_INTERLACE;
-+	} else {
-+		mode.vdisplay = vdisplay;
-+		mode.vsync_start = vsync_start;
-+		mode.vsync_end = vsync_end;
-+		mode.vtotal = vtotal;
-+	}
-+
-+	if (hw.sync_valid) {
-+		mode.flags |= hw.nhsync ? DRM_MODE_FLAG_NHSYNC : DRM_MODE_FLAG_PHSYNC;
-+		mode.flags |= hw.nvsync ? DRM_MODE_FLAG_NVSYNC : DRM_MODE_FLAG_PVSYNC;
-+	} else if (info->sync_valid) {
-+		mode.flags |= info->nhsync ? DRM_MODE_FLAG_NHSYNC : DRM_MODE_FLAG_PHSYNC;
-+		mode.flags |= info->nvsync ? DRM_MODE_FLAG_NVSYNC : DRM_MODE_FLAG_PVSYNC;
-+	}
-+	mode.clock = mode_clock;
-+	mode.type = DRM_MODE_TYPE_DRIVER;
-+	drm_mode_set_name(&mode);
-+	drm_mode_set_crtcinfo(&mode, CRTC_INTERLACE_HALVE_V | CRTC_STEREO_DOUBLE);
-+
-+	ret = drm_atomic_set_mode_for_crtc(&armh->state, &mode);
-+	if (ret)
-+		return ret;
-+
-+	drm_mode_copy(&armh->state.adjusted_mode, &mode);
-+	if (is_pior)
-+		armh->state.adjusted_mode.clock = clock;
-+	nv50_head_atomic_check_mode(nv50_head(crtc), armh);
-+
-+	armh->view.iW = mode.hdisplay;
-+	armh->view.iH = mode.vdisplay;
-+	armh->view.oW = mode.hdisplay;
-+	armh->view.oH = mode.vdisplay;
-+
-+	armh->or.bpc = bpc;
-+	armh->or.depth = or_depth;
-+
-+	armh->set.mask = 0;
-+	armh->set.view = nv50_head(crtc)->func->view != NULL;
-+	armh->set.mode = true;
-+	armh->set.or = nv50_head(crtc)->func->or != NULL;
-+	armh->state.mode_changed = false;
-+	return 0;
-+}
-+
-+static int
-+nv50_outp_inherit(struct drm_device *dev, struct nouveau_encoder *outp,
-+		  bool peek, struct nvif_outp_inherit_info *info)
-+{
- 	switch (outp->dcb->type) {
- 	case DCB_OUTPUT_TMDS:
--		ret = nvif_outp_inherit_tmds(&outp->outp, false, &info);
--		proto = info.proto;
--		break;
-+		return nvif_outp_inherit_tmds(&outp->outp, peek, info);
- 	case DCB_OUTPUT_DP:
--		ret = nvif_outp_inherit_dp(&outp->outp, false, &info);
--		proto = info.proto;
--		break;
-+		return nvif_outp_inherit_dp(&outp->outp, peek, info);
- 	case DCB_OUTPUT_LVDS:
--		ret = nvif_outp_inherit_lvds(&outp->outp, false, &info);
--		proto = info.proto;
--		break;
-+		return nvif_outp_inherit_lvds(&outp->outp, peek, info);
- 	case DCB_OUTPUT_ANALOG:
--		ret = nvif_outp_inherit_rgb_crt(&outp->outp, false, &info);
--		proto = info.proto;
--		break;
-+		return nvif_outp_inherit_rgb_crt(&outp->outp, peek, info);
- 	default:
- 		drm_dbg_kms(dev, "Readback for %s not implemented yet, skipping\n",
- 			    outp->base.base.name);
- 		drm_WARN_ON(dev, true);
--		return;
-+		return -ENODEV;
- 	}
-+}
- 
-+static inline void
-+nv50_display_read_hw_or_state(struct drm_device *dev, struct nv50_disp *disp,
-+			      struct nouveau_encoder *outp)
-+{
-+	struct drm_crtc *crtc;
-+	struct drm_connector_list_iter conn_iter;
-+	struct drm_connector *conn;
-+	struct nv50_head_atom *armh;
-+	struct nvif_outp_inherit_info info = { };
-+	const u32 encoder_mask = drm_encoder_mask(&outp->base.base);
-+	bool found_conn = false, found_head = false;
-+	bool enable_head = false;
-+	int head_idx;
-+	int ret;
-+
-+	ret = nv50_outp_inherit(dev, outp, true, &info);
- 	if (ret < 0)
- 		return;
- 
-@@ -2752,14 +2904,90 @@ nv50_display_read_hw_or_state(struct drm_device *dev, struct nv50_disp *disp,
- 	if (drm_WARN_ON(dev, !found_conn))
- 		return;
- 
--	armh->state.encoder_mask = encoder_mask;
--	armh->state.connector_mask = drm_connector_mask(conn);
--	armh->state.active = true;
--	armh->state.enable = true;
--	pm_runtime_get_noresume(dev->dev);
-+	if (!armh->state.active) {
-+		ret = nv50_head_read_hw_mode(crtc, armh, &info,
-+					     outp->outp.info.type == NVIF_OUTP_PIOR);
-+		if (ret) {
-+			drm_warn(dev, "Failed to read back hw mode for %s: %d\n",
-+				 crtc->name, ret);
-+			return;
-+		}
-+		enable_head = true;
-+	}
-+
-+	ret = nv50_outp_inherit(dev, outp, false, &info);
-+	if (ret < 0) {
-+		if (enable_head) {
-+			WARN_ON(drm_atomic_set_mode_for_crtc(&armh->state, NULL));
-+			armh->set.mask = 0;
-+		}
-+		return;
-+	}
-+
-+	if (enable_head) {
-+		armh->state.active = true;
-+		armh->state.enable = true;
-+		pm_runtime_get_noresume(dev->dev);
-+		drm_calc_timestamping_constants(crtc, &armh->state.adjusted_mode);
-+		drm_crtc_vblank_on(crtc);
-+	}
-+
-+	armh->state.encoder_mask |= encoder_mask;
-+	armh->state.connector_mask |= drm_connector_mask(conn);
- 
- 	outp->crtc = crtc;
--	outp->ctrl = NVVAL(NV507D, SOR_SET_CONTROL, PROTOCOL, proto) | BIT(crtc->index);
-+	outp->ctrl = NVVAL(NV507D, SOR_SET_CONTROL, PROTOCOL, info.proto) | BIT(crtc->index);
-+
-+	struct nv50_head_atom or_atom;
-+	struct nv50_head_atom *or_asyh = armh;
-+
-+	if (!enable_head) {
-+		u8 bpc, or_depth;
-+
-+		or_atom.or = armh->or;
-+		if (info.sync_valid) {
-+			or_atom.or.nhsync = info.nhsync;
-+			or_atom.or.nvsync = info.nvsync;
-+		}
-+		if (info.depth &&
-+		    !nv50_head_or_depth(info.depth, &bpc, &or_depth))
-+			or_atom.or.depth = or_depth;
-+		or_asyh = &or_atom;
-+	}
-+
-+	/* Seed the core channel assembly state with the inherited head and OR
-+	 * configuration so the first non-modeset atomic commit (e.g. fbcon or
-+	 * plymouthd) does not flush reset/zeroed raster timings to hardware.
-+	 */
-+	mutex_lock(&disp->mutex);
-+	if (enable_head) {
-+		nv50_head_flush_set(nv50_head(crtc), armh);
-+		armh->set.mask = 0;
-+	}
-+	switch (outp->outp.info.type) {
-+	case NVIF_OUTP_SOR:
-+		if (disp->core->func->sor)
-+			disp->core->func->sor->ctrl(disp->core, outp->outp.or.id,
-+						    outp->ctrl, or_asyh);
-+		if (nv50_head(crtc)->func->display_id)
-+			nv50_head(crtc)->func->display_id(nv50_head(crtc),
-+							  BIT(outp->outp.id));
-+		break;
-+	case NVIF_OUTP_DAC:
-+		if (disp->core->func->dac)
-+			disp->core->func->dac->ctrl(disp->core, outp->outp.or.id,
-+						    outp->ctrl, or_asyh);
-+		break;
-+	case NVIF_OUTP_PIOR:
-+		if (disp->core->func->pior)
-+			disp->core->func->pior->ctrl(disp->core, outp->outp.or.id,
-+						     outp->ctrl, or_asyh);
-+		break;
-+	default:
-+		break;
-+	}
-+	PUSH_KICK(&disp->core->chan.push);
-+	mutex_unlock(&disp->mutex);
- 
- 	drm_connector_get(conn);
- 	conn->state->crtc = crtc;
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/head.c b/drivers/gpu/drm/nouveau/dispnv50/head.c
-index 6a3a93de0cbfe7..265cd3784442a1 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/head.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/head.c
-@@ -279,7 +279,7 @@ nv50_head_atomic_check_lut(struct nv50_head *head,
- 	return 0;
- }
- 
--static void
-+void
- nv50_head_atomic_check_mode(struct nv50_head *head, struct nv50_head_atom *asyh)
- {
- 	struct drm_display_mode *mode = &asyh->state.adjusted_mode;
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/head.h b/drivers/gpu/drm/nouveau/dispnv50/head.h
-index 8bd2fcb1eff5eb..dcee8931db2b81 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/head.h
-+++ b/drivers/gpu/drm/nouveau/dispnv50/head.h
-@@ -26,6 +26,8 @@ void nv50_head_flush_set(struct nv50_head *head, struct nv50_head_atom *asyh);
- void nv50_head_flush_set_wndw(struct nv50_head *head, struct nv50_head_atom *asyh);
- void nv50_head_flush_clr(struct nv50_head *head,
- 			 struct nv50_head_atom *asyh, bool flush);
-+void nv50_head_atomic_check_mode(struct nv50_head *head,
-+				 struct nv50_head_atom *asyh);
- 
- struct nv50_head_func {
- 	int (*view)(struct nv50_head *, struct nv50_head_atom *);
+Changes in v4:
+- use a single Kconfig option (Danilo)
+- Link to v3: https://lore.kernel.org/r/20261124-nova-nouveau-gsp-v3-0-e1440479ded6@redhat.com
+
+Changes in v3:
+- back to single nouveau patch
+  - fixes ctor teardown path (Danilo)
+  - fixes passing bind_gsp flag (John)
+- nova
+  - move to using a function (Danilo)
+- Link to v2: https://lore.kernel.org/r/20261123-nova-nouveau-gsp-v2-0-5e8c27aa8555@redhat.com
+
+Changes in v2:
+- nouveau dtor path is broken, so fix that before adding the new code. (Sashiko)
+- Link to v1: https://lore.kernel.org/r/20261119-nova-nouveau-gsp-v1-0-4cde2bc41132@redhat.com
+
+---
+Dave Airlie (3):
+      drm/nouveau: only apply DSM side effects to bound devices
+      drm/nouveau: leave GSP-capable GPUs to nova-core when requested
+      nova-core: only bind to GPUs when explicitly requested
+
+ drivers/gpu/drm/nouveau/Kconfig                   | 20 +++++++
+ drivers/gpu/drm/nouveau/include/nvkm/core/pci.h   |  6 +-
+ drivers/gpu/drm/nouveau/nouveau_acpi.c            | 31 +++++------
+ drivers/gpu/drm/nouveau/nouveau_acpi.h            |  2 +
+ drivers/gpu/drm/nouveau/nouveau_drm.c             | 21 ++++++-
+ drivers/gpu/drm/nouveau/nvkm/engine/device/base.c | 67 ++++++++++++++++++-----
+ drivers/gpu/drm/nouveau/nvkm/engine/device/pci.c  | 11 +++-
+ drivers/gpu/nova-core/driver.rs                   |  4 ++
+ drivers/gpu/nova-core/nova_core.rs                | 22 ++++++++
+ 9 files changed, 147 insertions(+), 37 deletions(-)
+---
+base-commit: 113a13cae8c3e8edc0af77df39aa473aef936cf8
+change-id: 20261119-nova-nouveau-gsp-10f8782498e4
+
+Best regards,
 -- 
-2.56.1
+Dave Airlie <airlied@redhat.com>
+
 
