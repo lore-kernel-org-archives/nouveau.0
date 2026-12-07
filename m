@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55943606A31D
-	for <nouveau@archiver.kernel.org>; Mon,  7 Dec 2026 12:14:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 224F6606A31F
+	for <nouveau@archiver.kernel.org>; Mon,  7 Dec 2026 14:07:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C0HQJizk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iuqk34WX
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 3E21C10F2EA;
-	Mon,  7 Dec 2026 12:14:19 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 0875710EE14;
+	Mon,  7 Dec 2026 14:07:38 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 3123240601;
-	Mon, 07 Dec 2026 12:14:14 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id ED8094049D;
+	Mon, 07 Dec 2026 14:07:32 +0000 (UTC)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1796645653;
- b=Z+2LVUvMKKd8aJbH0KDvuwavAx9y+Ru5BKDT+kG1yL85iMX5HYGLNTFuioYfPlM5j+Nwm
- epbUItvZSeXXnszxJ1bj1z37GV9QEH2X7HpgS0rOwHGo7hWC0wS1EBHmcfchUh8zaPd+lqY
- PstJtfPHcnnVt7z2ROMSUb5m+2lm/ZlRXJMSV19OQ4jVBzgnRZBaF6jZ7cpgLzwMF43ECTj
- jDMYOz+2uczMS/JTVAxz+AfFRC2hL5sK7YXMpGFaZkOjh1XSqTgSDFjP89JJ4Re4rHB84fX
- cWbqoJKXqG7MEJsEWFYOHkHX7tp01rjOpP6OfpxwlV544zMJkU29VgD5tRxQ==
+ s=20240201; t=1796652452;
+ b=Ojq4LldhasRjXmVfTEQZ3gKs7cz1ZMRQirJZ6i8/wuwl1vLxrOVevcJKS6jY/t8gzX+G/
+ UJABFcghVGoS9WIIx46sVM+32ZCQFNS2YTOdo1nPi20YwdW2jQqVSzJnB7AGkUXNeruovU8
+ +FWzudUF8NHRtCjMqIdpdI1QrhvhZYFkmiSaFquxWZUnwppjKKyk2yV7QAt2TmHT08uf+pM
+ t7hXynlbxqHwfurg2zHJmyLTBzXs/1NHpoiVAKkcomfz+MwyQb4Te+Dl6S5S45d37mJ/Tao
+ BmfcxtwB4fQFyXBpAxslVj2PtzNxrLNDfhejFZlUp76X9RBRe1h7IvOg4qPQ==
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1796645653; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1796652452; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=QhieLhxLXNdBOtZHWuMLpXhuspf1w7sUpkQ/ItBqH3w=;
- b=glTQOkLv0g2VFeinlBDEMdbMW40DcsISLmLFCC0PysxmnpWPUSdSs31Pd0jW8jUp4x6zy
- qpWxu9zlbqfpa5jqHtY+wwTKQrQox6MOP7OWPzfqBccAvJYrYFHyYTqD46bImh7rWyPlK9Z
- QTtRlv2MX84qR6dDslOIXs6V5+S0wjNWZmulM3leAuSskknaxJ/ZoYMcpZnYdZ0/Z4io+s8
- x3dS5P/q7aQGo0UsQDuq/EgBK4/0EEUwFcdkLpL/ixBId9tzWqB+jgWQLvvRnOL5j3K8iyW
- tPF51oGdpxC5b75VMCs2Zb9WO3xDoQfPkhuPG5T+ZMyEAga804wts4AQKZdg==
+ bh=qAfOQm1M2RgSKzxeVyUzaKrinyFjZa9E0byFHaZKHc4=;
+ b=q5QvEFHrw1iDvS2VJ+88BLN8/dCJXeGKaOjvxwnzpxh6pP46WUrFkeLD6rE9z1LE7hHEA
+ J8R7JYBDc1viMfKAfNu2SrgN/l60oehpRzwF1Zso1FLGYqO1giLJmW4TpLwAxopgT9NlvsQ
+ odgJC4vlYx8glPSnbqLobwFdU01O31WhDuIVdHozegiRx7ScRmRooDqfrU0Qljmf5G+GUD9
+ OJRM9xhYmjdQvuX5GmzXzMilvf1igSI9bIEX76e7IVgd9zMKhW7g+xKCAx8caClJICLxk4h
+ 2CS1UFDT9im8SW8W1zUMbz3wXNUYOe5Ou7l9CHmyfFDSoX+08m1Y7j82X+Ow==
 ARC-Authentication-Results: i=2; mail.freedesktop.org;
  dkim=pass header.d=kernel.org;
  arc=pass;
@@ -41,33 +41,33 @@ Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
  arc=pass;
  dmarc=pass (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id EBF91400AB
-	for <nouveau@lists.freedesktop.org>; Mon, 07 Dec 2026 12:14:10 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTPS id 060CE400AB
+	for <nouveau@lists.freedesktop.org>; Mon, 07 Dec 2026 14:07:30 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id D35F110E4C0;
-	Mon,  7 Dec 2026 12:14:05 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id E24F710E516;
+	Mon,  7 Dec 2026 14:07:24 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8B37F44115;
-	Mon,  7 Dec 2026 12:14:05 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8D211447AA;
+	Mon,  7 Dec 2026 14:07:24 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796645645;
-	b=tEu4t7ekt2g5LmLrMHtJki9g4zIOfDHxx1ZJUhyd7LOJhDjCl6k4xz7R06CNr/PyQqwJ
-	 UD/pa4lz704epwAxlXm3B8xoPs79a3LYO+hWGhKZzQfZZQX2O9QFjOA7vjFbV7L0lRY5R
-	 S6+J5BHekdj5hkvacGtk4yGL6h495Gix+wVXaHRKjnvYyrZzHDoH4DAz3ItloSR/IxDKd
-	 6eefb5wvdKc9EZp/U3Fc3jfkgk/o88zJ0rwF8TtHF4xo3pcdPSzJCTfSLsPWc7eg4/7QJ
-	 Tg645BMqfjBROeQdastfUEN9/znR8PtQwSpZathNMnYjOblhUXUoWL6H2MLTFXL7L5g==
+	t=1796652444;
+	b=gg2skcif5nhNdFng/B2ZW+vlKiZ8qoepu4oCfqKYoQIO+PpeNwukarYJth7ItXis/3KS
+	 535bSfEzPY9DNW5fftHbDNeBjUj91Bej/Yg7EDHBuYaiSD8nQHVo3oCt3RyTLwCOFbWJi
+	 w4gf6536AKN3aFttV4ZzcbvLt6/LQJf7yfb0sXg4L8oPlGeKA1a9uiWMmM4/zVRk1iW2Z
+	 6GtlGL6x0qYt4rXr59Y1/U9B5K3oFYmKITI9b+yiR5f3F21tYe8qcWjJ/XuIZf3N6r7qN
+	 GmudjyxCSgzGPH2mL6I614jSik7JdORltT0FlBQe1O0+pCCSEN5E+sH3q/l7ABHD1EQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796645645;
+	c=relaxed/relaxed; t=1796652444;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QhieLhxLXNdBOtZHWuMLpXhuspf1w7sUpkQ/ItBqH3w=;
-	b=S4E7tAaSGCXgqdrFN+joRtg6Rea0P0EZEmL4DlPSWbEl489taAwO2VNXBPKtslWV5yVV
-	 004kDwI63ABpPVVnoHG08xWdowg1fzhpYwP1SDMfCigG1rkKgGP51tXtYL2jVGuq+PAIW
-	 hC8fF+oNg11mcfabS9BxFsKOnVjPcSdCTbEtmdIbppA+Z7gb1iDy1D2N8+Gbf1CylbdeG
-	 hJSGFXLfNRR8yeYXd6DLj+uOplfy9evP9rTOY7kCwWt+7xT3VefoorjpGCqurIjWT2j4O
-	 hkJf5cdyE7gYZrAIzQRZOYJCdi+rbaDrdhy89Ri5L4lYVbzMtKyIbJtQeHHKwDyj6nQ==
+	bh=qAfOQm1M2RgSKzxeVyUzaKrinyFjZa9E0byFHaZKHc4=;
+	b=MLfHyGbJya/9J/m9tbyWkoAqGgYrNrNMxhWVijqmtS6n+EfUFCE6l2dM/zjL2fZTKRRS
+	 h7gPIkBiLRWsAp7Qg6SP6dYTjMJzVdws2TZsi/MsMm1a1rR+3GWXMWkpjCBR/94Awq4Tx
+	 cZQkgBlBUOa/yrGXZUfuhyDBBiYBP2ROSZ2Gt8Dr0nndTWvl82/5pKfQKmvH/t4ldJX58
+	 xBHoajaJY6jIadUsP36xAuBYdbKFFjXaxl/5KppFQ8tj7zNt6hhjI7plOm5hyvwZ7qM27
+	 4sBu781je0TCCmDe3/1hymU5uRVV1Dz/2vya6aX5+QeH5Ql99Yij7uMDMn+ESoqIvBg==
 ARC-Authentication-Results: i=1; smtp.kernel.org;
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
@@ -75,51 +75,54 @@ Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
  SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CD0851F00936;
-	Mon,  7 Dec 2026 12:14:04 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DEC711F0093B;
+	Mon,  7 Dec 2026 14:07:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796645645;
-	bh=QhieLhxLXNdBOtZHWuMLpXhuspf1w7sUpkQ/ItBqH3w=;
+	s=k20260515; t=1796652444;
+	bh=qAfOQm1M2RgSKzxeVyUzaKrinyFjZa9E0byFHaZKHc4=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=C0HQJizkC7joYXkbUYsV0hRiaZjHbszh5zeaCrCGOm9LrfZXOabLGcIa7iVz5ULE6
-	 xQE0WC7pgJXIYg1JbsRFLJBdw2/NMf23ucGwR5qAWL8abn0im9rZmIWSfiwqOgv0fi
-	 Exv1CwTn4kmG08obI7geR1+OubBe6fNcM8phfqU4whbUXzfWTZZn3A1KOHnWmmYZIz
-	 unq+dCLn6M4cqEg5opWN5b4+B5peSn9UhkE3tfjNPh6q5vjGOpMCzZVonrP6zDThkm
-	 CM3vb96byc/MGkHhS7mMBSwMAt728f6DrWyv6cfbKYyDPSAxuCwyjuVhYKeNUsgsKj
-	 Ncs6W1SEKG7Og==
+	b=Iuqk34WXUfOImg+VhgPpeLDkUqxCQYwklJ/S6CocVStGkoqyt6m1EMWUUd9GtpcGR
+	 RJWcCQF410sC+QrCSyZBHnFgp9LEeTc2OeBcEBkM6k9h+PeseceRM54BQbyGdFp7D2
+	 IQuTyUym3lyWyaDY5cuQnrFg6+gvF8sR3jweuPmSKgowrb3NNqLZPZH9aW85aPu+Yb
+	 X+nPrcsbCThkKZK36E12W2k/4mm17/SasAE14U3+qi6nYf3jmwgfn5N+HyLxw+gPzZ
+	 iJ3jazihldTFwr0QveebPJkUI1Md57919HEhiRiWRfBwKBVo9HCoUlJDgOhoNRQX7z
+	 Cl6F2pB7xK6zw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2467E50C7F;
-	Mon,  7 Dec 2026 12:14:04 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 42F2B50D42;
+	Mon,  7 Dec 2026 14:07:23 +0000 (UTC)
 From: Jakub Ludera via B4 Relay <devnull+jakub_ludera.tuta.io@kernel.org>
-Date: Mon, 07 Dec 2026 02:05:59 +0100
-Subject: [PATCH] drm/nouveau/hwmon: propagate error codes from sensor
+Date: Mon, 07 Dec 2026 03:59:19 +0100
+Subject: [PATCH v2] drm/nouveau/hwmon: propagate error codes from sensor
  readbacks
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-hwmon-propagate-errors-v1-1-8b66429176fb@tuta.io>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ6CQAxA4auQrm0yVMGEqxAX41ChJs5MWn5MC
- Hd31OW3eG8HYxU26KodlFcxSbGgPlUQJh9HRhmKgRy1NbkrTtsrRcyash/9zMiqSQ2HpqHzxTs
- K3EKJs/JD3r9xf/vblvuTw/y9wXF8ADxcEHl6AAAA
+Message-Id: <20261207-hwmon-propagate-errors-v2-1-9e2244403140@tuta.io>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0JmbQ0doagr72FYFBhgTKTNtKCGc
+ HcBD+DyJe+/P0MgYQpwTWYQmjiwG1bAQwJ1b4eOFDcrA6ZoNKaF6l9PNygvztvORlIk4iSoJs/
+ xlNkUazKwjr1Qy+89fC9/HMbqQXXcapvRc4hOPvvzpDfv78mklVbnypgML7owbXWLY7RHdlAuy
+ /IF1SRwpcwAAAA=
 X-Change-ID: 20261207-hwmon-propagate-errors-d55234a02ce6
 To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Oscar Salvador <osalvador.vilardaga@gmail.com>,
+ Martin Peres <martin.peres@free.fr>, Ben Skeggs <bskeggs@redhat.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796605559; l=4170;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796612359; l=4790;
  i=jakub_ludera@tuta.io; s=20261205; h=from:subject:message-id;
- bh=2tazkLFLp/3849iMqLOTqi8Hb5VPOyWzwFmBt1c3P5A=;
- b=Leu19WMZ0Mefsqzb3gM2kAfMX2GW5Nf6cAq6xX9I+1Z1zA1y+evXHHY/X+pjUnq//Vv3BCTDA
- 6eFojzAteORAPa5KgWke0f/d4nILyES/TMHoU69DEIOmTBaaC/1U+pQ
+ bh=opQ2p0MlTA4fa6ydC27Y3j2PTOK2ccCy5NcPzmlmRO8=;
+ b=nGrYViy9RzKq8zYC1SmH0C2IJQc988NhN/EypjnhB66oG2G9ilCnQZjFlrxIIv5gjsJ/kTLsg
+ GVz5Y4c6PitAc6KPmprrynhtt5DyFxB5E+iQu6im4R4iXRvVTxaohSD
 X-Developer-Key: i=jakub_ludera@tuta.io; a=ed25519;
  pk=PUqucmFLe292OYjR65M4jI5TnRJKljObf0+4MHb+N7c=
 X-Endpoint-Received: by B4 Relay for jakub_ludera@tuta.io/20261205 with
  auth_id=1760
 X-Original-From: Jakub Ludera <jakub_ludera@tuta.io>
 Content-Transfer-Encoding: 7bit
-Message-ID-Hash: 2MSRYXJN7IP4ZGG6NBOU63AUCDGBCGAB
-X-Message-ID-Hash: 2MSRYXJN7IP4ZGG6NBOU63AUCDGBCGAB
+Message-ID-Hash: CNWTHDSY53JVMANYK43FPO3RYWP2QKOV
+X-Message-ID-Hash: CNWTHDSY53JVMANYK43FPO3RYWP2QKOV
 X-MailFrom: devnull+jakub_ludera.tuta.io@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
@@ -132,9 +135,9 @@ Precedence: list
 Reply-To: jakub_ludera@tuta.io
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/2MSRYXJN7IP4ZGG6NBOU63AUCDGBCGAB/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/CNWTHDSY53JVMANYK43FPO3RYWP2QKOV/>
 Archived-At: 
- <https://lore.freedesktop.org/20261207-hwmon-propagate-errors-v1-1-8b66429176fb@tuta.io/>
+ <https://lore.freedesktop.org/20261207-hwmon-propagate-errors-v2-1-9e2244403140@tuta.io/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -165,16 +168,31 @@ negative sensor readings instead of a proper sysfs read error.
 Check for negative return values across all sensor input readbacks and
 propagate the error code directly to the hwmon core.
 
+Fixes: bfb96e4c344e ("drm/nouveau/hwmon: Remove old code, add .write/.read operations")
 Signed-off-by: Jakub Ludera <jakub_ludera@tuta.io>
 ---
- drivers/gpu/drm/nouveau/nouveau_hwmon.c | 26 +++++++++++++++++++++-----
- 1 file changed, 21 insertions(+), 5 deletions(-)
+Changes in v2:
+- Guard against out-of-range negative overflow values (< -MAX_ERRNO) from
+  nvkm_iccsense_read_all() in nouveau_power_read().
+- Add Fixes: tag for commit bfb96e4c344e.
+- Link to v1: https://patch.msgid.link/20261207-hwmon-propagate-errors-v1-1-8b66429176fb@tuta.io
+---
+ drivers/gpu/drm/nouveau/nouveau_hwmon.c | 29 ++++++++++++++++++++++++-----
+ 1 file changed, 24 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/gpu/drm/nouveau/nouveau_hwmon.c b/drivers/gpu/drm/nouveau/nouveau_hwmon.c
-index 726397ab035d..a3787939c3f0 100644
+index 726397ab035d..cf20b0514516 100644
 --- a/drivers/gpu/drm/nouveau/nouveau_hwmon.c
 +++ b/drivers/gpu/drm/nouveau/nouveau_hwmon.c
-@@ -378,7 +378,9 @@ nouveau_temp_read(struct device *dev, u32 attr, int channel, long *val)
+@@ -25,6 +25,7 @@
+ #ifdef CONFIG_ACPI
+ #include <linux/acpi.h>
+ #endif
++#include <linux/err.h>
+ #include <linux/power_supply.h>
+ #include <linux/hwmon.h>
+ #include <linux/hwmon-sysfs.h>
+@@ -378,7 +379,9 @@ nouveau_temp_read(struct device *dev, u32 attr, int channel, long *val)
  		if (drm_dev->switch_power_state != DRM_SWITCH_POWER_ON)
  			return -EINVAL;
  		ret = nvkm_therm_temp_get(therm);
@@ -185,7 +203,7 @@ index 726397ab035d..a3787939c3f0 100644
  		break;
  	case hwmon_temp_max:
  		*val = therm->attr_get(therm, NVKM_THERM_ATTR_THRS_DOWN_CLK)
-@@ -417,6 +419,7 @@ nouveau_fan_read(struct device *dev, u32 attr, int channel, long *val)
+@@ -417,6 +420,7 @@ nouveau_fan_read(struct device *dev, u32 attr, int channel, long *val)
  	struct drm_device *drm_dev = dev_get_drvdata(dev);
  	struct nouveau_drm *drm = nouveau_drm(drm_dev);
  	struct nvkm_therm *therm = nvxx_therm(drm);
@@ -193,7 +211,7 @@ index 726397ab035d..a3787939c3f0 100644
  
  	if (!therm)
  		return -EOPNOTSUPP;
-@@ -425,7 +428,10 @@ nouveau_fan_read(struct device *dev, u32 attr, int channel, long *val)
+@@ -425,7 +429,10 @@ nouveau_fan_read(struct device *dev, u32 attr, int channel, long *val)
  	case hwmon_fan_input:
  		if (drm_dev->switch_power_state != DRM_SWITCH_POWER_ON)
  			return -EINVAL;
@@ -205,7 +223,7 @@ index 726397ab035d..a3787939c3f0 100644
  		break;
  	default:
  		return -EOPNOTSUPP;
-@@ -450,7 +456,9 @@ nouveau_in_read(struct device *dev, u32 attr, int channel, long *val)
+@@ -450,7 +457,9 @@ nouveau_in_read(struct device *dev, u32 attr, int channel, long *val)
  		if (drm_dev->switch_power_state != DRM_SWITCH_POWER_ON)
  			return -EINVAL;
  		ret = nvkm_volt_get(volt);
@@ -216,7 +234,7 @@ index 726397ab035d..a3787939c3f0 100644
  		break;
  	case hwmon_in_min:
  		*val = volt->min_uv > 0 ? (volt->min_uv / 1000) : -ENODEV;
-@@ -471,6 +479,7 @@ nouveau_pwm_read(struct device *dev, u32 attr, int channel, long *val)
+@@ -471,6 +480,7 @@ nouveau_pwm_read(struct device *dev, u32 attr, int channel, long *val)
  	struct drm_device *drm_dev = dev_get_drvdata(dev);
  	struct nouveau_drm *drm = nouveau_drm(drm_dev);
  	struct nvkm_therm *therm = nvxx_therm(drm);
@@ -224,7 +242,7 @@ index 726397ab035d..a3787939c3f0 100644
  
  	if (!therm || !therm->attr_get || !therm->fan_get)
  		return -EOPNOTSUPP;
-@@ -482,7 +491,10 @@ nouveau_pwm_read(struct device *dev, u32 attr, int channel, long *val)
+@@ -482,7 +492,10 @@ nouveau_pwm_read(struct device *dev, u32 attr, int channel, long *val)
  	case hwmon_pwm_input:
  		if (drm_dev->switch_power_state != DRM_SWITCH_POWER_ON)
  			return -EINVAL;
@@ -236,7 +254,7 @@ index 726397ab035d..a3787939c3f0 100644
  		break;
  	default:
  		return -EOPNOTSUPP;
-@@ -497,6 +509,7 @@ nouveau_power_read(struct device *dev, u32 attr, int channel, long *val)
+@@ -497,6 +510,7 @@ nouveau_power_read(struct device *dev, u32 attr, int channel, long *val)
  	struct drm_device *drm_dev = dev_get_drvdata(dev);
  	struct nouveau_drm *drm = nouveau_drm(drm_dev);
  	struct nvkm_iccsense *iccsense = nvxx_iccsense(drm);
@@ -244,12 +262,14 @@ index 726397ab035d..a3787939c3f0 100644
  
  	if (!iccsense)
  		return -EOPNOTSUPP;
-@@ -505,7 +518,10 @@ nouveau_power_read(struct device *dev, u32 attr, int channel, long *val)
+@@ -505,7 +519,12 @@ nouveau_power_read(struct device *dev, u32 attr, int channel, long *val)
  	case hwmon_power_input:
  		if (drm_dev->switch_power_state != DRM_SWITCH_POWER_ON)
  			return -EINVAL;
 -		*val = nvkm_iccsense_read_all(iccsense);
 +		ret = nvkm_iccsense_read_all(iccsense);
++		if (ret < -MAX_ERRNO)
++			return -EIO;
 +		if (ret < 0)
 +			return ret;
 +		*val = ret;
