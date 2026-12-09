@@ -2,72 +2,72 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD3C6606A31D
-	for <nouveau@archiver.kernel.org>; Wed,  9 Dec 2026 03:53:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FF4C606A31D
+	for <nouveau@archiver.kernel.org>; Wed,  9 Dec 2026 08:38:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EPeMyNEs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dfg/oMrK
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id A761F10F2CC;
-	Wed,  9 Dec 2026 03:53:44 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 796D711206D;
+	Wed,  9 Dec 2026 08:38:37 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 94DEA40637;
-	Wed, 09 Dec 2026 03:53:39 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 5D3D740669;
+	Wed, 09 Dec 2026 08:38:32 +0000 (UTC)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1796788419;
- b=rwHZ0/dRklu8vszqH4KxPZgrhU89vTD12Z7XaUSIf5tTbQWkfsOFkWVBGjWsZ7az5K8/N
- rPVtlNGWrCgnDzi+bEVSWQiQxBiqafP36/jeMu/NrGM7dyXFfgrGQmv2L0oAzLKfd/Hq/U6
- TPW6/dMCOV9gDAy2Ic982okeT/+fUjAFDDv06xs/Rkf6dtjcSqleKWcjf3CRwLWt6kTdOPS
- 4i58ip7rA74Vj+raF5Io5E2PDsV8KQqSJYgd0OB0h4Ugw5ExHHwpPcRjp+w+EmHn7i/QYiT
- Gx/zi58zIehsBW1uB1vno6hTXoq/vDC482ogz1YLLf17SmrTiGKMqsdPfElA==
+ s=20240201; t=1796805512;
+ b=G5pr1aN4787JAVWSmXccw88IQpWOtNoMN4p9xAKR7AYfQS3/svXH33qnZy6itoDRXuiRs
+ OCxYTb/4RvflUaPISdRrRPwK/epKxke9YDd0/08RdGaFMelMM1EhhOj3EjSxpPJ0VFDFbnC
+ ymSc1WRxRmlza18ThEfJ0hxtAhFKnbMLqKAgJbDF0mufm5gQApykd3LFOmkxvoBZlx3aAtP
+ lNETIjKLq8DQiOok+LPocJaPq2mrWZOAj8lW9pszXwXwVehoZDC2OwAbnPeT7hY9lnC04b1
+ 0QliFxkT0iLmo4S/9NC19y4RUGUHm6L3zzeF5+zFODBA8mkaxdsHnZwzfAZA==
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1796788419; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1796805512; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=ESEiPu0rJblUCMD+OtOPxO2MtQQDLrGQt3VRIkO0iAc=;
- b=vJpimP2AclffGjm460uSYQQCC+U+Kva+NbXMXPiievk7L24qtdhfgNwpSDtXu1XBXz+GF
- 6V5QmBl/gWU9+figBKlyBot34hzk5+Hk0Kf6btsu5E2QDd3v7NXh+jSBDBTbXSFFuaR1i0d
- wxoCJTNnvjvQW/YnHlXPOy54WhDzWpB/kriU5FuDo3bbhBO6GS+8begAf7V/0tUFQhVLUim
- 8NqOdKrgAx5GD9/vse71aY2YgojfDfYlG88TB98yVUByvHeozgPPIjkyBLL+aH6cmA92BV+
- Uzn2dccbHXnUD819SxMTKfpbox+z6TkkMvfbDcKdAir85aIX3qywHNs8MsIA==
+ bh=ttl6C5ORg58I4IT7eOygcD1yev3Ynl/Yw1TmuSHLaL0=;
+ b=SqoyFiH6qpSPEMFt9c2xTzv/v7XTaE1fdbYElMrZfOJzP521cs785hC7zGQBQuxJPgk3e
+ 4XeEqCWqNq1SI99yCTCc1/cYiiGRPbmoUJH9MUVCBWAGm5we46ulbx9rIRpVIqNzPG0UO8N
+ P3TjPfxPNBsrTKi76/KZPz3+qsniPhFsV/yCKBsLNCX9jlJKD2/srTGOxoyOh1AIvPBzzOb
+ BGy8AoPNZMiDJBWeu1M5EU9VddRumYeU5Su31kKLh3/LxTOSFrdey4qi6y0eT8mm/TXJzoX
+ XIYAJ+r+ppDRMN4/I5JREnuBFey1HU63oSdPKiaU2Do9xJMPasEuQTiCqTfQ==
 ARC-Authentication-Results: i=2; mail.freedesktop.org;
- dkim=fail header.d=kernel.org;
+ dkim=pass header.d=kernel.org;
  arc=pass;
- dmarc=fail header.from=kernel.org policy.dmarc=quarantine
-Authentication-Results: mail.freedesktop.org; dkim=fail header.d=kernel.org;
+ dmarc=pass header.from=kernel.org policy.dmarc=quarantine
+Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
  arc=pass;
- dmarc=fail (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
+ dmarc=pass (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 8A4084007D
-	for <nouveau@lists.freedesktop.org>; Wed, 09 Dec 2026 03:53:37 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTPS id 1B338400AB
+	for <nouveau@lists.freedesktop.org>; Wed, 09 Dec 2026 08:38:29 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 5E66F10E3F5;
-	Wed,  9 Dec 2026 03:53:32 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 3685811203E;
+	Wed,  9 Dec 2026 08:38:23 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3F2BF601FA;
-	Wed,  9 Dec 2026 03:53:31 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 6BAA161CB2;
+	Wed,  9 Dec 2026 08:38:22 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796788411;
-	b=qPcDY/X2zwpCWtjhM1O8covbWteNRHv/Z88tvlZfgWpepaiygnhSNngbFXbrCpaHHSqB
-	 hL/+BAOOiUw+OzGHcG8CyhXeNZP2gN7KPoCIvNrEbnewKfl+NdagcjXlsfVYyiP4OsRnH
-	 77N6i66jO5XKncPXWehQTJfY02Y53qb5ZetmGxB4sXH90suKvjwm++t0uzCPCyrKfKzLs
-	 hSzy1MhtvfnRirQ+Wb7VtoIwMoHnVw+HaOTUO7SF5T0UvH+5pe7QfqJzbTQNbzgA6Q+Uh
-	 3B9wXYDLTYrc97Q1SlmpdhPFCoRd02GxgiqoC8R6H53060JVLHXURm3VTHtCHgZndDg==
+	t=1796805502;
+	b=FfjyL741b79uVQlG7Yagioviv1XVcBGg9ZV82rejkEVvyHBIFfsnWNzc4SBqUnlpFDI5
+	 aUxm5TAr5xrjM9+hMlU170GwezDUZUFq76TIiId6tvzpNJx4pQu1hUxVYqACLjlshFye2
+	 YV/kRJVpkhmGzR4rqb4sM4K2JN1FENFxQFljHzbaRMp7KBmyHAo/gnAj0QH3AVvh6GwI9
+	 o4oIoSHJ6FUyIo13o0ECHOpJvNW7uDAfsDXVUvRRLb3k1v6oYjHiaOTL7ujP/PPcG3KAx
+	 Fzdve88oobZVm9iasaCkKREQh6pbFJAEsguptp17870R+vDz+Y9xDZQMD5QpgciCaLQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796788411;
+	c=relaxed/relaxed; t=1796805502;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ESEiPu0rJblUCMD+OtOPxO2MtQQDLrGQt3VRIkO0iAc=;
-	b=WZxY65Wm1zk8uCD4rwXERhRKwPP5TEOY1soqZZsr+WvllgPAjhV8GrkxIuoxFxxSs/BW
-	 wMCkEDkoyalxXFqoDO0qrd7pFAXGyMeTP4WEla4PMojd2LA3szuBsi5tsiz9c/iL61Ch2
-	 s4pQy/485hFB2pu89R0uxSxoCUf2EAymDit+jqlhO6oxN7NKfvCRP9tTOLrnlm2wBxwu6
-	 BYHhKkL4NWiPZ2EqrlrjTlIU2oX2/YPekQ6asAS5iQwl9s7HOp5fNHlIU9ZirhLafBmfT
-	 MGBwSC7d7rIfCTgs4vS6zpMe0yEAfTcrDI4CstrbKH08b7NzLubVSKpFMToKUbsv+rw==
+	bh=ttl6C5ORg58I4IT7eOygcD1yev3Ynl/Yw1TmuSHLaL0=;
+	b=BVG1hcldP/d8rVt/zBQtJNh0x+Ba2kuD5yoxdA7FaFoJAKKbRWOCBB39lFzCcqKM/LXf
+	 y4Qxu0/WbMo/uvhL5LH0GozmqkrxREwMmcpH2QehPFWj1eJaQsIm/osirRWWk0Op8If0F
+	 IuIVN997kQXzW6MrOc1Xzpf28qEcYgdZcFU0/JSmgtPN45Nfaz6wXE+p1uzzs4gy4ZR2z
+	 Kie84+wTT6J8Cjwtrfhkpx3JrrK1MrgneBVKBhpamXP0g7YneVfrxkX7a3FEYQ+chcdpF
+	 oVH879x89PYuWrZxaAoSbEgjZAjF+xciigmUoQMYpvUN1SCmsnxVPTjCjwDarL9e6aw==
 ARC-Authentication-Results: i=1; smtp.kernel.org;
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
@@ -75,58 +75,58 @@ Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
  SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 75C481F00936;
-	Wed,  9 Dec 2026 03:53:30 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 95C2B1F00936;
+	Wed,  9 Dec 2026 08:38:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796788410;
-	bh=ESEiPu0rJblUCMD+OtOPxO2MtQQDLrGQt3VRIkO0iAc=;
+	s=k20260515; t=1796805502;
+	bh=ttl6C5ORg58I4IT7eOygcD1yev3Ynl/Yw1TmuSHLaL0=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=EPeMyNEsgu3kPNL5Sd1D9CWiInKUVyeO+m/FFP+9v/lqRBy6pKEK2QgadzJZzh9AD
-	 DDVIXAYr6sXvMbCKjuKclZc2DuYY0ZxfB8QV+wN8pXQWsLLcCU3sDHCg/i5EYOgQC0
-	 aJF6DvBFuj6OGG5TtxiZ0Aw4OMPu9FjPwIlXAJOZchRPAbhr5ysbAqUrj3DSuaNwTG
-	 CthJxvdF6/gsOdDcBQXyN5iqBL1HzEyE9YF17HuMroS1uWigsbmN8XJXdeoqXOHW17
-	 4kFXp6AbHgavIAwFmOqpHpp+vO8SrEOeo2Vn0M4rxITK/OK0XN3YtRvGmVNdXz6E8S
-	 NRsi7V3ZgvuXQ==
+	b=dfg/oMrKIWys2xR+0egavxtnV1r2l5YaQozDqxSu4G7FJ120Tn8MyCYmNgFnufGgo
+	 zibFddwwFgjkvMEeJ9u9v1oUhT6cT5gkvUQ89oOqBMKOnUWiLElS3EopKLbOV0evX9
+	 WP/cej39vexcNt1eJQQtOMv/tuvQAxydT61QtGilXFrCKJPXCYVt5At0fsBcxQjq0R
+	 /NFyBZII4HEqJ7trEw/LsOm8ZhGN9K6DVcJh1yLvfMlLo/5B7Z3KYfRlJMaldElX02
+	 sWz1qCxrKBwOERnR2aZ+tJ37RaqU7deo++MmuHWeSy3K0m6mqX0RVkkNVftQo/L+tn
+	 l4q/Eq51YSy8g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C3F1B516DF;
-	Wed,  9 Dec 2026 03:53:29 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id EA996517C7;
+	Wed,  9 Dec 2026 08:38:20 +0000 (UTC)
 From: Dave Airlie via B4 Relay <devnull+airlied.redhat.com@kernel.org>
-Date: Wed, 09 Dec 2026 13:53:14 +1000
-Subject: [PATCH] drm/nouveau: don't wait for buffer idle on every move
+Date: Wed, 09 Dec 2026 18:38:12 +1000
+Subject: [PATCH v2] drm/nouveau: don't wait for buffer idle on every move
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-nouveau-bo-wait-v1-1-f4634e4071cd@redhat.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MywqAIBBA0V+JWTeQglL9SrTwMdVsNLQXhP+et
- DyLe1/IlJgyjM0LiS7OHEOFaBtwmwkrIftqkJ3UQnYDhnheZE60EW/DB1IvFqe9dVYpqNWeaOH
- nP05zKR+vAoEdYQAAAA==
+Message-Id: <20261209-nouveau-bo-wait-v2-1-ebf21c4d9026@redhat.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNOw7CMBAFrxJtzSLbOOFTcQ+Uwp8N3oIY2YkBR
+ bk7Jj3ljPTmLZApMWW4NAskKpw5jhXUrgEXzHgnZF8ZlFCdVOKMY5wLmRltxJfhCekkB9d562z
+ bQl09Ew383oq3vnLgPMX02Q6K/Nn/rSJR4qC7gyYtjtL5ayIfzLR38QH9uq5f6n5NPq8AAAA=
 X-Change-ID: 20261209-nouveau-bo-wait-e81fc6dbcb55
 To: Lyude Paul <lyude.paul@maintainer.cc>,
  Danilo Krummrich <dakr@kernel.org>, David Airlie <airlied@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1796; i=airlied@redhat.com;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1803; i=airlied@redhat.com;
  h=from:subject:message-id;
- bh=12kD245Tu8qbhAzl7avXJ47eiW0UIUImn5Ww5yTVNqM=;
- b=owEBbQKS/ZANAwAKAQx081l5xIa+AcsmYgBrGNCsQdvdOYl/C5m7eWTJsFmsx5JzCJd1siWXY
- sPofSDhZw6JAjMEAAEKAB0WIQQQptkdobBb0p9t66wMdPNZecSGvgUCaxjQrAAKCRAMdPNZecSG
- vuZSD/943QAU3rRq1xVuPARarAayVBn52uPPfqfP/jblaEp9J+F4fnaUmQwcQnm9IZVpmvBoQSb
- al9OhfpREhhC3HsXm1XryOUg4fn7lkAJhjEfmhV7TFHbNh7Frju8oPly7o/ImIwnp4ExmowcR8+
- bCAoIVE7z6GqA4wm4JQ5LW05ll2UrQIpcPtiVYpr2a9TaIuqY0xXGu6UBn4mXtrHxVg1IR/j6X8
- M7FFDfHekq6dFbHtWTJbbS+QRe1JAR4j0/fhwR14DaJjKlFiq0ANUAGEP/jLJDQpVvVT1Yz7iVm
- uYCchsrdLEws2qcvhVl84HRTGhHtPNIffszTClDotyzhdNX/Dn5Y8ukyIz+8Tysf14XsStp10aF
- 4n4krZOGOphB+ez1xthDc02LhmVaL6Fwum8qrC44Ebp3WuUn8uptYW9xjlrO8nDwube+3xQ3A46
- Ids58H6lCyC/sbipAIuEkzZ2rz+5NH2ewWHuw5fLjM5mt1Bw3TW3yNfk3YO1yNc1Kyn3Niop84n
- yqlkEbEcLHkTT0PmZeCCPaKlRd2OAmkPjNJFFvbGeYmkibCu2uM+0CsNpckmuLThAP0rHNoeOYo
- 7euaWtM0ihHXgXUxAjILkGhVdsS1slwCp4te2zRYbBxvcbfxexXAXBIZ1ej981V2A2Oz56TmBwL
- Ef+DGjFb4WZBjFA==
+ bh=ph9K4Ne7Oh+Q+ODsHJCzmgyml7WPfya/NvDEHKkDHu4=;
+ b=owEBbQKS/ZANAwAKAQx081l5xIa+AcsmYgBrGRN3eM/8Pa5EehSwr/zpyXbSI90zjWNBAAMpJ
+ A8/i4zp7EeJAjMEAAEKAB0WIQQQptkdobBb0p9t66wMdPNZecSGvgUCaxkTdwAKCRAMdPNZecSG
+ vprbD/4u0TbVz1pc4haBwazTonuri3ipt3tgmNpYSpkFkm5sM6AAp3RMTEjjpULcsFeuYoHCKSc
+ 07hiAU9sN5YmkhUVDJDUGggBGuKuh7YD2asfHtEJU5rQ2nTy0iGX2wAWfUV2+DxsaDOKnHEM+x5
+ wNtgwapCvxha54KofiTn9S5ikqjG/4HE5TJV7S4vjqTwXy/CXoF38WHqOCnTQxTLA24BfUqTfS+
+ qaHRKyHBq/JvcHLnCN+UyOoqk19QXgXpvvCqicXQC29zwr+iso3rZhKbKeF00tZXfLn9HPYuKee
+ J8TmKRdjUYoGla1SrowN8HE4g6ssTVvz4PJSOeFk/7lkBYBJnIaV3qegJFYoPij0RS/b3wW5So2
+ d20OEc5ksQ61ZZcT4M/aKEov8zgrO2JYxCkxspg+QBN5Q/NiDejlzI5V2iJN8Qw5hs7VdfXXHwO
+ onA3Ifo8wCKI2hulN7T0+JC/chPbM0ns5ZBCGmce8plXyQGOOU8xmGoH3JqHNloe00vqd5CRjx1
+ V8QPllNBvNY+03P+u0xuSHjZpcRHSqcl7BC5o0Z22T5uutAQWLiKsvBlyY1vKSn5e+HfI9e10zs
+ clH/w27RNVL7MgNKcgcCU1TMmg55g6637lI6Of1lUrUJh8Q1LqBx11hVTmZj0Vpt9YgiGya7gO8
+ +EK388k/L7Pwqtg==
 X-Developer-Key: i=airlied@redhat.com; a=openpgp;
  fpr=10A6D91DA1B05BD29F6DEBAC0C74F35979C486BE
 X-Endpoint-Received: by B4 Relay for airlied@redhat.com/default with
  auth_id=1321
 X-Original-From: Dave Airlie <airlied@redhat.com>
 Content-Transfer-Encoding: 7bit
-Message-ID-Hash: MXPD5FMZSZ5CD4PBGYOGAWU4S5ZASAAD
-X-Message-ID-Hash: MXPD5FMZSZ5CD4PBGYOGAWU4S5ZASAAD
+Message-ID-Hash: O5MPL3THU4HU2KLNP2NORMGMR7DCMNL6
+X-Message-ID-Hash: O5MPL3THU4HU2KLNP2NORMGMR7DCMNL6
 X-MailFrom: devnull+airlied.redhat.com@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
@@ -139,9 +139,9 @@ Precedence: list
 Reply-To: airlied@redhat.com
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/MXPD5FMZSZ5CD4PBGYOGAWU4S5ZASAAD/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/O5MPL3THU4HU2KLNP2NORMGMR7DCMNL6/>
 Archived-At: 
- <https://lore.freedesktop.org/20261209-nouveau-bo-wait-v1-1-f4634e4071cd@redhat.com/>
+ <https://lore.freedesktop.org/20261209-nouveau-bo-wait-v2-1-ebf21c4d9026@redhat.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -158,23 +158,44 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Dave Airlie <airlied@redhat.com>
 
-When I moved bo waits into drivers, it was the big hammer in nouveau.
+When bo waits were moved into drivers, nouveau took the big hammer
+approach and waited on every move.
 
-There are cases which don't need a bo wait, like new allocations
-and SYSTEM->TT moves and hw copies.
+Null moves can be skipped.
 
-Just wait on the paths that need a wait.
+Due to async VM_BIND jobs, TT/VRAM moves must wait for bookkeeping
+reservations.
+
+v2: wait on all moves from TT/VRAM rather than relying on
+nouveau_fence_sync(), which skips BOOKKEEP fences (Sashiko).
 
 Signed-off-by: Dave Airlie <airlied@redhat.com>
 ---
- drivers/gpu/drm/nouveau/nouveau_bo.c | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Changes in v2:
+- Handle sashiko review, and just ship sync for new bos
+- Link to v1: https://lore.kernel.org/r/20261209-nouveau-bo-wait-v1-1-f4634e4071cd@redhat.com
+---
+ drivers/gpu/drm/nouveau/nouveau_bo.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/gpu/drm/nouveau/nouveau_bo.c b/drivers/gpu/drm/nouveau/nouveau_bo.c
-index 6dcb92575eb4..56af54c15666 100644
+index 6dcb92575eb4..6f4fc45fe398 100644
 --- a/drivers/gpu/drm/nouveau/nouveau_bo.c
 +++ b/drivers/gpu/drm/nouveau/nouveau_bo.c
-@@ -1162,9 +1162,6 @@ nouveau_bo_move(struct ttm_buffer_object *bo, bool evict,
+@@ -1154,6 +1154,12 @@ nouveau_bo_move(struct ttm_buffer_object *bo, bool evict,
+ 	struct nouveau_drm_tile *new_tile = NULL;
+ 	int ret = 0;
+ 
++	if (old_reg && old_reg->mem_type != TTM_PL_SYSTEM) {
++		ret = ttm_bo_wait_ctx(bo, ctx);
++		if (ret)
++			return ret;
++	}
++
+ 	if (new_reg->mem_type == TTM_PL_TT) {
+ 		ret = nouveau_ttm_tt_bind(bo->bdev, bo->ttm, new_reg);
+ 		if (ret)
+@@ -1162,9 +1168,6 @@ nouveau_bo_move(struct ttm_buffer_object *bo, bool evict,
  
  	drm_gpuvm_bo_gem_evict(obj, evict);
  	nouveau_bo_move_ntfy(bo, new_reg);
@@ -184,28 +205,6 @@ index 6dcb92575eb4..56af54c15666 100644
  
  	if (drm->client.device.info.family < NV_DEVICE_INFO_V0_TESLA) {
  		ret = nouveau_bo_vm_bind(bo, new_reg, &new_tile);
-@@ -1187,6 +1184,9 @@ nouveau_bo_move(struct ttm_buffer_object *bo, bool evict,
- 
- 	if (old_reg->mem_type == TTM_PL_TT &&
- 	    new_reg->mem_type == TTM_PL_SYSTEM) {
-+		ret = ttm_bo_wait_ctx(bo, ctx);
-+		if (ret)
-+			goto out;
- 		nouveau_ttm_tt_unbind(bo->bdev, bo->ttm);
- 		ttm_resource_free(bo, &bo->resource);
- 		ttm_bo_assign_mem(bo, new_reg);
-@@ -1211,8 +1211,9 @@ nouveau_bo_move(struct ttm_buffer_object *bo, bool evict,
- 		ret = -ENODEV;
- 
- 	if (ret) {
--		/* Fallback to software copy. */
--		ret = ttm_bo_move_memcpy(bo, ctx, new_reg);
-+		ret = ttm_bo_wait_ctx(bo, ctx);
-+		if (!ret)
-+			ret = ttm_bo_move_memcpy(bo, ctx, new_reg);
- 	}
- 
- out:
 
 ---
 base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
