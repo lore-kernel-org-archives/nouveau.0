@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABB8F606A31A
-	for <nouveau@archiver.kernel.org>; Thu, 10 Dec 2026 19:36:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD071606A329
+	for <nouveau@archiver.kernel.org>; Thu, 10 Dec 2026 19:36:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=QUnY+umV
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=E6YG6gUQ
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 86A79112E19;
-	Thu, 10 Dec 2026 19:36:33 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id B52CE112E68;
+	Thu, 10 Dec 2026 19:36:34 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id A80ED40AD0;
-	Thu, 10 Dec 2026 19:36:12 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id CD23740B15;
+	Thu, 10 Dec 2026 19:36:14 +0000 (UTC)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1796931372;
- b=mvqJ+CQgJ3NbIEpSDEPILuwJhQkjjnR76AdzAvizA3MRioR8LKDUyr8K8dloKoKuHAepr
- Yk50qBJ1LZtWooar1X89Pc9aDpJloEsMPiwGLBg72VZc7lLbPuMcn55W7DW6gW0nZbxd0oW
- OjKQjn5ASR2bYurqLiChO3zJJDj6WsfpWQhYXe2IcJcmiEHLOEEdCT+NsDDKRyWWNkk+Zk3
- rPxjnMitm95J8tm58xGc6iJL1kVhu65P8gFe+AyANaiBb9vcSv5wSRM1JNFbTHJiru8phgo
- 3Iqb0x1iL/gzCH17gRTfRZTs91gzwmxbfY75PFgZx2PjwSGVdsVXe9OqM3uA==
+ s=20240201; t=1796931374;
+ b=VImqoEx16gDZf5SmgNlZAjx3F6fUjGCvN4CS89V4hei/e+j+ApN0tcCO0dNnSX5me9zIb
+ DPB8Hi0OIqmpfFxFFiaokVk2424KeIj8LP1KaZoWpzdOhsD+L1UH/4qG+QmSy4tvCXF5lEj
+ Rl3zizLzTCCnI2yfXgUs16ZXxrLw1cs0M3UWeYQnkV/pa+TjZ2ncs4Q16lqXE3On+R+pK0P
+ 6QPRhzdFXu+NXCMdmd4tsqhlui472ID0eGPmP35nzcydWUjJUdFL0gWGODufAiL3OAI2P/4
+ T/8yF207ugTOUV7TGVEvpRM7j4AV950AmrC/Zz8cvO0ZO8zuvFHh01nKfZ2A==
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1796931372; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1796931374; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=1q1FPUkVY24qImdDukzximoneCjBkT1dsUpAZ7o/9/4=;
- b=s3yAhYDXi8OaV03XxfIjmC6KxyOnVUnmiN0fA/HE+S2pJ2z0CLp0PxkqIxle0Dc04UXuh
- vWLhgkgKASr9eVBMSOfMitxDbgA83Dw9uOpb5COKJy5fG4AuUHzrpNrLngBIBqSIV4LyXJ9
- dcvbPmndwV0PhRTmmSKizMh4Ud77QxYD/6Ht6K3a6WEZaMi+35lCyrvYPECczdaqTj4tkXV
- 1Cebprcaz/12zCzwwFAUjDOijpuJxtzFE4VIr3Mbf00uu4IoDMdBhPidVqlIW8CD1oTwnhm
- 7Ug6IlDmrVfib5VZjUaFAKePgBRK5LOeO2Un5NnGJQX0Zn/icGpXCBFSJrvg==
+ bh=6E8lX3i4JdjkGoDENOlqRG2xgx9ioHVd8jAr3Q9BWX8=;
+ b=nJpOn/ZyRYj+WIYYwre0NXULfw3F4SbWfvkfcVy5lOFGHTMsQ8hRqDl7a5ciS26FQYwPx
+ zcBFUeO7bSB5tyI7zSfx5IBSqx3Uerz/qvYhgw+OwDOF6+xqfpNK4M4qLU1hG4OlFQcQlwU
+ Od59LV/Tw57XZy3jciBjD4w3exJ0Wc1gdlLE2FweEEwfgAwr61BHYFvW5GvMRWg/SVCdUg8
+ NQ+Zb/Z3NBWUaXjP7PAV/Kg/34JyEAloNkki8pZVzfyagZOO1Xtb7Qb+Gog6xzKEBqz+0jm
+ DDhUJYS7coFtE2XXZZRwBZGJmvxJT4FWRewOO6ScqYLPUpPFJVq8D/LWlYww==
 ARC-Authentication-Results: i=2; mail.freedesktop.org;
  dkim=pass header.d=amd.com;
  arc=pass;
@@ -41,38 +41,38 @@ Authentication-Results: mail.freedesktop.org; dkim=pass header.d=amd.com;
  arc=pass;
  dmarc=pass (Used From Domain Record) header.from=amd.com policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 68B1940473
-	for <nouveau@lists.freedesktop.org>; Thu, 10 Dec 2026 19:36:09 +0000 (UTC)
-Received: from SN4PR0501CU005.outbound.protection.outlook.com
- (mail-southcentralusazon11011050.outbound.protection.outlook.com
- [40.93.194.50])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 4A76D112DFD;
-	Thu, 10 Dec 2026 19:36:04 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTPS id DC2FD408D3
+	for <nouveau@lists.freedesktop.org>; Thu, 10 Dec 2026 19:36:11 +0000 (UTC)
+Received: from SN4PR2101CU001.outbound.protection.outlook.com
+ (mail-southcentralusazon11012025.outbound.protection.outlook.com
+ [40.93.195.25])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 97620112E03;
+	Thu, 10 Dec 2026 19:36:06 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=o6iKfFI5PK/QMeyiYRF75NAyBsU8P/xbFQGoxXs2nNZSdaRIZRs4s6FodUMKl/SaUnw15gbebYH0jEaRVyXocr8LD+Q3URoTfjmW1KigxammRUCmKCGJb5o4EnbwC9OU1+Vtuy+aDt4MiP+iy1IMAXlIA6hczhz91Ybj4qwV/BkkE3zl65tS9BUkSFH93cPbvb81+kuVyBqBU5fHPaY6Wof3GTNDmlLCKkWIGlodHGEOp0hm7cfLqZQt/qfzoCu/+03JYpVb8T0hIjmhYo9D98wrV8DXSxotqLGOiTBLGofMKzvrst3L8aAV/oo3OQpj7CKnAz1XHQA7aQIlUxPnig==
+ b=gSpSfmeVWrzcSF8wfJV8xyelqUp7z237uO88f25T6JubCRewVF6ct9wfae0Cj6tv5WA0IuiasLcm8J1msPj22qHnJmBXLXhcYMCMvbaYNQa6lzPM42H+ty4JI0Tg6uJGQ8Kzp6u9gjFZRm0Z9iol1WkKcg3KOFJChXLKp/lnkq5IYchb0BBEdzsj5BiYEpMPYvvhgg1fbwYmP8tisfxE+fzI0LTec60uUDSFIEQ/F6uzykT0FMTicei5pysRgOGZrOmmnrM4++FEBLr3eAjJow7Ptw8qbQtgV2VKvuZfVq2un8LquRwj/0TW4Q/oVnJQk/9vP+ryrIdAOhee8SSbIQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1q1FPUkVY24qImdDukzximoneCjBkT1dsUpAZ7o/9/4=;
- b=pR89a8X5FfnfpROan2Q8SdF9OBvWpGvZaJTCg3TM9YbWcbNLuR3YbXkFfi9N/Y2WXYqoDbeuyelk3mtp6t9F9RyeFnBBbSD1eF3K2o3LVsgtbt2kcaxpxu5akJJzxJ5+3EXZbIUzisJq+twv/b1O4ay196YfOJE8fd5D7wfthQC9LSNR4L0vEy2hC2/rnbypX68bLhH1MrPq1WoLwMMKByDJE9WNyPYEnAku78PrNNpASw8g++mIm8YFNv9/LROWJk42DFMBWqjYC1QC/NWPkn0H6RMbMxfa2xCnXnxOqWcIgQ6tz44xfuiBSa7CmyEki9DWE883NHZ8ecxNpSdilQ==
+ bh=6E8lX3i4JdjkGoDENOlqRG2xgx9ioHVd8jAr3Q9BWX8=;
+ b=oRy1UU4H3IIxVOXzXUXCYoJrVICLT+AQWAIhDJ3putwvP73vKFPhVjADO2+8bd7unSh9VWtmAG1832fxdhKa96sOoCcllnewdYuMxW6joZ2yn0fqnR5DvktGxAdjnvl7ccDT2sxv+JvbRbFNQT7CL/0mm2ec2eLcUQdcKsqoC1YFc2UzbqOIvNJUiryEBb0HsSNxfIPDWQKxaGryXyDYdcVcNXulXrOoSWngwOkpY8OGiYeur7RT854nLQ5pfFXdu3FUWRomq3wtcOydpn9RBtGFdtM2LZAGfffL5VLuNr2LGwC8tJsk2ByNcmjOmJVUpx0HPAM9jb/XBGFvFSUa4Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com;
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1q1FPUkVY24qImdDukzximoneCjBkT1dsUpAZ7o/9/4=;
- b=QUnY+umV/DJw7zI10Yr9dmowd7KfgXUTk5WFAyOL++47zq9AXcEmfb6Zh5kAp2Aq6Vdz1RnxptMbBlorBkLNig5XkNzxRVlja+kt5wvHULv08Kxn/wUUzMFWeZEU/k5b4iDokmzTFFFBNM10w1eUrRYfKHtNT7OxYVwJAF3zTxs=
-Received: from CH8P221CA0015.NAMP221.PROD.OUTLOOK.COM (2603:10b6:610:25c::29)
- by CH2PR12MB4248.namprd12.prod.outlook.com (2603:10b6:610:7a::23) with
+ bh=6E8lX3i4JdjkGoDENOlqRG2xgx9ioHVd8jAr3Q9BWX8=;
+ b=E6YG6gUQSFYlvwl5JFcO/pnd7jAculdqzr1+8uCFOZFzodwrHOxlt/ZCdrRPWhRJC0oFPcxu8uU/h6tSUSVgWayIZw1NJW7z42l+CV8XEzSS8e9w+QCFrzQA7c4cZU62rX6PODkkJvRX6Nmn8y+kk4Ln/OpXUTRw0SEa52fNdqM=
+Received: from CH8P221CA0005.NAMP221.PROD.OUTLOOK.COM (2603:10b6:610:25c::25)
+ by SA1PR12MB7038.namprd12.prod.outlook.com (2603:10b6:806:24d::10) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 10 Dec
- 2026 19:35:58 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Thu, 10 Dec
+ 2026 19:36:01 +0000
 Received: from IA0PEPF00000045.namprd04.prod.outlook.com
- (2603:10b6:610:25c:cafe::37) by CH8P221CA0015.outlook.office365.com
- (2603:10b6:610:25c::29) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10b6:610:25c:cafe::61) by CH8P221CA0005.outlook.office365.com
+ (2603:10b6:610:25c::25) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Thu,
- 10 Dec 2026 19:35:58 +0000
+ 10 Dec 2026 19:36:01 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -82,19 +82,19 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
 Received: from satlexmb07.amd.com (165.204.84.17) by
  IA0PEPF00000045.mail.protection.outlook.com (10.167.249.169) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 19:35:58 +0000
+ 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 19:36:01 +0000
 Received: from [127.0.1.1] (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
- 2026 13:35:56 -0600
+ 2026 13:35:59 -0600
 From: Mario Limonciello <mario.limonciello@amd.com>
-Date: Thu, 10 Dec 2026 13:35:44 -0600
-Subject: [PATCH v3 3/7] drm/i915: report the device type
+Date: Thu, 10 Dec 2026 13:35:47 -0600
+Subject: [PATCH v3 6/7] drm/nouveau: report the device type
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210-amd-staging-drm-next-v3-3-455f9141ea0b@amd.com>
+Message-ID: <20261210-amd-staging-drm-next-v3-6-455f9141ea0b@amd.com>
 References: <20261210-amd-staging-drm-next-v3-0-455f9141ea0b@amd.com>
 In-Reply-To: <20261210-amd-staging-drm-next-v3-0-455f9141ea0b@amd.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
@@ -113,24 +113,24 @@ X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PEPF00000045:EE_|CH2PR12MB4248:EE_
-X-MS-Office365-Filtering-Correlation-Id: e46a8a3a-a3de-4b82-9450-08df56f4d0d3
+X-MS-TrafficTypeDiagnostic: IA0PEPF00000045:EE_|SA1PR12MB7038:EE_
+X-MS-Office365-Filtering-Correlation-Id: e090dd7e-120c-43ac-992e-08df56f4d25e
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: 
- BCL:0;ARA:13230040|1800799024|36860700016|23010399003|7416014|376014|82310400026|921020|10067099003|261102123227099003|261021121427099003|56012099006|261009223027099003|22082099003|18002099003|11063799006|3023799007;
+ BCL:0;ARA:13230040|7416014|1800799024|36860700016|23010399003|376014|82310400026|10067099003|921020|56012099006|261009221227099003|261021121427099003|261009223027099003|261102123227099003|18002099003|22082099003|11063799006;
 X-Microsoft-Antispam-Message-Info: 
- oxI3YVGo/HVT8gFhBOl2Br7135qYPrxrZsc13I0+wH1KG1frBUZMBEG3W/tFV69bSIMhtrp0D/0A0tYG2wIaLPpb4DrefYXrZJXBdPRr2pNEb3CmZlUrcZ8eSyfhh9GF7hrxVnh0NrluF8EIrUKe2lwBj7oPWiL/KfJrk3gHlQCCuwuwSJbHqaY99orB27E1VV0RK+cD8UzMy/rKBM9puYs5R8PVrXDrV3Li/5oJWZCbCqMcRF4TcB/1ukNCib0nUHNIjRSO7JYgeKSjtHatpm4++1lKakEXGz5HOh+Uok1CH5SjSwfq2DJ/sMHR79e0I4TtkML4TGUbnVMi3rUnya5PiyPGmhDkoW6bWFuZDWG5d4F5r0KkHEoTeAUORKTrRi/qrq+4hjKeqSUKwjtELjp5ioQbGwh5Sq9FimRyYNSqXJo7BUAan9TOzY17RtIdSkmpzJacZ4mp4sLTGBBuYP5/MCG4ppJdPyg7cwO5LkYJGQOvvke/HzKU5AP1rNWlR/fIyQqjWzT4kupV/Txc0caoppADce3l+/5KjoGcm+EgbxlvN2t37AEM5FJyXXYzzThbaZZBBxNuf28rruBgLRzLOpkIUhp/a01VMPQDrAoc2iuZzJILg/U0CfBlk4gL2vXWVVZyf7r9owGWZQvoPwOLZSQBZtN+D4gw2RkD9QAW7tnkSF+WCAgcOCmaIQSZUEgbCcFpqiIVBY4MlMcqpXBuQCh/1onuIVOGQU0coZiFrC5xOjG9e0IVGlSYwMpB
+ vFJpuUCOl64VyzAXKG4DZUlWqHcJBKHvbeELiMtsDSWq/osIc5hOv6E45Z2xCRzIuW+zhmENBDUx+zJ/2QtHrCs4cssmHZZUnWjJbRPWKjvUj2sVgjUI6pBHi19Tdhl+t+QXLVE9OLcsKLR05h9U02bkvLxF8lQyHtzGt9n1RYLSfrjYs2uNs6e0hKC8Xm98Xt0bdskxLYtrWfghoxXK+BG2FNm5MipoA018+ffa2dneMt/7xSlncQ6kXAUF6CZCjZxxL7n0z6woJq1+Y3X6vHYd0JQk3VmEm6fbcqWlJA26xZiOC2di4xLNksjOhJgLQJmYBG5cBj7fjiwod9Yrijin7hQqymOdhfiZmRknXjZUW8jxEGd2Ib+1T7baiBWJUZVWMuzsYGQlIC+CjzP30zmkjt7p2zUz61hica+dVvKyAIEU1H2OIFGNybMpeM4WRxWVd2uQlU2T1rvr3q6q2lQJ5Hmi0uwGjdFYeUKzie2MH3KQuzkipUNI1wWdyFoe+rrwR/bLztToWf0ZQIRZetUOlO4tn+V3a/YxqhNkWNiCTResqwGAv23JeOw2spMN0IgQTpN0DgFqvaEGgmkvKt54oh23s6JGVtCSR09+dBa3XKWe8NHmg2fqquBCIuOn1HeT1ekHUKog1b4ExQOkKi0RzJWIT8OMYjRRaUPhEHysY47q5mpYH76mF6qG2zMHH73Rl3FFMczoZJI9HBmx4SrWyTS+h3tYkh5rueOMOHJlorDtLkuh9zbXBCXkbw1P
 X-Forefront-Antispam-Report: 
- CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(23010399003)(7416014)(376014)(82310400026)(921020)(10067099003)(261102123227099003)(261021121427099003)(56012099006)(261009223027099003)(22082099003)(18002099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+ CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(36860700016)(23010399003)(376014)(82310400026)(10067099003)(921020)(56012099006)(261009221227099003)(261021121427099003)(261009223027099003)(261102123227099003)(18002099003)(22082099003)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0: 
- L2hqg+kfMP2/RTzef+Uz2JwjhEQmYbWRCPw7dG9R38EDgz5WLAdmxsz0kMOPTEupoYsCDZh05lbgBLcsclh1G4NWmxcJvf7cgDy9s90jiYMwE2e9Kfbr90IhpdLjlC6dFEGBv6JeBIjyq0/LZ6oMl5+pBOIWcfbEQNoY1FCyDtNQPSHb4Gk7kcsFQFRknNloGPnZIKnQhN0TTJCExosvAFwZU37co2qg+SVMuAh3pN8+o5FPigBJGA76Ug4MwXYa01urhyVphxfUgcl+iOE4KtazuW78HMcp8MUUOg2u0JFbM70bF3G1d2yVjQT+6wr2yrLmERCAQkGkscQJRq49ryp3F85w275DgIH2hkBNswodg3Q+cgwHnQz/eXRgmE/IBZ7tJEec8fiuFiFlxiHrMnTZo8+s/Ac5CHiyOipjetzfCj0OjM0NmApMpE/nNACc
+ jCjqjPz3SExB2VMBtIwocmwaRzoLHd6XK48u5EpioEM3hVoupGr0KXywPHJsxVbUbb4EEPTLMvEooHKUleCGpStd06m0mQG7Egyf27Fm7BjRDXQuz4Y6uZynZmXjKJxAtpRc3C8Vmh+sb90eLpSIfZuuBRYS1s93Fo83QGSbxENDxPV4Zpm84x2Ch+UkYVVv5JaaCbco6R3NnklmnXAeWllnSFDv+35q3qFvcbrjxRn8eWP+5v8rDXQmwOPR8B72OtTCdqJJplyolKsSAYP/IIMU88+y927sndDaPrwn4Oczwq1HXiG0Vhi9CB1TTrcDEAorr9Iko59GjmeVlO1e4GWHktSvVutNiJkKGXEuTRAqbGBgkTTm2lgzOah0oLwLJDawpaotqLYHcEWW6Ph/g10agsRrgjAzjUOIED0uJX2terGzJkOiI0iHhbAn2W7f
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 19:35:58.5002
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 19:36:01.0873
  (UTC)
 X-MS-Exchange-CrossTenant-Network-Message-Id: 
- e46a8a3a-a3de-4b82-9450-08df56f4d0d3
+ e090dd7e-120c-43ac-992e-08df56f4d25e
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: 
  TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
@@ -138,9 +138,9 @@ X-MS-Exchange-CrossTenant-AuthSource:
  IA0PEPF00000045.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR12MB4248
-Message-ID-Hash: VKMCJ3IKGOK4YGPC5JWG3QFOXYUTRBA6
-X-Message-ID-Hash: VKMCJ3IKGOK4YGPC5JWG3QFOXYUTRBA6
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB7038
+Message-ID-Hash: IFHXF2K4HOSQCCYVWVJ5B2POWP5BCYFW
+X-Message-ID-Hash: IFHXF2K4HOSQCCYVWVJ5B2POWP5BCYFW
 X-MailFrom: Mario.Limonciello@amd.com
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
@@ -154,9 +154,9 @@ X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/VKMCJ3IKGOK4YGPC5JWG3QFOXYUTRBA6/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/IFHXF2K4HOSQCCYVWVJ5B2POWP5BCYFW/>
 Archived-At: 
- <https://lore.freedesktop.org/20261210-amd-staging-drm-next-v3-3-455f9141ea0b@amd.com/>
+ <https://lore.freedesktop.org/20261210-amd-staging-drm-next-v3-6-455f9141ea0b@amd.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -172,9 +172,9 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Report whether the device is discrete or integrated through the generic
-dev_type sysfs attribute, using drm_dev_set_dev_type().  The type comes
-from IS_DGFX().
+Report whether the device is discrete through the generic dev_type sysfs
+attribute, using drm_dev_set_dev_type().  Chipset-integrated (IGP) and
+Tegra (SOC) devices, as reported in the NVIF platform, are integrated.
 
 Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
 Acked-by: Christian König <christian.koenig@amd.com>
@@ -182,23 +182,30 @@ Acked-by: Christian König <christian.koenig@amd.com>
 ---
 v3: renamed to dev_type and use drm_dev_set_dev_type().
 ---
- drivers/gpu/drm/i915/i915_driver.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/gpu/drm/nouveau/nouveau_drm.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/drivers/gpu/drm/i915/i915_driver.c b/drivers/gpu/drm/i915/i915_driver.c
-index aeb7b24c81c8b..aa53742a4b1d7 100644
---- a/drivers/gpu/drm/i915/i915_driver.c
-+++ b/drivers/gpu/drm/i915/i915_driver.c
-@@ -613,6 +613,9 @@ static int i915_driver_register(struct drm_i915_private *dev_priv)
+diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c b/drivers/gpu/drm/nouveau/nouveau_drm.c
+index 30311688618cc..3336a1e4d6ce1 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_drm.c
++++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
+@@ -695,6 +695,16 @@ nouveau_drm_device_init(struct nouveau_drm *drm)
+ 		pm_runtime_put(dev->dev);
+ 	}
  
- 	intel_vgpu_register(dev_priv);
- 
-+	drm_dev_set_dev_type(&dev_priv->drm, IS_DGFX(dev_priv) ?
-+			     DRM_DEV_TYPE_DISCRETE : DRM_DEV_TYPE_INTEGRATED);
++	switch (drm->client.device.info.platform) {
++	case NV_DEVICE_INFO_V0_IGP:
++	case NV_DEVICE_INFO_V0_SOC:
++		drm_dev_set_dev_type(drm->dev, DRM_DEV_TYPE_INTEGRATED);
++		break;
++	default:
++		drm_dev_set_dev_type(drm->dev, DRM_DEV_TYPE_DISCRETE);
++		break;
++	}
 +
- 	/* Reveal our presence to userspace */
- 	ret = drm_dev_register(&dev_priv->drm, 0);
+ 	ret = drm_dev_register(drm->dev, 0);
  	if (ret) {
+ 		nouveau_drm_device_fini(drm);
 
 -- 
 2.43.0
