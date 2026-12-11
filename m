@@ -2,117 +2,110 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD302606A31A
-	for <nouveau@archiver.kernel.org>; Fri, 11 Dec 2026 12:23:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 279DF606A33C
+	for <nouveau@archiver.kernel.org>; Fri, 11 Dec 2026 12:28:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=iM15rIPS
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=sudmix.de header.i=@sudmix.de header.a=rsa-sha256 header.s=rsa2 header.b=Rm5qGprC;
+	dkim=fail reason="signature verification failed" header.d=sudmix.de header.i=@sudmix.de header.a=ed25519-sha256 header.s=ed2 header.b=l+vh/MSP
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 96AD2113390;
-	Fri, 11 Dec 2026 12:23:47 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 13052113390;
+	Fri, 11 Dec 2026 12:28:09 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 7555B40645;
-	Fri, 11 Dec 2026 12:23:42 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id EBCD240645;
+	Fri, 11 Dec 2026 12:28:03 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1796991822;
- b=sb9rrEhnS/Sn8Cd1M4U+VCwb2RixAv0/TUk+KXNzUReLWP6n4X7XNWmZqnY8jiAtnEMYe
- R0wA2FqjCYlNSrPlY9c4Viuo6uGKsPi6Y1oBktZD7ruaLpWTguTTxrDAWBITjLawJtn7h/3
- jaKUXzW5q3VJmFOpgjaJcNz2TlVaguURcvQTVXUzubT+E4IceF7u8kKMuw4cfnXil68YNtM
- 4qqZ/PH/ihgF7XBOtvSN1PReb9r0TuIsmxY/zTjOIclzuZv0iQ5OCGfExT20XEFZ/bZ2nGX
- I8MUh/gFK2j8hbOFT/ZkhATfRJdnDmPjtwbwkLO6gHbJ/T8CE6HXh7LvCZOA==
+ s=20240201; t=1796992083;
+ b=hWA9iH3xhRKlOuVWxnvW9kA3oXOPICeeb51Tx+j5ADrdrM1fuZeUZnMJJLyL9l5mlRyGn
+ h6AwGDaiAWw8KJMYUjOcb16nrpXdqpiNW36Ar8zJoL85vMXNgL3Tt9o0inlthG9JzbNJMz8
+ XhjatdGT1nyYnhAW24MIin8iR8Q/WkcQYPsjuReHc5purwY8clw2KxHk/DlHIhIlbBPytRb
+ fJotzf5zCxjkS2vPoZwanNuSG2UO2tD/fd6+HhJVAqm66rOQgiEwCteqhChwpS9HIH8F+mt
+ vfsPT3IZhSAprQ6+9VjcUgA9858A7DlI5xgrVG0bRfKqgkin3MY2bnA65xng==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1796991822; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1796992083; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=KOzPV0X18PLIh7OLktvQwehDv21aX3HihnS9wY/ljGc=;
- b=DdYI8nnlXS/DqLfYy6/aMs2wBmp3N3VYTmHfktJ9JWp+0UbS/a8n+Q0lrBcid7fwYmCay
- 40Y5Zujd7A0LrnJhJbc1xn1zpNEETY+P1ifwNlPFWqgZC6J3GYcOuBF/xmMqEHtpL1gUG4y
- kRHocCOEYPug8j+tQ89u0cXUypSDNscoTOzvkWZGjiv03hQQdJv2VQ6P6Sedx82nU+WDcEb
- H7l4BNUvReRr2X7VoedtBjh33aMkQEQ6D+PTN7JGAVGxfEmTu5aRjLqNcQl92hJR+YQn+hG
- uHcUsEaWy0jxgbGPMWuRO8UGmThuWngmJLZZKGB0YgPglfPCNw1SKIgPTVhg==
+ bh=xid0Qmcm8OT/eQ8f7T4IS8XLKm8yMY726R9pqVorPtc=;
+ b=uBNf4bt7UiFPEOEM38ro2g2a19rvpncz0PyF6kVf8TKRHisli7pHAXY7krUebR2zDr5yD
+ pOMoorCUCHjC4nXYm1MVE3UFmFzL7BCPVk67lldxK+IPV7ca7KiEL5rXT8dmQjRirmST1oi
+ L7IYm0PHenTuXDcS5/QX6iNqujGl9EALfQXUMviXPyM0DORCSCm0fJj21H9LWQS6ERV/pe8
+ 5CsVoieqlUn5swecU3ByGGMhJRRjKxP0DdP7JxYBriWFn/Obomm/4Lr//7RJ4k51IMmlHOJ
+ Inb+OjDTFwNsqWYscDfPag0ZIyA9SSy+aSr4hvuL8Tv8mrehHFsgULJk8azw==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
- dkim=pass header.d=smail.nju.edu.cn;
+ dkim=fail header.d=sudmix.de;
  arc=none;
- dmarc=pass header.from=smail.nju.edu.cn policy.dmarc=reject
-Authentication-Results: mail.freedesktop.org;
- dkim=pass header.d=smail.nju.edu.cn; arc=none (Message is not ARC signed);
- dmarc=pass (Used From Domain Record) header.from=smail.nju.edu.cn
- policy.dmarc=reject
+ dmarc=none
+Authentication-Results: mail.freedesktop.org; dkim=fail header.d=sudmix.de;
+ arc=none (Message is not ARC signed); dmarc=none
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 041874022A
-	for <nouveau@lists.freedesktop.org>; Fri, 11 Dec 2026 12:23:39 +0000 (UTC)
-Received: from bg5.exmail.qq.com (bg5.exmail.qq.com [43.154.209.5])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id EAB1110E969;
-	Fri, 11 Dec 2026 12:23:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=smail.nju.edu.cn;
-	s=iohv2404; t=1796991756;
-	bh=KOzPV0X18PLIh7OLktvQwehDv21aX3HihnS9wY/ljGc=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=iM15rIPS9bRj1GbFJCcf54iCz0PRjGnY3FIb5yCdiuQ0aEDOyRXZCLlYmHiOM+PAo
-	 wvMC83dGJB7efAtxzUoFxUGycvLj78lb277UkarXKmbiLlR+egTAYWuUVK111ZwYF1
-	 0IDJ4FXtX4A13AyA0Sbk8HRTg4raNq4XtF5gewCU=
-X-QQ-mid: zesmtpsz4t1796991740t1d19bce1
-X-QQ-Originating-IP: jrE0NYnnU6g/F/NWFih2s1BFsFBWj7bK3/kDog4+gvU=
-Received: from hepeiyang-vm.wu.lxd ( [114.212.83.113])
-	by bizesmtp.qq.com (ESMTP) with
-	id ; Fri, 11 Dec 2026 20:22:17 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 1
-X-BIZMAIL-ID: 6595846395876144666
-EX-QQ-RecipientCnt: 14
-From: Peiyang He <peiyang_he@smail.nju.edu.cn>
-To: Lyude Paul <lyude.paul@maintainer.cc>,
-	Danilo Krummrich <dakr@kernel.org>
-Subject: [RFC PATCH] drm/nouveau/uvmm: use valid_domains in select_page_shift
-Date: Fri, 11 Dec 2026 20:22:01 +0800
-Message-ID: 
- <A12FB3660A114EBE+20261211122201.2892447-1-peiyang_he@smail.nju.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	by kara.freedesktop.org (Postfix) with ESMTPS id 29EB24022A
+	for <nouveau@lists.freedesktop.org>; Fri, 11 Dec 2026 12:28:00 +0000 (UTC)
+Received: from mailrelay-egress1.pub.mailoutpod2-cph3.one.com
+ (mailrelay-egress1.pub.mailoutpod2-cph3.one.com [46.30.211.176])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id E84E010EC20
+	for <nouveau@lists.freedesktop.org>; Fri, 11 Dec 2026 12:27:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796992072;
+ x=1797596872;
+	d=sudmix.de; s=rsa2;
+	h=content-transfer-encoding:content-type:in-reply-to:from:references:cc:to:
+	 subject:mime-version:date:message-id:from;
+	bh=xid0Qmcm8OT/eQ8f7T4IS8XLKm8yMY726R9pqVorPtc=;
+	b=Rm5qGprCJM9p32e/ReRnqmzdUtXneYMIJVAQFSRX9FIw+2/YcS+wgEkRizXpzQzazS7gMN7UG/zNZ
+	 iBIkZJhuoM7KhOvrRByPDNmr4Q07Ipy3FyAuz3vIXVGcW4sRDwq3KpK7AALAGoVtkx/2NCzNlKaiZM
+	 h/+9SFDkAa8ul8X+CXMmoKkAUOfofMp2E8J+4sUxU/mU6qOPqT2XX6uCsotHotNnMFTqZxlqDNI7s7
+	 TMGTF1WPghIzIpqr79eDT5QNY92aqCPCyjLQesqnjQ5MXj5vuuLIUTCn2UmMIrFIAbU+fQBosZPKPh
+	 teWTjMz9FUShT3A3DtOEyHpm2hWpmxw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796992072;
+ x=1797596872;
+	d=sudmix.de; s=ed2;
+	h=content-transfer-encoding:content-type:in-reply-to:from:references:cc:to:
+	 subject:mime-version:date:message-id:from;
+	bh=xid0Qmcm8OT/eQ8f7T4IS8XLKm8yMY726R9pqVorPtc=;
+	b=l+vh/MSPJsvWWvB9pIj11nZM5PRwce7SC7sJQE1BrVGU5iRqMeX+hoK95eTT601JWPT/ajrhA+BwK
+	 yTymTQ4Bg==
+X-HalOne-ID: 48421942-f55e-11f1-8fde-5feea43acd8c
+Received: from [192.168.0.225] (unknown [94.31.108.188])
+	by mailrelay6.pub.mailoutpod2-cph3.one.com (Halon) with ESMTPSA
+	id 48421942-f55e-11f1-8fde-5feea43acd8c;
+	Fri, 11 Dec 2026 12:27:51 +0000 (UTC)
+Message-ID: <cee38e44-185e-48b4-a45d-8beb499048bb@sudmix.de>
+Date: Fri, 11 Dec 2026 13:27:53 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/nouveau/gsp: skip address-only I2C starts with MOT on
+ GSP-RM
+To: David Airlie <airlied@redhat.com>
+References: <20261021-nouveau-edid-segment-v1-1-101dd5aa3ecd@sudmix.de>
+ <c6120042-0982-4a19-a90b-6459e3ae4ad9@sudmix.de>
+ <CAMwc25pJqDz5fn=zumNfFCzYfGRAKHK7JRMU_+Gfep4w6xmc7w@mail.gmail.com>
+Content-Language: en-US
+From: Joe Finzel <joe@sudmix.de>
+In-Reply-To: 
+ <CAMwc25pJqDz5fn=zumNfFCzYfGRAKHK7JRMU_+Gfep4w6xmc7w@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpsz:smail.nju.edu.cn:qybglogicsvrsz:qybglogicsvrsz4b-0
-X-QQ-XMAILINFO: Nt+z/y60tPnUa/B32q54FCezia4XHSLHRJeyY0l4Hb9hUtIqy2+zBjjs
-	ahHbeJxxvd+SjGNtHOwKsbdCKLX7Bj7CmD//LbmgJEECk99KMooak3VF8xEErHrmG2cylt6
-	mFs50FGwbVKRMf3nBfrGYO7xz5HastzvVVl9xmmlM5u0FWmj5FB+SXsvPQqUOGz96IpvMge
-	ELjq9JgIwnFFiE0yQ6fSaAr+2SLAJXt5uZN08wc2PB429oc+4yGVjLpG3YwipfQVQa8BOBV
-	2IcqbjUvFlEGEBYHqSk23/rNeoRPvC8N+IOdMHBNlgV7eLAj/xD5fOG+P1MWCsa98vMBvIo
-	aVOoG/Cm6NlJEO+o3ko1SF7WQSxzwmMkaex3XHM6HacThCWbVdnJEaZ6dSw22dauAGH1swZ
-	PhiefGKAe6g2lleco1KApuEV6UHxFs0BOE6RCt6mCWXAlMxAddQgdfD2k82rR4hKOh3cyg8
-	76ULmimswvF74UjcEcIScjGMvutCHXseCgydIKPaINTEK8avQYVx1KPwuMFnvC3t4Waqg9b
-	stlwFJ5nOADBymz192lHc6fsrQk7wlXYqgC0zV4TRvZ9KkgmnPUrV99WlLURyHRrnAxk142
-	nyejHpLAWmnYIv2vAr6M1XTS1TPsZkQmGC7q0ozu+DoJ7MWogrVhbZ0Dd7vfal2olHFAtzi
-	Ep9IsK8Gr0OjBFSlPoLm9+pDZqWisc4wfQP7SbPT1+c2eoB2bdQZOnL/kuVt4EZqeq4sGch
-	6W4O9Vm4hsbAtYC/TtN1kaPtJagfmPt4O5JGipacj9DrNQZq058gjrHF2l4JSAMb+Lufeqp
-	3plWX20fWQthNftkh+qA/9+vmcOyHRR3DK5f+gZPCC2CvmrcbhH3gKe960dmf9/34GjNiBn
-	JmnXlEOJ9zV27TAWDLvV63HpmYCX/IhWpkYMAJJEwOb71qrQ9GmGEFKikvGREwx43yfVMLx
-	m07fhYr3EqatIjxUDxZGUYYyJhmb5/ltSw95+Nuxnn4yxKx+cfzgScRN4IkDjjl/muKfJpl
-	ryIUVLCI3EX4At/x2Bi3PlyL8Uze0yGKhFtKaMRJzPZs+PR8WkSIvMDBXgacY=
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-X-QQ-RECHKSPAM: 0
-Message-ID-Hash: Z7LUJASNE7OR3RTQ2C3GYU7QFFHNB5XE
-X-Message-ID-Hash: Z7LUJASNE7OR3RTQ2C3GYU7QFFHNB5XE
-X-MailFrom: peiyang_he@smail.nju.edu.cn
+Message-ID-Hash: VCQZCRVX5PSFK6ZAUH3UMXQGJPOB7RCE
+X-Message-ID-Hash: VCQZCRVX5PSFK6ZAUH3UMXQGJPOB7RCE
+X-MailFrom: joe@sudmix.de
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation
-CC: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+CC: Danilo Krummrich <dakr@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>,
- Mary Guillemard <mary@mary.zone>,
- Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>,
- nouveau@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Peiyang He <peiyang_he@smail.nju.edu.cn>
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/Z7LUJASNE7OR3RTQ2C3GYU7QFFHNB5XE/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/VCQZCRVX5PSFK6ZAUH3UMXQGJPOB7RCE/>
 Archived-At: 
- <https://lore.freedesktop.org/A12FB3660A114EBE+20261211122201.2892447-1-peiyang_he@smail.nju.edu.cn/>
+ <https://lore.freedesktop.org/cee38e44-185e-48b4-a45d-8beb499048bb@sudmix.de/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -120,92 +113,29 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-5.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-select_page_shift() runs during VM_BIND prepare/unwind before
-bind_lock_validate() locks the BO's dma_resv or validates its placement.
-When the mapping alignment does not fit nvbo->page, it casts
-nvbo->bo.resource via nouveau_mem() and reads mem->mem.type. This
-exposes two UAF paths (see the Link tag for logs):
+On Mon, Dec 7, 2026 at 11:59 AM Dave Airlie <airlied@redhat.com> wrote:
+ > I applied this, does it affect needing this?
+ >
+ > commit 06bb2e5c71e9983519929a8482bea89da6d80ad8
+ >     drm/dp: keep MOT set between messages when no_zero_sized is set
 
-1. Type confusion on TTM_PL_SYSTEM resources: a BO currently in
-   TTM_PL_SYSTEM (e.g. created without VRAM/GART domains or evicted to
-   system memory) is backed by a plain struct ttm_resource rather than
-   struct nouveau_mem. Reading mem->mem.type reads past the end of the
-   ttm_resource allocation and can hit an adjacent freed slab object.
-   This path shares the same root cause as CVE-2026-98517. But that fix
-   covers only the asynchronous op_map() path, not this earlier
-   prepare/unwind path.
+Not on its own: nouveau_connector_create() still sets no_zero_sized
+only for GB202 and newer, so on my GA104 the helper still sends the
+address-only start that GSP-RM turns into a stop.
 
-2. Race with concurrent migration: since dma_resv is not held here, a
-   concurrent nouveau_bo_move() can replace and free the struct
-   nouveau_mem behind bo.resource while select_page_shift() reads it.
+Together with your "nouveau/connector: set no zero sized all
+displayport on nouveau" it should: then there are no address-only
+requests at all, and MOT stays set from the segment write to the
+read, which is what NVIDIA's DP library does. I'll test that
+combination on the RTX 3070 Ti with the AW2723DF and report back. If
+block 2 reads correctly with it, my patch can be dropped.
 
-Using bo.resource here may be semantically wrong. uvma->page_shift is
-chosen once during prepare to pre-allocate page tables via
-nouveau_uvmm_vmm_get() and persists across later migrations. bo.resource
-only reflects the BO's transient current placement (which may not be a
-nouveau_mem and may change before dma_resv is held), not the domains the
-BO may reside in over its lifetime. For a BO allowed in both VRAM and
-GART, inspecting only the current resource can pick a page shift
-incompatible with the other domain after migration, and can even differ
-between prepare and unwind if the BO moves in between.
-
-Checking nvbo->valid_domains instead may be better. It is set once
-at BO creation (in nouveau_gem_new() or
-nouveau_gem_prime_import_sg_table()) to the *immutable* bitmask of
-permitted GPU-mappable domains (VRAM and/or GART). This matches how
-nouveau_bo_alloc() selects nvbo->page up front, ensuring the downgraded
-page shift remains compatible with all allowed domains across migrations
-and deterministic between prepare and unwind.
-
-Replacing bo.resource with nvbo->valid_domains fixes both UAF paths at
-once. select_page_shift() no longer touches bo.resource or
-nouveau_mem(), and only reads an immutable field inside struct
-nouveau_bo (pinned by the op's GEM reference). Thus a TTM_PL_SYSTEM BO
-cannot cause a ttm_resource-to-nouveau_mem OOB read (while
-bind_lock_validate() still rejects non-VRAM/GART BOs with -EINVAL), and
-concurrent nouveau_bo_move() can no longer cause a UAF in
-select_page_shift().
-
-Fixes: c488a94e7e14 ("drm/nouveau/uvmm: Allow larger pages")
-Link: https://lore.kernel.org/all/B4383D47831D6091+9872b3fc-abcd-427f-a6b4-665fcc52bef6@smail.nju.edu.cn/
-Signed-off-by: Peiyang He <peiyang_he@smail.nju.edu.cn>
----
-
- drivers/gpu/drm/nouveau/nouveau_uvmm.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/gpu/drm/nouveau/nouveau_uvmm.c b/drivers/gpu/drm/nouveau/nouveau_uvmm.c
-index 2026fe6b48c6..9b1138c9d130 100644
---- a/drivers/gpu/drm/nouveau/nouveau_uvmm.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_uvmm.c
-@@ -480,7 +480,6 @@ select_page_shift(struct nouveau_uvmm *uvmm, struct drm_gpuva_op_map *op)
- 	if (op_map_aligned_to_page_shift(op, nvbo->page))
- 		return nvbo->page;
- 
--	struct nouveau_mem *mem = nouveau_mem(nvbo->bo.resource);
- 	struct nvif_vmm *vmm = &uvmm->vmm.vmm;
- 	int i;
- 
-@@ -491,9 +490,10 @@ select_page_shift(struct nouveau_uvmm *uvmm, struct drm_gpuva_op_map *op)
- 			continue;
- 
- 		/* Skip incompatible domains. */
--		if ((mem->mem.type & NVIF_MEM_VRAM) && !vmm->page[i].vram)
-+		if ((nvbo->valid_domains & NOUVEAU_GEM_DOMAIN_VRAM) &&
-+		    !vmm->page[i].vram)
- 			continue;
--		if ((mem->mem.type & NVIF_MEM_HOST) &&
-+		if ((nvbo->valid_domains & NOUVEAU_GEM_DOMAIN_GART) &&
- 		    (!vmm->page[i].host || vmm->page[i].shift > PAGE_SHIFT))
- 			continue;
- 
--- 
-2.43.0
+thanks,
+Joe
