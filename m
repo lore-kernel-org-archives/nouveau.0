@@ -2,119 +2,152 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45012606A31A
-	for <nouveau@archiver.kernel.org>; Fri, 11 Dec 2026 04:58:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10BC0606A31D
+	for <nouveau@archiver.kernel.org>; Fri, 11 Dec 2026 05:17:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=elgujMV8
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EDdpoJ8K
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 2F9D710F1FB;
-	Fri, 11 Dec 2026 04:58:43 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id EF96711216D;
+	Fri, 11 Dec 2026 05:17:01 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 1389740646;
-	Fri, 11 Dec 2026 04:58:38 +0000 (UTC)
-ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1796965117;
- b=vUPbxpxDTspA8GLNvAXxwr3Um+P4/iu39B39mqebNRj/XNLrgOMe6e4hLq56ki7oHDc9n
- RZ578lIuUUCTsxQMGUMXYLDw3mRNZxkgKB1zJOSU0QzlVWzjjFMPmHNcLpL0phKtjK0ZOhv
- tBJEWpCEkBCGw2TSgGB7ldYQCsyynRhkznQTio62nBDB0yotHOehfTwSKr8O7wfW4JbLUvW
- jqHhTUmbyWKUQb2uKk4RO6DJ8sSjAEIl/+NARwjkuFj/+JyWbabsdUnb5gCVn86ebCr7BGV
- DrdJFb8KktdYX8zUK9nN2ZNBW1ZW0YCaMAqcJ11XUVPZJvLMUfnYL+mNgvxw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1796965117; h=from : sender :
+	by kara.freedesktop.org (Postfix) with ESMTP id D45AF40646;
+	Fri, 11 Dec 2026 05:16:56 +0000 (UTC)
+ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
+ s=20240201; t=1796966216;
+ b=Cc6c799Cdl01FvyYNCkS3KG6O+k7K9Q1644uR3nNX7lKAy8KYuWx5mOpqS2nFd9nKqkhu
+ M7u88vHfGBx1Gi3k9chufkH7TKAKbC2RdnJwMn9KwlzKgneiuwRlqN5gHSkM0zVdKm00mek
+ o1APBZ7vWBuJlCw4Qkb9IAoT/f1SY4rwmJ/tjek1EJZGRAi6uJhbTSaaUhThtHrkCNCznbJ
+ HJWWgWj9ATRt+Yfm58b0vTq7mQseSCEhEI13EdAO3+KPLWG60UWMvkZ/xk0fEfw5cKCF7iS
+ cP/N/Ilg5B6Y0owCXV9U8ofvoLh4HQ/2x84eMedbXM0WhSz6h0jI3STYbLPQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+ d=lists.freedesktop.org; s=20240201; t=1796966216; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=QUQTFYZnc9o0PKVmcytr1F4R6zrTSlTj2dMJhFRgXqw=;
- b=q1T26UrY4oO91f2dghCbu9X0/iBkXKg4E3QZv3olskAT6ipnORI4I1vuewfo2PTDR5/mW
- 8IgbMe2IcVol5+1dB2+fARrJO/TBzcs0PUfnPjsPKJodWxruRcrM4rL677GPQikUU/6RU/w
- gnM7FphhBBYWE7Qk6t8x5JmvrYVv4P0Th2aCUAglQqrYGxxF3VOJ/BrmPrJhS1qLt9gq00C
- yjoekBH7d2nzQV4bvBF4Uss9SFhzSm4ciqVNMFHVNC1c/0rRpy6ZSE7feVfV/kXcOeM4Gp0
- Dec7oj7Qmj+Pjo3lAhSzCgs8l2JS2Mqo9l2TDIRBtZjb3hz87n8FXjrqZCjg==
-ARC-Authentication-Results: i=1; mail.freedesktop.org;
- dkim=pass header.d=smail.nju.edu.cn;
- arc=none;
- dmarc=pass header.from=smail.nju.edu.cn policy.dmarc=reject
-Authentication-Results: mail.freedesktop.org;
- dkim=pass header.d=smail.nju.edu.cn; arc=none (Message is not ARC signed);
- dmarc=pass (Used From Domain Record) header.from=smail.nju.edu.cn
- policy.dmarc=reject
+ bh=vCzqJu4L82Jiia+2h+vZfVRIWmPL5F1PqHS54HtGY4E=;
+ b=OZBINPcPhhjwXsMbYP/eAF/H+k/GBBFfNOzY94zF5auAg7QPjlUy76THxx2ptEnHT9VTX
+ CyMP9LWgR3KLmeWBhlYFzhKlLsCpW5Sh4L8Th0mYvQN922b6WzJxJIEdZ2+6Io5nk0tg/jP
+ QqjBtGK8N4FzredFiFLQ1kIWET71g1PAhykMt1dbAB6WuHgAWgYYETBtSJ1Ym/G/oNu8Pha
+ 9EJD+GIlTyVnmyeaOQuNUjx/5yU1lvKNvNWJg6KpSzTC4G83JfIEmDXJtDkhyyl9rUcV4r5
+ gwyTYs33EyqzoqYGMJZ/l/oV6nip3MGn4cW1wHbI1HFy3YiMjE+FCf0cWqeQ==
+ARC-Authentication-Results: i=2; mail.freedesktop.org;
+ dkim=pass header.d=gmail.com;
+ arc=pass;
+ dmarc=pass header.from=gmail.com policy.dmarc=quarantine
+Authentication-Results: mail.freedesktop.org; dkim=pass header.d=gmail.com;
+ arc=pass;
+ dmarc=pass (Used From Domain Record) header.from=gmail.com policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 6018F4034D
-	for <nouveau@lists.freedesktop.org>; Fri, 11 Dec 2026 04:58:34 +0000 (UTC)
-X-Greylist: delayed 338 seconds by postgrey-1.36 at gabe;
- Fri, 11 Dec 2026 04:58:28 UTC
-Received: from bg5.exmail.qq.com (bg5.exmail.qq.com [43.154.209.5])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id B692A10E202;
-	Fri, 11 Dec 2026 04:58:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=smail.nju.edu.cn;
-	s=iohv2404; t=1796965098;
-	bh=QUQTFYZnc9o0PKVmcytr1F4R6zrTSlTj2dMJhFRgXqw=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=elgujMV89ehfV6flHSw1gP8yn5I/B1ID1m6vx4oqrUEDmwMvfZy1iT3ZN8C5djb+Y
-	 mIGVl6kvKf42meMgBvWI445GRX+5xWP0WoWVb1ISf8C19JaWxSMcJZf04nkvKYXGAR
-	 ug2rh49eNa7fyjSlQTWPIC1RhpcouJDucDvCHm48=
-X-QQ-mid: esmtpsz18t1796964729t8fd577d5
-X-QQ-Originating-IP: fTqulPf5pxTcQqLYZJDUC/y3x/9SC5QCLb/s2KgG+4I=
-Received: from hepeiyang-vm.wu.lxd ( [114.212.83.113])
-	by bizesmtp.qq.com (ESMTP) with
-	id ; Fri, 11 Dec 2026 12:52:07 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 1
-X-BIZMAIL-ID: 11983653415504330521
-EX-QQ-RecipientCnt: 12
-From: Peiyang He <peiyang_he@smail.nju.edu.cn>
-To: Lyude Paul <lyude.paul@maintainer.cc>,
-	Danilo Krummrich <dakr@kernel.org>
-Subject: [PATCH] drm/nouveau/uvmm: reject OP_MAP_SPARSE overlapping same-job
- OP_UNMAP
-Date: Fri, 11 Dec 2026 12:51:37 +0800
-Message-ID: 
- <9AFF213AF8BB1CEC+20261211045137.2865420-1-peiyang_he@smail.nju.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	by kara.freedesktop.org (Postfix) with ESMTPS id 7480F4034D
+	for <nouveau@lists.freedesktop.org>; Fri, 11 Dec 2026 05:16:54 +0000 (UTC)
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com
+ [209.85.222.180])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 6062210E060
+	for <nouveau@lists.freedesktop.org>; Fri, 11 Dec 2026 05:16:49 +0000 (UTC)
+Received: by mail-qk1-f180.google.com with SMTP id
+ af79cd13be357-949664ee41cso57798185a.3
+        for <nouveau@lists.freedesktop.org>;
+ Thu, 10 Dec 2026 21:16:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796966208; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nCDqT+ngXUiMmm2Vq4btYe8WcY3EGAbvN1CBIHNslLiKnwilns8xnRgXl0UE/SsP2Q
+         Hv/aTs27nrlBDCgxqV5edYJ52YhMFzkCWUaUoluJP7I6SwN4w+ruwL+cAD64paAfBG7P
+         bgxIFLch/evIvnmLO/PCUdBLOKktqPjRAPNL2Eh91PtyP5ZcZFUKIpULjS4MZR5rYR06
+         /G7LPTbwmsukjBm41j/4ZiH6cdYVp2OgyO108y9eJXcX4uOQcd5aADxyZGZr/NrdZg4s
+         k47ia9XoZj6tsGYDUkwjfmJPaZcglEDHbvpVkfjzLHtoLr4dNpi0XhrsKld0L2V+ljPP
+         qAgw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=vCzqJu4L82Jiia+2h+vZfVRIWmPL5F1PqHS54HtGY4E=;
+        fh=DdJUP+CAwwKK2QvPjLCPl07h0irZKqCLDQ+MwB99xfs=;
+        b=Gq74HAW+cUR5vKWGGyTCNEuzFPX8cSipXiNnWGRbjGdoD0XjjutRg5GMfO8DLjkL4d
+         q43C+T89RxWsqtEpDDOrNSgs66lDYYb7OymIR0TKF8ghOk0TdBPWBqbpFznUHHPOCQ4F
+         MXA3AKeNKkrqxmrJmmhVq6uPwB3W7vJQ040YJB1RQrDIT190fNODcm2gY5mLQl3Cowro
+         YCntOgvGOOlike8Nrj9va069UxzsLuws1LwyOtptLwMyqu+9mhIPyUGOlamhPzEc81AE
+         hjkgduDEy/04wQ3+NoI5qZD5/D5AE/dPDOUmZLL4JwV4uc6PCLfB27cp9XSGykWJO3g4
+         R39g==;
+        darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796966208; x=1797571008;
+ darn=lists.freedesktop.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=vCzqJu4L82Jiia+2h+vZfVRIWmPL5F1PqHS54HtGY4E=;
+        b=EDdpoJ8KdNXdnhlFwzX9IHX3jjx4mLKJeKj1dF+LehenbA8uBr8ag7BctpIRFvHaoz
+         i5x9J0EhWfaneGrOkhlWVIEjl8Au3/F99AhmkI4R+pQlz/mkIW437Gb1NAuro7iSpT7C
+         /u/EkIGfZZgebkxJXZxfaUtLC/9rX/wwyBpR8jlRXi5oqkgBWj8BfGMTPoFBYPcOdae3
+         Z6szxOMPNMLCx0nJ6pF+vplVpUpuMz2x5/nYAqFd1Ugg+lE4HpgeUbkSP81AWqzYLIkS
+         j2Y1XI9JKQSrZybfcyhqfL40WLfwWMA6vSRzjp5Z7VaLvGyBgFyl7+me0VYfp78M1HV8
+         0AIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796966208; x=1797571008;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vCzqJu4L82Jiia+2h+vZfVRIWmPL5F1PqHS54HtGY4E=;
+        b=p2ZL2UduJWGQ11f0c+LE3lKtOSd6EMzSdPLGrOkHFVjiKkO+6uRazMwqf3ew8s9T8U
+         Pz7Ql2AC1DANv0nBYzi4HHG7snmVSljIpBeEQkUZmIVIqET3wM3BsbR4FkUHfGZP+m0B
+         nvUXtYuL9vKvkgSBuNNIEZjGEH4HqwgyTFjD49XW15WijauG/bXYLzZSp2Lr9JeP3Re0
+         oDKodcEcJZXPv9EICLSC62K2EFWYe0b/VmN+I44/Jg13REU1W2bi8hwG7VI3d7lUrz/M
+         QeUAFEzUgryNLGiRtwAaGf0fudfvsJLwt96jmXdWSs+lBUEvGo6z11BVSiWi9ahw+DLS
+         M7ZA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErF5Upoc/udFMfZ2qxbI40KGv843P3a8rwcjIHK/cxcOJcLQIfRQcKarY6MXck5oMagbphDHvEAs@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+tJf8pbFuMUgHVpfkD/9tveggeXlgmxhh+TZtKCqvrqWIH8PE6
+	YBUMOzq+YBj9pHsb03YoUC/LQZL+gGtdrSy106yFSrAR/nkePxELt7W6Fx90Gih2tI3Ia2Zh62s
+	iwkJUTvBA/jn4nQQmcZhVZQNWhdYQtQA=
+X-Gm-Gg: AZFdTZc5dgu4SKNG3bblGz4mOVlJpRsZtWhxwJq7LN2tNIcHAUxObFWJ7EN7wyCltX8
+	xUUqUvLXNB6HqSL5Bb7xCXNv897YkRddQiXZMaAtrofYvntOSzuD4VwzgSxIdMSNz9X3u5/iRrb
+	TipA0DJq77A1VcNTb01y1W1WfeCjrCGDbrQUJe5Ojaq8HQ9j7ffoiak3tvNhQ7BjLEMcQ95xOoW
+	xn3wnbnxni5GaI9BuaLpea+lqQJuFcRfnMjVBKSThSoYrC3lcJuh4SOU6N9xk6TaOM/oVpV05Ff
+	3e+PecT9lIVvnwab4GQhyiNLehKTZSLrDjLSUn6mT4eiVr5lD9Gt8va0PejL528zVSfzkyrKcRv
+	28g7HpxyvJ2/XDgmzCBAhhTmJaMstcRjTq4S4RlPOsIsuVvtmebSIVQYLNnSt41XVgOBk/WfxCm
+	gpo/QGtkO3n1Uwt/NJLSuRvg==
+X-Received: by 2002:a05:620a:6cc2:b0:93c:7040:bf7b with SMTP id
+ af79cd13be357-94ae6aa8021mr205680185a.9.1796966208329; Thu, 10 Dec 2026
+ 21:16:48 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:smail.nju.edu.cn:qybglogicsvrsz:qybglogicsvrsz4b-0
-X-QQ-XMAILINFO: MMsP1bRL/869uMnDrViAL1a4O27ZSKC2FmAoUWMlQedXUmtovuADkQ6a
-	UrGFkfRUe4iSlLEr9rnFjW8aI3Lb9VBGbDzVL0u/yzeSl2ZI6f7TCV//phn8de/VSXTBngn
-	DlYifqtOCOWXPsgEgONzM5d/OorKQMGbbjPZ9FWIGUC2JOq3tZ4PViuNUqZjh5W2+DwHv0h
-	YjNf8M8pqzitq8rm7495iF4v+h2jgYNZOBjbiKuUy+DKIHjZb5gkZhD7LI4C7varlegqrPK
-	KitoyqroD5XtlrmVOhudYT7nmCOna55OcxhW3kWct0JYDLdiaqoMJOPDyILccqPHJJsrB6Q
-	Q7Ko+PwpWZG2CBF8Z3OATrnverPNZg9mK8UJ0mG3FX3eQW/MVB7730gZMNa8waWLHJhjpC7
-	uw6AvDZApwXOpqeWX50nAljGy4Q+dwmNYAEgR70Z75c4bL4l06LNsukvNR7PziMtmH/sKXg
-	kSqYbV6tGXeukYnCi7eUcGIbhS8Eswoj716bJHYbzuqFr8kKj8ibZyQT2jxbpJOQbpJdHKi
-	d7Sub9OoVfCqgHnrn++Or4X4d83Bme7V6JgSW+rQ32b+iYFoNI7eLosGoGJGmIQPV9cXx/8
-	3pnXCSv0YvLYJgujeD00WCXkX4nnGThY1MmN9WRXCtyWSYzo7HoI2FSUCRuO3SL65uuL/qM
-	Z+zkM+bnUFrthrFjISfR74q4zxCS2Jqf6ihVZPaiBbmNo0u7E7GEC6j4iZGAaXapkBrXY92
-	RAwf79xv6awZE/wq6XXzQ/xFDDPoFt3PAbq7UHh9/JAcfLEC9hQtCGjij6ZnsBLWJOJPO8L
-	gqDvwOKI0xIIf2edE4eCf1/H+caxv4MOg0UgpKKExQxBhHteLwO9I7hwCGlGkKbgxlNjSWv
-	vrPzwOjcZ2YgUYuL2KRQqGEgxOX82QnGAHVlANSEH/hkapdNm8VxSyAm8uBBZvfRYnxSzP4
-	pPkNSewoJ/Wwp632075D+DyVAtDpX8DfjlEACpXeVbhyPW9eKU3bcyx/HJRLxHqexBZAvPm
-	MuyKbNndSQpmfSJXfA
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
-X-QQ-RECHKSPAM: 0
-Message-ID-Hash: FDQYSEM2MBZVXVTDSNIUIEW43EPEJEQY
-X-Message-ID-Hash: FDQYSEM2MBZVXVTDSNIUIEW43EPEJEQY
-X-MailFrom: peiyang_he@smail.nju.edu.cn
-X-Mailman-Rule-Hits: nonmember-moderation
+References: <20261202-nouveau-gv11b-v1-0-758af3553ef6@nvidia.com>
+ <CAPM=9tyN6OmP5j=bG+Jev=0oBMxzWv3TV0cRK8KozdPvKcxeYw@mail.gmail.com>
+ <pId5Ep6SRVyZFHputFkh0g@nvidia.com>
+In-Reply-To: <pId5Ep6SRVyZFHputFkh0g@nvidia.com>
+From: Dave Airlie <airlied@gmail.com>
+Date: Fri, 11 Dec 2026 15:16:35 +1000
+X-Gm-Features: Aa3M54pTjYqXPLqXo-1n_84Bmh3Padf4l7iw5u6w96TRVZK-XWPhRGtU2xodZtA
+Message-ID: 
+ <CAPM=9twf95G-OdLutU78nfJNd7y=z4MM1toGXHzNWaK_UEPjXA@mail.gmail.com>
+Subject: Re: [PATCH 00/19] drm/nouveau: Enable the GV11B GPU on Tegra194
+To: Mikko Perttunen <mperttunen@nvidia.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Message-ID-Hash: 5CVYXFVNZEEOVML6XPNYAA5LJU34ZIXA
+X-Message-ID-Hash: 5CVYXFVNZEEOVML6XPNYAA5LJU34ZIXA
+X-MailFrom: airlied@gmail.com
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
- banned-address; emergency; member-moderation
-CC: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, stable@vger.kernel.org,
- Simona Vetter <simona@ffwll.ch>, nouveau@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Peiyang He <peiyang_he@smail.nju.edu.cn>
+ banned-address; emergency; member-moderation; nonmember-moderation;
+ administrivia; implicit-dest; max-recipients; max-size; news-moderation;
+ no-subject; digests; suspicious-header
+CC: linux-tegra@vger.kernel.org, Danilo Krummrich <dakr@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>,
+ Thierry Reding <thierry.reding@kernel.org>, dri-devel@lists.freedesktop.org,
+ nouveau@lists.freedesktop.org, Thierry Reding <treding@nvidia.com>
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/FDQYSEM2MBZVXVTDSNIUIEW43EPEJEQY/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/5CVYXFVNZEEOVML6XPNYAA5LJU34ZIXA/>
 Archived-At: 
- <https://lore.freedesktop.org/9AFF213AF8BB1CEC+20261211045137.2865420-1-peiyang_he@smail.nju.edu.cn/>
+ <https://lore.freedesktop.org/CAPM=9twf95G-OdLutU78nfJNd7y=z4MM1toGXHzNWaK_UEPjXA@mail.gmail.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -122,156 +155,53 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-0.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In nouveau_uvmm_bind_job_submit(), OP_UNMAP removes the target GPUVA
-from drm_gpuvm immediately, while deferring the raw hardware unmap
-nvif_vmm_raw_unmap() to run() and page table teardown
-nvif_vmm_raw_put() to cleanup(). In contrast, OP_MAP_SPARSE
-synchronously marks the range sparse via nouveau_uvmm_vmm_sparse_ref()
-during submit().
+On Mon, 7 Dec 2026 at 18:31, Mikko Perttunen <mperttunen@nvidia.com> wrote:
+>
+> On Monday, December 7, 2026 2:25=E2=80=AFPM Dave Airlie wrote:
+> > On Wed, 2 Dec 2026 at 15:26, Mikko Perttunen <mperttunen@nvidia.com> wr=
+ote:
+> > > This series adds support for the GV11B GPU on the Tegra194 SoC.
+> > >
+> > > - Patches 1-2 fix GV100 fault decoding.
+> > > - Patches 3-5 address programming of non-VRAM aperture IDs.
+> > > - Patches 6-10 update CPU coherency setup and allow use of coherent
+> > >   memory for USERD.
+> > > - Patches 11-13 are related to GV11B having no CPU-visible BAR2.
+> > > - Patch 14 adds the GV11B chipset and MMU configuration and lets the
+> > >   Tegra suspend and resume callbacks skip devfreq on GV11B.
+> > > - Patches 15-17 boot the ACR loader and PMU firmware, and have the
+> > >   FECS/GPCCS/GR setup.
+> > > - Patches 18-19 complete the Tegra platform configuration for GV11B.
+> >
+> > I started reviewing this, I've pushed 2, 3,4,5 and 9 to drm-misc-next.
+> > I already had 9 in a local tree for spark,
+> >
+> > I think 1 just needs some fixes from Sashiko for turing if needed?
+>
+> I don't expect it to break anything for Turing -- looking at official
+> headers the engine IDs don't have the high bit set unlike what Sashiko
+> suggests.
+>
+> OTOH, it's also not really for this series. I'm planning to send other
+> fixes later so I can add the missing Turing path changes to the patch
+> and respin later.
+>
+> The same applies to the other Sashiko findings; they shouldn't break any
+> existing platform and I think they are better addressed with separate
+> fix patches rather than changing the patches in this series.
 
-When a single VM_BIND job contains an OP_UNMAP followed by an
-overlapping OP_MAP_SPARSE, drm_gpuvm_interval_empty() already sees an
-empty range, allowing OP_MAP_SPARSE to overwrite a covering PDE with
-NVKM_VMM_PDE_SPARSE (ERR_PTR(-EBUSY)). When run() subsequently executes
-the deferred OP_UNMAP, nvkm_vmm_iter() dereferences that sentinel PDE
-as a struct nvkm_vmm_pt and causes a general protection fault.
+Okay I've pushed every patch in this series to the 7.6 -next queue
+except the last one and the precursor from Sascha,
 
-Across separate jobs, bind_validate_map_sparse() already prevents this
-by waiting for any in-flight job with an overlapping OP_UNMAP to
-complete. However, it does not check preceding ops in the *current* job,
-which is not yet on sched->job.list.head and cannot wait on itself.
+If we can work out the plan to land that, then we can push the enable
+one, if you feel we can push the enable one with the clock fix, I'm
+also okay to do it.
 
-Check preceding ops in the same job inside bind_validate_map_sparse()
-and return -EINVAL if an OP_MAP_SPARSE overlaps an earlier OP_UNMAP.
-This mirrors both the VA-range overlap check already used for cross-job
-OP_UNMAP in bind_validate_map_sparse() and the existing handling of
-dirty sparse regions, which waits across jobs in
-bind_validate_map_common() and returns -EINVAL within the same job in
-nouveau_uvmm_bind_job_submit().
-
-Fixes: b88baab82871 ("drm/nouveau: implement new VM_BIND uAPI")
-Cc: stable@vger.kernel.org
-Signed-off-by: Peiyang He <peiyang_he@smail.nju.edu.cn>
----
-Found during fuzzing with a tool built on top of Syzkaller.
-We mannually wrote PoC and tested the bug is still present
-in the latest nouveau code and confirmed the fix is valid.
-
-Oops: general protection fault, probably for non-canonical address 0xdffffc0000000002: 0000 [#1] SMP KASAN NOPTI
-KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
-CPU: 0 UID: 0 PID: 9526 Comm: kworker/0:4 Not tainted 7.1.0 #47 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-Workqueue: nouveau_sched_wq_9865 drm_sched_run_job_work
-RIP: 0010:nvkm_vmm_iter+0x7b5/0x21b0 drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmm.c:572
-Code: df e8 3f 1e 38 fc 4c 89 3b eb 0c e8 f5 7a c9 fb eb 0d e8 ee 7a c9 fb 4c 8b b4 24 98 00 00 00 49 8d 5e 20 49 89 df 49 c1 ef 03 <43> 80 3c 2f 00 74 08 48 89 df e8 1c 1d 38 fc 48 8b 84 24 e0 00 00
-RSP: 0018:ffffc9000a82f1e0 EFLAGS: 00010202
-RAX: ffffffff85f8562b RBX: 0000000000000010 RCX: ffff888123d30000
-RDX: 0000000000000000 RSI: 0000000000000001 RDI: 0000000000000006
-RBP: ffffc9000a82f428 R08: 0000000000000000 R09: 0000000000000000
-R10: dffffc0000000000 R11: fffffbfff1f7cc7f R12: ffffc9000a82f324
-R13: dffffc0000000000 R14: fffffffffffffff0 R15: 0000000000000002
-FS:  0000000000000000(0000) GS:ffff88826273e000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007f3b78a20d58 CR3: 000000011ccb4000 CR4: 0000000000752ef0
-PKRU: 55555554
-Call Trace:
- <TASK>
- nvkm_vmm_ptes_unmap drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmm.c:710 [inline]
- nvkm_vmm_raw_unmap+0x12b/0x150 drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmm.c:1878
- nvkm_uvmm_mthd_raw_unmap drivers/gpu/drm/nouveau/nvkm/subdev/mmu/uvmm.c:444 [inline]
- nvkm_uvmm_mthd_raw drivers/gpu/drm/nouveau/nvkm/subdev/mmu/uvmm.c:483 [inline]
- nvkm_uvmm_mthd+0x2fb9/0x43e0 drivers/gpu/drm/nouveau/nvkm/subdev/mmu/uvmm.c:503
- nvkm_ioctl_path drivers/gpu/drm/nouveau/nvkm/core/ioctl.c:278 [inline]
- nvkm_ioctl+0x341/0x810 drivers/gpu/drm/nouveau/nvkm/core/ioctl.c:300
- nvif_object_ioctl drivers/gpu/drm/nouveau/nvif/object.c:46 [inline]
- nvif_object_mthd+0x2fb/0x420 drivers/gpu/drm/nouveau/nvif/object.c:127
- nvif_vmm_raw_unmap+0xf4/0x130 drivers/gpu/drm/nouveau/nvif/vmm.c:172
- nouveau_uvmm_sm+0x6a6/0x830 drivers/gpu/drm/nouveau/nouveau_uvmm.c:-1
- nouveau_uvmm_bind_job_run+0xbf/0x130 drivers/gpu/drm/nouveau/nouveau_uvmm.c:-1
- nouveau_job_run drivers/gpu/drm/nouveau/nouveau_sched.c:350 [inline]
- nouveau_sched_run_job+0x67/0xc0 drivers/gpu/drm/nouveau/nouveau_sched.c:364
- drm_sched_run_job_work+0x905/0xd00 drivers/gpu/drm/scheduler/sched_main.c:1268
- process_one_work kernel/workqueue.c:3314 [inline]
- process_scheduled_works+0xa83/0x14c0 kernel/workqueue.c:3397
- worker_thread+0x932/0xe20 kernel/workqueue.c:3478
- kthread+0x38d/0x480 kernel/kthread.c:436
- ret_from_fork+0x4f9/0xb50 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
-
- drivers/gpu/drm/nouveau/nouveau_uvmm.c | 32 ++++++++++++++++++++++----
- 1 file changed, 28 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/gpu/drm/nouveau/nouveau_uvmm.c b/drivers/gpu/drm/nouveau/nouveau_uvmm.c
-index 2026fe6b48c6..760a73bb2ee3 100644
---- a/drivers/gpu/drm/nouveau/nouveau_uvmm.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_uvmm.c
-@@ -1081,13 +1081,33 @@ bind_validate_op(struct nouveau_job *job,
- 	return nouveau_uvmm_validate_range(uvmm, op->va.addr, op->va.range);
- }
- 
--static void
--bind_validate_map_sparse(struct nouveau_job *job, u64 addr, u64 range)
-+static int
-+bind_validate_map_sparse(struct nouveau_job *job, struct bind_job_op *cur_op)
- {
-+	struct nouveau_uvmm_bind_job *cur_job = to_uvmm_bind_job(job);
- 	struct nouveau_sched *sched = job->sched;
- 	struct nouveau_job *__job;
- 	struct bind_job_op *op;
--	u64 end = addr + range;
-+	u64 addr = cur_op->va.addr;
-+	u64 end = addr + cur_op->va.range;
-+
-+	/* Reject creating a sparse region overlapping a preceding OP_UNMAP in
-+	 * the same job: OP_UNMAP defers raw page table teardown to run() and
-+	 * cleanup(), while OP_MAP_SPARSE synchronously marks PDEs/PTEs sparse
-+	 * during submit().
-+	 */
-+	list_for_each_op(op, &cur_job->ops) {
-+		if (op == cur_op)
-+			break;
-+
-+		if (op->op == OP_UNMAP) {
-+			u64 op_addr = op->va.addr;
-+			u64 op_end = op_addr + op->va.range;
-+
-+			if (!(end <= op_addr || addr >= op_end))
-+				return -EINVAL;
-+		}
-+	}
- 
- again:
- 	spin_lock(&sched->job.list.lock);
-@@ -1110,6 +1130,8 @@ bind_validate_map_sparse(struct nouveau_job *job, u64 addr, u64 range)
- 		}
- 	}
- 	spin_unlock(&sched->job.list.lock);
-+
-+	return 0;
- }
- 
- static int
-@@ -1171,7 +1193,9 @@ bind_validate_region(struct nouveau_job *job)
- 		switch (op->op) {
- 		case OP_MAP_SPARSE:
- 			sparse = true;
--			bind_validate_map_sparse(job, op_addr, op_range);
-+			ret = bind_validate_map_sparse(job, op);
-+			if (ret)
-+				return ret;
- 			fallthrough;
- 		case OP_MAP:
- 			ret = bind_validate_map_common(job, op_addr, op_range,
--- 
-2.43.0
-
-
+Dave.
