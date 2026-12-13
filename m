@@ -2,223 +2,119 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A28D7606A31D
-	for <nouveau@archiver.kernel.org>; Fri, 11 Dec 2026 20:59:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FEF6606A31D
+	for <nouveau@archiver.kernel.org>; Sun, 13 Dec 2026 04:38:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=UjyPMCn/
+	dkim=pass (1024-bit key) header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=udtZY2Ff
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 8C30010EF0E;
-	Fri, 11 Dec 2026 20:59:50 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 8BCE310E710;
+	Sun, 13 Dec 2026 04:38:24 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 73B274063E;
-	Fri, 11 Dec 2026 20:59:45 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 6B1DE40664;
+	Sun, 13 Dec 2026 04:38:19 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1797022785;
- b=gmYpuQaC69KPySrGz4R98kOjdPA521QvDpJZ1+SUuXBO/t3KdRtPBmzndHtXvpqgsCAib
- 2wsSFHA/GNzvuOZrRPTY4JVq0d/uc3cmhGQflTDzwzfxzyummm6nR44k+fYPSUDAIKfBrhe
- VQwHi36lPULh+FHB7Kl+R9NyaMGy/EJ2KZ9ftTlyrrG63WjPCxbwK5FrOA0ypiX3jWX0uwC
- ofQvr8c/jy3OYM/z8pjHY0dSRPPzt+aqTq+tIAVevbh9GTJ+WtQpk1AdJ8lorDZibXNUIRD
- JX1jfU7/JeEYI7kP5pPmYPBTh+rAJq95xh9FOPnlBZtxz2J3YAQ3l01ToyYA==
+ s=20240201; t=1797136699;
+ b=pNhaGDVbCK7kreDYSfXX5xEd9JXN8kOgs0ueqmFKC4BcSRy/Oc0tsqz76GGbp0XWCVPbT
+ e5rhlwyvK76R8DKLBXeqLi6fL1+kHtQDVjGxbtqugsYVHCoJlRgZQ2p51vEez1bEA/3845M
+ wYls9Sp1jPBvs4N3fFkRx3HbYpNOe1a7e2ToZMLDNNyc5SBTz3P9SJ7wC8rYPbr/exh82qX
+ ZeGW/WUGDtaiSlDzvnIRHrgMJvAJfqPV1K4GPetplVDrnt8AI8r7f6a1pRaAlYqquE6XFgZ
+ PFPPPwpZlLZd2cGC/dMhlWr93zROpq3qIyfvX2KUlXxfr+gaC56NviOoWc1g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1797022785; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1797136699; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=eX2rH2PLaQN/M01lj86wKVDwSTdKpZlK/VBlDblx8iI=;
- b=shDv4HNDsQjra1mXMg2bSa+5G+pI1LwCI56Sh+TL+ucsYdpdKkZhKVCX0AL+90D4vJTSv
- 4OxaLM+BjPJSnuYKxcOnuEptyytAOA0oZatFeS/SW1Ayy+QYahKWVGtzg1nEWprEToWsq2T
- US9Yq2pL0b/k+UHPjiXBct1E/qFCGagsu5lmZc/AAr7DLj87h/yx9LAT/tjKtynq1SoBEod
- QIQ2CoOgFXctFeCUS1+MxAN+H7vx+jKjoIs74yvsar2kiLMBWdJZtpPAR+2PbwvV+ucpOHh
- MUHmhE31ZII6Lci3Cg5VhK7Orf4n+4i7tsvF+kGMngT47ALB0KAG/OyWGVNQ==
+ bh=PDT5s2Nwjw1ka9qkeaFW7/vCUFyC2eiPFktqYvCZxXI=;
+ b=L5i5wLX9Xka+Ye0jaHMOI8zqaN55SCVyJp6c+DMuhaKabWLLyY34DmdLrpwGVg/BqlGz3
+ dbYKg9qbbd2PwD9Bo45wH9ILC1koLDxHtz1daY4FY8kV4Nw8dAonuuAGi4/uVlKNp66SOjK
+ fqd5pz6Rab0irwph6fvrLE+ukKBwfTWBCKZrPoeYFqdRM4VLkzHgoqKIV8Y38JNqTcY/K7E
+ E14FmgCcL3aTKTzK9rwOUD7VI54YGOrx2v49JQafHL1NwmyEGxGF42fnVQ6sXWdhh4jUb/6
+ VuoRriD/lq5jjgQzz8ydK1zMtrRMSRWK924EfCRlH19RtuBh3z+4RtrdTDtg==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
- dkim=pass header.d=gmx.de header.i=w_armin@gmx.de;
+ dkim=pass header.d=smail.nju.edu.cn;
  arc=none;
- dmarc=pass header.from=gmx.de policy.dmarc=quarantine
+ dmarc=pass header.from=smail.nju.edu.cn policy.dmarc=reject
 Authentication-Results: mail.freedesktop.org;
- dkim=pass header.d=gmx.de header.i=w_armin@gmx.de;
- arc=none (Message is not ARC signed);
- dmarc=pass (Used From Domain Record) header.from=gmx.de
- policy.dmarc=quarantine
+ dkim=pass header.d=smail.nju.edu.cn; arc=none (Message is not ARC signed);
+ dmarc=pass (Used From Domain Record) header.from=smail.nju.edu.cn
+ policy.dmarc=reject
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id F0CA1400AB
-	for <nouveau@lists.freedesktop.org>; Fri, 11 Dec 2026 20:59:42 +0000 (UTC)
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.15])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 6D55710EA63
-	for <nouveau@lists.freedesktop.org>; Fri, 11 Dec 2026 20:59:37 +0000 (UTC)
-DKIM2-Signature: i=1; m=1; t=1797022776;
- mf=PFdfQXJtaW5AZ214LmRlPg==;
- rt=PG5vdXZlYXVAbGlzdHMuZnJlZWRlc2t0b3Aub3JnPg==;
- d=gmx.de;
- s=s31663417:rsa-sha256:ToHF+JLJquNX8DHHFoXGxmuPjdb+
-   zRF4MkToF0p0joX05tPd15VtB52I5kWTbWzoeUrHTeOBgGmvzSKB4FhRo5RpYyY0n7qH1H91IN+
-   XIhtbZheV9lbpxWQoBUn8zjYsRtNDYVv3warDtoGU9xGt5gGy3XneitwkFaOhse+jTTNxZYHrmr
-   050XvBk7JuKibe3amCVYT5yZbSwRyoOEuX9+CKL27ZMvQVOufosYcr1pwbI60OhWgqKQeaFpILg
-   2QYX8dozZP9Dm1xTRJ5w9PROwZ9aOfpd3MjWATl3K4WrQljg9D736ekgLAz0tfl7VxzJ39HvdQE
-   7qm2B8QJg70D8Q==;
-Message-Instance: m=1;
- h=sha256:
-   7K0kLC3/jx8vV50+evEQBlpDixKiwOECtA9P7RUBlw8=:
-   OVuPigIndaO7I6yL7pCbX4zf5bvf0pIXrHmxRqSy+J8=,
-  sha512:
-   zFQ3jUdYgx+7MmIvDECWDaYWl9rmJm7G9FR6WTskkvXeyIQGilUSLspw6y3KkBs06ZNi11AJVPBFLiAc+XjaqA==:
-   FFXvwejrnpIVs08/AOrM5kZgAjG4XtRXWrdar8ulf6zIKDj1C1G8wormHKgSagKDFHDCjVLFIZyAWYeP6WsT1g==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1797022764; x=1797627564; i=w_armin@gmx.de;
-	bh=eX2rH2PLaQN/M01lj86wKVDwSTdKpZlK/VBlDblx8iI=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=UjyPMCn/JQt6RS7PENlZ7labq7mTpZGjeQ5yb6r6W502Jcg3YT6kT+/mbtF/Nj/N
-	 Gzga0uUbHpmzrJyULvc+/a680FE5wgQKbWVutN6SLZAa2w6TEK4SkeaXOAKo/uVSW
-	 qK8X0fFi2mze8Liq+vG0W0SmUt123r1hyyrGzN+mOlleOuGbV/yIo6FOQgGeHJta+
-	 leLz7c4BVIKMAItXaynkkRE0FprKX51NbPtFzgQ+ZGrupV6M9w1CxmJCPodq1Ktnz
-	 6ko/aQiiuN0edYO4pYOWy5ouusBVrPopB5JYjAvHOXGP3yLmM7ATL21Gl2NLVYE0v
-	 28B8TvLLNyK4ae82/A==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1M6DWs-1xVY8Z3lxg-006c4G; Fri, 11
- Dec 2026 21:59:24 +0100
-Message-ID: <b595da74-4608-4d88-b177-233806062fdb@gmx.de>
-Date: Fri, 11 Dec 2026 21:59:21 +0100
+	by kara.freedesktop.org (Postfix) with ESMTPS id F3A0240041
+	for <nouveau@lists.freedesktop.org>; Sun, 13 Dec 2026 04:38:14 +0000 (UTC)
+Received: from bg5.exmail.qq.com (bg5.exmail.qq.com [43.154.209.5])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 5A84010E332
+	for <nouveau@lists.freedesktop.org>; Sun, 13 Dec 2026 04:38:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=smail.nju.edu.cn;
+	s=iohv2404; t=1797136635;
+	bh=PDT5s2Nwjw1ka9qkeaFW7/vCUFyC2eiPFktqYvCZxXI=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=udtZY2FfD50xMIWrDu0ceh8SdcalPw1c3PleoJT47B24G/TuoTp3K/85djbr9VG6g
+	 AkqPqxOgv1uOhLe15f16qr+oeJjV/crS4PK5cYS1uV4aA92LyQwBao+Ogdjfv19hTN
+	 i1eMTaLFEX527lzHO9XCIpwWQio6Zfuys0GbFM2o=
+X-QQ-mid: esmtpgz14t1797136620t3c7957be
+X-QQ-Originating-IP: Zq79HjFRpYqa4lAf0QyAQC5b6W0gpNN4g9Mqag3PrSc=
+Received: from hepeiyang-vm.wu.lxd ( [36.152.24.145])
+	by bizesmtp.qq.com (ESMTP) with
+	id ; Sun, 13 Dec 2026 12:36:56 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 4288684177962097812
+EX-QQ-RecipientCnt: 15
+From: Peiyang He <peiyang_he@smail.nju.edu.cn>
+To: Lyude Paul <lyude.paul@maintainer.cc>,
+	Danilo Krummrich <dakr@kernel.org>
+Subject: [PATCH] drm/nouveau/vmm: fix nouveau_mem OOB read in nouveau_vma_new
+Date: Sun, 13 Dec 2026 12:36:49 +0800
+Message-ID: 
+ <261CA08244DF814A+20261213043649.2957865-1-peiyang_he@smail.nju.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/nouveau: Fix Kconfig issue with CONFIG_ACPI_WMI
-To: Danilo Krummrich <dakr@kernel.org>
-References: <20261107001330.403365-1-W_Armin@gmx.de>
- <20261205215954.23582-1-dakr@kernel.org>
-Content-Language: en-US
-From: Armin Wolf <W_Armin@gmx.de>
-In-Reply-To: <20261205215954.23582-1-dakr@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V03:K1:dO73xOLrrzbEl8b1m3lLRKztta3xpLn1rfjzl8Pv64oxGqmMT9N
- KB4qclsBz6KIiDKCslUUwtYnu5LtXqyDQlt+RDPJTmhg8uXe8D8puOcBNEns85fYWxtMfdp
- TbCG2RchBOTTYH+s2M3UAZLMuS4C0oOaZsbnT/QNwgTNoHJnvj2rcofWa2fcBbkRFlTROzv
- 4UZuuLiJrdPVD044BGMwA==
-UI-OutboundReport: notjunk:1;M01:P0:PAJHwNlDTD4=;coaoFHmuo2A1qYkyA4mpVHKyu2K
- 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
- 93i3tFI+8OdRjpCFBlGIY9q/LtNNkS6HY
-Message-ID-Hash: WBQBDXULT5MOO376RGYBWOVAYDT4MVAO
-X-Message-ID-Hash: WBQBDXULT5MOO376RGYBWOVAYDT4MVAO
-X-MailFrom: W_Armin@gmx.de
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpgz:smail.nju.edu.cn:qybglogicsvrsz:qybglogicsvrsz4b-0
+X-QQ-XMAILINFO: OFWsfmE1GYcu4YkQ7e8/QbDTmE7VNN3+ro2c8/cT++Qrifzm2yOUmfJP
+	Dap78LD+A0ZO2q/G/+0FJiwXLQ1fBkV0ViE0eliOsZQBs3CThz8RAetcrXhi8vOvt8cGxY9
+	kjZ2gE95G7BvRW3jKxqqo9HMNppRD/U/bbC8vAsCiL36lh7Oba+BPJBA/gVSn6K7zOeq7fJ
+	qL+W3ENwzHKpduVS6H9q7aaDNOEk/ISt598JH6nYBUwLVkRq1XAPq/pq4fJ0i14QS0+wfh5
+	xKVWMsEN/p7zGBLbWhhUzpYzF5/0RJkXYUBSCPLY5ZvOFS8EmQdHtr8usAesO41qaUCXyCp
+	3/3JE55x0wPv/jOOCWsoTGYBrLtI8q2BG2zDVS6IpWyj3fLUaSFiDw24y4FJotR1skWzme+
+	rtdJ8+W+VxgZvQ/c5D/YSsfMp9SPxHN948SsLV1NID4sYqPL0Zma5aHvzuF3ipsx7AqCWa1
+	Z74d4wmlT/Sbmqpz9ZezpCgDV9TidOjC9KwvC5iizY3rz65Csqg+kMu4Xfn6Sk4kKY430Rj
+	da00yq93in808/X4F9V3TilKjO75L3el0Btjf//mKfPG8DbgtO4Le7bWKK4eJLShFhWS/NX
+	yeuLjOZsdbK0spWZ3rd6Hkbx93Sj1rWTnqYIp6rgDsXwJ8zOjMeiraQs29pYT1fy5Z1A9u6
+	HpDNq4QaHg3t2cFBQY3N/0Eqsxf1hp8Rl1z2uD0J9svk6EGyLyAbagj8XghNOFO8Dp4h3A7
+	dUZqstHS3KuAiMo+h7Y2JSeELDP9M5tyIzvKJe2Je/7z3vCjaEwqcKuZ8iUETwxJvOrFO5P
+	XcY5uFLiFG1EWbLS6Aufp9wAICb6LojZObXKDLkDnNe2zShoixPGelB/TDuKsG2iFLhVVjQ
+	QJ6zbKX3Dg/gpnLgN3C9sONft9d9YBhGjEPzO/kIq7acI3MfubpTMyKyjYcHjOPo3qnBTCs
+	IQbWKhMmIAHJAadQcbAgOIT4SbPyt+aZeSElqMz4orEZd++zA3G5fNEfvzAnGbrvsvhcYb2
+	jVZXpfs4/in6ZmLEm4B01IJDmtwfzzLtqxGbxJRzfV6I+vP0pCnY5oJx1F41J0P0YW5Zl+3
+	g==
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+X-QQ-RECHKSPAM: 0
+Message-ID-Hash: BWHJCFGT4VXUCM4ZSBKVR5FFG53QHSF5
+X-Message-ID-Hash: BWHJCFGT4VXUCM4ZSBKVR5FFG53QHSF5
+X-MailFrom: peiyang_he@smail.nju.edu.cn
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation
-CC: maarten.lankhorst@linux.intel.com, mripard@kernel.org, simona@ffwll.ch,
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
+CC: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>,
+ Mary Guillemard <mary@mary.zone>,
+ Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>,
+ nouveau@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Peiyang He <peiyang_he@smail.nju.edu.cn>,
+ stable@vger.kernel.org
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/WBQBDXULT5MOO376RGYBWOVAYDT4MVAO/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/BWHJCFGT4VXUCM4ZSBKVR5FFG53QHSF5/>
 Archived-At: 
- <https://lore.freedesktop.org/b595da74-4608-4d88-b177-233806062fdb@gmx.de/>
+ <https://lore.freedesktop.org/261CA08244DF814A+20261213043649.2957865-1-peiyang_he@smail.nju.edu.cn/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -226,30 +122,111 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-2.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Am 05.12.26 um 22:59 schrieb Danilo Krummrich:
+In nouveau_vma_new(), nvbo->bo.resource is cast via nouveau_mem()
+*unconditionally*. When a BO is in TTM_PL_SYSTEM (e.g. a legacy GEM BO
+created without VRAM/GART domains, or an evicted BO opened by another
+client), the if check skips the immediate map, but the else branch still
+reads mem->mem.page and mem->mem.size. Since TTM_PL_SYSTEM is backed
+only by a struct ttm_resource rather than struct nouveau_mem, this reads
+past the resource and triggers OOB or UAF reports.
 
-> On Sat,  7 Nov 2026 01:13:05 +0100, Armin Wolf wrote:
->> [PATCH] drm/nouveau: Fix Kconfig issue with CONFIG_ACPI_WMI
-> Applied, thanks!
->
->    Branch: drm-misc-fixes
->    Tree:   https://gitlab.freedesktop.org/drm/misc/kernel.git
->
-> [1/1] drm/nouveau: Fix Kconfig issue with CONFIG_ACPI_WMI
->        commit: f3c74d724c1f
->
-> The patch will appear in the next linux-next integration (typically within 24
-> hours on weekdays).
->
-> The patch is queued up for Linus's tree and should land in the next -rc release.
+Only cast nvbo->bo.resource with nouveau_mem() when bo.resource is
+non-NULL and mem_type != TTM_PL_SYSTEM, and pass nvbo->page and
+nvbo->bo.base.size to nvif_vmm_get(..., PTES, ...) in the else branch.
+This matches nouveau_bo_vma_add() before 24e8375b1bfd, where VMA
+allocation always used nvbo->page and the BO size, touching mem
+only when mem_type != TTM_PL_SYSTEM and mem->mem.page == nvbo->page.
 
-Thank you :)
+Fixes: 24e8375b1bfd ("drm/nouveau: separate constant-va tracking from nvkm vma structure")
+Cc: stable@vger.kernel.org
+Signed-off-by: Peiyang He <peiyang_he@smail.nju.edu.cn>
+---
+Found during fuzzing with a tool built on top of Syzkaller.
+We mannually wrote PoC and tested the bug is still present
+in the latest nouveau code and confirmed the fix is valid.
 
+BUG: KASAN: use-after-free in nouveau_vma_new+0x9da/0xa40 drivers/gpu/drm/nouveau/nouveau_vmm.c:109
+Read of size 1 at addr ffff88812039a021 by task syz.0.39/9775
+
+CPU: 0 UID: 0 PID: 9775 Comm: syz.0.39 Not tainted 7.1.0 #47 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ print_address_description+0x55/0x1e0 mm/kasan/report.c:378
+ print_report+0x58/0x70 mm/kasan/report.c:482
+ kasan_report+0xa2/0xe0 mm/kasan/report.c:595
+ nouveau_vma_new+0x9da/0xa40 drivers/gpu/drm/nouveau/nouveau_vmm.c:109
+ nouveau_gem_object_open+0x49a/0x620 drivers/gpu/drm/nouveau/nouveau_gem.c:127
+ drm_gem_handle_create_tail+0x2d1/0x490 drivers/gpu/drm/drm_gem.c:515
+ nouveau_gem_ioctl_new+0x1cb/0x3a0 drivers/gpu/drm/nouveau/nouveau_gem.c:358
+ drm_ioctl_kernel+0x2cc/0x380 drivers/gpu/drm/drm_ioctl.c:805
+ drm_ioctl+0x6cf/0xba0 drivers/gpu/drm/drm_ioctl.c:902
+ nouveau_drm_ioctl+0x146/0x210 drivers/gpu/drm/nouveau/nouveau_drm.c:1338
+ vfs_ioctl fs/ioctl.c:51 [inline]
+ __do_sys_ioctl fs/ioctl.c:597 [inline]
+ __se_sys_ioctl+0x101/0x170 fs/ioctl.c:583
+ do_syscall_x64 arch/x86/entry/syscall_64.c:63 [inline]
+ do_syscall_64+0x136/0x4c0 arch/x86/entry/syscall_64.c:94
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f2f6a9a710d
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 90 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b0 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f2f6b8f2018 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+RAX: ffffffffffffffda RBX: 00007f2f6ac35fa0 RCX: 00007f2f6a9a710d
+RDX: 0000200000000340 RSI: 00000000c0306480 RDI: 0000000000000003
+RBP: 00007f2f6aa4ecaf R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f2f6ac36038 R14: 00007f2f6ac35fa0 R15: 00007ffc02097ab0
+ </TASK>
+
+ drivers/gpu/drm/nouveau/nouveau_vmm.c | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/gpu/drm/nouveau/nouveau_vmm.c b/drivers/gpu/drm/nouveau/nouveau_vmm.c
+index 5812f27bfecf..12775515ef24 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_vmm.c
++++ b/drivers/gpu/drm/nouveau/nouveau_vmm.c
+@@ -77,7 +77,7 @@ int
+ nouveau_vma_new(struct nouveau_bo *nvbo, struct nouveau_vmm *vmm,
+ 		struct nouveau_vma **pvma)
+ {
+-	struct nouveau_mem *mem = nouveau_mem(nvbo->bo.resource);
++	struct nouveau_mem *mem = NULL;
+ 	struct nouveau_vma *vma;
+ 	struct nvif_vma tmp;
+ 	int ret;
+@@ -96,8 +96,11 @@ nouveau_vma_new(struct nouveau_bo *nvbo, struct nouveau_vmm *vmm,
+ 	vma->fence = NULL;
+ 	list_add_tail(&vma->head, &nvbo->vma_list);
+ 
+-	if (nvbo->bo.resource->mem_type != TTM_PL_SYSTEM &&
+-	    mem->mem.page == nvbo->page) {
++	if (nvbo->bo.resource &&
++	    nvbo->bo.resource->mem_type != TTM_PL_SYSTEM)
++		mem = nouveau_mem(nvbo->bo.resource);
++
++	if (mem && mem->mem.page == nvbo->page) {
+ 		ret = nvif_vmm_get(&vmm->vmm, LAZY, false, mem->mem.page, 0,
+ 				   mem->mem.size, &tmp);
+ 		if (ret)
+@@ -106,8 +109,8 @@ nouveau_vma_new(struct nouveau_bo *nvbo, struct nouveau_vmm *vmm,
+ 		vma->addr = tmp.addr;
+ 		ret = nouveau_vma_map(vma, mem);
+ 	} else {
+-		ret = nvif_vmm_get(&vmm->vmm, PTES, false, mem->mem.page, 0,
+-				   mem->mem.size, &tmp);
++		ret = nvif_vmm_get(&vmm->vmm, PTES, false, nvbo->page, 0,
++				   nvbo->bo.base.size, &tmp);
+ 		if (ret)
+ 			goto done;
+ 
+-- 
+2.43.0
