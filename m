@@ -2,152 +2,97 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 878B2606A31D
-	for <nouveau@archiver.kernel.org>; Thu, 17 Dec 2026 11:59:17 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z3jKoypf
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C26D6606A31D
+	for <nouveau@archiver.kernel.org>; Thu, 17 Dec 2026 15:29:40 +0000 (UTC)
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 71D4E112F79;
-	Thu, 17 Dec 2026 11:59:12 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 2D6531131BA;
+	Thu, 17 Dec 2026 15:29:40 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 5FD864065F;
-	Thu, 17 Dec 2026 11:59:07 +0000 (UTC)
-ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1797508747;
- b=E54RF0Mkf6mn+14MLYExalXVArubVgFf1RK2E1HQfKwrfuEdVK2SJFH+FyFHSOcdbg7Ss
- NS9p7ZZt17GsvQcGdx4CDlzpE1fHoP5fg5kIUa2NVNfWgtV+hJ4/FIbe41+8rraiSdWITZR
- U8hTU3ALChaIm6vH9wdzT6oXKzW/hRuWAA83ebbo0L0ucW2Wg4AVKmLexOc2wEemS6wJ5/e
- Hsc21XwtwsFtHgZ0Pnb89B6Nvi3koGbfwK9iH6byWLRszlaZfK/6FcVdyjwtDjrWrvg1MSR
- 8W5NIUfRfXpPdbunPvs0Ek0eo387cNqsqh34yn2lBh06GaqmcL8GFE+sKUGw==
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1797508747; h=from : sender :
+	by kara.freedesktop.org (Postfix) with ESMTP id 17D074056F;
+	Thu, 17 Dec 2026 15:29:40 +0000 (UTC)
+ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
+ s=20240201; t=1797521379;
+ b=pmJvT4cPogLT8ivRqVtW0aGZ3iSA/QvnmW3Smz9peMz1GyvF3Sv9lOz+DfrAk+0yqwD/t
+ 4HFq9768tBS7VPrAi6cvQHhyh2mz5ryPmJ+oPQMIVSef+Mx+d4sG9jhMg/OeBdA9qJ9ud6E
+ HiMVcsL1ZJMVdrBBlug3chELaDxVc6cYX7DXRFLRsrKk2/nBLxnOr3lK6zuzdeSVMdpHCAp
+ tNSmBuG+W6AE/L1GbsCA/tdTyudBluC2zGdnP4R88Z/9FcC6kkXS9tVjfq4q6kM4qKq5tOw
+ h5NAab1VNUd/R/8cIAmwQnYqFb/EGNRXwx2myGyoEQMfhRqP07TB0vcinBtA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=lists.freedesktop.org; s=20240201; t=1797521379; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=Exus+yVv2Ka5Pmd0nQLZRYMbBrUBW8tRvWEHT+jdJQo=;
- b=c82/s821nJxezNdZwYU2BdI/5+rOXq+ferMCkheUu9WlNMh3OrLeoXblNMfUC69doEURi
- X2e/w4dipcQi85hNhTnUsMHlVXsDs+H39Bka/ENqBgRNekKaMaU6ervfn48NaZcyPLXh7mY
- p6ixyvd3feSFcBsGHlq36u12aAEswj0h55GwEEjfBxG0HCaKSeh8J62gUNVPs2BXGhW3RNk
- +UMUO3+LsGtLkNKgnTXcL/u/Cx14A26Ki6ASHKrH0Oh8/IRA8C8M7CYfDD/eDbp/KI8OBT8
- zq3I9nyt4pvL/5sR3GxCtieAbP8vt/uVq6xyicFHS7C15y5ktD7MD4aniFmQ==
-ARC-Authentication-Results: i=2; mail.freedesktop.org;
- dkim=pass header.d=gmail.com;
- arc=pass;
- dmarc=pass header.from=gmail.com policy.dmarc=quarantine
-Authentication-Results: mail.freedesktop.org; dkim=pass header.d=gmail.com;
- arc=pass;
- dmarc=pass (Used From Domain Record) header.from=gmail.com policy.dmarc=quarantine
+ bh=TnTmNP6TgkRZwOenheHaqfLTiotZNbL/ycNXlFxG2dg=;
+ b=NEsYX7DzHdYW7Iky2dnErR57HnyHPRpUUrdQvvuCqAYCxbR8K4Pvjiv9kl4Tl3EfBAIa2
+ 6kAFQQLk57lzUMA9WsvkuwslSUKWMsiCPL5tvIO2tOi/dKqy0/h3m1RdiXCxWIR4XmVCiy5
+ xUBrDWPCJ9TbKun2kNyEOamIRJZsq55Tm7Er7DJany49lXcNzLitWDShmYUVVwEXB4SxvfH
+ 27mu80gjiBzlSS3JUWt99uYHzn/yPo42QCH5ezcA596iIqIir6yw+SXRPS29aXm2nAellcu
+ Q3cTBYWNGLg9jp709X3ECL3aGTnubIceHXOw7a/isr5F46pd06A1rUXNqd3A==
+ARC-Authentication-Results: i=1; mail.freedesktop.org;
+ dkim=fail;
+ arc=none;
+ dmarc=none
+Authentication-Results: mail.freedesktop.org; dkim=fail;
+ arc=none (Message is not ARC signed); dmarc=none
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 237E2403C3
-	for <nouveau@lists.freedesktop.org>; Thu, 17 Dec 2026 11:59:05 +0000 (UTC)
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com
- [209.85.218.44])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 1152010EF9A
-	for <nouveau@lists.freedesktop.org>; Thu, 17 Dec 2026 11:59:00 +0000 (UTC)
-Received: by mail-ej1-f44.google.com with SMTP id
- a640c23a62f3a-c526cd606f0so106781166b.3
-        for <nouveau@lists.freedesktop.org>;
- Thu, 17 Dec 2026 03:58:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797508738; cv=none;
-        d=google.com; s=arc-20260327;
-        b=E1aWXtLjj15Op6j6PMxiHCSHO6Wz8661JDUx7yUs8yJWYgOEMsgqVM92KN1/B4PYYU
-         c2LRIoeL2NGOBd374Yj6PZUdP2lOJhixJRsyawklTksBN4pNkWwbeexUvZwsJDvocsAY
-         Ax4EIHr/l1y3Idc1h5JcYOn0VFwAcn8+rPclf/EzY+9ZDT/1UJMNmM44DMtaD4rc+0Pz
-         iuYdjexyE8MAWRaZhTdO7RBpJxyPUNK2wQLkKv7vjklRQhx5kA8mjSWAc/bN1jKv+swN
-         N1InFregnfx8WWTrNeZAdrq/mKOzFnzQ03xLM3NEeWAnXSJwOS2soF4pTpmHjJ/ZDXM9
-         2hTw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Exus+yVv2Ka5Pmd0nQLZRYMbBrUBW8tRvWEHT+jdJQo=;
-        fh=Jvxmn+BAy5GWBSxPN4tdsM+yDcViC47fkJJsm/r+4sY=;
-        b=BjKuVKJLxofwEK3QDmEWUU84KqlE2IiWsLvTPE47gN47uJVM10hVSARzkMhzwn+NA5
-         dt3N0mU2tZXT3t+rLUKy7adr+8ClK+dzoKEIEoU4HreDoHh45zFeUG+YhR2EpTpqyHZd
-         yoVQBmWuQdd4yekfeZ3H2V1JuynxdNqjkxeP5yQcxDoHprTs+M7X03DUzL4CdqtnuaRh
-         eMX+vexvqFxBM1hD41YKRpe6u3c6QMJ74Ax6Q85monIlTnOqtos9zD9EfrpIhLnroni5
-         Iqb3BQUvhbAv/T/xLSSaQAJjlltIOuKVwmvtQ0n0UT2lQ3K3Dca19iDeAF82eTtDLSJd
-         miCA==;
-        darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797508738; x=1798113538;
- darn=lists.freedesktop.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Exus+yVv2Ka5Pmd0nQLZRYMbBrUBW8tRvWEHT+jdJQo=;
-        b=Z3jKoypfhsxW9RB2I4wNRH+gheXaAyMvN50Ln43SJIWyPii5Q4Uu8eYRwyrzBXUilk
-         XTXc9I+y7uE1cJ3ZVYufo/EdFs8l1L6UbPToVe6mchLczmZtZPex4CCG20a7imFYtCgT
-         V2t0k2YeFKLKcS9mdZqeeWluX/l0OHa+/YQ0Kk2Q3fq9zKgXw70AbHDKG3h45rcP12fj
-         /oqJ4LiDmc+Q2SbHeZ5xvOflG7kU4Uz31EB+NORYsGzhwTuqTZ9MyzQc2N4C1PzR19r8
-         g9kDMRZAGpcGcUaYMKFOHG9MOAYtpC0BOAe6hVQ5aYBOdXtv8yPcrIe5nmf2Wp01xeWO
-         FWbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797508738; x=1798113538;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Exus+yVv2Ka5Pmd0nQLZRYMbBrUBW8tRvWEHT+jdJQo=;
-        b=YciCx+dSkwwrO0QuYQQ745UgFXz5IGHnif1kbcJ4UpJcdsQ1Fk+7idh3D5AVWHA/Ct
-         zd17dWZgDMfB8hhML5Me/noR8Qe4S4+c7/W9fnH1XAY6ph0pYfWwAUwHoU0XcMrYHZiT
-         BG4Ltiz/ypB5Xm2XpAS4P5tu6kV2hOIg+Eh4xSTxR7A6qbIkIfKsMhocDeqfTvJTWfHo
-         al/IaNS8RsX8dCRGTWQEB/5B6AJtMIfLsx5kT9/ZRS7ErZzY13jaO4l1lYFk/HddB/Tk
-         5rqFUrT2UQFMvdPTGPkdpXe0VmKD7J/MZp5Ej/Dfs+XDSH72okajBmng+jUR0IiDTHCJ
-         rGSw==
-X-Forwarded-Encrypted: i=1;
- AL+hErGKZYKl7eyMae+zhd8xXysuArv+lryQKGRQvt+zSSyszBhJg+FfcgltlkaQiVgOIhju8TOjYZgo@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGiuwQugBT5NQkbJ9PtQ3kIs0hPomB4UAmHjcVIbnicinxbH1wS
-	InQ+a6xfPkWl2g5PHAqVWSwpAxJtlBLErr3phKyQ3bKJYmkolnmDx5SoHwL2Sy3W3eFmgFW31Qn
-	0tzxOAI1poVImjUGtiKI2WOGi/OBqu50=
-X-Gm-Gg: AZFdTZcIPysqJr4tmKQi6mZjsbJEw6sPb49b86yHFMMl+iUk75yHyfFLM+7hN2nqRlW
-	JCCpRXocMpzKCoe7CZIGdvbLQwdfILNKV5iouNMkv+SdVGac91OywubC/tNHaXtIgXsCsRIcj5K
-	4OgVJrgCSHdL3e9ITZ2LKchJYqcALUvjzJGfUlY//XUtJNFYDDdOF8dud5x/tugll1LFkPYGYH0
-	ZLHHmxMw/IE4qdA/I/O7eaBwET0pkabah6LKzHSfVFXMPWHysBUBsZKYHNrS1mUEqOAEGHSW4cJ
-	b/jAVyKId49fNdZajRZtN/mUoEqWDuUpkqi4/1mia2uOxA99W6s06j2v0xKhtXP45el4W6czHeg
-	gwlvcszOfsNk8wh+cQU06p0dBUVwS86X4YKLtPR8NZPQR7sao6VNdJQTBQiPiEJzl7lQFpW1+DY
-	m8gfATXObtw/Ug6Oovd2CIXOktAnnV/Cmzrw==
-X-Received: by 2002:a17:907:fd8a:b0:c50:475d:980e with SMTP id
- a640c23a62f3a-c56a36f77f7mr113981966b.38.1797508738157; Thu, 17 Dec 2026
- 03:58:58 -0800 (PST)
+	by kara.freedesktop.org (Postfix) with ESMTPS id A0D8440041
+	for <nouveau@lists.freedesktop.org>; Mon, 14 Dec 2026 05:15:40 +0000 (UTC)
+X-Greylist: delayed 1750 seconds by postgrey-1.36 at gabe;
+ Mon, 14 Dec 2026 05:15:40 UTC
+Received: from r502br.hmservers.net (r502br.hmservers.net [189.113.11.136])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 64F2110E0B8;
+	Mon, 14 Dec 2026 05:15:40 +0000 (UTC)
+Received: from [177.10.225.7] (port=9530 helo=DellNote)
+	by r502br.hmservers.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <gustavo.c.assis@deverity.com.br>)
+	id 1xcxy9-00000005mYR-08IP;
+	Mon, 14 Dec 2026 01:47:26 -0300
+From: Gustavo Camillo <gustavo.c.assis@deverity.com.br>
+To: Lyude Paul <lyude@redhat.com>,
+	Danilo Krummrich <dakr@kernel.org>
+Subject: [RFC PATCH 2/2] drm/nouveau/clk: use the current temperature when
+ programming a cstate
+Date: Mon, 14 Dec 2026 01:45:10 -0300
+Message-ID: <20261214044510.30328-3-gustavo.c.assis@deverity.com.br>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261214044510.30328-1-gustavo.c.assis@deverity.com.br>
+References: <20261214044510.30328-1-gustavo.c.assis@deverity.com.br>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20260514174008.4515-1-ms.bulatov7@gmail.com>
- <CAEyM3Y1QBGHedKixcW7o+9F=p7wQfDow6p2vzaK3fS4ZWP5Fxg@mail.gmail.com>
- <13c1438d479b292a81db412766a499a771ff7a85.camel@maintainer.cc>
-In-Reply-To: <13c1438d479b292a81db412766a499a771ff7a85.camel@maintainer.cc>
-From: =?UTF-8?B?0JzQsNGA0Log0JHRg9C70LDRgtC+0LI=?= <ms.bulatov7@gmail.com>
-Date: Thu, 17 Dec 2026 14:58:46 +0300
-X-Gm-Features: Aa3M54oz-JXXnvYIWdWdmYWoj93piNaWl4cxUMf-9ttSmgOvHTPNJELphsD-VSE
-Message-ID: 
- <CAEyM3Y0E4crMfz7BWZwE3bU3TVVbXbeTZ4xuNuKem20fdoztmA@mail.gmail.com>
-Subject: Re: [PATCH] drm/nouveau: handle nouveau_hw_get_clock() return value
-To: Lyude Paul <lyude.paul@maintainer.cc>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Message-ID-Hash: FIN5MYNX4QX4UHU5MFEAK4LH6D7OYSNS
-X-Message-ID-Hash: FIN5MYNX4QX4UHU5MFEAK4LH6D7OYSNS
-X-MailFrom: ms.bulatov7@gmail.com
+Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse,
+ please include it with any abuse report
+X-AntiAbuse: Primary Hostname - r502br.hmservers.net
+X-AntiAbuse: Original Domain - lists.freedesktop.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - deverity.com.br
+X-Get-Message-Sender-Via: r502br.hmservers.net: authenticated_id:
+ gustavo.c.assis@deverity.com.br
+X-Authenticated-Sender: r502br.hmservers.net: gustavo.c.assis@deverity.com.br
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-MailFrom: gustavo.c.assis@deverity.com.br
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation
-CC: Danilo Krummrich <dakr@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>,
- Ben Skeggs <bskeggs@redhat.com>, Dave Airlie <airlied@redhat.com>,
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
+Message-ID-Hash: YYFOF7TYT57S626LZZ6IC2GZS4S4LAAU
+X-Message-ID-Hash: YYFOF7TYT57S626LZZ6IC2GZS4S4LAAU
+X-Mailman-Approved-At: Thu, 17 Dec 2026 15:29:37 +0000
+CC: nouveau@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ Gustavo Camillo <gustavo.c.assis@deverity.com.br>,
+ Gustavo Camillo <guto00741@yahoo.com.br>
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/FIN5MYNX4QX4UHU5MFEAK4LH6D7OYSNS/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/YYFOF7TYT57S626LZZ6IC2GZS4S4LAAU/>
 Archived-At: 
- <https://lore.freedesktop.org/CAEyM3Y0E4crMfz7BWZwE3bU3TVVbXbeTZ4xuNuKem20fdoztmA@mail.gmail.com/>
+ <https://lore.freedesktop.org/20261214044510.30328-3-gustavo.c.assis@deverity.com.br/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -155,77 +100,81 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_INVALID,DKIM_SIGNED,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-No problem, thanks for the feedback.
+Since commit 61a8b84f1cff ("drm/nouveau/clk: Let nvkm_clk_tstate take a
+temperature value"), other subdevs are expected to report temperature
+changes through nvkm_clk_tstate(). Nothing calls it, so clk->temp stays
+at its init value of 90 C forever. The cstate validity check and
+nvkm_volt_set_id() both pass clk->temp to nvkm_volt_map(), so any VBIOS
+voltage curve with a temperature term is always evaluated for a hot
+chip.
 
-I=E2=80=99ll look forward to the review, then.
+On GK107 (Quadro K1000M), the vmap entries add 31.25 mV below 60 C.
+With clk->temp stuck at 90, the 645 MHz cstate ran at 925 mV while the
+chip was at 40-56 C. The VBIOS asks for 956.25 mV in that range.
 
-On Sat, 5 Dec 2026 at 00:51, Lyude Paul <lyude.paul@maintainer.cc> wrote:
->
-> Sorry about the delay btw! I spent pretty much all of November moving
-> into a new house so I'm only just catching up with the huge patch queue
-> for nouveau. Will review this in one moment
->
-> On Wed, 2026-11-25 at 15:46 +0300, =D0=9C=D0=B0=D1=80=D0=BA =D0=91=D1=83=
-=D0=BB=D0=B0=D1=82=D0=BE=D0=B2 wrote:
-> > Hi,
-> > Gentle ping on this patch. Please let me know if any changes or
-> > further
-> > information are needed.
-> > Thanks,
-> > Mark.
-> >
-> >
-> > On Thu, 14 May 2026 at 20:41, Bulatov Mark <ms.bulatov7@gmail.com>
-> > wrote:
-> > >
-> > > From: Mark Bulatov <ms.bulatov7@gmail.com>
-> > >
-> > > In the nv04_update_arb() function, MClk and NVClk are passed to
-> > > nv04_calc_arb() or nv10_calc_arb(), where they are used as
-> > > divisors.
-> > > MClk and NVClk are calculated using nouveau_hw_get_clock(), which,
-> > > via
-> > > nouveau_hw_pllvals_to_clk(), can return 0, resulting in division by
-> > > 0.
-> > >
-> > > The result of nouveau_hw_get_pllvals() in the
-> > > nouveau_hw_get_clock()
-> > > function can also return -ENOENT, which is not checked anywhere.
-> > >
-> > > Fix all this by adding a check.
-> > >
-> > > Found by Linux Verification Center (linuxtesting.org) with SVACE.
-> > >
-> > > Fixes: 6ee738610f41 ("drm/nouveau: Add DRM driver for NVIDIA GPUs")
-> > > Signed-off-by: Mark Bulatov <ms.bulatov7@gmail.com>
-> > > ---
-> > >  drivers/gpu/drm/nouveau/dispnv04/arb.c | 3 +++
-> > >  1 file changed, 3 insertions(+)
-> > >
-> > > diff --git a/drivers/gpu/drm/nouveau/dispnv04/arb.c
-> > > b/drivers/gpu/drm/nouveau/dispnv04/arb.c
-> > > index 1d3542d6006b..2f59b8739fc1 100644
-> > > --- a/drivers/gpu/drm/nouveau/dispnv04/arb.c
-> > > +++ b/drivers/gpu/drm/nouveau/dispnv04/arb.c
-> > > @@ -202,6 +202,9 @@ nv04_update_arb(struct drm_device *dev, int
-> > > VClk, int bpp,
-> > >         uint32_t cfg1 =3D nvif_rd32(device, NV04_PFB_CFG1);
-> > >         struct pci_dev *pdev =3D to_pci_dev(dev->dev);
-> > >
-> > > +       if (MClk <=3D 0 || NVClk <=3D 0)
-> > > +               return;
-> > > +
-> > >         sim_data.pclk_khz =3D VClk;
-> > >         sim_data.mclk_khz =3D MClk;
-> > >         sim_data.nvclk_khz =3D NVClk;
-> > > --
-> > > 2.39.5
-> > >
+Read the sensor in nvkm_cstate_prog() before choosing the cstate and
+setting the voltage, so that the selection follows the VBIOS curve for
+the actual temperature. Nothing changes when the sensor is unavailable.
+
+This is not a complete fix: nothing re-evaluates the cstate when only
+the temperature changes after programming. That would need periodic
+nvkm_clk_tstate() calls with some hysteresis, plus nvkm_pstate_work()
+re-running nvkm_cstate_prog() when only clk->temp changed. I am happy
+to work on that if the approach is acceptable.
+
+Tested on the Quadro K1000M with the GPIO VID quirk from the previous
+patch (max VID 7). Setting pstate 0f at about 40 C now selects 585 MHz
+at 925 mV, the highest cstate whose vmap voltage fits under the 925 mV
+limit at that temperature, with no errors. glxgears runs at about 985
+FPS, versus about 1058 at 645 MHz without this patch.
+
+This patch was developed with an AI coding assistant (Claude Opus 5.5
+by Anthropic). It found the missing caller, wrote the code and drafted
+this description. I reviewed the result and ran the tests on my
+hardware.
+
+Fixes: 61a8b84f1cff ("drm/nouveau/clk: Let nvkm_clk_tstate take a temperature value")
+Signed-off-by: Gustavo Camillo <guto00741@yahoo.com.br>
+Signed-off-by: Gustavo Camillo <gustavo.c.assis@deverity.com.br>
+---
+ drivers/gpu/drm/nouveau/nvkm/subdev/clk/base.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/clk/base.c b/drivers/gpu/drm/nouveau/nvkm/subdev/clk/base.c
+index 1cb83ed..21c832e 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/clk/base.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/clk/base.c
+@@ -166,6 +166,23 @@ nvkm_cstate_prog(struct nvkm_clk *clk, struct nvkm_pstate *pstate, int cstatei)
+ 	struct nvkm_cstate *cstate;
+ 	int ret;
+ 
++	/*
++	 * nvkm_clk_tstate() has no callers, so clk->temp otherwise stays at the
++	 * init default of 90C.  Vmap entries with temperature terms (e.g. extra
++	 * voltage below 60C on GK107) are then evaluated for a hot chip, and a
++	 * cold chip runs below the VBIOS voltage for the chosen cstate.  Use the
++	 * current sensor reading when programming a cstate.
++	 */
++	if (therm) {
++		int temp = nvkm_therm_temp_get(therm);
++
++		if (temp >= 0 && temp != clk->temp) {
++			nvkm_debug(subdev, "cstate prog: temperature %d -> %d C\n",
++				   clk->temp, temp);
++			clk->temp = temp;
++		}
++	}
++
+ 	if (!list_empty(&pstate->list)) {
+ 		cstate = nvkm_cstate_get(clk, pstate, cstatei);
+ 		cstate = nvkm_cstate_find_best(clk, pstate, cstate);
+-- 
+2.56.1
+
