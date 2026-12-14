@@ -2,119 +2,148 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FEF6606A31D
-	for <nouveau@archiver.kernel.org>; Sun, 13 Dec 2026 04:38:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6982606A31D
+	for <nouveau@archiver.kernel.org>; Mon, 14 Dec 2026 03:34:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=udtZY2Ff
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QFgl181s
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 8BCE310E710;
-	Sun, 13 Dec 2026 04:38:24 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 7C83510E711;
+	Mon, 14 Dec 2026 03:34:50 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 6B1DE40664;
-	Sun, 13 Dec 2026 04:38:19 +0000 (UTC)
-ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1797136699;
- b=pNhaGDVbCK7kreDYSfXX5xEd9JXN8kOgs0ueqmFKC4BcSRy/Oc0tsqz76GGbp0XWCVPbT
- e5rhlwyvK76R8DKLBXeqLi6fL1+kHtQDVjGxbtqugsYVHCoJlRgZQ2p51vEez1bEA/3845M
- wYls9Sp1jPBvs4N3fFkRx3HbYpNOe1a7e2ToZMLDNNyc5SBTz3P9SJ7wC8rYPbr/exh82qX
- ZeGW/WUGDtaiSlDzvnIRHrgMJvAJfqPV1K4GPetplVDrnt8AI8r7f6a1pRaAlYqquE6XFgZ
- PFPPPwpZlLZd2cGC/dMhlWr93zROpq3qIyfvX2KUlXxfr+gaC56NviOoWc1g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1797136699; h=from : sender :
+	by kara.freedesktop.org (Postfix) with ESMTP id 5FF0E4065F;
+	Mon, 14 Dec 2026 03:34:45 +0000 (UTC)
+ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
+ s=20240201; t=1797219285;
+ b=BYTomJTs0Tojo3stqYc8ZXYVRdU7RF2CJkXIa3tuUDbwqRvamzV1Ye4e5v16yUfY+LOpW
+ OqEWpqWp7f6fWNBLne4uPAiQziP3eqwnME3suVqddK49BojO6DmTZw2aT4jRxPVyKxxsG0P
+ a1T2CJP18e6MEazvIqokT2SgHiaeRe/2sqSiMZ2dc4GEBE3SVYUk1XZwalc+dyWxF6jW/3H
+ AoQ3EWUhrPsJQW7xKyGTpAozed4N6boldBLjrRQhH97RlPxFD/pLIetxQpOFh9AwlcV+ia7
+ pMJcpkqa0tT+3C/VxDPjKjT/YO54hs6eFmsPmR4yhM/Ec5abSaONOUw5ZLuQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+ d=lists.freedesktop.org; s=20240201; t=1797219285; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=PDT5s2Nwjw1ka9qkeaFW7/vCUFyC2eiPFktqYvCZxXI=;
- b=L5i5wLX9Xka+Ye0jaHMOI8zqaN55SCVyJp6c+DMuhaKabWLLyY34DmdLrpwGVg/BqlGz3
- dbYKg9qbbd2PwD9Bo45wH9ILC1koLDxHtz1daY4FY8kV4Nw8dAonuuAGi4/uVlKNp66SOjK
- fqd5pz6Rab0irwph6fvrLE+ukKBwfTWBCKZrPoeYFqdRM4VLkzHgoqKIV8Y38JNqTcY/K7E
- E14FmgCcL3aTKTzK9rwOUD7VI54YGOrx2v49JQafHL1NwmyEGxGF42fnVQ6sXWdhh4jUb/6
- VuoRriD/lq5jjgQzz8ydK1zMtrRMSRWK924EfCRlH19RtuBh3z+4RtrdTDtg==
-ARC-Authentication-Results: i=1; mail.freedesktop.org;
- dkim=pass header.d=smail.nju.edu.cn;
- arc=none;
- dmarc=pass header.from=smail.nju.edu.cn policy.dmarc=reject
-Authentication-Results: mail.freedesktop.org;
- dkim=pass header.d=smail.nju.edu.cn; arc=none (Message is not ARC signed);
- dmarc=pass (Used From Domain Record) header.from=smail.nju.edu.cn
- policy.dmarc=reject
+ bh=7/q7b5YpDBlN2xZIKI/+ennxscNj/z07v0Zm/eeXttE=;
+ b=Ls65UZbX1Ox1dXQ16u5ZbWTWMafDBVPe2BXxTdVKvs5GcODQyvfhm/EZrJFqj1b0oxZaW
+ J77YeVtptgWt5EIdkp/vypwlHI6Js+mT/rJ/9tqPAvnu+Z1ysVs4byshO4WN7skrj7Ep/lj
+ ZceCKBeqftFeZg+jIPk+9fw4piZQEbX5p87ZnNC+2o3gA/Dvn3BKP3m65LLTSo/UNKU2Xj3
+ IJ2ImurYvi3xQL+Iyts5u8kd9HE6V+gdQEglGvspYWH2cBGFG4AiCi+Kpp8S4CriR6UubCG
+ DaaCWRFZRGwVyuhWgHNpVbdtjaeQXYKP/qTK1tu4qXF9ITybdP5tzjCPPS7Q==
+ARC-Authentication-Results: i=2; mail.freedesktop.org;
+ dkim=pass header.d=kernel.org;
+ arc=pass;
+ dmarc=pass header.from=kernel.org policy.dmarc=quarantine
+Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
+ arc=pass;
+ dmarc=pass (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id F3A0240041
-	for <nouveau@lists.freedesktop.org>; Sun, 13 Dec 2026 04:38:14 +0000 (UTC)
-Received: from bg5.exmail.qq.com (bg5.exmail.qq.com [43.154.209.5])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 5A84010E332
-	for <nouveau@lists.freedesktop.org>; Sun, 13 Dec 2026 04:38:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=smail.nju.edu.cn;
-	s=iohv2404; t=1797136635;
-	bh=PDT5s2Nwjw1ka9qkeaFW7/vCUFyC2eiPFktqYvCZxXI=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=udtZY2FfD50xMIWrDu0ceh8SdcalPw1c3PleoJT47B24G/TuoTp3K/85djbr9VG6g
-	 AkqPqxOgv1uOhLe15f16qr+oeJjV/crS4PK5cYS1uV4aA92LyQwBao+Ogdjfv19hTN
-	 i1eMTaLFEX527lzHO9XCIpwWQio6Zfuys0GbFM2o=
-X-QQ-mid: esmtpgz14t1797136620t3c7957be
-X-QQ-Originating-IP: Zq79HjFRpYqa4lAf0QyAQC5b6W0gpNN4g9Mqag3PrSc=
-Received: from hepeiyang-vm.wu.lxd ( [36.152.24.145])
-	by bizesmtp.qq.com (ESMTP) with
-	id ; Sun, 13 Dec 2026 12:36:56 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 1
-X-BIZMAIL-ID: 4288684177962097812
-EX-QQ-RecipientCnt: 15
-From: Peiyang He <peiyang_he@smail.nju.edu.cn>
-To: Lyude Paul <lyude.paul@maintainer.cc>,
-	Danilo Krummrich <dakr@kernel.org>
-Subject: [PATCH] drm/nouveau/vmm: fix nouveau_mem OOB read in nouveau_vma_new
-Date: Sun, 13 Dec 2026 12:36:49 +0800
-Message-ID: 
- <261CA08244DF814A+20261213043649.2957865-1-peiyang_he@smail.nju.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	by kara.freedesktop.org (Postfix) with ESMTPS id A756A400AB
+	for <nouveau@lists.freedesktop.org>; Mon, 14 Dec 2026 03:34:42 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 929F310E47C;
+	Mon, 14 Dec 2026 03:34:37 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 3023A41700;
+	Mon, 14 Dec 2026 03:34:37 +0000 (UTC)
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797219277;
+	b=iDeXUMXwVCsiHc/WPA/NUuVbjcezSzh5o0NVHVpuJvgZs5e+D+4Z+NcBQzHpwm374qAV
+	 0zLw0iPbC/ZsP85UijWJzlgeAFRCJ5kx1+4ACaThwhYHMpBC/t5SCsLLm1M8swAhjA8gQ
+	 RWrU4hNRu589pnP+XRGyQ4ISPIAdOlWPdB1DlRtZ70KOzACHriQbD3I0giSPlCPzHiFyr
+	 sjtVcMyUJFLZxigMYQ6klKPTLea1ihFp7gTre9EDHWLdEpJR3tR3OnyOplXdEo2Ah3lJJ
+	 FMwJ1kUXc6N75iBOkCJ82RSuhBr3kPkTpZXT35fK/80nJ6pPyaHmjoPWxasfKQMCNiw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797219277;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=7/q7b5YpDBlN2xZIKI/+ennxscNj/z07v0Zm/eeXttE=;
+	b=mAY3/jFqOxDCMRpBLsc9NGuCba7pqCZ4NzSKF3RUyTw93B3DgdC6qbC6XKtE1VcCzWon
+	 DdQJk+zW3sft2dV2gOR+dHnBvq9vaFlh251TQCMl6jDk6v1cmy0oTwQC33sv4N3Yu4bIm
+	 lOpmUt9RH4zbY6LMw5IeSvq/afL9hryVN40o5oHXgqk7Ac0WL5WGT7A8pqnDVXpy6hrs+
+	 G8RYvNciIYWl0j2w/1NWopfIv+eQKMmxsRR1lDaW0ZTX1g7J/hUKK81hTW6+Yg0Nce6gJ
+	 orBhI8Tj1bo4rN0pZKd6fU0jtxPCRWjqk9kzxjj0Cs2dBspaJdrBaJeo5CPJxZLNXSQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org;
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
+ SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7F83A1F01563;
+	Mon, 14 Dec 2026 03:34:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797219277;
+	bh=7/q7b5YpDBlN2xZIKI/+ennxscNj/z07v0Zm/eeXttE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=QFgl181suVfTT/dGLal4sCwHPlbaIfY3hc3xYOfC7qUGFnf2QlWbvYrLpN35OO9A/
+	 +tCPzjq5nD3umqf2551oN/xb5+wgksBjbB6IyEg8TW+mJbZyKqoapfKjMdaSMkyu++
+	 Ep/vo5wxNlizaSUURFIOPh/u9lAnnfg/9M/s5IXJcIQXCv0sQiTAvNKla6Ue+J6+gs
+	 EQP3ImWpR7rQ4L3n2h0Uh4KyzPrmYaK7GEjqg9kQzPUvVacdOs+QkJMm+ugSYHzQOX
+	 wuDhEuoIJPS6byiIwWr1ycvdHugRhWKX0CQm6DTnivHpdVas2bd0AEVb8mI3AgT4BE
+	 GpldqV3jnW5kg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 10DF4538E7;
+	Mon, 14 Dec 2026 03:34:36 +0000 (UTC)
+From: Dave Airlie via B4 Relay <devnull+airlied.redhat.com@kernel.org>
+Subject: [PATCH v3 0/2] drm/nouveau: don't wait for fences on bo moves
+ always
+Date: Mon, 14 Dec 2026 13:34:26 +1000
+Message-Id: <20261214-nouveau-bo-wait-v3-0-39e8b98f0272@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpgz:smail.nju.edu.cn:qybglogicsvrsz:qybglogicsvrsz4b-0
-X-QQ-XMAILINFO: OFWsfmE1GYcu4YkQ7e8/QbDTmE7VNN3+ro2c8/cT++Qrifzm2yOUmfJP
-	Dap78LD+A0ZO2q/G/+0FJiwXLQ1fBkV0ViE0eliOsZQBs3CThz8RAetcrXhi8vOvt8cGxY9
-	kjZ2gE95G7BvRW3jKxqqo9HMNppRD/U/bbC8vAsCiL36lh7Oba+BPJBA/gVSn6K7zOeq7fJ
-	qL+W3ENwzHKpduVS6H9q7aaDNOEk/ISt598JH6nYBUwLVkRq1XAPq/pq4fJ0i14QS0+wfh5
-	xKVWMsEN/p7zGBLbWhhUzpYzF5/0RJkXYUBSCPLY5ZvOFS8EmQdHtr8usAesO41qaUCXyCp
-	3/3JE55x0wPv/jOOCWsoTGYBrLtI8q2BG2zDVS6IpWyj3fLUaSFiDw24y4FJotR1skWzme+
-	rtdJ8+W+VxgZvQ/c5D/YSsfMp9SPxHN948SsLV1NID4sYqPL0Zma5aHvzuF3ipsx7AqCWa1
-	Z74d4wmlT/Sbmqpz9ZezpCgDV9TidOjC9KwvC5iizY3rz65Csqg+kMu4Xfn6Sk4kKY430Rj
-	da00yq93in808/X4F9V3TilKjO75L3el0Btjf//mKfPG8DbgtO4Le7bWKK4eJLShFhWS/NX
-	yeuLjOZsdbK0spWZ3rd6Hkbx93Sj1rWTnqYIp6rgDsXwJ8zOjMeiraQs29pYT1fy5Z1A9u6
-	HpDNq4QaHg3t2cFBQY3N/0Eqsxf1hp8Rl1z2uD0J9svk6EGyLyAbagj8XghNOFO8Dp4h3A7
-	dUZqstHS3KuAiMo+h7Y2JSeELDP9M5tyIzvKJe2Je/7z3vCjaEwqcKuZ8iUETwxJvOrFO5P
-	XcY5uFLiFG1EWbLS6Aufp9wAICb6LojZObXKDLkDnNe2zShoixPGelB/TDuKsG2iFLhVVjQ
-	QJ6zbKX3Dg/gpnLgN3C9sONft9d9YBhGjEPzO/kIq7acI3MfubpTMyKyjYcHjOPo3qnBTCs
-	IQbWKhMmIAHJAadQcbAgOIT4SbPyt+aZeSElqMz4orEZd++zA3G5fNEfvzAnGbrvsvhcYb2
-	jVZXpfs4/in6ZmLEm4B01IJDmtwfzzLtqxGbxJRzfV6I+vP0pCnY5oJx1F41J0P0YW5Zl+3
-	g==
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-X-QQ-RECHKSPAM: 0
-Message-ID-Hash: BWHJCFGT4VXUCM4ZSBKVR5FFG53QHSF5
-X-Message-ID-Hash: BWHJCFGT4VXUCM4ZSBKVR5FFG53QHSF5
-X-MailFrom: peiyang_he@smail.nju.edu.cn
-X-Mailman-Rule-Hits: nonmember-moderation
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XNOw7CMAyA4atUnglq0rRQJu6BGPJwqAcalKQBV
+ PXupN0YEONv2Z9niBgII5yqGQJmiuTHEs2uAjOo8YaMbGkQtei4qHs2+imjmpj27KkoMTxyZzq
+ rjW5bKFePgI5em3i5lh4oJh/e24PM1+lvK3PGmZNdI1HWB27sOaAdVNobf4cVy+IPIAqA2glup
+ O3L1hewLMsHJkXOwvAAAAA=
+X-Change-ID: 20261209-nouveau-bo-wait-e81fc6dbcb55
+To: Lyude Paul <lyude.paul@maintainer.cc>,
+ Danilo Krummrich <dakr@kernel.org>, David Airlie <airlied@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1039; i=airlied@redhat.com;
+ h=from:subject:message-id;
+ bh=g6cfwgltvH/YAtO3lune3/q3y5O4FQdWnnOf/vqrU9c=;
+ b=owEBbQKS/ZANAwAKAQx081l5xIa+AcsmYgBrH2PGPKHp/5ChOythFa++76B0j5r6a2Rjxrhnz
+ VbhFaWDwTOJAjMEAAEKAB0WIQQQptkdobBb0p9t66wMdPNZecSGvgUCax9jxgAKCRAMdPNZecSG
+ vqgLEACFiYsH9j4VutCNZJh6u3adLvDKT6BJEMpeF8XJirVyxKmCZvgeAZOhdt5nXPE/fcf/d02
+ ZCi2P9KWMyTrUci0h7M3vm1Jm4tr5R2LKL7tr96+PHfIXACgFp9L9eSxT3tE3FPdYJ2fDZRH5R2
+ NiPiHPS1aUfit+gF2vdqfvr2Zza+EWif0W+p25qoMqmftJHb5dJXzCMUOh2Q3+JCz3YgiGjqQln
+ 4UjZmOLJkMJWbJElXInMsEYzhOHuLR7splTmV/fTuqYgHeL4A5Hk3zXPsB+rIofMhRPq/6NUNc1
+ NqeO6OUMrza737x02x8vkCOpBH6niKu6cRTHP6jbjBPILqVpqFPBUPZzgCMiyDw9mLYNf/zpPve
+ J8JWzFSDQOJ0YAzuH06p5PDPeQEApmoafY36P2cAlOfh3asLShTR396XOwRMdgsQK0HRCMTXiSz
+ dbs3QOi+P/2wEPy1UueqIjoGjPJ+cc4Wv9RrwhP5nC6JBWoCHLexbdrOEqYPOW0WCqVQa/TaNzD
+ 7w3Wk1gycMlbBvmFpbF9qFmeUNMUhEhDIRthugqASef3BiZPuaREDn0RliNycY7zRZjN1fxa1Ta
+ KLPaKDVpgHhe6r/sWP5DbZMSTGsOAx0wPc7+5U84hZevUXMH9JeyADH5T9zh00kRNbUAOpJ94Es
+ x9TEkOTaIT5WODg==
+X-Developer-Key: i=airlied@redhat.com; a=openpgp;
+ fpr=10A6D91DA1B05BD29F6DEBAC0C74F35979C486BE
+X-Endpoint-Received: by B4 Relay for airlied@redhat.com/default with
+ auth_id=1321
+X-Original-From: Dave Airlie <airlied@redhat.com>
+Message-ID-Hash: 3VMPSFLOGAGZYF6DYHYDVHZ3M5BAH5RZ
+X-Message-ID-Hash: 3VMPSFLOGAGZYF6DYHYDVHZ3M5BAH5RZ
+X-MailFrom: devnull+airlied.redhat.com@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
- banned-address; emergency; member-moderation
-CC: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>,
- Mary Guillemard <mary@mary.zone>,
- Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>,
- nouveau@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Peiyang He <peiyang_he@smail.nju.edu.cn>,
- stable@vger.kernel.org
+ banned-address; emergency; member-moderation; nonmember-moderation;
+ administrivia; implicit-dest; max-recipients; max-size; news-moderation;
+ no-subject; digests; suspicious-header
+CC: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ Dave Airlie <airlied@redhat.com>
 X-Mailman-Version: 3.3.10
 Precedence: list
+Reply-To: airlied@redhat.com
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/BWHJCFGT4VXUCM4ZSBKVR5FFG53QHSF5/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/3VMPSFLOGAGZYF6DYHYDVHZ3M5BAH5RZ/>
 Archived-At: 
- <https://lore.freedesktop.org/261CA08244DF814A+20261213043649.2957865-1-peiyang_he@smail.nju.edu.cn/>
+ <https://lore.freedesktop.org/20261214-nouveau-bo-wait-v3-0-39e8b98f0272@redhat.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -122,111 +151,42 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In nouveau_vma_new(), nvbo->bo.resource is cast via nouveau_mem()
-*unconditionally*. When a BO is in TTM_PL_SYSTEM (e.g. a legacy GEM BO
-created without VRAM/GART domains, or an evicted BO opened by another
-client), the if check skips the immediate map, but the else branch still
-reads mem->mem.page and mem->mem.size. Since TTM_PL_SYSTEM is backed
-only by a struct ttm_resource rather than struct nouveau_mem, this reads
-past the resource and triggers OOB or UAF reports.
+Sashiko identified a bug in nv10->40 fence handling while reviewing
+fixes for this.
 
-Only cast nvbo->bo.resource with nouveau_mem() when bo.resource is
-non-NULL and mem_type != TTM_PL_SYSTEM, and pass nvbo->page and
-nvbo->bo.base.size to nvif_vmm_get(..., PTES, ...) in the else branch.
-This matches nouveau_bo_vma_add() before 24e8375b1bfd, where VMA
-allocation always used nvbo->page and the BO size, touching mem
-only when mem_type != TTM_PL_SYSTEM and mem->mem.page == nvbo->page.
+Fix that and add the completed fix for not waiting for bo moves.
 
-Fixes: 24e8375b1bfd ("drm/nouveau: separate constant-va tracking from nvkm vma structure")
-Cc: stable@vger.kernel.org
-Signed-off-by: Peiyang He <peiyang_he@smail.nju.edu.cn>
 ---
-Found during fuzzing with a tool built on top of Syzkaller.
-We mannually wrote PoC and tested the bug is still present
-in the latest nouveau code and confirmed the fix is valid.
+Changes in v3:
+- fix the old fence tile paths (Sashiko)
+- add back the wait for software copies (Sashiko)
+- Link to v2: https://lore.kernel.org/r/20261209-nouveau-bo-wait-v2-1-ebf21c4d9026@redhat.com
 
-BUG: KASAN: use-after-free in nouveau_vma_new+0x9da/0xa40 drivers/gpu/drm/nouveau/nouveau_vmm.c:109
-Read of size 1 at addr ffff88812039a021 by task syz.0.39/9775
+Changes in v2:
+- Handle sashiko review, and just ship sync for new bos
+- Link to v1: https://lore.kernel.org/r/20261209-nouveau-bo-wait-v1-1-f4634e4071cd@redhat.com
 
-CPU: 0 UID: 0 PID: 9775 Comm: syz.0.39 Not tainted 7.1.0 #47 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_address_description+0x55/0x1e0 mm/kasan/report.c:378
- print_report+0x58/0x70 mm/kasan/report.c:482
- kasan_report+0xa2/0xe0 mm/kasan/report.c:595
- nouveau_vma_new+0x9da/0xa40 drivers/gpu/drm/nouveau/nouveau_vmm.c:109
- nouveau_gem_object_open+0x49a/0x620 drivers/gpu/drm/nouveau/nouveau_gem.c:127
- drm_gem_handle_create_tail+0x2d1/0x490 drivers/gpu/drm/drm_gem.c:515
- nouveau_gem_ioctl_new+0x1cb/0x3a0 drivers/gpu/drm/nouveau/nouveau_gem.c:358
- drm_ioctl_kernel+0x2cc/0x380 drivers/gpu/drm/drm_ioctl.c:805
- drm_ioctl+0x6cf/0xba0 drivers/gpu/drm/drm_ioctl.c:902
- nouveau_drm_ioctl+0x146/0x210 drivers/gpu/drm/nouveau/nouveau_drm.c:1338
- vfs_ioctl fs/ioctl.c:51 [inline]
- __do_sys_ioctl fs/ioctl.c:597 [inline]
- __se_sys_ioctl+0x101/0x170 fs/ioctl.c:583
- do_syscall_x64 arch/x86/entry/syscall_64.c:63 [inline]
- do_syscall_64+0x136/0x4c0 arch/x86/entry/syscall_64.c:94
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f2f6a9a710d
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 90 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b0 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007f2f6b8f2018 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
-RAX: ffffffffffffffda RBX: 00007f2f6ac35fa0 RCX: 00007f2f6a9a710d
-RDX: 0000200000000340 RSI: 00000000c0306480 RDI: 0000000000000003
-RBP: 00007f2f6aa4ecaf R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007f2f6ac36038 R14: 00007f2f6ac35fa0 R15: 00007ffc02097ab0
- </TASK>
+---
+Dave Airlie (2):
+      drm/nouveau: fix fence handling in the pre-Tesla tiling code
+      drm/nouveau: don't wait for buffer idle on every move
 
- drivers/gpu/drm/nouveau/nouveau_vmm.c | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ drivers/gpu/drm/nouveau/nouveau_bo.c  | 46 +++++++++++++++++++++++++----------
+ drivers/gpu/drm/nouveau/nouveau_drv.h |  2 +-
+ 2 files changed, 34 insertions(+), 14 deletions(-)
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261209-nouveau-bo-wait-e81fc6dbcb55
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_vmm.c b/drivers/gpu/drm/nouveau/nouveau_vmm.c
-index 5812f27bfecf..12775515ef24 100644
---- a/drivers/gpu/drm/nouveau/nouveau_vmm.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_vmm.c
-@@ -77,7 +77,7 @@ int
- nouveau_vma_new(struct nouveau_bo *nvbo, struct nouveau_vmm *vmm,
- 		struct nouveau_vma **pvma)
- {
--	struct nouveau_mem *mem = nouveau_mem(nvbo->bo.resource);
-+	struct nouveau_mem *mem = NULL;
- 	struct nouveau_vma *vma;
- 	struct nvif_vma tmp;
- 	int ret;
-@@ -96,8 +96,11 @@ nouveau_vma_new(struct nouveau_bo *nvbo, struct nouveau_vmm *vmm,
- 	vma->fence = NULL;
- 	list_add_tail(&vma->head, &nvbo->vma_list);
- 
--	if (nvbo->bo.resource->mem_type != TTM_PL_SYSTEM &&
--	    mem->mem.page == nvbo->page) {
-+	if (nvbo->bo.resource &&
-+	    nvbo->bo.resource->mem_type != TTM_PL_SYSTEM)
-+		mem = nouveau_mem(nvbo->bo.resource);
-+
-+	if (mem && mem->mem.page == nvbo->page) {
- 		ret = nvif_vmm_get(&vmm->vmm, LAZY, false, mem->mem.page, 0,
- 				   mem->mem.size, &tmp);
- 		if (ret)
-@@ -106,8 +109,8 @@ nouveau_vma_new(struct nouveau_bo *nvbo, struct nouveau_vmm *vmm,
- 		vma->addr = tmp.addr;
- 		ret = nouveau_vma_map(vma, mem);
- 	} else {
--		ret = nvif_vmm_get(&vmm->vmm, PTES, false, mem->mem.page, 0,
--				   mem->mem.size, &tmp);
-+		ret = nvif_vmm_get(&vmm->vmm, PTES, false, nvbo->page, 0,
-+				   nvbo->bo.base.size, &tmp);
- 		if (ret)
- 			goto done;
- 
+Best regards,
 -- 
-2.43.0
+Dave Airlie <airlied@redhat.com>
+
+
