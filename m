@@ -2,137 +2,129 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7191606A31D
-	for <nouveau@archiver.kernel.org>; Mon, 14 Dec 2026 04:48:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 770EE606A32C
+	for <nouveau@archiver.kernel.org>; Mon, 14 Dec 2026 22:24:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kNq+iU3X
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vUVKQIu8
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id A206810E554;
-	Mon, 14 Dec 2026 04:48:21 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 6375410FAF3;
+	Mon, 14 Dec 2026 22:24:28 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id A538F4065F;
-	Mon, 14 Dec 2026 04:48:15 +0000 (UTC)
-ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1797223695;
- b=xFdbaWfWQt/GBIWvPjjMu7pPBg1g3dUx93lqhJOcWlfKsDyauaYqLgy2LDybLbrxr7XHj
- 3eQDwdff5qAcuIeEk7vo5z22HGKheqoJOFCdEjpKXPWbI2sC9T6tEyLlJRPQscRxemTKYeE
- DgPxd9auZzWs+2b2iLr42Vc0Vf9MtU8WtUp94xqyZptlf6y7dXVCSfo0lEX0pvNK1Gfc0Ny
- ernGjRhx/Nerj4lJztafZdgjQ6RYI2njrlI7YFEE4TnMgUxWHvbEMJfZ+y1c8pY+4vrP8dh
- d42tYZnrXj+smSttQ8AB6aw0aK9HuipQ9SjeKw00P2JChfqslpftXiMS6LKA==
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1797223695; h=from : sender :
+	by kara.freedesktop.org (Postfix) with ESMTP id 3942140664;
+	Mon, 14 Dec 2026 22:24:23 +0000 (UTC)
+ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
+ s=20240201; t=1797287063;
+ b=w41ZNezSqjAA1ANiEC8jQIKFHS7Yl2FEb0bNkJp9EkLQv3rNsWumT3J1e49TrwjufztbD
+ /VOzjWtjCpekzrQWnkv9hrmoxYBxs/vy7AErZ1Zaawkczf99+T5FoZHRVgcyDbep9f9DMS0
+ HEMNfE7RCCSsqvNVyxoAwlgbplz+laNP3mKmABXfYw1Y72BO5tBqzt3D6aNwywuFuk7Rvf3
+ hbq1uMqZWn10Ae8RwzplB848G6i+OqfevzUpG+8BQUhv/HBZ3W27eEU/+V7Y79aONSDgx1C
+ Fuqy8QQ40XBnlIciShiAMLew8ED95StUm36s1y+TuY4G+kXCme1cUiu6sDUQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=lists.freedesktop.org; s=20240201; t=1797287063; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=QLVT/3SevjdZmSutSxMjIbNoZXJm9yxeODZvo6Pah6g=;
- b=g/wtKCU/kuKR7B8e7DE0Hy4DXhNMsGKIhrtF2Y959QWMHytNIwyHh6I9HTA2CTVe/NXtx
- 5RGCCtiUe1moNLDyauzSdBASlWJBwdMIDWyxQ3VihY7MbmEDp40PN/SaMYc2GYU4pYUZejY
- +wsbgbm/NuuLF+zDDSPdW5zgFVVKfD7BjmJOrDJx2t8POChEJgluzAKrqFZGB4O2ZTBkNog
- +7kKh+ek6ax5kE1IiZjkhQST5UDe9T57wwwZvcH7BEoQpksvzOnpnnf5c/11/pu++kJb7BJ
- BWZBxLtgupvc51yxnlpD+wvALy2mcuFjtRrukIv9uNi7LNiKARI57L56JQcw==
-ARC-Authentication-Results: i=2; mail.freedesktop.org;
+ bh=Y7eN572wZTpQ40frZBlOmjkwwhx/pEfMqdlS23zyI2A=;
+ b=qpcUZtrf/ICN22Hy3K+vUeMz4CDP9bQacJqAC2ND4wjI9hUg+sj4ML/0n+Q3jDfray+pK
+ WYYd0zYw8+xXt1jgTcj6d18XE0YnlRCFOth9KTYi3QQoqVmoKQSjOu3CR8PAZDtyYYI7xTv
+ 3xZTUA0PHOBINd/v5sH5L65PDxA8cyvAUcsadwkrSMVM64ia27dD6tyDuNsTMOUCh3C+hDZ
+ 77chDkRtd1iWt376P4bawn5BcL/DyhnXhIs2OfDVm1QOCxDWHyurWkoG5qv7LEQW1kDI1he
+ iToWp736cyjl7vHBcXSEVAnvjd/n3i/FQS79225USBHEWfbZnm2LALWmtctw==
+ARC-Authentication-Results: i=1; mail.freedesktop.org;
  dkim=pass header.d=gmail.com;
- arc=pass;
+ arc=none;
  dmarc=pass header.from=gmail.com policy.dmarc=quarantine
 Authentication-Results: mail.freedesktop.org; dkim=pass header.d=gmail.com;
- arc=pass;
- dmarc=pass (Used From Domain Record) header.from=gmail.com policy.dmarc=quarantine
+ arc=none (Message is not ARC signed);
+ dmarc=pass (Used From Domain Record) header.from=gmail.com
+ policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id C9DF44021F
-	for <nouveau@lists.freedesktop.org>; Sat, 12 Dec 2026 16:52:33 +0000 (UTC)
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com
- [209.85.218.45])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id B7E1D10E1E0
-	for <nouveau@lists.freedesktop.org>; Sat, 12 Dec 2026 16:52:28 +0000 (UTC)
-Received: by mail-ej1-f45.google.com with SMTP id
- a640c23a62f3a-c55410acdb0so279271166b.1
+	by kara.freedesktop.org (Postfix) with ESMTPS id 22C4C401C9
+	for <nouveau@lists.freedesktop.org>; Mon, 14 Dec 2026 22:24:20 +0000 (UTC)
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com
+ [209.85.128.48])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 115BD10ECA3
+	for <nouveau@lists.freedesktop.org>; Mon, 14 Dec 2026 22:24:15 +0000 (UTC)
+Received: by mail-wm1-f48.google.com with SMTP id
+ 5b1f17b1804b1-4bd882d75dcso1293455e9.0
         for <nouveau@lists.freedesktop.org>;
- Sat, 12 Dec 2026 08:52:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797094347; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ckuCTVQvBTHCPfj8YAvX7718Cn6jFLVkWGoWTd/kJIst4cHXQuu0s54C/MwsFbUhag
-         eKXKT/QRcDoEXXl1nskoSd98qUBu1oESnTHMR2eHSAOmw8hXxzCsgqE4oEFTKEimvdcA
-         jjVZLtqlgOV4RPe6jA8NHp6gy3UdPKk/O2NqB9IqNIEpeIrFNT+rnjeIxjtyBBqwE+XA
-         EILho/zasSMfjm48/dc+C3Fkj/nkN1mgvOYP/WpY6luNYKJIJf9l0TGY/oM/10kxR5/z
-         KSDChUi2EUFSuU+8cd5pPMsyzhaZCcS+duWGyRYbTOQ2jevY+tb0B1Er5c6AayRblaom
-         8bcQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=QLVT/3SevjdZmSutSxMjIbNoZXJm9yxeODZvo6Pah6g=;
-        fh=TvPdpj9s51L+q6iVdWnIf8JRPWtyzFvsSrNX/1hFbzc=;
-        b=n0Sdlj06x3n4+pjTvV+3fLc5QgNGyCXAbeN2lXmnILnki/27DWmb2PyhMB4nu9YwVM
-         Vb0+8oBkxZKOILaC8Nzx6fUAl3k7bhKXH1V53ejAzBnV2zB6InW9mjNTKhicW8ZM3kSY
-         KTT/6ynZkixdrFeN865ZOnU1OPChCucZbqy7YY+SuljxbkDZWCfldYKSoMoSgpWNJelf
-         K88ygn51xS2nuflPPmzd0o/7xz06od51/zxB09e+QtxH6eD6BpvsMDR1KObR1VejIvAZ
-         OpCmlj82SHW9DgWUWG5+S39h8XiPWo0f+K0+RX7PnJejswR5l7HHa0Wu8PFEbiJ7ydrC
-         JTRw==;
-        darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ Mon, 14 Dec 2026 14:24:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797094347; x=1797699147;
+        d=gmail.com; s=20260707; t=1797287053; x=1797891853;
  darn=lists.freedesktop.org;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=QLVT/3SevjdZmSutSxMjIbNoZXJm9yxeODZvo6Pah6g=;
-        b=kNq+iU3Xn7NM7U22+r+mmZ2E+lfJr2/JXsvouCFkAwjzh3Kap+iRSug9J7+qstnQSi
-         nyt63qB6H1css9Tnpnlsxw0o7zDcyio7OBKrPZIwBw8oiVm1O/0kjjPlki3XwuDdNdo+
-         AEUs9i45VmhSpITvdOUTbPH+UArpk3uoe0JHGVtvTl1ui9HHrPz/MqdmXmJMCtV6pPI2
-         cqm6sQoHJzeviMcgk2wBUwQZRWgN2OQL0psoFnbnq0Kwu4oHpQ4Norbb/eI0vikd0g8s
-         o/qiEZr2PbxCh0CNF01T78LhTtYhBu/vOkU0Dq3qXuc2xjn07pOD+tSKUsOalol7dXe0
-         VaEA==
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Y7eN572wZTpQ40frZBlOmjkwwhx/pEfMqdlS23zyI2A=;
+        b=vUVKQIu8MOsEneNk8EDoJXdRo2Tz3DbqKzbaYZoAIz2naEthD3LxwxgXXOVlgg3YTQ
+         QuVR0VXKSXceF8YwMDdaIAAgD4t/eTht3zVn1+vID6l3jUtT0aomdp1iGXpsSyMAEVva
+         PvQrgdEDp1XsJdes6osexZm/+8VbvgUNPPdA96+nCBo1gU4mdPQ/1TiNDN41SAvOm+cR
+         +stkclU8tPt/CP+qaH3b8xz+R2TkU2vqg0OnOACPAb305whonTr/ddBfTEMEz++2kUDt
+         8TUL8UealrZohIqINtLw09mnev4EaBZYKGIcx98bPxrYERFQOgNUPpIY0Q7B0Ff8Tf8r
+         Beew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797094347; x=1797699147;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QLVT/3SevjdZmSutSxMjIbNoZXJm9yxeODZvo6Pah6g=;
-        b=qbZ4YXhf0Qs25gCn+rKoXk05xWAinPQQbiat1GIX3upcniqGhOUpjCQ+gjlbAryONP
-         QT1X2i90DYYI04MM+HzfB8dNX3VM5pKKtDuT6Csz6RQ2IQvHvt/gA4sPuylubfmOCN7b
-         Cqg6cRfvQji+p4oj1OKXS18JX08kdZBIJ0+TC6nQ4Yd8Z984Hp0YvCIJtvoQlvQj/wGU
-         9mzg2lWKgOMFEcJpDTQgOajK7VGKGWBKgHhur+Yo+cPtwKFyXpzzCGoSVjOyxlHE07Mg
-         0fh+aX/7Tycb7Lf+ORxXY4Y+F6afech8pj7qpXdFmY09csWhdzNvNHrmp9kdXyWKnRn1
-         OpdQ==
-X-Gm-Message-State: APuU4Z86zC05I/uThPEewYnizDadN4qCOP2PQtXsZjsY8cpvgTcW0gP7
-	RoFf251HCkzhGMQkaXWpL795TRYVVNVxe0XvYdimP9oK6NQb/K0mh3TdFTmLiBXnx+cVjodNklM
-	bpde5tx+EUzvX/EfawgZdzQ6TggeI+/OgIZGg26k=
-X-Gm-Gg: AZFdTZcsaTPAdFSib2g+89FtPMdB1N13j4Vjvu1Ik/ENILOlxszHwytZd9iRgXQzbqm
-	mSE3UVFJcCaqL3Ip8dpMHROxRYSmRK3q37EtFP4qPFiUx4ztyn1IdNINd8W/2pmh3zy34sXL24I
-	vhAwsmCNDYf7etlxds0GpZdlkBxJDLaYdOMcL9MqSla4p8reDkVEG8N6Ow4BrWbeMvO40wCwV+i
-	Nu66/uaNjA59nRM7+9RMP3c78BiRQFfAh9bB2twzmhPEM6b0K/ZrOL40BdSYOpN837CYW4HiUob
-	+BkPchvq40FxqZq4+/PCGgCXYIMk6vRm7TSJkWrG1jRB4g2DyiMveoxDNlpyjloEUQltb/+vRrm
-	mwoCrLEalZUlQIAkJ9AieXlLqkB8oa+cIpcMbMbpw0oMBqQOtHde7TyrQbaiUWjeTefVq9zI=
-X-Received: by 2002:a17:907:9283:b0:c55:8852:5272 with SMTP id
- a640c23a62f3a-c55f3c1e250mr88177766b.47.1797094346563; Sat, 12 Dec 2026
- 08:52:26 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797287053; x=1797891853;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Y7eN572wZTpQ40frZBlOmjkwwhx/pEfMqdlS23zyI2A=;
+        b=qjXSPGSvvDbjlLusyzIuWUK1tTXkhqM+ihyd3x+h5y+9y3aELEcKQyfDb05ChlkCEK
+         BHRAMB4iL7wCoN3ffjnMTEprHpD9S0rqHrZ6oSnzIZB2Yma6ZYCsRbFW2eYteIAihYvF
+         Uo6gpS+CvmdP9j5WSNZYsfhnGfMklP066LZYWiD9lPL1TPY5La65M4DVl2j7hGeSjWLr
+         Ixoo3DnBFHIOUSK8E4gxTbaV/CWHmKdAoePiIgD+eZVqyL4cADk1pxURygHZaQfN6d/g
+         V0ZahaKs4hRwhtwsXtj18nG6/3q8LXvJp6NWNDI687PwYMpY66ylBjIepVHPK03FuF03
+         DbFA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHx1fMqO3wl+3YrivJFt+rmX5XdSyEDMX0qTk4VZNFM1aeH3VWKIV9MukTeo6DkDtJxudWsTiNW@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+b10zsXHKYuZrhW/ydfX2h+V/nQDEchcCL+1LNCuOMbd0NJXo4
+	W2t6+F1+qUZsI1q4XUrU5NkcoRFGvWUCARRXURoTHIgOahZCh26Ynby6jSfntGKDzxU=
+X-Gm-Gg: AZFdTZfr7JYtMexhFb+N8azKWMVFRqK51oEydXP508NANpS73oJusb5lkDkfcRok2La
+	P7XPq9tXQ4+qndrsOOvzFMCDWWMaBAHJE0yUeELSwN48YrGyZ9vHjDhIVsNsinjoqn4QGizpN5m
+	V5D6P0wVZ4z+Hmj485vw/S3LVva1PE979yxnzdaEpE90wwf5WKqMNOyJSH8dxLUyk0k1joVT6sn
+	Y9bkT9XeSzFepekbwzICBNyXhHgYL/GPyseNK+DyCqWmjmYz8GN6Smh5cOhGzJjCpBwO3vbH4ff
+	QRV0fyL53CyZkrolQAMoyrNCgdNAU6lFC3AO4mk46Rc0cFD1NBWhBwGee3aKa04+D0IL/YE81xY
+	gHOzrzHAJNmr9xMS7m8P+f1N6AuNk8WlsM3XuQFa0AIfvwRWfbYtT79QKfe+8MqcRxBUwgqRMrT
+	gGwtMfvNNATqVbDlU0rr4urN23UX+rSw5z/xVK2MahK5U2VGdG8gK2FlStwiCe28ZGE8CwLupp6
+	eo4kpwQNpbHFGgsSpxTys1OUBxl3kaLQ2be33f3C2xWp9QVfW+vX+KsUUOmemk0pqBmr1RaxNBo
+	4mi88NLFPPSo6lUUl3EOeJT1r3BeFsUBZHyDBLl47KovwCTr9z/Rt2O7s8op
+X-Received: by 2002:a05:600c:4e93:b0:4bd:868a:337a with SMTP id
+ 5b1f17b1804b1-4bd8b91a00cmr7891125e9.10.1797287053259;
+        Mon, 14 Dec 2026 14:24:13 -0800 (PST)
+Received: from alienfox ([2a00:f29:260:a91:a2ac:c1db:ffac:4])
+        by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bd897ce769sm38855475e9.15.2026.12.14.14.24.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 14:24:13 -0800 (PST)
+From: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
+To: linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] drm/nouveau: BAR2 sparse VMM and Hopper+ UFLUSH fixes
+Date: Tue, 15 Dec 2026 02:23:16 +0400
+Message-ID: <20261214222318.17420-1-mohamedahmedegypt2001@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Ramon Meireles da Silva <ramon.meireles32@gmail.com>
-Date: Sat, 12 Dec 2026 13:52:15 -0300
-X-Gm-Features: Aa3M54qnXikrXaB9LWY_4Pb9HIAkn2_CZJVWT0NrKYiwXGpg5OFgZhQwn4gMDtQ
-Message-ID: 
- <CAN-h+BK7BQqChriPBuq4dwcYq3wiSLLRTTcyuvnLZZT4LjT=Sw@mail.gmail.com>
-Subject: [BUG] nouveau: GSP runtime failed (-22) / disp init failed on runtime
- suspend (kernel 7.3.8)
-To: nouveau@lists.freedesktop.org
-Content-Type: text/plain; charset="UTF-8"
-X-MailFrom: ramon.meireles.silva98@gmail.com
-X-Mailman-Rule-Hits: nonmember-moderation
+Content-Transfer-Encoding: 8bit
+Message-ID-Hash: CKAK6GR4Q5JNKPOJQZWK5ZLG2LPIO2WG
+X-Message-ID-Hash: CKAK6GR4Q5JNKPOJQZWK5ZLG2LPIO2WG
+X-MailFrom: mohamedahmedegypt2001@gmail.com
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
- banned-address; emergency; member-moderation
-Message-ID-Hash: HTY44DT4HF4Z3XUU7NLX2O4YMLKE4C5R
-X-Message-ID-Hash: HTY44DT4HF4Z3XUU7NLX2O4YMLKE4C5R
-X-Mailman-Approved-At: Mon, 14 Dec 2026 04:48:12 +0000
+ banned-address; emergency; member-moderation; nonmember-moderation;
+ administrivia; implicit-dest; max-recipients; max-size; news-moderation;
+ no-subject; digests; suspicious-header
+CC: dri-devel@lists.freedesktop.org, Danilo Krummrich <dakr@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>,
+ Mary Guillemard <mary@mary.zone>, nouveau@lists.freedesktop.org,
+ Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/HTY44DT4HF4Z3XUU7NLX2O4YMLKE4C5R/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/CKAK6GR4Q5JNKPOJQZWK5ZLG2LPIO2WG/>
 Archived-At: 
- <https://lore.freedesktop.org/CAN-h+BK7BQqChriPBuq4dwcYq3wiSLLRTTcyuvnLZZT4LjT=Sw@mail.gmail.com/>
+ <https://lore.freedesktop.org/20261214222318.17420-1-mohamedahmedegypt2001@gmail.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -140,92 +132,42 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+This series addresses two BAR2 issues exposed on GSP-RM GPUs, including
+follow up fallout from making the BAR2 io_mapping write-combining on
+x86_64:
 
-On kernel 7.3.8, nouveau fails during runtime suspend on 0000:01:00.0 with
-GSP RC errors, disp init failure (-22), and nouveau_pmops_runtime_suspend
-returning -22.
+1. Sparsify BAR2 VMM PTEs on GM200+ MMUs and keep unmapped BAR2 PTEs
+   sparse rather than invalid. Now that BAR2 is WC instead of UC-, CPU
+   prefetching during FBSR suspend can cross page boundaries into
+   unmapped BAR2 pages and trigger GPU wide MMU faults.
 
-Hardware / software:
-- Kernel: Linux 7.3.8-300.fc45.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Dec
-6 18:01:07 UTC 2026 x86_64 GNU/Linux
-- Distro: Fedora Linux 45
-- GPU: 01:00.0 VGA compatible controller [0300]: NVIDIA Corporation
-GA107BM / GN20-P0-R-K2 [GeForce RTX 3050 6GB Laptop GPU] [10de:25ec]
-(rev a1)
-Subsystem: Dell Device [1028:0bf8]
-Kernel driver in use: nouveau
-Kernel modules: nouveau
+2. Implement XAL_EP UFLUSH for Hopper+ as legacy NV_PFLUSH does not exist
+   anymore. This is important as r535_bar_flush() falls back to the
+   hardware flush path while BAR2 is disabled during resume.
 
-- Firmware: linux-firmware-20261124-1.fc45.noarch
-- Last working kernel: 7.3.7-300.fc45.x86_64
+Mohamed Ahmed (2):
+  drm/nouveau/mmu: sparsify bootstrapped BAR2 VMM
+  drm/nouveau/bar: implement XAL_EP UFLUSH for Hopper and Blackwell
 
-Reproduction / impact:
-Not able to use gpu again after this error occurs, needing to reboot completely.
+ .../include/nvhw/ref/gh100/pri_nv_xal_ep.h    |  9 ++++
+ .../gpu/drm/nouveau/include/nvkm/subdev/bar.h |  2 +
+ .../gpu/drm/nouveau/nvkm/engine/device/base.c | 16 +++----
+ .../gpu/drm/nouveau/nvkm/subdev/bar/Kbuild    |  1 +
+ .../gpu/drm/nouveau/nvkm/subdev/bar/gh100.c   | 45 +++++++++++++++++++
+ .../gpu/drm/nouveau/nvkm/subdev/bar/priv.h    |  1 +
+ .../drm/nouveau/nvkm/subdev/gsp/rm/r535/bar.c |  8 ++--
+ drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmm.c | 14 +++++-
+ 8 files changed, 84 insertions(+), 12 deletions(-)
+ create mode 100644 drivers/gpu/drm/nouveau/nvkm/subdev/bar/gh100.c
 
-journalctl logs:
-dez 12 13:27:22 fedora kernel: nouveau: detected PR support, will not use DSM
-dez 12 13:27:22 fedora kernel: nouveau 0000:01:00.0: enabling device
-(0006 -> 0007)
-dez 12 13:27:22 fedora kernel: nouveau 0000:01:00.0: NVIDIA GA107 (b77000a1)
-dez 12 13:27:22 fedora kernel: nouveau 0000:01:00.0: gsp: RM version: 570.144
-dez 12 13:27:22 fedora kernel: nouveau 0000:01:00.0: bios: version
-94.07.82.40.96
-dez 12 13:27:24 fedora kernel: nouveau 0000:01:00.0: drm: VRAM: 6144 MiB
-dez 12 13:27:24 fedora kernel: nouveau 0000:01:00.0: drm: GART: 536870912 MiB
-dez 12 13:27:24 fedora kernel: nouveau 0000:01:00.0: drm: MM: using
-COPY for buffer copies
-dez 12 13:27:24 fedora kernel: nouveau 0000:01:00.0: [drm] Registered
-4 planes with drm panic
-dez 12 13:27:24 fedora kernel: [drm] Initialized nouveau 1.4.3 for
-0000:01:00.0 on minor 0
-dez 12 13:27:24 fedora kernel: nouveau 0000:01:00.0: [drm] Cannot find
-any crtc or sizes
-dez 12 13:27:24 fedora kernel: nouveau 0000:01:00.0: [drm] Cannot find
-any crtc or sizes
-dez 12 13:27:51 RMS98LLP001 kernel: snd_hda_intel 0000:01:00.1: bound
-0000:01:00.0 (ops nv50_audio_component_bind_ops [nouveau])
-dez 12 13:27:53 RMS98LLP001 gnome-shell[3663]: Added device
-'/dev/dri/card0' (nouveau) using atomic mode setting.
-dez 12 13:29:13 RMS98LLP001 gnome-shell[6156]: Added device
-'/dev/dri/card0' (nouveau) using atomic mode setting.
-dez 12 13:29:15 RMS98LLP001 com.bitwarden.desktop.desktop[7751]: libva
-error: /usr/lib/x86_64-linux-gnu/GL/lib/dri/nouveau_drv_video.so init
-failed
-dez 12 13:29:23 RMS98LLP001 com.heroicgameslauncher.hgl.desktop[9371]:
-    Driver: nouveau
-dez 12 13:43:15 RMS98LLP001 kernel: nouveau 0000:01:00.0: gsp: rc
-engn:00000001 chid:0 gfid:0 level:2 type:45 scope:1 part:233
-fault_addr:0000000000000000 fault_type:00000000
-dez 12 13:43:15 RMS98LLP001 kernel: nouveau 0000:01:00.0: fifo: rc:
-chid 0 not found!
-dez 12 13:43:15 RMS98LLP001 kernel: nouveau 0000:01:00.0: gsp: rc
-engn:00000001 chid:1 gfid:0 level:2 type:45 scope:1 part:233
-fault_addr:0000000000000000 fault_type:00000000
-dez 12 13:43:15 RMS98LLP001 kernel: nouveau 0000:01:00.0:
-fifo:c00000:0001:0001:[(udev-worker)[559]] errored - disabling channel
-dez 12 13:43:15 RMS98LLP001 kernel: nouveau 0000:01:00.0: gsp: rc
-engn:00000001 chid:2 gfid:0 level:2 type:45 scope:1 part:233
-fault_addr:0000000000000000 fault_type:00000000
-dez 12 13:43:15 RMS98LLP001 kernel: nouveau 0000:01:00.0:
-fifo:c00400:0002:0002:[(udev-worker)[559]] errored - disabling channel
-dez 12 13:43:15 RMS98LLP001 kernel: nouveau 0000:01:00.0: gsp:msg fn:4
-len:0x20/0x0 res:0x62 resp:0x62
-dez 12 13:43:15 RMS98LLP001 kernel: nouveau 0000:01:00.0: gsp: runtime
-failed, -22
-dez 12 13:43:15 RMS98LLP001 kernel: nouveau 0000:01:00.0: gsp:msg
-fn:103 len:0x40/0x20 res:0x62 resp:0x62
-dez 12 13:43:15 RMS98LLP001 kernel: nouveau 0000:01:00.0: disp: init failed, -22
-dez 12 13:43:15 RMS98LLP001 kernel: nouveau 0000:01:00.0: disp: failed
-restart, -22
-dez 12 13:43:15 RMS98LLP001 kernel: nouveau: drm:00000000:00000080:
-runtime failed with -22
-dez 12 13:43:15 RMS98LLP001 kernel: nouveau 0000:01:00.0: can't
-suspend (nouveau_pmops_runtime_suspend [nouveau] returned -22)
+-- 
+2.56.1
+
