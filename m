@@ -2,35 +2,35 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C26D6606A31D
-	for <nouveau@archiver.kernel.org>; Thu, 17 Dec 2026 15:29:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2074606A31D
+	for <nouveau@archiver.kernel.org>; Thu, 17 Dec 2026 15:29:57 +0000 (UTC)
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 2D6531131BA;
-	Thu, 17 Dec 2026 15:29:40 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 7CAAA1131C0;
+	Thu, 17 Dec 2026 15:29:56 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 17D074056F;
-	Thu, 17 Dec 2026 15:29:40 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 6CB15403C3;
+	Thu, 17 Dec 2026 15:29:56 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1797521379;
- b=pmJvT4cPogLT8ivRqVtW0aGZ3iSA/QvnmW3Smz9peMz1GyvF3Sv9lOz+DfrAk+0yqwD/t
- 4HFq9768tBS7VPrAi6cvQHhyh2mz5ryPmJ+oPQMIVSef+Mx+d4sG9jhMg/OeBdA9qJ9ud6E
- HiMVcsL1ZJMVdrBBlug3chELaDxVc6cYX7DXRFLRsrKk2/nBLxnOr3lK6zuzdeSVMdpHCAp
- tNSmBuG+W6AE/L1GbsCA/tdTyudBluC2zGdnP4R88Z/9FcC6kkXS9tVjfq4q6kM4qKq5tOw
- h5NAab1VNUd/R/8cIAmwQnYqFb/EGNRXwx2myGyoEQMfhRqP07TB0vcinBtA==
+ s=20240201; t=1797521396;
+ b=d2AgHle8JOc5sLvCKggwOknKpRU3Ik09wfNWToGbauX5XK3VPEvJ8NbWW0/Ce9J1m907O
+ vVSmHM8q5JqDnMemxzQrp57x2q6Aqn7gB6rk5IXLmBOajimI6ka6Qjbc1AoaxSY7tUDmqAM
+ uUrSyahu5KZf2dHfU4AN6JmmOxIT3Zt+DIaEG7XAIUVchxL1YiksQtWdQ7cDXdzftcpksuI
+ S2fIxGbzB7IoSlDbG8ATZcf9dGVJGS07JudwwZX/IT1BKZxXzVRBMI9NCKjKytq0KYfSfvs
+ ahtzExyaNkv6mfD/rcihbp/9YOY4JSdwTyEX9UudhwtkezyBhfNM+HTicEtA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1797521379; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1797521396; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=TnTmNP6TgkRZwOenheHaqfLTiotZNbL/ycNXlFxG2dg=;
- b=NEsYX7DzHdYW7Iky2dnErR57HnyHPRpUUrdQvvuCqAYCxbR8K4Pvjiv9kl4Tl3EfBAIa2
- 6kAFQQLk57lzUMA9WsvkuwslSUKWMsiCPL5tvIO2tOi/dKqy0/h3m1RdiXCxWIR4XmVCiy5
- xUBrDWPCJ9TbKun2kNyEOamIRJZsq55Tm7Er7DJany49lXcNzLitWDShmYUVVwEXB4SxvfH
- 27mu80gjiBzlSS3JUWt99uYHzn/yPo42QCH5ezcA596iIqIir6yw+SXRPS29aXm2nAellcu
- Q3cTBYWNGLg9jp709X3ECL3aGTnubIceHXOw7a/isr5F46pd06A1rUXNqd3A==
+ bh=zyFrETiv0wXWZzvUsCkWct5wfNhQCWxhHUGLJwQCufw=;
+ b=Zap2ir8q8fTfbQoif5XBSMTwEXHQVAY5JA9pAMq7AXbTNZQAYdP6o9/Kc3H+z4FBIhxrC
+ waDvCA8liwYncLnw33JyXoRsL0owBWFY0gh1MEjBFQD7zhJUrIHPuL8v54OtEed4cNSrWkI
+ vtuKDOMAfCdBKBk1HC4UY15rOhziZgMduhTUubt0RpUUQevBKLl9bCJ8FccLbxNscxhD28N
+ nS5OdXv+37EoMzmsmdl9tQKwiF+5Cz8wG68vtG5jukDQ3GaRn9b1IMFdFLigldsrVj7J/w4
+ OPxRUeqKObhO2tJAlHSCego1K+5A67CUxmtgSUiCjrbcUCda5O5h1Mjl3LCw==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
  dkim=fail;
  arc=none;
@@ -38,29 +38,25 @@ ARC-Authentication-Results: i=1; mail.freedesktop.org;
 Authentication-Results: mail.freedesktop.org; dkim=fail;
  arc=none (Message is not ARC signed); dmarc=none
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id A0D8440041
-	for <nouveau@lists.freedesktop.org>; Mon, 14 Dec 2026 05:15:40 +0000 (UTC)
-X-Greylist: delayed 1750 seconds by postgrey-1.36 at gabe;
- Mon, 14 Dec 2026 05:15:40 UTC
+	by kara.freedesktop.org (Postfix) with ESMTPS id 8DC8640041
+	for <nouveau@lists.freedesktop.org>; Mon, 14 Dec 2026 05:18:27 +0000 (UTC)
 Received: from r502br.hmservers.net (r502br.hmservers.net [189.113.11.136])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 64F2110E0B8;
-	Mon, 14 Dec 2026 05:15:40 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 5958310E6B1;
+	Mon, 14 Dec 2026 05:18:27 +0000 (UTC)
 Received: from [177.10.225.7] (port=9530 helo=DellNote)
 	by r502br.hmservers.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <gustavo.c.assis@deverity.com.br>)
-	id 1xcxy9-00000005mYR-08IP;
-	Mon, 14 Dec 2026 01:47:26 -0300
+	id 1xcxwe-00000005mYR-3Fns;
+	Mon, 14 Dec 2026 01:45:54 -0300
 From: Gustavo Camillo <gustavo.c.assis@deverity.com.br>
 To: Lyude Paul <lyude@redhat.com>,
 	Danilo Krummrich <dakr@kernel.org>
-Subject: [RFC PATCH 2/2] drm/nouveau/clk: use the current temperature when
- programming a cstate
-Date: Mon, 14 Dec 2026 01:45:10 -0300
-Message-ID: <20261214044510.30328-3-gustavo.c.assis@deverity.com.br>
+Subject: [RFC PATCH 0/2] drm/nouveau: reclocking a GK107 with a PWM-flagged
+ GPIO-VID volt table
+Date: Mon, 14 Dec 2026 01:45:08 -0300
+Message-ID: <20261214044510.30328-1-gustavo.c.assis@deverity.com.br>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214044510.30328-1-gustavo.c.assis@deverity.com.br>
-References: <20261214044510.30328-1-gustavo.c.assis@deverity.com.br>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -80,19 +76,18 @@ X-MailFrom: gustavo.c.assis@deverity.com.br
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation
-Message-ID-Hash: YYFOF7TYT57S626LZZ6IC2GZS4S4LAAU
-X-Message-ID-Hash: YYFOF7TYT57S626LZZ6IC2GZS4S4LAAU
-X-Mailman-Approved-At: Thu, 17 Dec 2026 15:29:37 +0000
+Message-ID-Hash: BUVGTVWOVP74LYWK7ASZQJUHNVCD7B57
+X-Message-ID-Hash: BUVGTVWOVP74LYWK7ASZQJUHNVCD7B57
+X-Mailman-Approved-At: Thu, 17 Dec 2026 15:29:54 +0000
 CC: nouveau@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- Gustavo Camillo <gustavo.c.assis@deverity.com.br>,
- Gustavo Camillo <guto00741@yahoo.com.br>
+ Gustavo Camillo <gustavo.c.assis@deverity.com.br>
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/YYFOF7TYT57S626LZZ6IC2GZS4S4LAAU/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/BUVGTVWOVP74LYWK7ASZQJUHNVCD7B57/>
 Archived-At: 
- <https://lore.freedesktop.org/20261214044510.30328-3-gustavo.c.assis@deverity.com.br/>
+ <https://lore.freedesktop.org/20261214044510.30328-1-gustavo.c.assis@deverity.com.br/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -100,81 +95,90 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since commit 61a8b84f1cff ("drm/nouveau/clk: Let nvkm_clk_tstate take a
-temperature value"), other subdevs are expected to report temperature
-changes through nvkm_clk_tstate(). Nothing calls it, so clk->temp stays
-at its init value of 90 C forever. The cstate validity check and
-nvkm_volt_set_id() both pass clk->temp to nvkm_volt_map(), so any VBIOS
-voltage curve with a temperature term is always evaluated for a hot
-chip.
+Hi,
 
-On GK107 (Quadro K1000M), the vmap entries add 31.25 mV below 60 C.
-With clk->temp stuck at 90, the 645 MHz cstate ran at 925 mV while the
-chip was at 40-56 C. The VBIOS asks for 956.25 mV in that range.
+On a Dell Precision M4700 with a Quadro K1000M (GK107, 10de:0ffc,
+subsystem 1028:153e, VBIOS 80.07.52.00.19), reclocking does not work.
+Every pstate change fails with:
 
-Read the sensor in nvkm_cstate_prog() before choosing the cstate and
-setting the voltage, so that the selection follows the VBIOS curve for
-the actual temperature. Nothing changes when the sensor is unavailable.
+  volt: couldn't set 887500uv
+  clk: failed to raise voltage: -22
+  clk: error setting pstate 1: -22
 
-This is not a complete fix: nothing re-evaluates the cstate when only
-the temperature changes after programming. That would need periodic
-nvkm_clk_tstate() calls with some hysteresis, plus nvkm_pstate_work()
-re-running nvkm_cstate_prog() when only clk->temp changed. I am happy
-to work on that if the approach is acceptable.
+and the core stays at 405 MHz. The cause is that the voltage table
+(v0x50) is flagged as PWM, while the board actually uses three GPIO VID
+pins and has no VID_PWM GPIO. nouveau falls back to GPIO mode with an
+empty VID list (max_uv 312500), so every cstate is rejected. Patch 1
+has the details, the evidence from the VBIOS and BAR0, and an opt-in
+quirk that builds the VID list from the table.
 
-Tested on the Quadro K1000M with the GPIO VID quirk from the previous
-patch (max VID 7). Setting pstate 0f at about 40 C now selects 585 MHz
-at 925 mV, the highest cstate whose vmap voltage fits under the 925 mV
-limit at that temperature, with no errors. glxgears runs at about 985
-FPS, versus about 1058 at 645 MHz without this patch.
+While validating that, I found a second, generic problem: nothing calls
+nvkm_clk_tstate(), so clk->temp stays at 90 C forever. VBIOS voltage
+curves with a temperature term are therefore always evaluated for a hot
+chip. On this GK107 that means 31 mV less than the VBIOS asks for below
+60 C. Patch 2 is a minimal fix.
 
-This patch was developed with an AI coding assistant (Claude Opus 5.5
-by Anthropic). It found the missing caller, wrote the code and drafted
-this description. I reviewed the result and ran the tests on my
-hardware.
+Both are sent as RFC:
+ - Patch 1 depends on a 12.5 mV/unit reading of the voltage table
+   entries that I could only infer. It lines up with the vmap-derived
+   pstate voltages and the hwmon readback, but not with the vpstate
+   base clock: 850 MHz would need about 1.025 V according to the cstep
+   and vmap tables, above the 925 mV table maximum. If anyone knows how
+   this table variant is meant to be read, I'd appreciate a pointer. I
+   can also test a different approach, for example treating the voltage
+   as fixed when vid_nr == 0.
+ - Patch 2 does not re-evaluate when the temperature changes later.
 
-Fixes: 61a8b84f1cff ("drm/nouveau/clk: Let nvkm_clk_tstate take a temperature value")
-Signed-off-by: Gustavo Camillo <guto00741@yahoo.com.br>
-Signed-off-by: Gustavo Camillo <gustavo.c.assis@deverity.com.br>
----
- drivers/gpu/drm/nouveau/nvkm/subdev/clk/base.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+Results on this machine (kernel 7.4.0-rc5, Mesa 26.3.1), with both
+patches and nouveau.config=NvVoltGpioQuirk=7:
 
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/clk/base.c b/drivers/gpu/drm/nouveau/nvkm/subdev/clk/base.c
-index 1cb83ed..21c832e 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/clk/base.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/clk/base.c
-@@ -166,6 +166,23 @@ nvkm_cstate_prog(struct nvkm_clk *clk, struct nvkm_pstate *pstate, int cstatei)
- 	struct nvkm_cstate *cstate;
- 	int ret;
- 
-+	/*
-+	 * nvkm_clk_tstate() has no callers, so clk->temp otherwise stays at the
-+	 * init default of 90C.  Vmap entries with temperature terms (e.g. extra
-+	 * voltage below 60C on GK107) are then evaluated for a hot chip, and a
-+	 * cold chip runs below the VBIOS voltage for the chosen cstate.  Use the
-+	 * current sensor reading when programming a cstate.
-+	 */
-+	if (therm) {
-+		int temp = nvkm_therm_temp_get(therm);
-+
-+		if (temp >= 0 && temp != clk->temp) {
-+			nvkm_debug(subdev, "cstate prog: temperature %d -> %d C\n",
-+				   clk->temp, temp);
-+			clk->temp = temp;
-+		}
-+	}
-+
- 	if (!list_empty(&pstate->list)) {
- 		cstate = nvkm_cstate_get(clk, pstate, cstatei);
- 		cstate = nvkm_cstate_find_best(clk, pstate, cstate);
+  07: core 270-405 MHz memory 810 MHz
+  0f: core 270-645 MHz memory 1800 MHz AC DC *
+  AC: core 585 MHz memory 1800 MHz      (chip below 60 C)
+
+  - hwmon in0: 837 mV at 07, 925 mV at 0f
+  - offscreen FP32 ALU throughput: 07 -> 0f ratio 1.445 (core clock
+    ratio 1.444); fill rate 3.85 px/clk at both pstates
+  - 90 s combined GL + Vulkan load: peak 56 C, no errors
+
+Relevant VBIOS bytes, so the tables can be checked without the dump:
+
+  BIT 'P' -> voltage table @ 0x8656 (v0x50, hdr 0x1d, 8 x 4 bytes):
+    50 1d 04 08 01 03 07 10 00 01 34 df 0a 00 30 8c
+    11 00 4a ac 04 01 6a 18 00 00 00 c0 00
+    00 43 00 80  01 44 80 80  02 45 00 81  03 46 80 81
+    04 47 00 82  05 48 80 82  06 49 00 83  07 4a 80 83
+
+  GPIO table @ 0x5b53 (v0x41), the VID entries; there is no 0x81:
+    0b 04 00 00 4f   line 11, func 0x04 (VID0)
+    05 05 00 00 4f   line 5,  func 0x05 (VID1)
+    06 06 00 00 4f   line 6,  func 0x06 (VID2)
+
+I can send the full VBIOS dump off-list (93696 bytes, sha256
+a609e37f8eda4b5fc4e74c7de1a7dd87fce7431426cbd2422d2818a0ca796df0),
+my decoder scripts or an mmiotrace, and I'm happy to test patches.
+
+Disclosure: I used an AI coding assistant (Claude Opus 5.5 by
+Anthropic) for this work. It decoded the VBIOS tables, found both
+problems, and wrote the patches and drafts of these messages. I
+reviewed everything and ran all of the tests on my hardware.
+
+Gustavo Camillo (2):
+  drm/nouveau/volt/gk104: add opt-in GPIO VID quirk for PWM-flagged
+    tables
+  drm/nouveau/clk: use the current temperature when programming a cstate
+
+ .../gpu/drm/nouveau/nvkm/subdev/clk/base.c    | 17 +++++
+ .../gpu/drm/nouveau/nvkm/subdev/volt/gk104.c  | 76 ++++++++++++++++++-
+ 2 files changed, 90 insertions(+), 3 deletions(-)
+
 -- 
 2.56.1
 
