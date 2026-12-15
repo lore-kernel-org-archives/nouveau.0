@@ -2,151 +2,147 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75FFC606A31D
-	for <nouveau@archiver.kernel.org>; Mon, 14 Dec 2026 22:44:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A667606A31D
+	for <nouveau@archiver.kernel.org>; Tue, 15 Dec 2026 06:14:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bg6ul7hC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1GmzK/W
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 6132D10FB0E;
-	Mon, 14 Dec 2026 22:44:02 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 4957810F63C;
+	Tue, 15 Dec 2026 06:14:21 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 4490B40669;
-	Mon, 14 Dec 2026 22:43:57 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 48022406BC;
+	Tue, 15 Dec 2026 06:14:16 +0000 (UTC)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1797288237;
- b=y8OZ0j9o0dVoMbaG/K5YsSKAEVP8Axv5Voj+WaYJAtDwtbwgGgN0juwgOdLToPM2to/mh
- ML353ntvpTshYluLQCYpKguMVyrV21ww4WpWh+BQK1RsJlt2eHI7J9jqYFBPphcwWy4agWI
- S9CGqeoFYEYlQ+PrdjWitRHWCxROsp2sGwkhTwmiZPxFS5XqX/Z91hO+uAVaB/QTRvCiLov
- jUrQ6rQyp3OqbmMQQHYYBweCdYzIrBhgdFzKFiUwdgHCcbJ2muj9Osy//u4n7vzk4UCfBQW
- 2xVUDxqNT97vMuAzdwgvQB+YhJWeMvjr7ko2yTO0h6mNLtFRCjqkvjSfcb5g==
+ s=20240201; t=1797315255;
+ b=gwuqdR04B3AKpwLVrKhY0QEgsKeadNGEqBPWC7eMVscdClkw56666UnBwlXOJp6x7R8qR
+ dX1Sr1Zz0kn2q81Ji0YpdCCL306aYt/Iu6sGyNCYL+XH807DCyWOgD2KsRh2KAVBU5Ce8Gw
+ 68BETSLgPZsLje6ri4Z967ScfuH0zfwPCvY5yPBXpTEezNQxkG6EjZbciqain6F28EVktqZ
+ 1cgHHf62uQffg8aOlF7XwDPQdIm+wD5bFiEcKNG6gPAqjzIGG89+ozgiPf/+t2Q3qOAHKo5
+ GK47ev6CNiMghGx5kkzxtG3FapNB/jHUlFXUhrxUSz0VcK7HWqmxnUQC7kGQ==
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1797288237; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1797315255; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=6yi89f+cQbTWwmf31Vq6cbrscXSAjF5iuMhGganhxHA=;
- b=rV06d/GGfVQahr28ehiYCAa26lzXwhonJ35UeL1wAsmqjuAepUWflxHWjJ7HfcbzueSe/
- Hp67Jo9XlqWx0Luhuay9KtcLuDENxDkQJlrE1VU9defbrFIkBIz+bYKtPDXEZvsWgRHEK8o
- fJ6KRTUI/mDAYV3ewxQX/y2h9BU4LZpXAafgvtsly32hxx8HxQBn8Q0Nltb0w08lYYKeadK
- ReESDDlxm4/rytGN8tscOAGsBUza8Nt5K1MQ1zis5H5We8h9mfyf14hLV85hc7OxKtcv/Yi
- W+Uy45+Ob99J58qkjJw//qBHdg77kJuAvdg96ZyePeokHyU8XEjgj7MSypQg==
+ bh=S8V/5w+D8QfftJV5wQgtSttFwckiMz3pqpzvUVdaWW8=;
+ b=C1WkL7Cjuan5QTlHfeL3rQxDmUv0s5YdGm1IthSv1qGWZ61OjdICKRVNcUyUKXbUv0Mh6
+ 1edPMp1xrneHT2Pj5MR5VvWk5+gWquKzX6/jUOoy7OY5AaJjn5VXI6SiLmrCAvs1+3lCUgZ
+ 308q/1qj47z3bsCDuwWs0PnP+2F3RDD/lJb7PtL9dGXgqcoRb0VzR5PYAlNMpRWeQHAkw07
+ ugNGXN2ezyIZOGNGvr2EtFdQlVDaLzjkZhuodM8B20t26xByicG0T2TRSnzsenLfrdpFQC8
+ agcNZBxOLme+2AybnNvYrnzbnRfqtdDHrsBEef0c5S76gZpdiHWUyKlR4Pdw==
 ARC-Authentication-Results: i=2; mail.freedesktop.org;
- dkim=pass header.d=gmail.com;
+ dkim=fail header.d=kernel.org;
  arc=pass;
- dmarc=pass header.from=gmail.com policy.dmarc=quarantine
-Authentication-Results: mail.freedesktop.org; dkim=pass header.d=gmail.com;
+ dmarc=fail header.from=kernel.org policy.dmarc=quarantine
+Authentication-Results: mail.freedesktop.org; dkim=fail header.d=kernel.org;
  arc=pass;
- dmarc=pass (Used From Domain Record) header.from=gmail.com policy.dmarc=quarantine
+ dmarc=fail (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 20432401C9
-	for <nouveau@lists.freedesktop.org>; Mon, 14 Dec 2026 22:43:54 +0000 (UTC)
-Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com
- [209.85.222.177])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 0F2AE10ECB5
-	for <nouveau@lists.freedesktop.org>; Mon, 14 Dec 2026 22:43:49 +0000 (UTC)
-Received: by mail-qk1-f177.google.com with SMTP id
- af79cd13be357-94caa6bc4d1so19855985a.1
-        for <nouveau@lists.freedesktop.org>;
- Mon, 14 Dec 2026 14:43:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797288228; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VqYZRGVhtOHgqKGFluTBQ3ejOpxXQQApV6Oj5X79GPzhC6Z84bRj+hmhV62UXg+TWP
-         26uKz7DBoj33yScGsiwkfey9O7oXdM07QMc33W8c6AsJL3D2cgp/FyRi3ew5QVoesozD
-         VDHV8N5lOq1uPQg0QVIQfCcaB2QzT0/Bgzv2MNJtFbvEjRbHuB5q8R+hve2sZOefvzHD
-         S/rfyUQ/t3brh2R4drMWixZsTxwz5JchfZQY70WnClBAebyG4F73+RB6/crJkGxKDK0r
-         sp9vLZQg20u2h8xn18080VuromZ3yjBT18VQGw4lAVsDhq8AUIh8dGyzxKF85Qvj9z+a
-         5ktg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=6yi89f+cQbTWwmf31Vq6cbrscXSAjF5iuMhGganhxHA=;
-        fh=UjjWh8hoX4leXtp8RKvatQ07tpJGvfecl/HFe+H9mKY=;
-        b=V4W+NHh+VrW6xjsVPiizcYLPj+B9GOBMQ3slR3QO8f1u+uxGmJc/LYSApD0IK+8pMN
-         v7NNxVlWi3EF/+NdYEPuahwQRidVAi5ShtM7gvVOGCFHCuQTsUv/y4nnqyyvWzYD4mpb
-         wQHJ43i0AyXxQ/NcJ0KXO1QJK1l6DAfa9j1n6Y7I+sgErq7VC1sqyGx1tROjtsGI9r2+
-         3b6LmjhXBTYhTK4RxDTA0QSR/tQ2JApRuGyJX+1d9KQxTXM1yI8WxjLcfVLPZF2tvZX9
-         4+JcLCWzFjDFH2ppcnMyqms2nM5Gqv1Houi4QZ3y+4s0cNQcrmELWXkyu7X1+KYl4ZmC
-         W+4A==;
-        darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797288228; x=1797893028;
- darn=lists.freedesktop.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6yi89f+cQbTWwmf31Vq6cbrscXSAjF5iuMhGganhxHA=;
-        b=bg6ul7hCYRO9DOw4lP9zv02KpMZaDIQnmXrOIlgcejhDLcdvXHSAI0Fpfr9G5qJY47
-         6ijJxnLeoZ9+vHXh/yZPzP2SliwBNqmEv1aEixUiDT4tmSSD+e4AwWDwirViy63qXVqo
-         iXjYTbWAkmf3q/L8ElIVKPrjtwtuwicBdyWjgL9BrU/rTKHvWnjejVVWvoRKVbV/3tAq
-         mtbUJCkw+7QjrFKgT1J208oTdZz7b4vMR9hre/LwrYLdhimRvZg7UH1MQfPaz4fKqEuD
-         1UBCTkozc6BviiRYv/x6YurKVqwbV5cO46xXEyTAkQITeelzs83+1TyrAqU24BI161Xb
-         QXsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797288228; x=1797893028;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=6yi89f+cQbTWwmf31Vq6cbrscXSAjF5iuMhGganhxHA=;
-        b=MP6RfOwrs3FZExmDeuVgvF+e5IgjvgxDQnlc7f3kSE/T+TcEecgnD7kcxveqyc7l55
-         vuypkOn/raZokzZixs8jG2CfP4Cxr+NDNX41fFXZOKsxuIfn+8S7AI8yMNPBg9bHiDlE
-         72IapLMgMm/s2q5PE1l7XioS1uPpH2Q0gKt+2l84Z4xWefjrV3KkZVkTbiGxS/GmRynl
-         mXaAXzPHKLCTvDEBM51r9UDyzwLjARKsiTJuj0dyutGudyMmZe4lAPiz5zXMgMTmycYr
-         HY+lxeuh0o2LgalbiUIAxqJM8wrK64PWJll4lLm07HCB7GwlvnG9mx8mFL1nJnGW3hYe
-         borQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErFrnL3ZH8QlvAF8o0tzjTaV9nA5aJDOU6U1V0sKquzoCvWpnVA6bHILxO/S/YDB+7rUyix3VJU+@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9FMpFTmvLX9/jq2x4pmkSXVqQgVMu8JMQuiVaW331vPpgiSoBz
-	E5NEfu1HmWjivdc3O3yKzyoaMFjn2fTLxHQ2nTgKvWXuCCbvvG7OorDFUPTPHWtitWj5U0AG0k/
-	MslbRYZJPeNZ4ew5AMq/DHEAoIuAwHkU=
-X-Gm-Gg: AZFdTZcQHvaAwd2WYMDNsxfncVQFzcyd5GDXAJWLiBIB/mzp9dVOJrfN641+Z7IP3CG
-	9XITPDXWscm+SHpbOnITLiMw5A1MSLvBYgQ5qaJWzx8pE1FjWfQ0ewdxL9cODpztLXWcRNlNzNV
-	PrRlShg10lz7tfeoA1ciT9Nop962kssDQYwJOe2xa885jMefHOWiodWqbDimsfYJZThxIQOCMuT
-	RXBdjgnqt687xY69Ljx9IpO2oyN4hGa2kq85DbZsjBFqwC21fOw73X7XWRZFurqYMt7QkVt+ZQf
-	qIXHv4L2QmX+VN0g09N3j85RX0GbKcF17MG0VuHYgi5XCaHWP1QBGrC6i5ijHmEM97F8LRzBg43
-	ByAHgNcRr4KtOwfQOg551dLkJQUD76ZGl0cIb0jqB1h3uAKxxhoCuCzHHuxkd9rZor879RF9cCn
-	5NHWJmfs18mgV8xb1nUrcnsFQ=
-X-Received: by 2002:a05:620a:f04:b0:94c:9c60:bf42 with SMTP id
- af79cd13be357-94c9c60d207mr576542985a.16.1797288227576; Mon, 14 Dec 2026
- 14:43:47 -0800 (PST)
+	by kara.freedesktop.org (Postfix) with ESMTPS id A1B7D402DE
+	for <nouveau@lists.freedesktop.org>; Tue, 15 Dec 2026 06:14:12 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 8CF9D10E884;
+	Tue, 15 Dec 2026 06:14:07 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 38BC144FF6;
+	Tue, 15 Dec 2026 06:14:07 +0000 (UTC)
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797315247;
+	b=RI9IVoVoHQpNnP8dX1+zvk2dM3BzacYWb2JPxRb4GPU57/iC0FNttxeAAff0y7+dx5R7
+	 sxwZs8TCFiQRfFemlVpIyN24Pix7l2G281xKMSpdyYPMGB3A/GEPD3sePay/Wp3FKTiDH
+	 c+IhekaJob30xQ2h0cJn8sJkHuOvIg8d78zjzJ8MaCro6TsitqguGB5q0FdJ8WNSrsz95
+	 hmauOxslG5+QTJPEHnRPf2QTJuxGLEDbS2JmDk/He80bvnhKgqC+RoPLTF9Xu3KdSiOiv
+	 GpkvZqzh/2+qllR/BqMtfHAq7w65wmNVGPWkzz74dwmpqiKiRbrUGyhis7kidm8lIPA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797315247;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=S8V/5w+D8QfftJV5wQgtSttFwckiMz3pqpzvUVdaWW8=;
+	b=Iz+6MbADCfXjI4/pA7I/7wCwdo4rEOZ81QO3W6+DA0JzGwjntQnqct4lhPxCc33xeoFt
+	 M+OIYyg+yee3B4a70BZEcP8AsUzI0J6UiZ08cDD4XhiCHA8No6/CY6MQgN+hDTbg97803
+	 meFiVa2lIqJuVVCvkAm0+OIIX7B3o1ufBLyySy3ZjxQXLtar64Zoz9wqmiRtc9GfVXwjR
+	 89BhCq+PWGcykQ4MD5T6LEbH+/pnsswASEvnUgztRtQ1KN/66oKq0+BfDvVCZI74A5a7S
+	 t+G+jwj56JQD/O7i938DjT5SMZS6Vbl2oup1no5noBQb0ZijGiHfKFfFBTMrdwoVcsA==
+ARC-Authentication-Results: i=1; smtp.kernel.org;
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
+ SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7F8271F00936;
+	Tue, 15 Dec 2026 06:14:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797315247;
+	bh=S8V/5w+D8QfftJV5wQgtSttFwckiMz3pqpzvUVdaWW8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=X1GmzK/W1ah3grkFOb/Zq/pRLQyeXm0qc680dbBROz+iYpUeWZdn+0qQq0Pjk9UwJ
+	 3oo0eOCqqeLQ2onjK7pcKtkMJsf8ZP+e53NZ529KA1eqL6C4Mk48aEnwA6ylVi9ptT
+	 dZxcs5ihfumNmk/4JNPG0+8OPiRi7iQxqJupKUHokfcFDIJBB1sBlAce0KjXC6TInH
+	 paX/pHmbPFi12Laozs2V8wqH8ORXGdGkTbAsai0/zK3XKLd4/tPsm82BeZ76kA0ohr
+	 h3laZvinN0WbD18g8zd+AO3n4jtqS/5HXL83QDw3zDjPN3khnBAxZTScmpySXxvmDS
+	 Ukwi4tbjLt1cA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D41FD53FCF;
+	Tue, 15 Dec 2026 06:14:05 +0000 (UTC)
+From: Dave Airlie via B4 Relay <devnull+airlied.redhat.com@kernel.org>
+Subject: [PATCH 0/4] drm/nouveau: avoid waking up on vulkan userspace
+ probes.
+Date: Tue, 15 Dec 2026 16:13:55 +1000
+Message-Id: <20261215-nouveau-no-wake-v1-0-f498cc90a688@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261214222318.17420-1-mohamedahmedegypt2001@gmail.com>
- <20261214222318.17420-3-mohamedahmedegypt2001@gmail.com>
-In-Reply-To: <20261214222318.17420-3-mohamedahmedegypt2001@gmail.com>
-From: Dave Airlie <airlied@gmail.com>
-Date: Tue, 15 Dec 2026 08:43:35 +1000
-X-Gm-Features: Aa3M54p89lpWgTDSPnU0T8La53nb3-s6YzHodx2f4qvyWxU5Xxkb0CVEjOz1zl4
-Message-ID: 
- <CAPM=9tyPtsXnmhHW9VqEaZJVHpSc0OqhXO+qqMOXRWEJMu+jOw@mail.gmail.com>
-Subject: Re: [PATCH 2/2] drm/nouveau/bar: implement XAL_EP UFLUSH for Hopper
- and Blackwell
-To: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Message-ID-Hash: 4GDCO7NCSFEGNOIVPSYQNPYZO7EDN2BX
-X-Message-ID-Hash: 4GDCO7NCSFEGNOIVPSYQNPYZO7EDN2BX
-X-MailFrom: airlied@gmail.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MQQqAIBQFrxJ/nZBmLbpKtNB81SfQUKwgunvSa
+ pjFzEMJkZFoqB6KODlx8EVkXdG8Gb9CsCtOqlG9VLITPuQTJheKy+wQWloLq+G6pqVSHREL3/9
+ xnN73A3armN1hAAAA
+X-Change-ID: 20261215-nouveau-no-wake-41bbeb4ed503
+To: Lyude Paul <lyude.paul@maintainer.cc>,
+ Danilo Krummrich <dakr@kernel.org>, David Airlie <airlied@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1929; i=airlied@redhat.com;
+ h=from:subject:message-id;
+ bh=EUXhVfFm+RWB4C4TOkmEzKqsGATTF531FSvbhx1qS4Y=;
+ b=owEBbQKS/ZANAwAKAQx081l5xIa+AcsmYgBrINqnBAfnE9aXjzuiLHp5RwaLduiXjRJ2HOVm2
+ OU7ZcG0fumJAjMEAAEKAB0WIQQQptkdobBb0p9t66wMdPNZecSGvgUCayDapwAKCRAMdPNZecSG
+ vo81D/0fBZRsvsGnl7Zl6vG+dRD2AusXDQlCw6yaEOdwomW4+A9VXNzA95tMPzujq/ZnhsSDgTB
+ m/tF60fblSGgbN/rq6S6raQGcpG+qUqTSAnNCZRQXz0KYrSEBjvMiZ3KjFKdnSKrWbot1eC+Aaj
+ 6gZPZ3RIxxwxJjfRCvGGPCOrT/vdo4veqJ/9ZaVValn2pQ2xqtmNT23iHW+eIUFY/XcVdZQrpdK
+ xEiPLkINR0jlX2P4aZV46HwE3mVDzueS1VmNEzb4iub9o0qajt2V/YuOScZxHkNQbUIj+sA9eSC
+ 15GXbCPsKt3HGI21u7Pz9r3UAxAS7zB5ynq1K8Mv4UAIIs+RLnAyWcmBOxEfV3B5TqAjMCrJj9p
+ LJEp2mvTq5nMWjofpZQCTq+DNhUHCuH7pTAfIDYcfnXwUnmrJrkhoNeRWsSHKe6d9Q7pjYDTfPh
+ BWQ7k1Ekq6is79m4GZLLI4D+f+6BwE0Qbh0oiz4mjT1db0CrBLU2jcPe9OUWoiWT7NgIeOUiHXT
+ x2n6SPE4o8u48xF/FlAY9zpKXS22v4+EyrFEBV+zv4Uga4DuNWmp2lqpkeoOILvFommzA+tMxoY
+ InGQFy8K9Whynn2fYVGzkinnORv5XcmpRSdlfwMdO40qs8rB2ph2ResyRevJInSV7RBF3gSATHs
+ lap6A8rrkP+/JZQ==
+X-Developer-Key: i=airlied@redhat.com; a=openpgp;
+ fpr=10A6D91DA1B05BD29F6DEBAC0C74F35979C486BE
+X-Endpoint-Received: by B4 Relay for airlied@redhat.com/default with
+ auth_id=1321
+X-Original-From: Dave Airlie <airlied@redhat.com>
+Message-ID-Hash: VHNNX2CAPAQUAX6DFI6D5K36NFLR4W4F
+X-Message-ID-Hash: VHNNX2CAPAQUAX6DFI6D5K36NFLR4W4F
+X-MailFrom: devnull+airlied.redhat.com@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
  administrivia; implicit-dest; max-recipients; max-size; news-moderation;
  no-subject; digests; suspicious-header
-CC: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- Danilo Krummrich <dakr@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>,
- Mary Guillemard <mary@mary.zone>, nouveau@lists.freedesktop.org,
- stable@vger.kernel.org
+CC: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ Dave Airlie <airlied@redhat.com>
 X-Mailman-Version: 3.3.10
 Precedence: list
+Reply-To: airlied@redhat.com
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/4GDCO7NCSFEGNOIVPSYQNPYZO7EDN2BX/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/VHNNX2CAPAQUAX6DFI6D5K36NFLR4W4F/>
 Archived-At: 
- <https://lore.freedesktop.org/CAPM=9tyPtsXnmhHW9VqEaZJVHpSc0OqhXO+qqMOXRWEJMu+jOw@mail.gmail.com/>
+ <https://lore.freedesktop.org/20261215-nouveau-no-wake-v1-0-f498cc90a688@redhat.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -154,48 +150,56 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> --- /dev/null
-> +++ b/drivers/gpu/drm/nouveau/nvkm/subdev/bar/gh100.c
-> @@ -0,0 +1,45 @@
-> +// SPDX-License-Identifier: MIT
-> +#include "gf100.h"
-> +
-> +#include <nvhw/ref/gh100/pri_nv_xal_ep.h>
-> +#include <subdev/gsp.h>
-> +#include <subdev/timer.h>
-> +
-> +static void
-> +gh100_bar_flush(struct nvkm_bar *bar)
-> +{
-> +       struct nvkm_device *device = bar->subdev.device;
-> +       unsigned long flags;
-> +       u32 token;
-> +
-> +       spin_lock_irqsave(&bar->lock, flags);
-> +       token = nvkm_rd32(device, NV_XAL_EP_UFLUSH_FB_FLUSH) & 0x7fffffff;
-> +       nvkm_msec(device, 2000,
-> +               u32 done = nvkm_rd32(device, NV_XAL_EP_UFLUSH_FB_FLUSH_COMPLETED);
-> +
-> +               if (!(done & BIT(31)) ||
-> +                   ((token - (done & 0x7fffffff)) & 0x7fffffff) >
-> +                   NV_XAL_EP_MEMOP_MAX_OUTSTANDING)
-> +                       break;
-> +       );
-> +       spin_unlock_irqrestore(&bar->lock, flags);
-> +}
+At the moment when gtk starts an app even on the primary intel GPU
+with a secondary NVIDIA, it has to wake the GPU up which can take
+seconds.
 
-I think I'd like this split out like
+The purpose of this series is to put in place lazy instantation of
+some things and provide a new API to allow userspace vulkan probes
+to occur without waking up the GPU.
 
-https://gitlab.freedesktop.org/nouvelles/kernel/-/blob/nouveau-bar-ltc-changes/drivers/gpu/drm/nouveau/nvkm/subdev/bar/gh100.c#L44
+This removes the device wake up from open and a number of ioctls,
+and provides a new uAPI addition to probe for supported classes
+without waking up the GPU.
 
-I also don't think we need the spin lock here, the hw design is suck
-that each thread can get it's own token and wait for it independently.
+The userspace to take advantage of this is:
+https://gitlab.freedesktop.org/airlied/mesa/-/commits/nvk-no-wake
 
 Dave.
+
+---
+Dave Airlie (4):
+      drm/nouveau/fifo: add nvkm_fifo_engine_sclass_get()
+      drm/nouveau/abi16: return engine classes from the device sclass query
+      drm/nouveau: add a separate lock class for internal drm client.
+      drm/nouveau: make open/ioctl not always wake card up.
+
+ drivers/gpu/drm/nouveau/include/nvif/ioctl.h       |   3 +
+ drivers/gpu/drm/nouveau/include/nvkm/engine/fifo.h |   4 +
+ drivers/gpu/drm/nouveau/nouveau_abi16.c            | 124 +++++++++++++++------
+ drivers/gpu/drm/nouveau/nouveau_abi16.h            |   2 +-
+ drivers/gpu/drm/nouveau/nouveau_drm.c              | 117 ++++++++++++-------
+ drivers/gpu/drm/nouveau/nouveau_drv.h              |  72 +++++++++---
+ drivers/gpu/drm/nouveau/nouveau_exec.c             |   4 +-
+ drivers/gpu/drm/nouveau/nouveau_gem.c              |   6 +-
+ drivers/gpu/drm/nouveau/nouveau_sched.c            |   2 +-
+ drivers/gpu/drm/nouveau/nouveau_uvmm.c             |  55 +++++----
+ drivers/gpu/drm/nouveau/nouveau_uvmm.h             |  10 ++
+ drivers/gpu/drm/nouveau/nvkm/engine/fifo/base.c    |  86 ++++++++++++++
+ 12 files changed, 371 insertions(+), 114 deletions(-)
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261215-nouveau-no-wake-41bbeb4ed503
+
+Best regards,
+-- 
+Dave Airlie <airlied@redhat.com>
+
+
