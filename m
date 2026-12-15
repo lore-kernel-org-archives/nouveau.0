@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A667606A31D
-	for <nouveau@archiver.kernel.org>; Tue, 15 Dec 2026 06:14:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9452E606A31D
+	for <nouveau@archiver.kernel.org>; Tue, 15 Dec 2026 06:14:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1GmzK/W
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=baEXNY+q
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 4957810F63C;
-	Tue, 15 Dec 2026 06:14:21 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 6939B10F7BF;
+	Tue, 15 Dec 2026 06:14:26 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 48022406BC;
+	by kara.freedesktop.org (Postfix) with ESMTP id BBFC44083F;
 	Tue, 15 Dec 2026 06:14:16 +0000 (UTC)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1797315255;
- b=gwuqdR04B3AKpwLVrKhY0QEgsKeadNGEqBPWC7eMVscdClkw56666UnBwlXOJp6x7R8qR
- dX1Sr1Zz0kn2q81Ji0YpdCCL306aYt/Iu6sGyNCYL+XH807DCyWOgD2KsRh2KAVBU5Ce8Gw
- 68BETSLgPZsLje6ri4Z967ScfuH0zfwPCvY5yPBXpTEezNQxkG6EjZbciqain6F28EVktqZ
- 1cgHHf62uQffg8aOlF7XwDPQdIm+wD5bFiEcKNG6gPAqjzIGG89+ozgiPf/+t2Q3qOAHKo5
- GK47ev6CNiMghGx5kkzxtG3FapNB/jHUlFXUhrxUSz0VcK7HWqmxnUQC7kGQ==
+ s=20240201; t=1797315256;
+ b=jbIiTkZvFe3qZOMio5fg9YkXr8AwBJotHWMbwSFSe6CHEafVz6NjdfMq7os2yRXKq3wA3
+ RVJz1ScKpatzkjEwk4LDok4wxSSZYVkX3eH5w2Z6J6/pgKCg5LOX3cLZmF7qTbXcccTU6ko
+ PsRPwhTBD8t93zH0XlH7udFeI32pPNeIKPAXos/PLUZmOcVDs3+4rmKwAd0cIzYNDJF/qPu
+ sT1pLK69H7KrB2Oe8yY47C6mez6gojJqTnVrccV6qO6mgYZrpg2Xz+/onNfAFB+322RDMP4
+ vWoU5B2wOImf4VyDFbGs96hFmQL+4CDplfmbFdJ+5c1PB3bDJWtnTdalMtBw==
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1797315255; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1797315256; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=S8V/5w+D8QfftJV5wQgtSttFwckiMz3pqpzvUVdaWW8=;
- b=C1WkL7Cjuan5QTlHfeL3rQxDmUv0s5YdGm1IthSv1qGWZ61OjdICKRVNcUyUKXbUv0Mh6
- 1edPMp1xrneHT2Pj5MR5VvWk5+gWquKzX6/jUOoy7OY5AaJjn5VXI6SiLmrCAvs1+3lCUgZ
- 308q/1qj47z3bsCDuwWs0PnP+2F3RDD/lJb7PtL9dGXgqcoRb0VzR5PYAlNMpRWeQHAkw07
- ugNGXN2ezyIZOGNGvr2EtFdQlVDaLzjkZhuodM8B20t26xByicG0T2TRSnzsenLfrdpFQC8
- agcNZBxOLme+2AybnNvYrnzbnRfqtdDHrsBEef0c5S76gZpdiHWUyKlR4Pdw==
+ bh=xtzTinPN8I0K7W10KvKxvNXkUGVG5B9Zk4HyUM1qPlU=;
+ b=cWvIflCdtlkWto1ew2u2/lZtDWZJ/wROMKK03a2QW9Dx3fo7Hjo8yciXs73CADRyfhhwp
+ xr0gqB+0RA6VMHsJNEdkjn3LuKjtQ5i82WmwJ3bDzqERlVRi43rZSgT5XQrIs7ZrYvjXmVR
+ 9Qv+1msarGIpggJ2rDEtSSJPY9cwM/hOhv7H3xFJ4cJW8wVELaAI63TgGSDbT14McwemKN9
+ I22GNR1gjSYIelXK5H/tdUMjoNoK0CwryDZBD/UGqO+G46XQxEZjLgJdlknPJIUC6c0IV2P
+ Ke0YYhIOkA/cs/1HrW2sDGS1JwqPkOPSHY4vdVeS1Vilx+9MEjHqK42gpWAw==
 ARC-Authentication-Results: i=2; mail.freedesktop.org;
  dkim=fail header.d=kernel.org;
  arc=pass;
@@ -41,33 +41,33 @@ Authentication-Results: mail.freedesktop.org; dkim=fail header.d=kernel.org;
  arc=pass;
  dmarc=fail (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id A1B7D402DE
+	by kara.freedesktop.org (Postfix) with ESMTPS id AF981402DE
 	for <nouveau@lists.freedesktop.org>; Tue, 15 Dec 2026 06:14:12 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 8CF9D10E884;
+	by gabe.freedesktop.org (Postfix) with ESMTPS id A73E510E98E;
 	Tue, 15 Dec 2026 06:14:07 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 38BC144FF6;
+	by sea.source.kernel.org (Postfix) with ESMTP id 8B1F04535C;
 	Tue, 15 Dec 2026 06:14:07 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797315247;
-	b=RI9IVoVoHQpNnP8dX1+zvk2dM3BzacYWb2JPxRb4GPU57/iC0FNttxeAAff0y7+dx5R7
-	 sxwZs8TCFiQRfFemlVpIyN24Pix7l2G281xKMSpdyYPMGB3A/GEPD3sePay/Wp3FKTiDH
-	 c+IhekaJob30xQ2h0cJn8sJkHuOvIg8d78zjzJ8MaCro6TsitqguGB5q0FdJ8WNSrsz95
-	 hmauOxslG5+QTJPEHnRPf2QTJuxGLEDbS2JmDk/He80bvnhKgqC+RoPLTF9Xu3KdSiOiv
-	 GpkvZqzh/2+qllR/BqMtfHAq7w65wmNVGPWkzz74dwmpqiKiRbrUGyhis7kidm8lIPA==
+	b=btmKh4aAwNB51Vv4ecFkEnUWJrj7miL1HMK6TYBZW/IwPUGUx+zBSWlit3vRSPcO5F9k
+	 2JhdpY9ZNOOdoqzlDgbmKdj6yOZzPTP7SLmyMzDdHjdKtGK93xzpTLujtCFhIpylpv4U4
+	 nIXEf/eF8N5UVMDimrL+k774EHLLyyML113ngjXHj30x8AIYMgSzhx59AgssnQGpCDrie
+	 SorIH1lGTHVun4BWOC4h0k1hzGlJ+zBwPQDh6XVYZycgvQWyT6b2j7TKtW3xQ2QTuDO3J
+	 VqICGQS+3KG0UeA+DfeSh4pPtPwnIFtnCP/TGv36K2eKdwZF1js3vcttTAd8NGBrEdw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797315247;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=S8V/5w+D8QfftJV5wQgtSttFwckiMz3pqpzvUVdaWW8=;
-	b=Iz+6MbADCfXjI4/pA7I/7wCwdo4rEOZ81QO3W6+DA0JzGwjntQnqct4lhPxCc33xeoFt
-	 M+OIYyg+yee3B4a70BZEcP8AsUzI0J6UiZ08cDD4XhiCHA8No6/CY6MQgN+hDTbg97803
-	 meFiVa2lIqJuVVCvkAm0+OIIX7B3o1ufBLyySy3ZjxQXLtar64Zoz9wqmiRtc9GfVXwjR
-	 89BhCq+PWGcykQ4MD5T6LEbH+/pnsswASEvnUgztRtQ1KN/66oKq0+BfDvVCZI74A5a7S
-	 t+G+jwj56JQD/O7i938DjT5SMZS6Vbl2oup1no5noBQb0ZijGiHfKFfFBTMrdwoVcsA==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xtzTinPN8I0K7W10KvKxvNXkUGVG5B9Zk4HyUM1qPlU=;
+	b=igbco4rDeG5RvAor9lfC/GS4D9p4MCB1EKPVc+K9fP0Ifzetizt7BphT9vfbD4cscW9f
+	 ofEDcftGvHOIAUGd0CyC6EZvtSkpatyOoYEFv5P4cbNVdRTN27uckEgFs2Agrgp88wGNB
+	 50UZXRCkNB/FrJ4PQiBtgcHQmDzdgI0Hm13DbGykbe4wUPhvEGYrYADYnpvEHrEsV2cLh
+	 pkybJbiMmuiAbxF8pQmplkO+3CsOMvUCJwkMnvM2XUkkDz67/ErYqi3Nj+lZ8s1ZoUdCB
+	 VZutrnG5QNUUNUOCq/ScNAp0yi3vjhyfDVKM7D80H97dEJG89PxdswcXXVkwAQ0+GQQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org;
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
@@ -75,59 +75,56 @@ Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
  SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7F8271F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id CBBBF1F01569;
 	Tue, 15 Dec 2026 06:14:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797315247;
-	bh=S8V/5w+D8QfftJV5wQgtSttFwckiMz3pqpzvUVdaWW8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=X1GmzK/W1ah3grkFOb/Zq/pRLQyeXm0qc680dbBROz+iYpUeWZdn+0qQq0Pjk9UwJ
-	 3oo0eOCqqeLQ2onjK7pcKtkMJsf8ZP+e53NZ529KA1eqL6C4Mk48aEnwA6ylVi9ptT
-	 dZxcs5ihfumNmk/4JNPG0+8OPiRi7iQxqJupKUHokfcFDIJBB1sBlAce0KjXC6TInH
-	 paX/pHmbPFi12Laozs2V8wqH8ORXGdGkTbAsai0/zK3XKLd4/tPsm82BeZ76kA0ohr
-	 h3laZvinN0WbD18g8zd+AO3n4jtqS/5HXL83QDw3zDjPN3khnBAxZTScmpySXxvmDS
-	 Ukwi4tbjLt1cA==
+	bh=xtzTinPN8I0K7W10KvKxvNXkUGVG5B9Zk4HyUM1qPlU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=baEXNY+qNHMrt1MeoCNxVS5Tm1D76/DzT7yLnDrhP+YtGma49zdXKFR3RWyNcw1x2
+	 oGYwZgB2wh9JsWIfO3Ayky+9BVqzm+2DNyWNkjhNsV8ADJ5vD1jhF89+23SxNv+CZK
+	 9e1RTze1nbT4uhlWffKFfLQkdmfrRwx4LKS2uzJZs8f9gjK1fySLYWOa55jJLd/nBo
+	 qpxHJq5xySrBda5XH6Kb3sIQtnmsuLVrbli4xpjiBj1+TLe6awXwVVXAKv9QEH9IXb
+	 K2lW1qJlmQ6d5dVUynGjTHczvAJ7tkOiLj9Ls6FvIgvhDPRyQRW0By2ipIdITX10I+
+	 +87vb+UcIwEiA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D41FD53FCF;
-	Tue, 15 Dec 2026 06:14:05 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 58A3F53FC1;
+	Tue, 15 Dec 2026 06:14:06 +0000 (UTC)
 From: Dave Airlie via B4 Relay <devnull+airlied.redhat.com@kernel.org>
-Subject: [PATCH 0/4] drm/nouveau: avoid waking up on vulkan userspace
- probes.
-Date: Tue, 15 Dec 2026 16:13:55 +1000
-Message-Id: <20261215-nouveau-no-wake-v1-0-f498cc90a688@redhat.com>
+Date: Tue, 15 Dec 2026 16:13:56 +1000
+Subject: [PATCH 1/4] drm/nouveau/fifo: add nvkm_fifo_engine_sclass_get()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MQQqAIBQFrxJ/nZBmLbpKtNB81SfQUKwgunvSa
- pjFzEMJkZFoqB6KODlx8EVkXdG8Gb9CsCtOqlG9VLITPuQTJheKy+wQWloLq+G6pqVSHREL3/9
- xnN73A3armN1hAAAA
-X-Change-ID: 20261215-nouveau-no-wake-41bbeb4ed503
+Message-Id: <20261215-nouveau-no-wake-v1-1-f498cc90a688@redhat.com>
+References: <20261215-nouveau-no-wake-v1-0-f498cc90a688@redhat.com>
+In-Reply-To: <20261215-nouveau-no-wake-v1-0-f498cc90a688@redhat.com>
 To: Lyude Paul <lyude.paul@maintainer.cc>,
  Danilo Krummrich <dakr@kernel.org>, David Airlie <airlied@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1929; i=airlied@redhat.com;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4491; i=airlied@redhat.com;
  h=from:subject:message-id;
- bh=EUXhVfFm+RWB4C4TOkmEzKqsGATTF531FSvbhx1qS4Y=;
- b=owEBbQKS/ZANAwAKAQx081l5xIa+AcsmYgBrINqnBAfnE9aXjzuiLHp5RwaLduiXjRJ2HOVm2
- OU7ZcG0fumJAjMEAAEKAB0WIQQQptkdobBb0p9t66wMdPNZecSGvgUCayDapwAKCRAMdPNZecSG
- vo81D/0fBZRsvsGnl7Zl6vG+dRD2AusXDQlCw6yaEOdwomW4+A9VXNzA95tMPzujq/ZnhsSDgTB
- m/tF60fblSGgbN/rq6S6raQGcpG+qUqTSAnNCZRQXz0KYrSEBjvMiZ3KjFKdnSKrWbot1eC+Aaj
- 6gZPZ3RIxxwxJjfRCvGGPCOrT/vdo4veqJ/9ZaVValn2pQ2xqtmNT23iHW+eIUFY/XcVdZQrpdK
- xEiPLkINR0jlX2P4aZV46HwE3mVDzueS1VmNEzb4iub9o0qajt2V/YuOScZxHkNQbUIj+sA9eSC
- 15GXbCPsKt3HGI21u7Pz9r3UAxAS7zB5ynq1K8Mv4UAIIs+RLnAyWcmBOxEfV3B5TqAjMCrJj9p
- LJEp2mvTq5nMWjofpZQCTq+DNhUHCuH7pTAfIDYcfnXwUnmrJrkhoNeRWsSHKe6d9Q7pjYDTfPh
- BWQ7k1Ekq6is79m4GZLLI4D+f+6BwE0Qbh0oiz4mjT1db0CrBLU2jcPe9OUWoiWT7NgIeOUiHXT
- x2n6SPE4o8u48xF/FlAY9zpKXS22v4+EyrFEBV+zv4Uga4DuNWmp2lqpkeoOILvFommzA+tMxoY
- InGQFy8K9Whynn2fYVGzkinnORv5XcmpRSdlfwMdO40qs8rB2ph2ResyRevJInSV7RBF3gSATHs
- lap6A8rrkP+/JZQ==
+ bh=/KgJNfkjYZHXSOf9FypBrbcB57LW0Pds8tDqgvuhga4=;
+ b=owEBbQKS/ZANAwAKAQx081l5xIa+AcsmYgBrINqsbHojcl0Ptt4LVYg7NDX5t4+PgiJLmqFma
+ HIeFT+nkZSJAjMEAAEKAB0WIQQQptkdobBb0p9t66wMdPNZecSGvgUCayDarAAKCRAMdPNZecSG
+ vimLD/9T/T6nFsVG21lN/sq0pogdq2N8FfSnvJGQVK6fplyiOOXVf2cYCEnCxxVWRPNi34zqtni
+ jmZrKmB3wSkWfJ7NBkqmV/dLg+sxMxJXRVb7WL/zDm+hOlXyYwFUL/KtTU1b9AJPEJG6O182xGq
+ reEIMAVKNs9hRisMe+ROb1vMpl2V3q33m+Ocp/4aMA9ZyFiC0Ltp37jAxLHkwEEBscJXgu22GnV
+ bFRdCY7aZ05Il7oaJ+6/FGxH1+uuCtfSdqVuWWabaEBR6pS4+dPJHKylUh0D4yHEcLOUW2nRLP0
+ C5GCALmJy+3dbL9nxsDtWqIo0EJeQiPwosfi+9hJZTBdh6zlAJ5anJ13a7ygW6hO90NHXblrmpA
+ J0UcRfdAun6YOMm7XyNVEjLVsA5g6uIkQF2FL3MhTPneap+TIoHmktOWcBYWPhKXsc3kPw54xwO
+ suC7Q2mHURAdlAhDx5urAWeaExZ5R8anQ6Ni1C7SGtzYfVqhtWtwqTgVNBIF2Za1SCH4cR7JHk0
+ kBzovEQqSd6BCO91FbzNCWqdG/sxQes/NhS5psx8I0qYsYT7QnyLN+wSyvmJrUm5WyIhnzROmjC
+ TzESdG39Xcm74X9GGoCF/bv6eK1UCZ/zPUAlBz2lKCsyyElPe0iU+WXPD7YjCOz5ZDelspi3rPA
+ o4PMqYwvoEDD1uQ==
 X-Developer-Key: i=airlied@redhat.com; a=openpgp;
  fpr=10A6D91DA1B05BD29F6DEBAC0C74F35979C486BE
 X-Endpoint-Received: by B4 Relay for airlied@redhat.com/default with
  auth_id=1321
 X-Original-From: Dave Airlie <airlied@redhat.com>
-Message-ID-Hash: VHNNX2CAPAQUAX6DFI6D5K36NFLR4W4F
-X-Message-ID-Hash: VHNNX2CAPAQUAX6DFI6D5K36NFLR4W4F
+Content-Transfer-Encoding: 7bit
+Message-ID-Hash: 2SGY3SFU4K3RO4CD3HU4ZACKSYBN6DET
+X-Message-ID-Hash: 2SGY3SFU4K3RO4CD3HU4ZACKSYBN6DET
 X-MailFrom: devnull+airlied.redhat.com@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
@@ -140,9 +137,9 @@ Precedence: list
 Reply-To: airlied@redhat.com
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/VHNNX2CAPAQUAX6DFI6D5K36NFLR4W4F/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/2SGY3SFU4K3RO4CD3HU4ZACKSYBN6DET/>
 Archived-At: 
- <https://lore.freedesktop.org/20261215-nouveau-no-wake-v1-0-f498cc90a688@redhat.com/>
+ <https://lore.freedesktop.org/20261215-nouveau-no-wake-v1-1-f498cc90a688@redhat.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -150,56 +147,153 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-At the moment when gtk starts an app even on the primary intel GPU
-with a secondary NVIDIA, it has to wake the GPU up which can take
-seconds.
+From: Dave Airlie <airlied@redhat.com>
 
-The purpose of this series is to put in place lazy instantation of
-some things and provide a new API to allow userspace vulkan probes
-to occur without waking up the GPU.
+This adds a helper to wake over every runlist of the device,
+and return a combined list of engine classes. This is all
+static data from engine construction so doesn't require
+waking up the GPU or having an active channel.
 
-This removes the device wake up from open and a number of ioctls,
-and provides a new uAPI addition to probe for supported classes
-without waking up the GPU.
+This lets us build a total list of classes to give to userspace
+at probe time to avoid powering up a channel.
 
-The userspace to take advantage of this is:
-https://gitlab.freedesktop.org/airlied/mesa/-/commits/nvk-no-wake
-
-Dave.
-
+Signed-off-by: Dave Airlie <airlied@redhat.com>
 ---
-Dave Airlie (4):
-      drm/nouveau/fifo: add nvkm_fifo_engine_sclass_get()
-      drm/nouveau/abi16: return engine classes from the device sclass query
-      drm/nouveau: add a separate lock class for internal drm client.
-      drm/nouveau: make open/ioctl not always wake card up.
+ drivers/gpu/drm/nouveau/include/nvkm/engine/fifo.h |  4 +
+ drivers/gpu/drm/nouveau/nvkm/engine/fifo/base.c    | 86 ++++++++++++++++++++++
+ 2 files changed, 90 insertions(+)
 
- drivers/gpu/drm/nouveau/include/nvif/ioctl.h       |   3 +
- drivers/gpu/drm/nouveau/include/nvkm/engine/fifo.h |   4 +
- drivers/gpu/drm/nouveau/nouveau_abi16.c            | 124 +++++++++++++++------
- drivers/gpu/drm/nouveau/nouveau_abi16.h            |   2 +-
- drivers/gpu/drm/nouveau/nouveau_drm.c              | 117 ++++++++++++-------
- drivers/gpu/drm/nouveau/nouveau_drv.h              |  72 +++++++++---
- drivers/gpu/drm/nouveau/nouveau_exec.c             |   4 +-
- drivers/gpu/drm/nouveau/nouveau_gem.c              |   6 +-
- drivers/gpu/drm/nouveau/nouveau_sched.c            |   2 +-
- drivers/gpu/drm/nouveau/nouveau_uvmm.c             |  55 +++++----
- drivers/gpu/drm/nouveau/nouveau_uvmm.h             |  10 ++
- drivers/gpu/drm/nouveau/nvkm/engine/fifo/base.c    |  86 ++++++++++++++
- 12 files changed, 371 insertions(+), 114 deletions(-)
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261215-nouveau-no-wake-41bbeb4ed503
+diff --git a/drivers/gpu/drm/nouveau/include/nvkm/engine/fifo.h b/drivers/gpu/drm/nouveau/include/nvkm/engine/fifo.h
+index 96c16cfccf16..5107803367db 100644
+--- a/drivers/gpu/drm/nouveau/include/nvkm/engine/fifo.h
++++ b/drivers/gpu/drm/nouveau/include/nvkm/engine/fifo.h
+@@ -93,6 +93,10 @@ void nvkm_fifo_pause(struct nvkm_fifo *, unsigned long *);
+ void nvkm_fifo_start(struct nvkm_fifo *, unsigned long *);
+ bool nvkm_fifo_ctxsw_in_progress(struct nvkm_engine *);
+ 
++struct nvif_sclass;
++
++int nvkm_fifo_engine_sclass_get(struct nvkm_device *, struct nvif_sclass **);
++
+ int nv04_fifo_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struct nvkm_fifo **);
+ int nv10_fifo_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struct nvkm_fifo **);
+ int nv17_fifo_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struct nvkm_fifo **);
+diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/fifo/base.c b/drivers/gpu/drm/nouveau/nvkm/engine/fifo/base.c
+index 9dd924694306..63e2913117ae 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/engine/fifo/base.c
++++ b/drivers/gpu/drm/nouveau/nvkm/engine/fifo/base.c
+@@ -27,12 +27,15 @@
+ #include "runl.h"
+ #include "runq.h"
+ 
++#include <core/device.h>
+ #include <core/gpuobj.h>
++#include <core/oclass.h>
+ #include <subdev/bar.h>
+ #include <subdev/mc.h>
+ #include <subdev/mmu.h>
+ 
+ #include <nvif/cl0080.h>
++#include <nvif/object.h>
+ #include <nvif/unpack.h>
+ 
+ bool
+@@ -393,3 +396,86 @@ nvkm_fifo_new_(const struct nvkm_fifo_func *func, struct nvkm_device *device,
+ 
+ 	return nvkm_engine_ctor(&nvkm_fifo, device, type, inst, true, &fifo->engine);
+ }
++
++static int
++nvkm_fifo_engine_sclass_add(struct nvif_sclass **psclass, int *pcount,
++			    const struct nvkm_sclass *sclass)
++{
++	struct nvif_sclass *ret;
++
++	ret = krealloc(*psclass, sizeof(**psclass) * (*pcount + 1), GFP_KERNEL);
++	if (!ret)
++		return -ENOMEM;
++
++	ret[*pcount].oclass = sclass->oclass;
++	ret[*pcount].minver = sclass->minver;
++	ret[*pcount].maxver = sclass->maxver;
++
++	*psclass = ret;
++	(*pcount)++;
++	return 0;
++}
++
++/* Enumerate the object classes that can be instantiated on a channel,
++ * across every runlist, without requiring a channel to exist.
++ *
++ * Everything walked here is static data (engine class tables are built
++ * during engine construction, including on RM from static info), so it
++ * is safe to call with the device runtime-suspended.
++ *
++ * The returned kmalloc()ed array (owned by the caller) may contain
++ * duplicates, eg. one entry per CE instance for the copy class.
++ */
++int
++nvkm_fifo_engine_sclass_get(struct nvkm_device *device, struct nvif_sclass **psclass)
++{
++	struct nvkm_engine *engine = nvkm_device_engine(device, NVKM_ENGINE_FIFO, 0);
++	struct nvif_sclass *sclass = NULL;
++	struct nvkm_fifo *fifo;
++	struct nvkm_runl *runl;
++	struct nvkm_engn *engn;
++	int ret = 0, count = 0;
++
++	*psclass = NULL;
++	if (!engine)
++		return 0;
++	fifo = nvkm_fifo(engine);
++
++	list_for_each_entry(runl, &fifo->runls, head) {
++		nvkm_runl_foreach_engn(engn, runl) {
++			const struct nvkm_engine_func *func = engn->engine->func;
++
++			if (func->fifo.sclass) {
++				struct nvkm_oclass oclass;
++
++				for (int index = 0; ; index++) {
++					memset(&oclass, 0x00, sizeof(oclass));
++					oclass.engine = engn->engine;
++
++					func->fifo.sclass(&oclass, index);
++					if (!oclass.base.oclass)
++						break;
++
++					ret = nvkm_fifo_engine_sclass_add(&sclass, &count, &oclass.base);
++					if (ret)
++						break;
++				}
++			} else {
++				for (int index = 0; func->sclass[index].oclass; index++) {
++					ret = nvkm_fifo_engine_sclass_add(&sclass, &count,
++									  &func->sclass[index]);
++					if (ret)
++						break;
++				}
++			}
++
++			if (ret) {
++				kfree(sclass);
++				return ret;
++			}
++		}
++	}
++
++	*psclass = sclass;
++	return count;
++}
 
-Best regards,
 -- 
-Dave Airlie <airlied@redhat.com>
+2.56.1
 
 
