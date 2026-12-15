@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 449FE606A31D
-	for <nouveau@archiver.kernel.org>; Tue, 15 Dec 2026 13:37:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD132606A31F
+	for <nouveau@archiver.kernel.org>; Tue, 15 Dec 2026 14:04:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E95vlfno
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XzGXtegW
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 2119010FF32;
-	Tue, 15 Dec 2026 13:37:32 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id A7BEC10FF6D;
+	Tue, 15 Dec 2026 14:03:55 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 00A3340658;
-	Tue, 15 Dec 2026 13:37:27 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 8ACF840658;
+	Tue, 15 Dec 2026 14:03:50 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1797341846;
- b=FearYn8q3xQ4MSrK+H3Svvfo2gsfIihXnfbyK2EnLbEgBN430zmXY+f0IIFQvGEPMEZSa
- y9q+OfB0d2lNHOjpVnBsfm5lWhLuZxStT2Ha2BOLkDtyTBBsvArP3CRCsK5nJnO3/cIJ/vp
- ZF3TNjQmU9n/iiuSL2cjIjPqR9ZA5yUbLGZMHte+3qcSjm7PwfMeGb6ZJzEAQ+u/5dRf70w
- AtVd9r9+IE/GndtWk1MD8I4GMBNnDTB0aMYwJAHWsQfjkga77N8O86Y8/ce6VpsfAeC/QW1
- J+uia3kLjW2PTn8RWLMbzWMny05Gkjfy+MBQ1eiM056+y21CC7wcwqAPm9IQ==
+ s=20240201; t=1797343430;
+ b=rkWxinG/sb2Hy3sRFWfeDiriYatxhXBtNa5MhMUp3vtQouvcHsN8N3xsS6gZfJI5Vs+L5
+ w4I/95qluKtsilkJLCE/IM7oO8sGO7fsS4hQ3671jG/mTgIeqNTcEDrpBy/bhxzzgcj46Tm
+ WEBR3/BusDKmhpQedzOM6u0IkvZIjjeHdhUG6PSr5vJbHmjgxZv1P4hAy9A4FsvozuUBo5P
+ mQQTEUqBqGB3F6tkRhGaRJ4V0HjvJy2PepmEEHMn9ZZAGpCh1aR69dzl2zlMdux/qaJGbpA
+ T8RsdBoqFP0mnqAk/2O9OUfnvSJqKhvcOn9fYi7Ml42inakHWkJNM6RassEA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1797341846; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1797343430; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=a2zs7RtWM6AiNdtdAa0hCz4AebaUxfunToBc7EkYkbU=;
- b=GLHlT3+KleXkEMtP4AKhyG3sAr9+BAMRlAJ1CcgHDOaj729l3Sjey01ddTTTewWPqS+c/
- FWr8udGs0FJTsI9MR3GCZyrux6+q+c2a4rfFGnRm/ltPEwb+drOsjaKEDNilhFo2QzxCO1a
- PD2CvWtFEcmm+pL7BU9bpidghSePXseYQZU7lwHVBezWaUtR9VztEgR8+XpGea5ByJ/TfJ/
- 3w+wbgLa2wSyc/u6kIaP37NmrsCXUteOLbROSD9EspMj5QrB9aT0CkiOgo/NGEo+8kQd8kW
- 5cIY0YMqgei52IQ58JWjmdwdR0nXqxdGOWjMus+bm3m2v/+9aPVWrBV3f+PA==
+ bh=2VTARZdnojF6K2oABZys7dkZxX3wUOAGBB8ZGHRO8Yo=;
+ b=aDvqxZ14tjxn6Zkr89WeTNJQwVZlGrG59aVnhHJI3dEemdPvuPNsa3cTJ23hc2qE2ub5A
+ KwZRHyrS8EgK4l7ZudmO7IKmJmYcSDCZmQyI71TtpqK/uxp/glexFHWnT17k7FizxLQvZBY
+ ToTS8ZT6s7kBpy0PURlHLlkxsr1Wj3n6Vb62xo+kX+Htd+flLVja5QrDVRDlb/iXcZphrkA
+ 04UAt3dEHwf9JixbQFz0bJWMJKrPVENyCfGO7nsPidGEhibijFZOnp+geg5sfnUUM/h4cab
+ tRBlYTDBSWUav5hjN1JaWQnyde+42IqDch4pC7fYc1VuCmdu7rpj/kHqfo6g==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
  dkim=pass header.d=gmail.com;
  arc=none;
@@ -42,80 +42,81 @@ Authentication-Results: mail.freedesktop.org; dkim=pass header.d=gmail.com;
  dmarc=pass (Used From Domain Record) header.from=gmail.com
  policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 2642940192
-	for <nouveau@lists.freedesktop.org>; Tue, 15 Dec 2026 13:37:24 +0000 (UTC)
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com
- [209.85.128.49])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 15B6B10E0EF
-	for <nouveau@lists.freedesktop.org>; Tue, 15 Dec 2026 13:37:19 +0000 (UTC)
-Received: by mail-wm1-f49.google.com with SMTP id
- 5b1f17b1804b1-4bc2f602ac1so5920245e9.2
+	by kara.freedesktop.org (Postfix) with ESMTPS id D580840192
+	for <nouveau@lists.freedesktop.org>; Tue, 15 Dec 2026 14:03:47 +0000 (UTC)
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com
+ [209.85.128.50])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id C304C10EBBE
+	for <nouveau@lists.freedesktop.org>; Tue, 15 Dec 2026 14:03:42 +0000 (UTC)
+Received: by mail-wm1-f50.google.com with SMTP id
+ 5b1f17b1804b1-4bd829e7984so7996635e9.0
         for <nouveau@lists.freedesktop.org>;
- Tue, 15 Dec 2026 05:37:19 -0800 (PST)
+ Tue, 15 Dec 2026 06:03:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797341837; x=1797946637;
+        d=gmail.com; s=20260707; t=1797343421; x=1797948221;
  darn=lists.freedesktop.org;
         h=to:references:message-id:content-transfer-encoding:cc:date
          :in-reply-to:from:subject:mime-version:content-type:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=a2zs7RtWM6AiNdtdAa0hCz4AebaUxfunToBc7EkYkbU=;
-        b=E95vlfnokmjHIMpZJIb0G2REoylDPqlxXkVPNSQRfvryJOatVOuaZFBmQhAFC/LbfR
-         FuVE+yb07ebzBu+lHD2EF2N8JmJLuBg8Zo13r9LmL8E7f4oq4pjs27t+vIzDL8CYU6h4
-         CLaFxSnk9eo585LiCSk9f0lBMvayjsyjU6IpAp5F+PBF+JPODSWE9ZYuk+h+ksrhHv09
-         DDUn1oc++m4YKfpjIMO8tBQUisaE1JbeU6h8uuSGe5xc5mfevhIS0S7f7EDqx+lw6m7D
-         z6QJel/clTfdVQpqAFJzU5b/E/5Jc5oBqz/hxvXq7u+hG26sFWAF3Wy1QAsnrivr4Tvm
-         +xuQ==
+        bh=2VTARZdnojF6K2oABZys7dkZxX3wUOAGBB8ZGHRO8Yo=;
+        b=XzGXtegWpQ+bx4HXQ1RY7qWvPa5hxzD31goXV8Uepp7+PWvjbI4jVka+A/MnxDV7je
+         iOM5Vje87me21g9AX+v0BqqCjOuBAi/TFuSlDMO+7Gyp9xF66MIVjHhZzktuC5oD8l1R
+         WBWi7RAoK6u3Vmvx/piMy+kOaB6GaTWa+i3kaXUKnzEYhFuggm3Ujqa/Jo83c+5T/RP4
+         CN1NK4ga0/rMU4CxyCEa6H42eiNyZEy0bxLMdMvCsbVUO4n6hGk+jrBtrMq/pkit4bb7
+         yEeUH0gTS9ECgGmtnXhGBbHuty4vtxcjMdjv27deb1H4Uw/7xKtIfFlixm2RQP+wg4R3
+         W/qQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797341837; x=1797946637;
+        d=1e100.net; s=20260707; t=1797343421; x=1797948221;
         h=to:references:message-id:content-transfer-encoding:cc:date
          :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=a2zs7RtWM6AiNdtdAa0hCz4AebaUxfunToBc7EkYkbU=;
-        b=cZPdBTw0BJvJLnDIvyFjkax4HvNxMN1LL11iEum/AQleIZ1G6Fn97YGuInVs4Fu0xY
-         Vc+RCg1rPel7nzPOaidzA5aF5yXRMmDYG1Dv3ImciQKV1Ntoe5kjACIo8hVmBOOZ9nLp
-         QUjb/JRiHHVZ+dCLRAufR4BX0mg9BLD2QM7MMKd8vjZttS31cW3S2z8SjEv2JwXzSjtt
-         Wc3C5MPODDfZk5Dkzs3TxEDktCloYRVIYc0pG7EifNcxQ66ZPASbG8DlKTpqtVHKCOu2
-         YGPxUaM5IIkFQxyOJfE3qmQ/Y5fQP5BdXl34C7auJ+g0JtTCcuHZqdf+npcsv/PlsIRT
-         u3rQ==
+        bh=2VTARZdnojF6K2oABZys7dkZxX3wUOAGBB8ZGHRO8Yo=;
+        b=SM0g1QreuJbbCM3Vw1TzuNHLTP4/+9ChBnM6Hma6SF0R/SBGtdQUvUfMD3CxwlvCCM
+         Yl7h338KMBNpZQW44553bT7YAXvk6HPGmkwhsknyvN4i9155vDugCfA/UmEz0gaWL1aD
+         rESp7Y8b6DJLTLszXm9nh7oLc097N0dHTC0lO+iXh6Bif98CWaSW3kZkxHoVuMh64ke/
+         noBFn1ntE5+5hAh+afKBn/GiUanDEvz+/oZHRNM8e47kH0TEAmbNVOfMIqEa1F5lLmJc
+         XSvXvzRTeaPeshbrz3JwRC3BuxoEQpcGE/6NEW3TV5V+kBzm6dnFsW/KD0PUW/FsmJO8
+         PNKQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErE2Ai5/cKbZi59NzKUOVFs5XtsrAiKWQKhmTy04ClMpRmm8bSirH2rt39FIGhI6vH8nT3h06pYy@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFE0Qil3Q0h4IAvcBTTZdls+LKR59l8b4+IZ3XrsKfXkzLteGPM
-	YUWH9gBRawJTtvgzRHB2mUcdjaZD9usfqlIgkRL9ZPNg0O5T9JK652rs
-X-Gm-Gg: AZFdTZfqoSDVfWIN7GvgdXeKJlymfDYYHn3elWiDjHV6fyVlL83Fgqz7TR1fwDAvcCx
-	2i+hV87w9NllllwhV7QQ0C/+vQGlA0NZLqh85YLJa8HEk/EDWmDyLl6RrESbjfCrS8A6CAMfO86
-	/P6X+BlbsQ8JQIyWdgBk+C0NjXE2nEY4byInbh8bDPvsU9mrh7jv00jGshpE5MqSlxFRFq324G5
-	lXo0eaNQ3HiBI5EdVZTZJJGQ5nMEvlk37IGm873wRjwr/yX1uVhDHlC23BK7fR1Yl/gAYIUvMy5
-	GILvHms26R++eRXpUqPBErtxoKRLBD9TMtx9TZC+yoXei3Gjne3UPtHgB4rJTxV30tzxJmZ62A8
-	d3lQvVCpztENNJYm++ranH+V3l/JDZQJM+T3Yfa34EIRWBLO9t4iZJOmIs4RYZEL2In86rBRcMh
-	y1aKnS5hXCVFVgkxe6GZaYZ+XmoeoVhMp3R871wea7WjKcq4P52PQBMIueimkNkD3LPna6Vv+Ys
-	JNVfWAth//93CZI1YunwylrpuEMnobgZHa6+CGeho01ehbdeLhB0EL4ebhWE1WT2U5BObDBqbtD
-	LAOJGBvivjD+RI9olOEAcikxDjZ3dVbd1eXmo73w23VyZM+K0Y9pGBLsN11xrgN+1/rUL01R5NJ
-	VQKHrrSmr8j2D
-X-Received: by 2002:a05:600c:5252:b0:4bd:906b:7e12 with SMTP id
- 5b1f17b1804b1-4bd906b7e8bmr18531845e9.21.1797341837212;
-        Tue, 15 Dec 2026 05:37:17 -0800 (PST)
+ AL+hErGzrx5aPkXnHRRJcdVzKaKFvDVve8nJKFSVfFOhPf3W+WGzVsQEeygW/an3ESILrAbMcmdDFMxR@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEe/brf/Qr0ecJpnSc/enYc9ACYH4NGRXHSSJ16W/Nw8rO5dvgD
+	nIbBtCt6PUgBduJM9EsCKsH9iPF17b/0NUAd6zKGNsv4PDdep/hIzp3E
+X-Gm-Gg: AZFdTZefRE5clXj+S6wNCsb8I8XVgbBwAg/2Dzr+lYfBq+ktgLfqvxaXMpPJEiximqL
+	fDIt41SyhBNwccltW3xD1UlTZdWKXTYr+lxaIBuqccmodc79fya7syebRBSs/ToifUKYlcdcC5k
+	UKUHmy06XLDm8Hj7HbuAdQqFUUF+I7XlO+czUSvQOUkvcNxv01KEQhdb7Sz8kojHBNUrW+J9lC5
+	DTqOaS0gbRPfGazd/JfmHhLloYVi1PjrmmmMW0vC/QoVOCyMT/c8YE5mdZDjc6K/RaGZ/M41yFF
+	KF/AzIGQ2Gg8KuC+DuDaUA3BM0ox7advJXG8rHwY4P0rDvsO/X5XcpWIIctIf1fDNq24Me26KLW
+	xx16Ba/agJPAo2w5NBkxVsy5oCW73W9coCXAUwZ7/nrL0piiCgTYEWO4aznPWYBqpSxNBteIA+A
+	DYbyY7lNv2Asn2Zhyq+v03tH+2mmEYj2OzvJeR3Ki16vQ/qw2op67Z+TBP6gAWMhjDdBbG5DT7n
+	xxK//BdgXXSzcf4tU8M6jK0ZHZZa8UMep4DFWY7AXbZ0sZUrAKUHwIgKwiqQx914V4/tIFJtNmb
+	YRrYqGYxXRHXprN9Je47vr5nNPET657wiyJn913QPXf5nzNMDXjlSqeimI6Ag6RZxXsWqYg24nw
+	i/QUT2FbpXekm
+X-Received: by 2002:a05:600c:540e:b0:4bb:e7b4:31f0 with SMTP id
+ 5b1f17b1804b1-4bd8c0566e7mr37670765e9.0.1797343420989;
+        Tue, 15 Dec 2026 06:03:40 -0800 (PST)
 Received: from smtpclient.apple ([87.201.31.233])
         by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc28aef2adsm213676495e9.4.2026.12.15.05.37.15
+ 5b1f17b1804b1-4bd8977c55dsm77187245e9.3.2026.12.15.06.03.39
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 15 Dec 2026 05:37:17 -0800 (PST)
+        Tue, 15 Dec 2026 06:03:40 -0800 (PST)
 Content-Type: text/plain;
 	charset=utf-8
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 1/4] drm/nouveau/fifo: add nvkm_fifo_engine_sclass_get()
+Subject: Re: [PATCH 2/4] drm/nouveau/abi16: return engine classes from the
+ device sclass query
 From: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
-In-Reply-To: <20261215-nouveau-no-wake-v1-1-f498cc90a688@redhat.com>
-Date: Tue, 15 Dec 2026 17:37:03 +0400
+In-Reply-To: <20261215-nouveau-no-wake-v1-2-f498cc90a688@redhat.com>
+Date: Tue, 15 Dec 2026 18:03:27 +0400
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <7AC11715-5DA7-4D51-8CC5-758BD9FFF917@gmail.com>
+Message-Id: <0E523E7C-4494-4F4A-881D-DA66CD926C3E@gmail.com>
 References: <20261215-nouveau-no-wake-v1-0-f498cc90a688@redhat.com>
- <20261215-nouveau-no-wake-v1-1-f498cc90a688@redhat.com>
-To: airlied@redhat.com
+ <20261215-nouveau-no-wake-v1-2-f498cc90a688@redhat.com>
+To: Dave Airlie <airlied@redhat.com>
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
-Message-ID-Hash: 3USK6LRHWXNM3466X4UUXGL5W5GX6ZPG
-X-Message-ID-Hash: 3USK6LRHWXNM3466X4UUXGL5W5GX6ZPG
+Message-ID-Hash: D4CQ2IKTPRGBGMJAYHCIOYPEIXNF54KE
+X-Message-ID-Hash: D4CQ2IKTPRGBGMJAYHCIOYPEIXNF54KE
 X-MailFrom: mohamedahmedegypt2001@gmail.com
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
@@ -127,9 +128,9 @@ X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/3USK6LRHWXNM3466X4UUXGL5W5GX6ZPG/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/D4CQ2IKTPRGBGMJAYHCIOYPEIXNF54KE/>
 Archived-At: 
- <https://lore.freedesktop.org/7AC11715-5DA7-4D51-8CC5-758BD9FFF917@gmail.com/>
+ <https://lore.freedesktop.org/0E523E7C-4494-4F4A-881D-DA66CD926C3E@gmail.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -145,193 +146,165 @@ X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+I am sorry for top-posting but this is really more of a higher level =
+reply
+as I have a couple of thoughts on the ABI choice here, more specifically
+I feel this isn=E2=80=99t the right approach:
 
+1. Because nvkm_fifo_engine_sclass_get() doesn't dedup and this =
+concatenates
+drm->client.device.object's classes too, a multi-instance GPU (say GB202 =
+with
+many CEs/NVDECs/NVJPGs + per-runlist SW) returns ~50-70 entries in one
+flat list. Deduping engine classes would keep the list compact. This =
+probably
+doesn=E2=80=99t matter too much in practice, but it=E2=80=99s just not =
+very clean.
 
-> On 15 Dec 2026, at 10:13=E2=80=AFAM, Dave Airlie via B4 Relay =
-<devnull+airlied.redhat.com@kernel.org> wrote:
+2. More importantly, if the long-term goal is to eventually kill NVIF, =
+do we really
+want to grow the legacy DRM_NOUVEAU_NVIF uAPI with a new magic token
+that NVK will then depend on forever?
+
+Besides keeping DRM_NOUVEAU_NVIF frozen as a compat shim, a small
+dedicated DRM_IOCTL_NOUVEAU_GET_CLASSES in
+include/uapi/drm/nouveau_drm.h (taking a single NOUVEAU_FIFO_ENGINE_*,
+__u32 count, zero-checked flags/pad, returning deduplicated classes
+straight from nvkm_fifo) gives userspace proper per-engine scoping
+instead of mixing device classes (MMU, DISP, DMAOBJ, SW) with all
+runlist engines in one bag, and is just as safe to call while
+runtime-suspended. I had prior work in this direction that I was looking
+into cleaning up these days. I could do that and you could take over =
+from there:
+=
+https://gitlab.freedesktop.org/mohamexiety/nouveau/-/commits/nvk-faster-io=
+ctl
+
+> On 15 Dec 2026, at 10:13=E2=80=AFAM, Dave Airlie <airlied@redhat.com> =
+wrote:
 >=20
-> From: Dave Airlie <airlied@redhat.com>
+> This adds a new interface to the sclass handling NVIF ioctl,
+> where passing in NVIF_IOCTL_V0_SCLASS_TOKEN_DEVICE (-1) will
+> not use an active channel and will probe all classes available
+> on the device.
 >=20
-> This adds a helper to wake over every runlist of the device,
-> and return a combined list of engine classes. This is all
-> static data from engine construction so doesn't require
-> waking up the GPU or having an active channel.
->=20
-> This lets us build a total list of classes to give to userspace
-> at probe time to avoid powering up a channel.
+> This will enumerate all classes available (including video),
+> and return them to userspace without waking up the GPU.
 >=20
 > Signed-off-by: Dave Airlie <airlied@redhat.com>
 > ---
-> drivers/gpu/drm/nouveau/include/nvkm/engine/fifo.h |  4 +
-> drivers/gpu/drm/nouveau/nvkm/engine/fifo/base.c    | 86 =
-++++++++++++++++++++++
-> 2 files changed, 90 insertions(+)
+> drivers/gpu/drm/nouveau/include/nvif/ioctl.h |  3 ++
+> drivers/gpu/drm/nouveau/nouveau_abi16.c      | 55 =
++++++++++++++++++++++-------
+> 2 files changed, 44 insertions(+), 14 deletions(-)
 >=20
-> diff --git a/drivers/gpu/drm/nouveau/include/nvkm/engine/fifo.h =
-b/drivers/gpu/drm/nouveau/include/nvkm/engine/fifo.h
-> index 96c16cfccf16..5107803367db 100644
-> --- a/drivers/gpu/drm/nouveau/include/nvkm/engine/fifo.h
-> +++ b/drivers/gpu/drm/nouveau/include/nvkm/engine/fifo.h
-> @@ -93,6 +93,10 @@ void nvkm_fifo_pause(struct nvkm_fifo *, unsigned =
-long *);
-> void nvkm_fifo_start(struct nvkm_fifo *, unsigned long *);
-> bool nvkm_fifo_ctxsw_in_progress(struct nvkm_engine *);
+> diff --git a/drivers/gpu/drm/nouveau/include/nvif/ioctl.h =
+b/drivers/gpu/drm/nouveau/include/nvif/ioctl.h
+> index 00015412cb3e..cb8191661d6c 100644
+> --- a/drivers/gpu/drm/nouveau/include/nvif/ioctl.h
+> +++ b/drivers/gpu/drm/nouveau/include/nvif/ioctl.h
+> @@ -40,6 +40,9 @@ struct nvif_ioctl_sclass_v0 {
+> } oclass[];
+> };
 >=20
-> +struct nvif_sclass;
+> +/* nvif_ioctl_v0::token value for NVIF_IOCTL_V0_SCLASS */
+> +#define NVIF_IOCTL_V0_SCLASS_TOKEN_DEVICE         (~0ULL)         /* =
+device-wide object classes, plus all runlist engine classes */
 > +
-> +int nvkm_fifo_engine_sclass_get(struct nvkm_device *, struct =
-nvif_sclass **);
-> +
-> int nv04_fifo_new(struct nvkm_device *, enum nvkm_subdev_type, int =
-inst, struct nvkm_fifo **);
-> int nv10_fifo_new(struct nvkm_device *, enum nvkm_subdev_type, int =
-inst, struct nvkm_fifo **);
-> int nv17_fifo_new(struct nvkm_device *, enum nvkm_subdev_type, int =
-inst, struct nvkm_fifo **);
-> diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/fifo/base.c =
-b/drivers/gpu/drm/nouveau/nvkm/engine/fifo/base.c
-> index 9dd924694306..63e2913117ae 100644
-> --- a/drivers/gpu/drm/nouveau/nvkm/engine/fifo/base.c
-> +++ b/drivers/gpu/drm/nouveau/nvkm/engine/fifo/base.c
-> @@ -27,12 +27,15 @@
-> #include "runl.h"
-> #include "runq.h"
->=20
-> +#include <core/device.h>
-> #include <core/gpuobj.h>
-> +#include <core/oclass.h>
-> #include <subdev/bar.h>
-> #include <subdev/mc.h>
-> #include <subdev/mmu.h>
->=20
-> #include <nvif/cl0080.h>
-> +#include <nvif/object.h>
+> struct nvif_ioctl_new_v0 {
+> /* nvif_ioctl ... */
+> __u8  version;
+> diff --git a/drivers/gpu/drm/nouveau/nouveau_abi16.c =
+b/drivers/gpu/drm/nouveau/nouveau_abi16.c
+> index edf867c1fdcb..e56ffcf9878a 100644
+> --- a/drivers/gpu/drm/nouveau/nouveau_abi16.c
+> +++ b/drivers/gpu/drm/nouveau/nouveau_abi16.c
+> @@ -29,6 +29,8 @@
+> #include <nvif/cl0002.h>
 > #include <nvif/unpack.h>
 >=20
-> bool
-> @@ -393,3 +396,86 @@ nvkm_fifo_new_(const struct nvkm_fifo_func *func, =
-struct nvkm_device *device,
+> +#include <engine/fifo.h>
+> +
+> #include "nouveau_drv.h"
+> #include "nouveau_dma.h"
+> #include "nouveau_exec.h"
+> @@ -843,9 +845,10 @@ static int
+> nouveau_abi16_ioctl_sclass(struct nouveau_abi16 *abi16, struct =
+nvif_ioctl_v0 *ioctl, u32 argc)
+> {
+> struct nvif_ioctl_sclass_v0 *args;
+> - struct nouveau_abi16_chan *chan;
+> - struct nvif_sclass *sclass;
+> - int ret;
+> + struct nouveau_abi16_chan *chan =3D NULL;
+> + struct nouveau_drm *drm =3D abi16->cli->drm;
+> + struct nvif_sclass *sclass, *esclass =3D NULL;
+> + int ret, eret =3D 0;
 >=20
-> return nvkm_engine_ctor(&nvkm_fifo, device, type, inst, true, =
-&fifo->engine);
-> }
-> +
-> +static int
-> +nvkm_fifo_engine_sclass_add(struct nvif_sclass **psclass, int =
-*pcount,
-> +    const struct nvkm_sclass *sclass)
-> +{
-> + struct nvif_sclass *ret;
-> +
-> + ret =3D krealloc(*psclass, sizeof(**psclass) * (*pcount + 1), =
-GFP_KERNEL);
-
-Minor nit: growing the array one element at a time with krealloc() =
-inside the
-inner loop does tons of reallocations per query. We should probably =
-count in
-a first pass (or dedup into a bounded buffer) to avoid that. Minor but =
-still.
-
-> + if (!ret)
-> + return -ENOMEM;
-> +
-> + ret[*pcount].oclass =3D sclass->oclass;
-> + ret[*pcount].minver =3D sclass->minver;
-> + ret[*pcount].maxver =3D sclass->maxver;
-> +
-> + *psclass =3D ret;
-> + (*pcount)++;
-> + return 0;
-> +}
-> +
-> +/* Enumerate the object classes that can be instantiated on a =
-channel,
-> + * across every runlist, without requiring a channel to exist.
-> + *
-> + * Everything walked here is static data (engine class tables are =
-built
-> + * during engine construction, including on RM from static info), so =
-it
-> + * is safe to call with the device runtime-suspended.
-> + *
-> + * The returned kmalloc()ed array (owned by the caller) may contain
-> + * duplicates, eg. one entry per CE instance for the copy class.
-> + */
-> +int
-> +nvkm_fifo_engine_sclass_get(struct nvkm_device *device, struct =
-nvif_sclass **psclass)
-> +{
-> + struct nvkm_engine *engine =3D nvkm_device_engine(device, =
-NVKM_ENGINE_FIFO, 0);
-> + struct nvif_sclass *sclass =3D NULL;
-> + struct nvkm_fifo *fifo;
-> + struct nvkm_runl *runl;
-> + struct nvkm_engn *engn;
-> + int ret =3D 0, count =3D 0;
-> +
-> + *psclass =3D NULL;
-> + if (!engine)
-> + return 0;
-> + fifo =3D nvkm_fifo(engine);
-> +
-> + list_for_each_entry(runl, &fifo->runls, head) {
-
-This should check fifo->engine.subdev.oneinit (i.e., return -ENODEV if
-false). fifo->runls and the GSP engine class tables are populated in
-nvkm_fifo_oneinit() not nvkm_fifo_new_(), so calling this with
-nouveau.noaccel=3D1 or before fifo oneinit would silently return 0 =
-classes.
-
-> + nvkm_runl_foreach_engn(engn, runl) {
-> + const struct nvkm_engine_func *func =3D engn->engine->func;
-> +
-> + if (func->fifo.sclass) {
-> + struct nvkm_oclass oclass;
-> +
-> + for (int index =3D 0; ; index++) {
-> + memset(&oclass, 0x00, sizeof(oclass));
-> + oclass.engine =3D engn->engine;
-> +
-> + func->fifo.sclass(&oclass, index);
-> + if (!oclass.base.oclass)
-> + break;
-> +
-> + ret =3D nvkm_fifo_engine_sclass_add(&sclass, &count, &oclass.base);
-> + if (ret)
-> + break;
-> + }
-> + } else {
-> + for (int index =3D 0; func->sclass[index].oclass; index++) {
-> + ret =3D nvkm_fifo_engine_sclass_add(&sclass, &count,
-> +  &func->sclass[index]);
-
-This does a OOB read past nvkm_sec2 and r535_sec2. Neither defines
-.fifo.sclass nor a sentinel .sclass =3D { {} }, so sclass[] has zero =
-elements. On
-non-GSP, gk104_fifo_runl_ctor() attaches NVKM_ENGINE_SEC2 to
-fifo->runls, causing this loop to walk past nvkm_sec2 in .rodata. Adding
-.sclass =3D { {} } to both matches nvkm_nvdec and nvkm_nvenc.
-
-> + if (ret)
-> + break;
-> + }
-> + }
-> +
-> + if (ret) {
-> + kfree(sclass);
+> if (!ioctl->route || argc < sizeof(*args))
+> return -EINVAL;
+> @@ -855,22 +858,46 @@ nouveau_abi16_ioctl_sclass(struct nouveau_abi16 =
+*abi16, struct nvif_ioctl_v0 *io
+> if (argc !=3D args->count * sizeof(args->oclass[0]))
+> return -EINVAL;
+>=20
+> - chan =3D nouveau_abi16_chan(abi16, ioctl->token);
+> - if (!chan)
+> - return -EINVAL;
+> + if (ioctl->token !=3D NVIF_IOCTL_V0_SCLASS_TOKEN_DEVICE) {
+> + chan =3D nouveau_abi16_chan(abi16, ioctl->token);
+> + if (!chan)
+> + return -EINVAL;
+>=20
+> - ret =3D nvif_object_sclass_get(&chan->chan->user, &sclass);
+> - if (ret < 0)
+> - return ret;
+> + ret =3D nvif_object_sclass_get(&chan->chan->user, &sclass);
+> + if (ret < 0)
 > + return ret;
-> + }
+> + } else {
+> + ret =3D nvif_object_sclass_get(&drm->client.device.object, &sclass);
+> + if (ret < 0)
+> + return ret;
+> +
+> + /* The engine classes are served from static kernel data
+> + * (also on RM), so this is safe while suspended and with
+> + * an uninitialised client.
+> + */
+> + eret =3D nvkm_fifo_engine_sclass_get(nvxx_device(drm), &esclass);
+> + if (eret < 0) {
+> + nvif_object_sclass_put(&sclass);
+> + return eret;
 > + }
 > + }
 > +
-> + *psclass =3D sclass;
-> + return count;
-> +}
+> + for (int i =3D 0; i < min_t(int, args->count, ret + eret); i++) {
+> + const struct nvif_sclass *sc;
+> +
+> + if (i < ret)
+> + sc =3D &sclass[i];
+> + else
+> + sc =3D &esclass[i - ret];
+>=20
+> - for (int i =3D 0; i < min_t(u8, args->count, ret); i++) {
+> - args->oclass[i].oclass =3D sclass[i].oclass;
+> - args->oclass[i].minver =3D sclass[i].minver;
+> - args->oclass[i].maxver =3D sclass[i].maxver;
+> + args->oclass[i].oclass =3D sc->oclass;
+> + args->oclass[i].minver =3D sc->minver;
+> + args->oclass[i].maxver =3D sc->maxver;
+> }
+> - args->count =3D ret;
+> + args->count =3D ret + eret;
+>=20
+> nvif_object_sclass_put(&sclass);
+> + kfree(esclass);
+> return 0;
+> }
+>=20
 >=20
 > --=20
 > 2.56.1
->=20
 >=20
 >=20
 
