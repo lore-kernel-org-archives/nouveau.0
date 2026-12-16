@@ -2,107 +2,135 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25429606A320
-	for <nouveau@archiver.kernel.org>; Wed, 16 Dec 2026 10:02:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEE2B606A31D
+	for <nouveau@archiver.kernel.org>; Wed, 16 Dec 2026 17:42:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL6ajVGi
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MfkVseJu
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 11D1F1126C9;
-	Wed, 16 Dec 2026 10:02:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id D8693112B50;
+	Wed, 16 Dec 2026 17:42:23 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 0A69E40658;
-	Wed, 16 Dec 2026 10:02:26 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id C5C814064A;
+	Wed, 16 Dec 2026 17:42:18 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1797415345;
- b=wDo0KaX0QHkJrcWSLKBEh9WZa7W8gButBAoUcHrh411L7ClIc02w6wH77eQoTfsOwQGKy
- WcvspHzAZsFwxomcFAz6F6PfUy6Qenq6S1mqf/xTfUz9oUX1E9/9bfV2nXL20QxWzULUXUx
- 0sdz62YN1HWhChFZjDlD4SrYUxNY1ZLxby4vnG4gSTI9GiF/dMq+qvIEV51RtXQTfn8tGw/
- FUVaT2Jhc38r/GZmAsIfSd1ly/PISOjl97BqGTE/du/2LAzGx/q9HvGf0bKxzFVSGGeFkGX
- bhVF+7Z/IU1YiAM0l+RGL5LkeojnRMb4z+fxdI2GNS12KCAxDzdGwtYavUuw==
+ s=20240201; t=1797442938;
+ b=yKjw4slBH0G6bDFoPvVgNYUvTtZeIGI0Z9X1trV5UpooVYAJdPSmI+KbAJqrmh2OgpaUE
+ RKi+TgD0kzpjogVN+DHU1ks6FMpTmmW53B1Q1dBVumf3d23EiytJDUBhQ8kIjHjlz8W607R
+ Q6ZrrzFoHwWhjaaaMmrZFwb7qd0abmuUVqEFvjpY8NaZ6UPaMcyehcmTivfLJjmTu0XAGQ+
+ Kw6oID6Kud60uy0hRrZ8bOnLxuEvqpFMKItG7QWWJjiKwwbUfRFZxeW/8/JuPRA9De3BRkZ
+ BPz7/zCOep/wAkfjSOZYcbWMYfItp9siiN7lymKa0nTQWXiGQ+rdgqGB9sSg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1797415345; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1797442938; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=n/g5X++Yb8xJ43wzu2jmsVVSHxqQ6OVcEjQ02OUoioQ=;
- b=inYCsGECGCEvaUMxaSsA4RY5uvRrboaow2EeS4Ki65Q4p1Rh56kbDnXs+bvZHqp2C9x+x
- nooqzmJtoktLjNH1EPD+5eXSJwvLGmzf0wN0dRHLwEApgOBEUDcwNpKA/slBKpTRvXgWa5e
- DmfBMi7Hjupsp+AWdhPV/m/Gqns9g1SbjJJ3h48Fap4avbZjhlwJX1JVPUJjZf69guBtEjx
- AK57GAPL4fH7RcdzQCrNp4evV52g9/IplLDrPI7wbJ/Wduzu92Q1vBzgb/3ZJu4jCVN+dBv
- KegIZuQg3Iry8AeVE+5Y4wfz9VAJ2LMdRxZSzMvgb0LP0B+rRZCXx4rElHRA==
+ bh=nzAaUhbLHLz1cFSUgZxoLusIVQrCtofBhz/GB1SvR+E=;
+ b=UXJewU/ssHM13XiFDo1rtWp0JZ+j8gZa+jtVYGyaa1Y5FrTD37C0rmz7x99rMyNrfdjSV
+ m6V6zLR52Pehh2c3+BvHuD3dxwGvyP1BVG5eMwWDpUv0sZdjAGgFcz+l2lV/OBGl5GQm5Qx
+ f6NWqpH1p+iBuW61K8RlEUrwV3ttiQ0Rm0mAbwp22WvqjOYUwubCT23YX4nLahivbIGMjrG
+ tmt8cKRoLbqXVLlR1Aj77Nn/UhOynu5LRMM1beZCpIiHJJveh6A6Kd7xccsTJ8Eo7ZruVWU
+ 6+2MwtGXMMEy7waumzMfGF/u9BxgdlWFTaNvJ9dRK0Bph2f5cJsOv2q50DbA==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
- dkim=pass header.d=kernel.org;
+ dkim=pass header.d=gmail.com;
  arc=none;
- dmarc=pass header.from=kernel.org policy.dmarc=quarantine
-Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
+ dmarc=pass header.from=gmail.com policy.dmarc=quarantine
+Authentication-Results: mail.freedesktop.org; dkim=pass header.d=gmail.com;
  arc=none (Message is not ARC signed);
- dmarc=pass (Used From Domain Record) header.from=kernel.org
+ dmarc=pass (Used From Domain Record) header.from=gmail.com
  policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 543C840384
-	for <nouveau@lists.freedesktop.org>; Wed, 16 Dec 2026 10:02:23 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 49E8710E2BD;
-	Wed, 16 Dec 2026 10:02:18 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 30C40412C8;
-	Wed, 16 Dec 2026 10:02:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 503DA1F0156B;
-	Wed, 16 Dec 2026 10:02:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797415338;
-	bh=n/g5X++Yb8xJ43wzu2jmsVVSHxqQ6OVcEjQ02OUoioQ=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=AL6ajVGiX5q+XLx16fyS1ORaY8hwYNE2RNJJ7eOt2rSO6jsITtWRo9tTa0Cnuk/xY
-	 Nnyp2ECC10+hA2BWoIrmHszf06ChJnTTbcScWwn9zV8KdO1yMiwTPLmzsVFXwhSk7B
-	 +/YxxHg59WY7cCq4YrauLWK5oLzvC7B+hJKrtEPJpcuHnG1ngB+0Wbqdc+PM4/4yi2
-	 mUoyU4wqCNBPgV7RqMfUEVeC0AnkJ88yD+4Q60nQoZbCdoKbuVmD2m8wTO3kh+XIau
-	 qmGe773njXfjYveA9oqNwshKoAiMITpFpsiIBxNai1TFp0phnIhLoNW4zK/qmBRwm1
-	 uBEAM9QAaBVfw==
+	by kara.freedesktop.org (Postfix) with ESMTPS id A443040384
+	for <nouveau@lists.freedesktop.org>; Wed, 16 Dec 2026 17:42:15 +0000 (UTC)
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com
+ [209.85.128.54])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 8FE0010EDA1
+	for <nouveau@lists.freedesktop.org>; Wed, 16 Dec 2026 17:42:10 +0000 (UTC)
+Received: by mail-wm1-f54.google.com with SMTP id
+ 5b1f17b1804b1-4a2000d5fb1so13974045e9.1
+        for <nouveau@lists.freedesktop.org>;
+ Wed, 16 Dec 2026 09:42:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797442929; x=1798047729;
+ darn=lists.freedesktop.org;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=nzAaUhbLHLz1cFSUgZxoLusIVQrCtofBhz/GB1SvR+E=;
+        b=MfkVseJus0aYhld1BDdLEXVYNMqJUIg0TG2b4xmFmBP/j+xuBIz7OTVEWO76qnDnTD
+         xFBiUQ0j95eCgp7AtdFVy6iifTFMRnjdu4WZZFJU0U9eum60igpX9jHmGU1SXjgMg7tx
+         ZRVHo3LHr6tXqpA8L+4wD444qUJUzt8GgvRH2NScSE878ShF8mSEi7+E578uEZ0AnSeT
+         aBkxpIV0r3lGQjb0VcMz6On48+mUZi00k3iwf40UoZADVHs9XsbETtqbyTBYXfh1RPsn
+         QnYORCHt3zVQh0M0zCvtoBg8tOMVyn8XUCXavCZcyndMQMyMN7leR1E9WOT08x4iTJNU
+         f7hw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797442929; x=1798047729;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nzAaUhbLHLz1cFSUgZxoLusIVQrCtofBhz/GB1SvR+E=;
+        b=b0X/3umqe8Q+OL99QrdrcLtFNCB/I0oyy8l6gXyag7vjzTE63/3pI2E9nxvkWdyVBG
+         ycCzJthMzlBVFYMRzJ0wLgBinbekfsxZnf7Ec/O73awNun3gHtab6zaEh8Tx6O3ojjND
+         eWJq9/IgQXTRmlh9P7/ZT8pyDQzku31w1/30DgORNwayLK8Gl8BxBv3MXge20JgXmFrO
+         Yw1AiwrRqWglpibw8+nebdAAVKSb90nDCouwbxu/7iRfdpkaW//Fzm7BaTwwcDKZ8DQH
+         Mij9+uMiPfxoMDXwdXC9DZVyrLa/HYEntOgZPKtcxvMeIu+qSBxRgflOebKH9eYvhUz8
+         DxCA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFcnNAoVwPnxv0rGWl3fhQJofqdNl+wooVsZL1S3KbhMzgGH09NH5YlzrfL3iCusX2qwjDRlWL1@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFf4nVl+KlcVCTqXGjdCQ84WoKjINhhuYQGXo5jlva3n438WuDu
+	GoJjUy6jF9CFcNGRErO2jFS/xR+NaeGpbtaWQt7Nj6LXKJh0IMeL6M1Y
+X-Gm-Gg: AZFdTZcCEKNvBep9eO07/tnlYOH9HO8Gn0JUIWKvgXkwk+ZSVabuyNkPsgrW5GGe6DC
+	vNHWTbJGj1s8NXBoL19q8UgnNaVZs/l+R7RlnSxzn1QG6NPi+Y3T/o/jMBN1Z0sfnnjMExO63Uy
+	Ziy4EYZ/1prxvUlPOefmOBFkNu3DZe630YpYxv6jD8+Rim5v4j6z7o8rXJWzjPYsx36n4e15hZq
+	3I+vOpCMvE/GjfQsrf16yEHgCdg/n8iPPN7Dd6ybn6RZi8PLNtqOleuUGiH+nK/OvIbcMWY48Lw
+	8a0J9KBl+IeLYvCP3TnEc74gYXRdqL9LceQUsBMU9/gjTjFlklRtMtCFOt99le48YZu+gFKxXo5
+	8CHmD9v1vLNYCyI8oIsW5uBNRTPMf25IjeN8FhrjyBWyxsqwR9OrFhxef8HpAKfro+RRy6bCelm
+	cQXUXFogSyQqT95FBOP+YabuBLx/A+mGWpEqSHryr/JWsByQeP33//gZuTJZD3FvpkNuFoI1z3h
+	JUGVLt+AA73fAeGZLbm2TCQOht3PnC0S8HiWYxTq7PyNlv4tDwuH5c+RY8c1GUF+9AjT/KBK3Jh
+	fLIBRTZ0lEjFwqotpFg/XY4bfbEeZdNwm34Mw3DxdDnQoORPf28Ey39P8R+o8A4ZNvbIyV8Vo6t
+	VSFjHF6f6c9wIDp55rcOji13vVY2HTWmYwBIGdNxzxPa4Per/BFFXgQ8=
+X-Received: by 2002:a05:600c:4f4e:b0:4bd:9a08:f536 with SMTP id
+ 5b1f17b1804b1-4bd9a08f682mr794625e9.19.1797442928633;
+        Wed, 16 Dec 2026 09:42:08 -0800 (PST)
+Received: from smtpclient.apple ([87.201.31.233])
+        by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ea5c8e6c73sm7252293f8f.53.2026.12.16.09.42.07
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 16 Dec 2026 09:42:08 -0800 (PST)
+Content-Type: text/plain;
+	charset=utf-8
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 6/6] drm/nouveau/tegra: Keep the fuse clock enabled
- while the GPU is powered
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Mikko Perttunen <mperttunen@nvidia.com>
-In-Reply-To: <20261216-nouveau-fuse-clk-v3-6-9985d8d6ced4@nvidia.com>
-References: <20261216-nouveau-fuse-clk-v3-0-9985d8d6ced4@nvidia.com>
- <20261216-nouveau-fuse-clk-v3-6-9985d8d6ced4@nvidia.com>
-Date: Wed, 16 Dec 2026 11:02:14 +0100
-Message-Id: <179741533463.27955.10520770394334168404.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-Message-ID-Hash: 7SNAYYF4XMTMEJN3R27ZGRRMZLCIDWSO
-X-Message-ID-Hash: 7SNAYYF4XMTMEJN3R27ZGRRMZLCIDWSO
-X-MailFrom: krzk@kernel.org
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v3 2/2] drm/nouveau: don't wait for buffer idle on every
+ move
+From: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
+In-Reply-To: <20261214-nouveau-bo-wait-v3-2-39e8b98f0272@redhat.com>
+Date: Wed, 16 Dec 2026 21:41:55 +0400
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <E56285C0-D2FE-4873-AD14-6E27ADDB6500@gmail.com>
+References: <20261214-nouveau-bo-wait-v3-0-39e8b98f0272@redhat.com>
+ <20261214-nouveau-bo-wait-v3-2-39e8b98f0272@redhat.com>
+To: airlied@redhat.com
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+Message-ID-Hash: NI2TCNZZ7XPSA26UH3YMAIYVCSRPXIYO
+X-Message-ID-Hash: NI2TCNZZ7XPSA26UH3YMAIYVCSRPXIYO
+X-MailFrom: mohamedahmedegypt2001@gmail.com
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
  administrivia; implicit-dest; max-recipients; max-size; news-moderation;
  no-subject; digests; suspicious-header
-CC: Thierry Reding <thierry.reding@kernel.org>,
- Danilo Krummrich <dakr@kernel.org>, Sasha Levin <sashal@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>,
- Aaron Kling <webgeek1234@gmail.com>, Diogo Ivo <diogo.ivo@bootlin.com>,
- Svyatoslav Ryhel <clamor95@gmail.com>,
- Dmitry Osipenko <dmitry.osipenko@collabora.com>,
- Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, dri-devel@lists.freedesktop.org,
- nouveau@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org,
- Krzysztof Kozlowski <krzk@kernel.org>
+CC: Lyude Paul <lyude.paul@maintainer.cc>, Danilo Krummrich <dakr@kernel.org>,
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/7SNAYYF4XMTMEJN3R27ZGRRMZLCIDWSO/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/NI2TCNZZ7XPSA26UH3YMAIYVCSRPXIYO/>
 Archived-At: 
- <https://lore.freedesktop.org/179741533463.27955.10520770394334168404.b4-reply@b4/>
+ <https://lore.freedesktop.org/E56285C0-D2FE-4873-AD14-6E27ADDB6500@gmail.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -110,61 +138,91 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_INVALID,DKIM_SIGNED,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-16 12:11 +0900, Mikko Perttunen wrote:
-> From: Sasha Levin <sashal@kernel.org>
-> 
-> Since the GPU on the Jetson TX1 was enabled in commit d1b725476104
-> ("arm64: tegra: p2180: Explicitly enable GPU"), nouveau often fails to
-> bring up the GM20B. Either BOOT_0 reads back garbage ("unknown chipset
-> (5ffefa47)"), or PRI reads of the GPC PLL time out ("MMIO read of
-> 00000000 FAULT at 137000 [ TIMEOUT ]"), or the first register reads in
-> nvkm_device_ctor() stall until an asynchronous SError. How often depends
-> on the board; one board fails on every boot.
-> 
-> nouveau powers the GPU up with the fuse clock gated: since commit
-> 24a15252ff04 ("soc/tegra: fuse: Add runtime PM support"), the Tegra fuse
-> driver only enables that clock around its own fuse reads. NVIDIA's
-> downstream nvgpu driver enables the fuse clock along with the other GPU
-> clocks whenever the GPU is powered. Do the same: take an optional "fuse"
-> clock and keep it enabled from before the GPU rail is turned on until
-> after it is turned off. The clock is optional so that device trees that
-> lack it keep working as before.
-> 
-> Tested on eight Jetson TX1 devkits, on mainline and on v6.18. Without
-> this patch, the GPU failed to come up in 27 of 109 boots; with it, in 11
-> of 291, none of them with a garbage BOOT_0. On the board that failed on
-> every boot, 38 of 40 boots now succeed. The remaining failures are
-> mostly a register read that stalls until an SError; wherever the console
-> shows when, nouveau had already finished probing. Such stalls also occur
-> without this patch and are a separate problem. The Jetson Nano, which
-> shares the Tegra210 GPU node, still works (24 of 24 boots).
-> 
-> Fixes: d1b725476104 ("arm64: tegra: p2180: Explicitly enable GPU")
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
-> Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
+Reviewed-by: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com =
+<mailto:mohamedahmedegypt2001@gmail.com>>
 
-IMO, your SoB implies that. We do not review our own commits usually.
-
-> Tested-by: Mikko Perttunen <mperttunen@nvidia.com> # GV11B
-> Signed-off-by: Mikko Perttunen <mperttunen@nvidia.com>
+> On 14 Dec 2026, at 7:34=E2=80=AFAM, Dave Airlie via B4 Relay =
+<devnull+airlied.redhat.com@kernel.org> wrote:
+>=20
+> From: Dave Airlie <airlied@redhat.com>
+>=20
+> When bo waits were moved into drivers, nouveau took the big hammer
+> approach and waited on every move.
+>=20
+> Null moves and moves from system placement need no wait: they don't
+> access the buffer contents, and can't race an async VM_BIND map job,
+> which validates the buffer out of system placement first.
+>=20
+> This keeps waits in the software copy paths, and also other moves
+> still need them for bookkeeping reservations due to async VM_BIND.
+>=20
+> Signed-off-by: Dave Airlie <airlied@redhat.com>
 > ---
->  drivers/gpu/drm/nouveau/include/nvkm/core/tegra.h  |  1 +
->  drivers/gpu/drm/nouveau/nvkm/engine/device/tegra.c | 22 ++++++++++++++++------
->  2 files changed, 17 insertions(+), 6 deletions(-)
+> drivers/gpu/drm/nouveau/nouveau_bo.c | 21 +++++++++++++++++----
+> 1 file changed, 17 insertions(+), 4 deletions(-)
+>=20
+> diff --git a/drivers/gpu/drm/nouveau/nouveau_bo.c =
+b/drivers/gpu/drm/nouveau/nouveau_bo.c
+> index e34c7ad1d629..11f197c655ed 100644
+> --- a/drivers/gpu/drm/nouveau/nouveau_bo.c
+> +++ b/drivers/gpu/drm/nouveau/nouveau_bo.c
+> @@ -1161,6 +1161,17 @@ nouveau_bo_move(struct ttm_buffer_object *bo, =
+bool evict,
+> struct nouveau_drm_tile *new_tile =3D NULL;
+> int ret =3D 0;
+>=20
+> + /* Null moves and moves from system placement need no idle wait:
+> + * they don't access the buffer contents (the software copy fallback
+> + * waits for that) and can't race a VM_BIND map job, which always
+> + * validates the buffer out of system placement first.
+> + */
+> + if (old_reg && old_reg->mem_type !=3D TTM_PL_SYSTEM) {
+> + ret =3D ttm_bo_wait_ctx(bo, ctx);
+> + if (ret)
+> + return ret;
+> + }
+> +
+> if (new_reg->mem_type =3D=3D TTM_PL_TT) {
+> ret =3D nouveau_ttm_tt_bind(bo->bdev, bo->ttm, new_reg);
+> if (ret)
+> @@ -1169,9 +1180,6 @@ nouveau_bo_move(struct ttm_buffer_object *bo, =
+bool evict,
+>=20
+> drm_gpuvm_bo_gem_evict(obj, evict);
+> nouveau_bo_move_ntfy(bo, new_reg);
+> - ret =3D ttm_bo_wait_ctx(bo, ctx);
+> - if (ret)
+> - goto out_ntfy;
+>=20
+> if (drm->client.device.info.family < NV_DEVICE_INFO_V0_TESLA) {
+> ret =3D nouveau_bo_vm_bind(bo, new_reg, &new_tile);
+> @@ -1218,7 +1226,12 @@ nouveau_bo_move(struct ttm_buffer_object *bo, =
+bool evict,
+> ret =3D -ENODEV;
+>=20
+> if (ret) {
+> - /* Fallback to software copy. */
+> + /* Fallback to software copy, which requires the bo idle;
+> + * the wait above is skipped for moves from system memory.
+> + */
+> + ret =3D ttm_bo_wait_ctx(bo, ctx);
+> + if (ret)
+> + goto out;
+> ret =3D ttm_bo_move_memcpy(bo, ctx, new_reg);
+> }
+>=20
+>=20
+> --=20
+> 2.56.1
+>=20
+>=20
+>=20
 
-Except that:
-
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-Best regards,
-Krzysztof
-
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
