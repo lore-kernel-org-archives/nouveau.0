@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEE2B606A31D
-	for <nouveau@archiver.kernel.org>; Wed, 16 Dec 2026 17:42:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA90B606A322
+	for <nouveau@archiver.kernel.org>; Wed, 16 Dec 2026 19:36:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MfkVseJu
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VNpbUPqy
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id D8693112B50;
-	Wed, 16 Dec 2026 17:42:23 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id A403C112BD2;
+	Wed, 16 Dec 2026 19:36:04 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id C5C814064A;
-	Wed, 16 Dec 2026 17:42:18 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 893EF4064A;
+	Wed, 16 Dec 2026 19:35:59 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1797442938;
- b=yKjw4slBH0G6bDFoPvVgNYUvTtZeIGI0Z9X1trV5UpooVYAJdPSmI+KbAJqrmh2OgpaUE
- RKi+TgD0kzpjogVN+DHU1ks6FMpTmmW53B1Q1dBVumf3d23EiytJDUBhQ8kIjHjlz8W607R
- Q6ZrrzFoHwWhjaaaMmrZFwb7qd0abmuUVqEFvjpY8NaZ6UPaMcyehcmTivfLJjmTu0XAGQ+
- Kw6oID6Kud60uy0hRrZ8bOnLxuEvqpFMKItG7QWWJjiKwwbUfRFZxeW/8/JuPRA9De3BRkZ
- BPz7/zCOep/wAkfjSOZYcbWMYfItp9siiN7lymKa0nTQWXiGQ+rdgqGB9sSg==
+ s=20240201; t=1797449759;
+ b=0toFlg/qdGm2ZG4wUSeKCCIhaJbZsvh37iewttmiq2M0DvONwH7RI3/bg1gHcIimtKncJ
+ 0RDc0DxwoK03NZYDOnXaiiBLDuthV2GieClORxPSmFRAwfCF2zYfci9RbhjU45e6b8Euxzm
+ OO61Kqdc/cAhhoLmyPkgYuwl5W4U2yVUJHqnp9HFRoXHTglUM+zPIu+0xDUP2WXycMgg3h4
+ IDv68GFo1ZxAXz7nkS5jrbwz3UyjGvoO2rFTxIkjDr8c2e6FiXNHW8Wkb+SLPsztUTveBpT
+ huw/nkge/m0gx3yTr8N080LsFcsYqWFs07Vc+/ZEIBu0Oq/V9x6BE3q8cphA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1797442938; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1797449759; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=nzAaUhbLHLz1cFSUgZxoLusIVQrCtofBhz/GB1SvR+E=;
- b=UXJewU/ssHM13XiFDo1rtWp0JZ+j8gZa+jtVYGyaa1Y5FrTD37C0rmz7x99rMyNrfdjSV
- m6V6zLR52Pehh2c3+BvHuD3dxwGvyP1BVG5eMwWDpUv0sZdjAGgFcz+l2lV/OBGl5GQm5Qx
- f6NWqpH1p+iBuW61K8RlEUrwV3ttiQ0Rm0mAbwp22WvqjOYUwubCT23YX4nLahivbIGMjrG
- tmt8cKRoLbqXVLlR1Aj77Nn/UhOynu5LRMM1beZCpIiHJJveh6A6Kd7xccsTJ8Eo7ZruVWU
- 6+2MwtGXMMEy7waumzMfGF/u9BxgdlWFTaNvJ9dRK0Bph2f5cJsOv2q50DbA==
+ bh=f3QoViY2GMuRHaObTd9nXM6WaH52P1Do6ycQv7blifk=;
+ b=KXSkmOR1bLZFREE6KQ5W3MQtscZL5yfhLa2NLa92vYaBwdPAdFMMeWCQ4u+PrtikM4HSI
+ ZJ8uDaDsb6QrAh0Vo46HQNlo5gA2X1TliMDcFp2FNYUFwt5pVaUALqG3wNlx/5LbO+7Hkm3
+ mY99E00maT2hP4hYBXuIFuZ+/hfwA1SOVp3pG4VeuzpyJbMNst9kHg3tC8KHioYo57snI1i
+ hUEEBMgrvka2Uc1wnzb6nuf54SIH6N2TsnlRjNE/ISsTdclHoo+Jv2DOOJa7F0Tlb3bjhUV
+ KXHbOONmvzC1D/bO/R3ZWa32Wp2eAKOME+XDhpTH6D5xpeYMaK+8OoLrF1AA==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
  dkim=pass header.d=gmail.com;
  arc=none;
@@ -42,81 +42,81 @@ Authentication-Results: mail.freedesktop.org; dkim=pass header.d=gmail.com;
  dmarc=pass (Used From Domain Record) header.from=gmail.com
  policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id A443040384
-	for <nouveau@lists.freedesktop.org>; Wed, 16 Dec 2026 17:42:15 +0000 (UTC)
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com
- [209.85.128.54])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 8FE0010EDA1
-	for <nouveau@lists.freedesktop.org>; Wed, 16 Dec 2026 17:42:10 +0000 (UTC)
-Received: by mail-wm1-f54.google.com with SMTP id
- 5b1f17b1804b1-4a2000d5fb1so13974045e9.1
+	by kara.freedesktop.org (Postfix) with ESMTPS id 5A1B040384
+	for <nouveau@lists.freedesktop.org>; Wed, 16 Dec 2026 19:35:56 +0000 (UTC)
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com
+ [209.85.128.48])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 4707910EA5B
+	for <nouveau@lists.freedesktop.org>; Wed, 16 Dec 2026 19:35:51 +0000 (UTC)
+Received: by mail-wm1-f48.google.com with SMTP id
+ 5b1f17b1804b1-4bc2a925194so41725e9.3
         for <nouveau@lists.freedesktop.org>;
- Wed, 16 Dec 2026 09:42:10 -0800 (PST)
+ Wed, 16 Dec 2026 11:35:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797442929; x=1798047729;
+        d=gmail.com; s=20260707; t=1797449750; x=1798054550;
  darn=lists.freedesktop.org;
         h=to:references:message-id:content-transfer-encoding:cc:date
          :in-reply-to:from:subject:mime-version:content-type:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=nzAaUhbLHLz1cFSUgZxoLusIVQrCtofBhz/GB1SvR+E=;
-        b=MfkVseJus0aYhld1BDdLEXVYNMqJUIg0TG2b4xmFmBP/j+xuBIz7OTVEWO76qnDnTD
-         xFBiUQ0j95eCgp7AtdFVy6iifTFMRnjdu4WZZFJU0U9eum60igpX9jHmGU1SXjgMg7tx
-         ZRVHo3LHr6tXqpA8L+4wD444qUJUzt8GgvRH2NScSE878ShF8mSEi7+E578uEZ0AnSeT
-         aBkxpIV0r3lGQjb0VcMz6On48+mUZi00k3iwf40UoZADVHs9XsbETtqbyTBYXfh1RPsn
-         QnYORCHt3zVQh0M0zCvtoBg8tOMVyn8XUCXavCZcyndMQMyMN7leR1E9WOT08x4iTJNU
-         f7hw==
+        bh=f3QoViY2GMuRHaObTd9nXM6WaH52P1Do6ycQv7blifk=;
+        b=VNpbUPqyQqkWxC5q0LL77kNLtlHns/nJ+UJsCSIriP3nm9RKDj75Dd1r8Jk4Quwgi8
+         3AQjgEWrwf2sfcUNQZN88rgK8ceFRXkuqv9YbtmiRzIA+WAeVNq1RPe1zsZZhJDoLfIn
+         GcMBS8eBnTkPHy4rpmt6yxamFKEgL1r4a2JG0s0WNTbN8qUGrN3XLNk+d2Mc/T0wx3o7
+         6FzLtIZ6X+txbXHgExNtY1huraI0DzpTNlakgOw0rIwxxAqbZvHAtCXnGNi/Yw1fgcbQ
+         vkFZPMHxcNu1zN/OLfr/yzrQ2T7rIBXKP6t/B7mj0Jh3fCq0M28gl/Kdl96oEFvR9Zh7
+         Dv0A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797442929; x=1798047729;
+        d=1e100.net; s=20260707; t=1797449750; x=1798054550;
         h=to:references:message-id:content-transfer-encoding:cc:date
          :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nzAaUhbLHLz1cFSUgZxoLusIVQrCtofBhz/GB1SvR+E=;
-        b=b0X/3umqe8Q+OL99QrdrcLtFNCB/I0oyy8l6gXyag7vjzTE63/3pI2E9nxvkWdyVBG
-         ycCzJthMzlBVFYMRzJ0wLgBinbekfsxZnf7Ec/O73awNun3gHtab6zaEh8Tx6O3ojjND
-         eWJq9/IgQXTRmlh9P7/ZT8pyDQzku31w1/30DgORNwayLK8Gl8BxBv3MXge20JgXmFrO
-         Yw1AiwrRqWglpibw8+nebdAAVKSb90nDCouwbxu/7iRfdpkaW//Fzm7BaTwwcDKZ8DQH
-         Mij9+uMiPfxoMDXwdXC9DZVyrLa/HYEntOgZPKtcxvMeIu+qSBxRgflOebKH9eYvhUz8
-         DxCA==
+        bh=f3QoViY2GMuRHaObTd9nXM6WaH52P1Do6ycQv7blifk=;
+        b=FqvFeUY/w9eeA9yZsHPj65R6k+mepjiFlN/nU0nPFljvCArWZekxQ3m6CY6MOHzeE2
+         YBqsOEjVR2SXYYIhg7dma87FyNnswt5r4/PQxB47aSGIJNR5fP2ik5YP0lKeg/CUWo0N
+         mKeAnkFMipeITU4hzo0xfoPHmVqn19+0Oc8H+D8DbgMOi+VGG8X+XYsUXiOSSbVRJnnb
+         xhc+Od5nvoh2y4u/f9D/foKTMvw/EXmMUtqmcOjEvM100OMLDfnTJywcuo+5sTbl1kb2
+         QEF4TW467fbTnMMDZs0at/Z0CfJBK6QOPWgWnimoUXLi1pundh8wkn5JYehGQ123b8H7
+         /z1g==
 X-Forwarded-Encrypted: i=1;
- AL+hErFcnNAoVwPnxv0rGWl3fhQJofqdNl+wooVsZL1S3KbhMzgGH09NH5YlzrfL3iCusX2qwjDRlWL1@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFf4nVl+KlcVCTqXGjdCQ84WoKjINhhuYQGXo5jlva3n438WuDu
-	GoJjUy6jF9CFcNGRErO2jFS/xR+NaeGpbtaWQt7Nj6LXKJh0IMeL6M1Y
-X-Gm-Gg: AZFdTZcCEKNvBep9eO07/tnlYOH9HO8Gn0JUIWKvgXkwk+ZSVabuyNkPsgrW5GGe6DC
-	vNHWTbJGj1s8NXBoL19q8UgnNaVZs/l+R7RlnSxzn1QG6NPi+Y3T/o/jMBN1Z0sfnnjMExO63Uy
-	Ziy4EYZ/1prxvUlPOefmOBFkNu3DZe630YpYxv6jD8+Rim5v4j6z7o8rXJWzjPYsx36n4e15hZq
-	3I+vOpCMvE/GjfQsrf16yEHgCdg/n8iPPN7Dd6ybn6RZi8PLNtqOleuUGiH+nK/OvIbcMWY48Lw
-	8a0J9KBl+IeLYvCP3TnEc74gYXRdqL9LceQUsBMU9/gjTjFlklRtMtCFOt99le48YZu+gFKxXo5
-	8CHmD9v1vLNYCyI8oIsW5uBNRTPMf25IjeN8FhrjyBWyxsqwR9OrFhxef8HpAKfro+RRy6bCelm
-	cQXUXFogSyQqT95FBOP+YabuBLx/A+mGWpEqSHryr/JWsByQeP33//gZuTJZD3FvpkNuFoI1z3h
-	JUGVLt+AA73fAeGZLbm2TCQOht3PnC0S8HiWYxTq7PyNlv4tDwuH5c+RY8c1GUF+9AjT/KBK3Jh
-	fLIBRTZ0lEjFwqotpFg/XY4bfbEeZdNwm34Mw3DxdDnQoORPf28Ey39P8R+o8A4ZNvbIyV8Vo6t
-	VSFjHF6f6c9wIDp55rcOji13vVY2HTWmYwBIGdNxzxPa4Per/BFFXgQ8=
-X-Received: by 2002:a05:600c:4f4e:b0:4bd:9a08:f536 with SMTP id
- 5b1f17b1804b1-4bd9a08f682mr794625e9.19.1797442928633;
-        Wed, 16 Dec 2026 09:42:08 -0800 (PST)
+ AL+hErFgM+bPxDSrDHj7Jc056rupYJOluuo4PFN+H1zoAeMrigcpcZIlxJ5GMhJBlSE6C8mTG4TUyofW@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFw6RQWv0bjJN901MadUAVwXShHRL4oJu8IZRLODU5Et28Ja1/L
+	44Pn+Hr8WSgVgZDsHsvGHLvetMymQtZdOrFBkabz6wk9PgiRfmyzFTFVkqUTouEw7Qs=
+X-Gm-Gg: AZFdTZdlZGvbN8f0IUSyW5R+S93HOJy1b+6Ohdg/vby54sE4UZNDBueGC98PJR0aZBh
+	aWvpRWiRyfqDGoCVv/PVBYxZ8vLYxmGviEBP/FyqlEvkINioSx8TnFe9WnpiywHesLpUbi3rMeB
+	RfzyUOgD2+CUoJgHczhEB7pci4A2oPZy7nOQxr+wL4D6XdW9UmMSgaaO8ODrmdrIJvrhHN4sEe7
+	R2/uMvlY0mH6vkP393YGgDS36b2/BdSOKaRryDxfbZVSaDZWCTUR33Eefs6BIEf+o8AoanQaDfF
+	Kg2tlzH3+RO4YROXOY+vFfAH+vTcjwXYbP9BFDfZdZOimbOAgZG1tDl0jlH8dzGnTlJVYnIrrlC
+	3LRWy765Bzpf+81/SSjwZi/SMeqICf7buE1c1tBHnHUoLXd9oDIvYblzdguCi8avZla+LqjkBqh
+	EzQ+C8Q1/eIRMVo47EY2SM4jb96IEzYifOIYo1PlXlP7gkIg5JDkktqK2AIi78utn5BzQn8EfOt
+	dvNj49hL/97P+JLabJHBeHaftMNE1+SypqRmAhJm4Fcp1iBB2k8w8wRGgtRow+MMvpkIOrHjhgN
+	5cvWCuBGuaIAaJhO/X6BM/fqOK3uTaELVMcAc8mvk+4g5cOXgVExMjdEzH55nwUHx+29WOJ0j5I
+	/JqxUsTyt2+SunGzD6xp+MWxBmJGbjThsdTGmbVWfA95AyHk1D2klyrU=
+X-Received: by 2002:a05:600c:8b22:b0:4bb:e561:dda3 with SMTP id
+ 5b1f17b1804b1-4bd936c5d0dmr72556585e9.23.1797449749445;
+        Wed, 16 Dec 2026 11:35:49 -0800 (PST)
 Received: from smtpclient.apple ([87.201.31.233])
         by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ea5c8e6c73sm7252293f8f.53.2026.12.16.09.42.07
+ 5b1f17b1804b1-4bd8bfcacd4sm128131115e9.9.2026.12.16.11.35.47
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Wed, 16 Dec 2026 09:42:08 -0800 (PST)
+        Wed, 16 Dec 2026 11:35:49 -0800 (PST)
 Content-Type: text/plain;
 	charset=utf-8
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v3 2/2] drm/nouveau: don't wait for buffer idle on every
- move
+Subject: Re: [PATCH v3 1/2] drm/nouveau: fix fence handling in the pre-Tesla
+ tiling code
 From: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
-In-Reply-To: <20261214-nouveau-bo-wait-v3-2-39e8b98f0272@redhat.com>
-Date: Wed, 16 Dec 2026 21:41:55 +0400
+In-Reply-To: <20261214-nouveau-bo-wait-v3-1-39e8b98f0272@redhat.com>
+Date: Wed, 16 Dec 2026 23:35:35 +0400
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <E56285C0-D2FE-4873-AD14-6E27ADDB6500@gmail.com>
+Message-Id: <45DD8B51-9FA8-43B6-9483-D9A8429BC869@gmail.com>
 References: <20261214-nouveau-bo-wait-v3-0-39e8b98f0272@redhat.com>
- <20261214-nouveau-bo-wait-v3-2-39e8b98f0272@redhat.com>
+ <20261214-nouveau-bo-wait-v3-1-39e8b98f0272@redhat.com>
 To: airlied@redhat.com
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
-Message-ID-Hash: NI2TCNZZ7XPSA26UH3YMAIYVCSRPXIYO
-X-Message-ID-Hash: NI2TCNZZ7XPSA26UH3YMAIYVCSRPXIYO
+Message-ID-Hash: 4BGKGAEVEVUFHS34JJIE66ZY7DLQNT2E
+X-Message-ID-Hash: 4BGKGAEVEVUFHS34JJIE66ZY7DLQNT2E
 X-MailFrom: mohamedahmedegypt2001@gmail.com
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
@@ -128,9 +128,9 @@ X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/NI2TCNZZ7XPSA26UH3YMAIYVCSRPXIYO/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/4BGKGAEVEVUFHS34JJIE66ZY7DLQNT2E/>
 Archived-At: 
- <https://lore.freedesktop.org/E56285C0-D2FE-4873-AD14-6E27ADDB6500@gmail.com/>
+ <https://lore.freedesktop.org/45DD8B51-9FA8-43B6-9483-D9A8429BC869@gmail.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -146,6 +146,8 @@ X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+A few minor things/nits. Beyond that,
+
 Reviewed-by: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com =
 <mailto:mohamedahmedegypt2001@gmail.com>>
 
@@ -154,70 +156,129 @@ Reviewed-by: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com =
 >=20
 > From: Dave Airlie <airlied@redhat.com>
 >=20
-> When bo waits were moved into drivers, nouveau took the big hammer
-> approach and waited on every move.
+> The nv10-40 code that tracks fences uses struct nouveau_fence,
+> but
+> a) nothing stops non-nouveau fences from getting into the code
+> b) there is a reference leak in the fence code
 >=20
-> Null moves and moves from system placement need no wait: they don't
-> access the buffer contents, and can't race an async VM_BIND map job,
-> which validates the buffer out of system placement first.
+> Fix both by converting the legacy fence tracking code to use
+> dma_fences.
 >=20
-> This keeps waits in the software copy paths, and also other moves
-> still need them for bookkeeping reservations due to async VM_BIND.
->=20
+> Fixes: 756cc94d15fa ("drm/nouveau: stop using dma_resv_excl_fence")
 > Signed-off-by: Dave Airlie <airlied@redhat.com>
 > ---
-> drivers/gpu/drm/nouveau/nouveau_bo.c | 21 +++++++++++++++++----
-> 1 file changed, 17 insertions(+), 4 deletions(-)
+> drivers/gpu/drm/nouveau/nouveau_bo.c  | 25 ++++++++++++++++---------
+> drivers/gpu/drm/nouveau/nouveau_drv.h |  2 +-
+> 2 files changed, 17 insertions(+), 10 deletions(-)
 >=20
 > diff --git a/drivers/gpu/drm/nouveau/nouveau_bo.c =
 b/drivers/gpu/drm/nouveau/nouveau_bo.c
-> index e34c7ad1d629..11f197c655ed 100644
+> index 6dcb92575eb4..e34c7ad1d629 100644
 > --- a/drivers/gpu/drm/nouveau/nouveau_bo.c
 > +++ b/drivers/gpu/drm/nouveau/nouveau_bo.c
-> @@ -1161,6 +1161,17 @@ nouveau_bo_move(struct ttm_buffer_object *bo, =
-bool evict,
-> struct nouveau_drm_tile *new_tile =3D NULL;
-> int ret =3D 0;
+> @@ -61,7 +61,8 @@ nv10_bo_update_tile_region(struct drm_device *dev, =
+struct nouveau_drm_tile *reg,
+> struct nvkm_fb *fb =3D nvxx_fb(drm);
+> struct nvkm_fb_tile *tile =3D &fb->tile.region[i];
 >=20
-> + /* Null moves and moves from system placement need no idle wait:
-> + * they don't access the buffer contents (the software copy fallback
-> + * waits for that) and can't race a VM_BIND map job, which always
-> + * validates the buffer out of system placement first.
-> + */
-> + if (old_reg && old_reg->mem_type !=3D TTM_PL_SYSTEM) {
-> + ret =3D ttm_bo_wait_ctx(bo, ctx);
-> + if (ret)
-> + return ret;
-> + }
+> - nouveau_fence_unref(&reg->fence);
+> + dma_fence_put(reg->fence);
+> + reg->fence =3D NULL;
+>=20
+> if (tile->pitch)
+> nvkm_fb_tile_fini(fb, i, tile);
+> @@ -81,7 +82,7 @@ nv10_bo_get_tile_region(struct drm_device *dev, int =
+i)
+> spin_lock(&drm->tile.lock);
+>=20
+> if (!tile->used &&
+> -    (!tile->fence || nouveau_fence_done(tile->fence)))
+> +    (!tile->fence || dma_fence_is_signaled(tile->fence)))
+> tile->used =3D true;
+> else
+> tile =3D NULL;
+> @@ -95,13 +96,18 @@ nv10_bo_put_tile_region(struct drm_device *dev, =
+struct nouveau_drm_tile *tile,
+> struct dma_fence *fence)
+> {
+> struct nouveau_drm *drm =3D nouveau_drm(dev);
+> + struct dma_fence *old;
+>=20
+> - if (tile) {
+> - spin_lock(&drm->tile.lock);
+> - tile->fence =3D (struct nouveau_fence *)dma_fence_get(fence);
+> - tile->used =3D false;
+> - spin_unlock(&drm->tile.lock);
+> - }
+> + if (!tile)
+> + return;
 > +
-> if (new_reg->mem_type =3D=3D TTM_PL_TT) {
-> ret =3D nouveau_ttm_tt_bind(bo->bdev, bo->ttm, new_reg);
-> if (ret)
-> @@ -1169,9 +1180,6 @@ nouveau_bo_move(struct ttm_buffer_object *bo, =
-bool evict,
->=20
-> drm_gpuvm_bo_gem_evict(obj, evict);
-> nouveau_bo_move_ntfy(bo, new_reg);
-> - ret =3D ttm_bo_wait_ctx(bo, ctx);
-> - if (ret)
-> - goto out_ntfy;
->=20
-> if (drm->client.device.info.family < NV_DEVICE_INFO_V0_TESLA) {
-> ret =3D nouveau_bo_vm_bind(bo, new_reg, &new_tile);
-> @@ -1218,7 +1226,12 @@ nouveau_bo_move(struct ttm_buffer_object *bo, =
-bool evict,
-> ret =3D -ENODEV;
->=20
-> if (ret) {
-> - /* Fallback to software copy. */
-> + /* Fallback to software copy, which requires the bo idle;
-> + * the wait above is skipped for moves from system memory.
-> + */
-> + ret =3D ttm_bo_wait_ctx(bo, ctx);
-> + if (ret)
-> + goto out;
-> ret =3D ttm_bo_move_memcpy(bo, ctx, new_reg);
+> + spin_lock(&drm->tile.lock);
+> + old =3D tile->fence;
+> + tile->fence =3D dma_fence_get(fence);
+> + tile->used =3D false;
+> + spin_unlock(&drm->tile.lock);
+> +
+> + dma_fence_put(old);
 > }
+
+
+This is probably minor in practice but still worth adding,
+nv10_bo_get_tile_region() only polls dma_fence_is_signaled(), so
+shouldn=E2=80=99t it call dma_fence_enable_signaling(fence) (outside
+drm->tile.lock)? For non-nouveau fences from drivers that don=E2=80=99t
+implement .signaled, dma_fence_is_signaled() isn't guaranteed
+to ever turn true without signaling enabled. With patch 2 skipping
+the wait on TTM_PL_SYSTEM, a cancelled SYSTEM -> VRAM
+move after nouveau_bo_vm_bind() could then park an unsignaled
+fence on new_tile and hang there.
+
+Also nothing in nouveau_ttm_fini() / nouveau_drm_device_fini()
+drops drm->tile.reg[i].fence, so if the last op on a tile region before
+driver unload was an eviction out of VRAM, that fence ref still leaks.
+
+>=20
+> static struct nouveau_drm_tile *
+> @@ -1128,7 +1134,7 @@ nouveau_bo_vm_cleanup(struct ttm_buffer_object =
+*bo,
+> {
+> struct nouveau_drm *drm =3D nouveau_bdev(bo->bdev);
+> struct drm_device *dev =3D drm->dev;
+> - struct dma_fence *fence;
+> + struct dma_fence *fence =3D NULL;
+> int ret;
+>=20
+> ret =3D dma_resv_get_singleton(bo->base.resv, DMA_RESV_USAGE_WRITE,
+> @@ -1139,6 +1145,7 @@ nouveau_bo_vm_cleanup(struct ttm_buffer_object =
+*bo,
+>=20
+> nv10_bo_put_tile_region(dev, *old_tile, fence);
+> *old_tile =3D new_tile;
+> + dma_fence_put(fence);
+> }
+
+Nit: nouveau_bo_move() calls this unconditionally on < TESLA even when
+*old_tile is NULL (untiled BOs, initial placement, etc). Returning early =
+when
+!*old_tile (after *old_tile =3D new_tile) would avoid doing a throwaway
+dma_resv_get_singleton() allocation/wait just for
+nv10_bo_put_tile_region() to no-op.
+
+>=20
+> static int
+> diff --git a/drivers/gpu/drm/nouveau/nouveau_drv.h =
+b/drivers/gpu/drm/nouveau/nouveau_drv.h
+> index 5fc75dc750ed..b9b2a583231a 100644
+> --- a/drivers/gpu/drm/nouveau/nouveau_drv.h
+> +++ b/drivers/gpu/drm/nouveau/nouveau_drv.h
+> @@ -74,7 +74,7 @@ struct platform_device;
+> #include "nouveau_uvmm.h"
+>=20
+> struct nouveau_drm_tile {
+> - struct nouveau_fence *fence;
+> + struct dma_fence *fence;
+> bool used;
+> };
 >=20
 >=20
 > --=20
