@@ -2,135 +2,192 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA90B606A322
-	for <nouveau@archiver.kernel.org>; Wed, 16 Dec 2026 19:36:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AFE8606AC46
+	for <nouveau@archiver.kernel.org>; Wed, 16 Dec 2026 20:03:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VNpbUPqy
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=iwpzPBT9
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id A403C112BD2;
-	Wed, 16 Dec 2026 19:36:04 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id AF5F4112BF7;
+	Wed, 16 Dec 2026 20:03:37 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 893EF4064A;
-	Wed, 16 Dec 2026 19:35:59 +0000 (UTC)
-ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1797449759;
- b=0toFlg/qdGm2ZG4wUSeKCCIhaJbZsvh37iewttmiq2M0DvONwH7RI3/bg1gHcIimtKncJ
- 0RDc0DxwoK03NZYDOnXaiiBLDuthV2GieClORxPSmFRAwfCF2zYfci9RbhjU45e6b8Euxzm
- OO61Kqdc/cAhhoLmyPkgYuwl5W4U2yVUJHqnp9HFRoXHTglUM+zPIu+0xDUP2WXycMgg3h4
- IDv68GFo1ZxAXz7nkS5jrbwz3UyjGvoO2rFTxIkjDr8c2e6FiXNHW8Wkb+SLPsztUTveBpT
- huw/nkge/m0gx3yTr8N080LsFcsYqWFs07Vc+/ZEIBu0Oq/V9x6BE3q8cphA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1797449759; h=from : sender :
+	by kara.freedesktop.org (Postfix) with ESMTP id 9E17E4064A;
+	Wed, 16 Dec 2026 20:03:32 +0000 (UTC)
+ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
+ s=20240201; t=1797451412;
+ b=rDz0CsnH0hPQZN8tvAkqhtH+an0UM4cDnEFeek1keFZ6eLGpORnZ+piARz/st2I4urXyV
+ u7ZniT1prThicJk5BBG/d2VEVSKp8Lkcm2fiTeqzLiXbXgpqiVXekpkJ4ozHiSK8aDf3B6X
+ kceIBAlRLS6EINtrbvKB25FRg823/JctmSqjK9j/KAyI2YtaYczutbrjTwtd/mWvGTQYPnS
+ nACvtDSAbQ2J+D+Bf7sKq/eJZSukYHY+lyDZKEJbQNpS9vopwW6nXYeFD1WMJa5ie+FZS6O
+ 5KqiZsKzz/cLq04gLHqMD2zvOdaIjc8p0j7gDN6vNUkZeKpc2FYcQQLr4/Pw==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+ d=lists.freedesktop.org; s=20240201; t=1797451412; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=f3QoViY2GMuRHaObTd9nXM6WaH52P1Do6ycQv7blifk=;
- b=KXSkmOR1bLZFREE6KQ5W3MQtscZL5yfhLa2NLa92vYaBwdPAdFMMeWCQ4u+PrtikM4HSI
- ZJ8uDaDsb6QrAh0Vo46HQNlo5gA2X1TliMDcFp2FNYUFwt5pVaUALqG3wNlx/5LbO+7Hkm3
- mY99E00maT2hP4hYBXuIFuZ+/hfwA1SOVp3pG4VeuzpyJbMNst9kHg3tC8KHioYo57snI1i
- hUEEBMgrvka2Uc1wnzb6nuf54SIH6N2TsnlRjNE/ISsTdclHoo+Jv2DOOJa7F0Tlb3bjhUV
- KXHbOONmvzC1D/bO/R3ZWa32Wp2eAKOME+XDhpTH6D5xpeYMaK+8OoLrF1AA==
-ARC-Authentication-Results: i=1; mail.freedesktop.org;
- dkim=pass header.d=gmail.com;
- arc=none;
- dmarc=pass header.from=gmail.com policy.dmarc=quarantine
-Authentication-Results: mail.freedesktop.org; dkim=pass header.d=gmail.com;
- arc=none (Message is not ARC signed);
- dmarc=pass (Used From Domain Record) header.from=gmail.com
- policy.dmarc=quarantine
+ bh=yO7lSt8oTwTl20eqQ6iCidbS+ygL2KJEr0H45UcwYUQ=;
+ b=e4CFZCT6IXWm7/F+axBU07u+mb+A6LFFET0m6B3zcfihp7jJE5RUsOiqjni61xXnsAYha
+ mWK2duj5MjNIYt4N9dSujE7WgTcK2ekVWlZqgrgjKttuTVU/jwWM7XKkQILRAMW2WRPH6Oi
+ VYeTC37+whTq16d8FMD6VvXy6zqXj8EMmyJyu4Z+YPNAJVpN27TdZbpjEN062RLRpQoXPhn
+ /8fUoDrc5PCmTNUY4B7jNTkgl3Pvq0gVevnkgXhbvSnPOG+2Qk3u53TwBWVxSHOd5dJBrnr
+ fkSZnErvY81lBmsPgvhF163ICsl8HkxhBmgAWzE0ZiQXOPMWsfpee2fXwPiw==
+ARC-Authentication-Results: i=2; mail.freedesktop.org;
+ dkim=pass header.d=Nvidia.com;
+ arc=pass;
+ dmarc=pass header.from=nvidia.com policy.dmarc=reject
+Authentication-Results: mail.freedesktop.org; dkim=pass header.d=Nvidia.com;
+ arc=pass;
+ dmarc=pass (Used From Domain Record) header.from=nvidia.com policy.dmarc=reject
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 5A1B040384
-	for <nouveau@lists.freedesktop.org>; Wed, 16 Dec 2026 19:35:56 +0000 (UTC)
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com
- [209.85.128.48])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 4707910EA5B
-	for <nouveau@lists.freedesktop.org>; Wed, 16 Dec 2026 19:35:51 +0000 (UTC)
-Received: by mail-wm1-f48.google.com with SMTP id
- 5b1f17b1804b1-4bc2a925194so41725e9.3
-        for <nouveau@lists.freedesktop.org>;
- Wed, 16 Dec 2026 11:35:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797449750; x=1798054550;
- darn=lists.freedesktop.org;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=f3QoViY2GMuRHaObTd9nXM6WaH52P1Do6ycQv7blifk=;
-        b=VNpbUPqyQqkWxC5q0LL77kNLtlHns/nJ+UJsCSIriP3nm9RKDj75Dd1r8Jk4Quwgi8
-         3AQjgEWrwf2sfcUNQZN88rgK8ceFRXkuqv9YbtmiRzIA+WAeVNq1RPe1zsZZhJDoLfIn
-         GcMBS8eBnTkPHy4rpmt6yxamFKEgL1r4a2JG0s0WNTbN8qUGrN3XLNk+d2Mc/T0wx3o7
-         6FzLtIZ6X+txbXHgExNtY1huraI0DzpTNlakgOw0rIwxxAqbZvHAtCXnGNi/Yw1fgcbQ
-         vkFZPMHxcNu1zN/OLfr/yzrQ2T7rIBXKP6t/B7mj0Jh3fCq0M28gl/Kdl96oEFvR9Zh7
-         Dv0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797449750; x=1798054550;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=f3QoViY2GMuRHaObTd9nXM6WaH52P1Do6ycQv7blifk=;
-        b=FqvFeUY/w9eeA9yZsHPj65R6k+mepjiFlN/nU0nPFljvCArWZekxQ3m6CY6MOHzeE2
-         YBqsOEjVR2SXYYIhg7dma87FyNnswt5r4/PQxB47aSGIJNR5fP2ik5YP0lKeg/CUWo0N
-         mKeAnkFMipeITU4hzo0xfoPHmVqn19+0Oc8H+D8DbgMOi+VGG8X+XYsUXiOSSbVRJnnb
-         xhc+Od5nvoh2y4u/f9D/foKTMvw/EXmMUtqmcOjEvM100OMLDfnTJywcuo+5sTbl1kb2
-         QEF4TW467fbTnMMDZs0at/Z0CfJBK6QOPWgWnimoUXLi1pundh8wkn5JYehGQ123b8H7
-         /z1g==
-X-Forwarded-Encrypted: i=1;
- AL+hErFgM+bPxDSrDHj7Jc056rupYJOluuo4PFN+H1zoAeMrigcpcZIlxJ5GMhJBlSE6C8mTG4TUyofW@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFw6RQWv0bjJN901MadUAVwXShHRL4oJu8IZRLODU5Et28Ja1/L
-	44Pn+Hr8WSgVgZDsHsvGHLvetMymQtZdOrFBkabz6wk9PgiRfmyzFTFVkqUTouEw7Qs=
-X-Gm-Gg: AZFdTZdlZGvbN8f0IUSyW5R+S93HOJy1b+6Ohdg/vby54sE4UZNDBueGC98PJR0aZBh
-	aWvpRWiRyfqDGoCVv/PVBYxZ8vLYxmGviEBP/FyqlEvkINioSx8TnFe9WnpiywHesLpUbi3rMeB
-	RfzyUOgD2+CUoJgHczhEB7pci4A2oPZy7nOQxr+wL4D6XdW9UmMSgaaO8ODrmdrIJvrhHN4sEe7
-	R2/uMvlY0mH6vkP393YGgDS36b2/BdSOKaRryDxfbZVSaDZWCTUR33Eefs6BIEf+o8AoanQaDfF
-	Kg2tlzH3+RO4YROXOY+vFfAH+vTcjwXYbP9BFDfZdZOimbOAgZG1tDl0jlH8dzGnTlJVYnIrrlC
-	3LRWy765Bzpf+81/SSjwZi/SMeqICf7buE1c1tBHnHUoLXd9oDIvYblzdguCi8avZla+LqjkBqh
-	EzQ+C8Q1/eIRMVo47EY2SM4jb96IEzYifOIYo1PlXlP7gkIg5JDkktqK2AIi78utn5BzQn8EfOt
-	dvNj49hL/97P+JLabJHBeHaftMNE1+SypqRmAhJm4Fcp1iBB2k8w8wRGgtRow+MMvpkIOrHjhgN
-	5cvWCuBGuaIAaJhO/X6BM/fqOK3uTaELVMcAc8mvk+4g5cOXgVExMjdEzH55nwUHx+29WOJ0j5I
-	/JqxUsTyt2+SunGzD6xp+MWxBmJGbjThsdTGmbVWfA95AyHk1D2klyrU=
-X-Received: by 2002:a05:600c:8b22:b0:4bb:e561:dda3 with SMTP id
- 5b1f17b1804b1-4bd936c5d0dmr72556585e9.23.1797449749445;
-        Wed, 16 Dec 2026 11:35:49 -0800 (PST)
-Received: from smtpclient.apple ([87.201.31.233])
-        by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd8bfcacd4sm128131115e9.9.2026.12.16.11.35.47
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Wed, 16 Dec 2026 11:35:49 -0800 (PST)
-Content-Type: text/plain;
-	charset=utf-8
+	by kara.freedesktop.org (Postfix) with ESMTPS id 791B240384
+	for <nouveau@lists.freedesktop.org>; Wed, 16 Dec 2026 20:03:30 +0000 (UTC)
+Received: from PH8PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11012036.outbound.protection.outlook.com [40.107.209.36])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 490FA10EE8D;
+	Wed, 16 Dec 2026 20:03:25 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=UQzq1YyvLP6zKLpCbfC9VkA6TUiNSkpxUQ5nVXCAzRyNmerHQy+RT423W6UNuv4KQAGRbAqZUpTBmusDGvNgJaqLsLA50R3M/X4UUDdnB5q0h8cByWCYZRTZ8D8CyfHWntt7L2Z0feF9GjyR8RrVYtilI9eIHv2WaRGqDNYnwDzgLEiGNEgTATgRAiwj8OxvDKfLFwMihWrYvcdeuH+CFz8ezluigFNm67+VDb7jwtH0lQMc0BHs3mLjU+o31Ovd+25CbbnlRUTeQ+CxHVwfgO8+Es7ZXZs9Ia5I6n4kPk3aaIPkHn4EtEp2k/IRhmMQKnncHiEc0xLiaQuUeqm3FA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=yO7lSt8oTwTl20eqQ6iCidbS+ygL2KJEr0H45UcwYUQ=;
+ b=jhj1iu61W7Gunsd5pSQo9we15T4OjXpToXXG4CEAMVVfFUYSI6ltwmT0kq06XC+NsjXkBIbbSksXj5wke6ofBqGS+2Ei2/P7H4gZXwWeOK3xexVpQ1uq59WNLovc8oyD6IQXf9oWpk3Esz4pEu3TqtfPFK69cQvsC3I17Xvo9tsrF4T/e/F5ERTkqZLyeTHVzdcyE2/foPUBAG2R8pvmwOVhJvENxH8iuNR20tv6zJhdW+GNS3PiGkbSEgV+o8EgKsYvU3Ia8UjauON9/Mq+FsP18yuQuE2smI9U7xyr6Sii9ghtXIjROFTJVfAfWvN6rlq5YvLQGMDwPoDRPoIT2A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=yO7lSt8oTwTl20eqQ6iCidbS+ygL2KJEr0H45UcwYUQ=;
+ b=iwpzPBT95RIJWfpNHP3ufYDLnKRZub3PWikzBH+J7gsjSCuDBJU2WsrulVNo0BqLJoM9H3xdvVQI3O/sW/f/TAocZbO6rKAUewB1TDWGfzSMb7/wrdjL5LwTCTuOiIUSVs98YpSKxy1ZAa3ihcweDVb+TREcYcWKiJdhXKnIpbw/YmVkxEsZ6U0ONJiM6ck/1zQt8DQ9mJEGpmYSF/kRz4LUP3oTyAdR0gC99NG2GPdLd+2efj9DG/06vHTrjrLK9liJpfbV6hiOPNZnLvkMaUNFwtTimcg9dntk+NPIKDddM0jkCjitWGXA1adhYIUzlFg0YqRT/HvUzVBBkGO28w==
+Received: from DS7PR12MB8371.namprd12.prod.outlook.com (2603:10b6:8:e9::18) by
+ DS7PR12MB5982.namprd12.prod.outlook.com (2603:10b6:8:7d::12) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.9; Wed, 16 Dec 2026 20:03:07 +0000
+Received: from DS7PR12MB8371.namprd12.prod.outlook.com
+ ([fe80::23d7:9e07:1de8:d80a]) by DS7PR12MB8371.namprd12.prod.outlook.com
+ ([fe80::23d7:9e07:1de8:d80a%6]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
+ 20:03:07 +0000
+From: Zi Yan <ziy@nvidia.com>
+Date: Wed, 16 Dec 2026 15:02:52 -0500
+Subject: [PATCH for 7.6 01/26] mm: mark folios rmappable before unfreezing
+ them
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-add_pg_folio-v1-1-ee31b3b253a3@nvidia.com>
+References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
+In-Reply-To: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+X-Mailer: b4 0.16.0
+X-ClientProxiedBy: YQBPR0101CA0349.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:c01:6b::14) To DS7PR12MB8371.namprd12.prod.outlook.com
+ (2603:10b6:8:e9::18)
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v3 1/2] drm/nouveau: fix fence handling in the pre-Tesla
- tiling code
-From: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
-In-Reply-To: <20261214-nouveau-bo-wait-v3-1-39e8b98f0272@redhat.com>
-Date: Wed, 16 Dec 2026 23:35:35 +0400
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <45DD8B51-9FA8-43B6-9483-D9A8429BC869@gmail.com>
-References: <20261214-nouveau-bo-wait-v3-0-39e8b98f0272@redhat.com>
- <20261214-nouveau-bo-wait-v3-1-39e8b98f0272@redhat.com>
-To: airlied@redhat.com
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-Message-ID-Hash: 4BGKGAEVEVUFHS34JJIE66ZY7DLQNT2E
-X-Message-ID-Hash: 4BGKGAEVEVUFHS34JJIE66ZY7DLQNT2E
-X-MailFrom: mohamedahmedegypt2001@gmail.com
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS7PR12MB8371:EE_|DS7PR12MB5982:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6ed456c3-9047-4b66-2591-08df5baf9963
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: 
+ BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|18002099003|22082099003|261026121527099003|10067099003|261021123027099003|261102123227099003|261021121427099003|261022105027099003|261009223027099003|261102130727099003|261026140227099003|261028144727099003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info: 
+ SZRHUMoRYZ8L3WjHEoBGBeHRjqsB1CjPGnvOhY6tV+SoFMCW430bFGqXB+TwYJJeyVO/xfPMdaXtXH8q1a3w6yQb1vyZiv9PCRVBj7yC3DgrMRtgu4sKYU/Gd5UCM85J9m8TVFxkvT/1l8K0DKlsQJCp9HBbU516TP8uaCgSbnJUc7zusxvtmeFyXrBJB7c0qhnaA9/uSpX76tsHTVyXWWN03xARExaIyHcDvrfiGidvVJDWXkotpCBI64ImZAcq+cc0Ier1FSVJVFuYr1pyqImmkUQbyxaQfzIg+LooSO1ekqBgO6us/gUiFVtkQ46rwSFmHut+ycGHOf+yIJD1+donZHg2jK4oDSs9k4EmnhkZLqo2MFiEDB1LJMao61T9FR5g05eyULHMNFB5WMbzrefXSyN2iYmK52a3rEA039HHym9bQpd5hv5HjieZphcTpcrDNyV3FgNbwemJrsKOuKh6RGYUP9rE8wetTXis6BdhnUSZ7pkVgtc6baFf5VZaj0u4oFKIs6NJppKESP54UeSfG7QkUjkVIQYuvWroKx0Gtoq4qY20aj8MNLwdtbi/gcqXyDjnihG7j0KUFbHSXFo4/6FCu1O76cQmyqDPlrH92SQJvvgZ7tv4CYaIdfZXaCYGKbInSBwM5JRRo2Q6mrqfq6oHaXcLJcAPice9vaw=
+X-Forefront-Antispam-Report: 
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS7PR12MB8371.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(261026121527099003)(10067099003)(261021123027099003)(261102123227099003)(261021121427099003)(261022105027099003)(261009223027099003)(261102130727099003)(261026140227099003)(261028144727099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: 
+ =?utf-8?B?cllDd0RMQUtyUWpxVjZ6aGU4NjVMMm5nWDFMWXV3cjI5UHhCcElPeGptalBa?=
+ =?utf-8?B?eWtvL3cxVzZPcDVQMHdRTXlkOUVYaERpRzhpYWtTcDB4NDZTaFIvTU82Y3hy?=
+ =?utf-8?B?STJ6djRxMXhaVGtVdFNFQlJrUjdVSmYzYmQ0Q2E4MFIwNVVzVnM5L25hK3c2?=
+ =?utf-8?B?TlNTN3lpekxoTHlTd1lLWmRkeFRlRU5nc2VzbDBMbkRnS3JZR2kxREVCcWx1?=
+ =?utf-8?B?RC9rS2lkMWJ4YVJHT2thZ2gwaFVqT25SYTBFTHlhTmhMNzR3WlBZOHgvanpn?=
+ =?utf-8?B?U0R2NVlBVithNFJRSDUvMlM4ZnBHdG9uNHZBRjNQUW43WXNJU1ZyYzBpd05x?=
+ =?utf-8?B?Y0xwZ0JBdnpCVjlVQnFkOWJ6UzFPNC81VjRpL3IzRjVhd3UrTERubEpyVlNX?=
+ =?utf-8?B?aU1ndks3L3NmK3pxdkFaR21OMUNMUDBUQVdDMGhMNjdYdWZPQ0U3aGM5bFp3?=
+ =?utf-8?B?dFVWMUJ1ckJjN2dYMENGWjV0RVZIYVdFdHE2OUNXQ01yYm9IVE1uelNxWU9C?=
+ =?utf-8?B?dlhubXFPYXpINFp2cUQyWXNRSysveTU0bURDSFRiWmtYdEx0Z2hSTDI1dVRD?=
+ =?utf-8?B?RlkvanZnTmhkZHpYTlB3QWZaaldZQjVHdzEzU3J2QmtqM2NjRUtpZ0UxOUM1?=
+ =?utf-8?B?L0FUL1BoTmNReCtYbXV0YmR4S3dkenNNOCtVdlh2b3UxNVhDY1JPWm5PUmVj?=
+ =?utf-8?B?MFpaMUN5eWNwQ2laa3NTU2NaMjZyWG9TeUtrSEppQVhQRkJqV3dnbEZzSWtQ?=
+ =?utf-8?B?OVc1YmlTeEo4UTloSjIzYmtFazhsemZLTC92azhIUVJHcFpxb21iWndzZ2pF?=
+ =?utf-8?B?Z2RXL3VFRGF4aHRQNzFSWFl3QlJRYUZ5bHkzOVp5OXdmVW5iRkcxQys0RE1H?=
+ =?utf-8?B?VS9kRHdYYWVIQTk5Y0wxK2lPY1dMUlpjSkNFN0RITXY2WU4wWE1abkJMT3cz?=
+ =?utf-8?B?Mk5XRXlsWTlwaVg1MDZNRVNTNGlqZEhLSFVQVmlTOXI3WXp5OERxbVgzaDNz?=
+ =?utf-8?B?eUJYR1F3ZG9ISmhwZS9OcDlmK0VIdHN1Tzl1VXpQdWxGWjl6SFJyeHNFUjVh?=
+ =?utf-8?B?b21yMW5JSHdxeU5wSzh3SThqVDhuZXU1SW9SRytudkl4SVdJVkltejFpKzVG?=
+ =?utf-8?B?ZlA2UThGR3I3M2gzMmVvSnQ1SHJsL1NLQ0wxMVhvOHpsaFlPeUFPSWZGTlVR?=
+ =?utf-8?B?RXlicWk3Z2FnSjVlTXFGcVZkYTRtWDJnMnFWT0E2elNKSDVXWTB0RFZFQ1Ey?=
+ =?utf-8?B?elcySUh5b0Zad1JBNVV0WjdSUFEvaXBkQXkwejVzc2RIZlg3Nit1Y3p6MGRW?=
+ =?utf-8?B?bWtpQSszS1dLQnN2ODlhbFIyQkpiWkJuMG5zUXh2UzV1Rnh1TncwY0lrMU45?=
+ =?utf-8?B?MzhZZUk1ZysrYzZ4TmF4UURVVEdGc1BWY3NEOGxnekh6ZjRoajFjdmVOckgx?=
+ =?utf-8?B?cjBzbUR2YUVvNGU2V1k3U092cGhmNXpHWTExa1RWakxvWDhCQmJNTkdoWDN3?=
+ =?utf-8?B?V2RTV2tJSlkwc3pSLy9EVkFLMTlsb3RkdHg1cWV4WWJaUG1sL3lCUTU5UWpE?=
+ =?utf-8?B?Z3d6bUNEVTBWdkNxRlhrbElyZysxK00yR0dKeHdHalUyNUNOclZ0K1hyZVFB?=
+ =?utf-8?B?ZmdKYWZ3cFBsMUlEOUUveWdTSWlSWEZyYTdlejNPQlBtWi9kZE5ReUx0TjBm?=
+ =?utf-8?B?TlZWR3o2TXAwbGY3L1ZySE5vUStibEZuUVlVSkxxRGlMcHo4SGtMNTNuUU0y?=
+ =?utf-8?B?WDhSLyswUzFNWWlmNnZIR3VsdHlYM0Y2T29lZ1VCQm5jeGF4aE5UWkF5cUJE?=
+ =?utf-8?B?eXl1M0YyZVdpKzF5akdqd3JnekJHTjFLMFduUjVhNHRwWnpZNmFOdlV1UUZv?=
+ =?utf-8?B?QVZVV0FYTWdGSndhMTRjMWVQa3VnYkd2NzdFRGxIYVFreE5iRXhpTDNCNWRw?=
+ =?utf-8?B?dkZjb2hPcUVaTnhwM2I2U29WeWpBSkhjZVhaRDAwQlRtRVFna0ZhSHVIbzNK?=
+ =?utf-8?B?N2Z4aDJvd0JNL2w2NitXTUNqSTh4RDNnTzY1RFM1MGRuS0xDRGlvZ29zMzNi?=
+ =?utf-8?B?MEVSYkhIZWM4em5JYzVtTjdqM0JQaHFDdGdOZlpUa0NqZXhac2JXMmZIdFkx?=
+ =?utf-8?B?a3NtY2xWeVR3SmZXc0E4ZHlhYU9TS21nMXNLTStjdXBJampsV0gvTytiWkNY?=
+ =?utf-8?B?UnB4ZHluMTVJT2NTQXJ6bW8rdHVNUlk0NUlkam5acEs2V0krSVFCYXkrb0ZS?=
+ =?utf-8?B?ZmVPUjhmSFN2K3RKcno0RGhaN013ZTI4OXVGbkY1UWlZN2xLUFRTZGN0V3Zt?=
+ =?utf-8?Q?MjB/MKAe0dMtBQ8+Ep?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 
+ 6ed456c3-9047-4b66-2591-08df5baf9963
+X-MS-Exchange-CrossTenant-AuthSource: DS7PR12MB8371.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 20:03:06.2339
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 
+ fJJQrrFQUHmMAS9+m2U2pDfIjFdRVrNhZqgeksOjvLXO/2YiNRVMlksLjK6lLS9f
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB5982
+Message-ID-Hash: 2UKQ74TSRWUUOPMGWSJR65IBCQW7HSVC
+X-Message-ID-Hash: 2UKQ74TSRWUUOPMGWSJR65IBCQW7HSVC
+X-MailFrom: ziy@nvidia.com
+X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
- banned-address; emergency; member-moderation; nonmember-moderation;
- administrivia; implicit-dest; max-recipients; max-size; news-moderation;
- no-subject; digests; suspicious-header
-CC: Lyude Paul <lyude.paul@maintainer.cc>, Danilo Krummrich <dakr@kernel.org>,
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org
+ banned-address; emergency; member-moderation
+CC: David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>,
+ Hugh Dickins <hughd@google.com>, Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@suse.de>, Alistair Popple <apopple@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
+ Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
+ Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
+ Usama Arif <usama.arif@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
+ linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ nvdimm@lists.linux.dev, linux-mips@vger.kernel.org, linux-sh@vger.kernel.org,
+ linux-doc@vger.kernel.org, Zi Yan <ziy@nvidia.com>
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/4BGKGAEVEVUFHS34JJIE66ZY7DLQNT2E/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/2UKQ74TSRWUUOPMGWSJR65IBCQW7HSVC/>
 Archived-At: 
- <https://lore.freedesktop.org/45DD8B51-9FA8-43B6-9483-D9A8429BC869@gmail.com/>
+ <https://lore.freedesktop.org/20261216-add_pg_folio-v1-1-ee31b3b253a3@nvidia.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -138,152 +195,139 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_INVALID,DKIM_SIGNED,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A few minor things/nits. Beyond that,
+At folio allocation paths, a page with refcount 1 is allocated and then
+converted to a folio by calling page_rmappable_folio(). As a result,
+speculative references can succeed on the page with refcount 1, e.g.,
+GUP-fast through a stale PTE or a PFN walker using folio_try_get(). They
+can then observe the folio before page_rmappable_folio() has set it up.
 
-Reviewed-by: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com =
-<mailto:mohamedahmedegypt2001@gmail.com>>
+Reorder the code so that page_rmappable_folio() is called on frozen pages
+and then the folios are unfrozen.
 
-> On 14 Dec 2026, at 7:34=E2=80=AFAM, Dave Airlie via B4 Relay =
-<devnull+airlied.redhat.com@kernel.org> wrote:
->=20
-> From: Dave Airlie <airlied@redhat.com>
->=20
-> The nv10-40 code that tracks fences uses struct nouveau_fence,
-> but
-> a) nothing stops non-nouveau fences from getting into the code
-> b) there is a reference leak in the fence code
->=20
-> Fix both by converting the legacy fence tracking code to use
-> dma_fences.
->=20
-> Fixes: 756cc94d15fa ("drm/nouveau: stop using dma_resv_excl_fence")
-> Signed-off-by: Dave Airlie <airlied@redhat.com>
-> ---
-> drivers/gpu/drm/nouveau/nouveau_bo.c  | 25 ++++++++++++++++---------
-> drivers/gpu/drm/nouveau/nouveau_drv.h |  2 +-
-> 2 files changed, 17 insertions(+), 10 deletions(-)
->=20
-> diff --git a/drivers/gpu/drm/nouveau/nouveau_bo.c =
-b/drivers/gpu/drm/nouveau/nouveau_bo.c
-> index 6dcb92575eb4..e34c7ad1d629 100644
-> --- a/drivers/gpu/drm/nouveau/nouveau_bo.c
-> +++ b/drivers/gpu/drm/nouveau/nouveau_bo.c
-> @@ -61,7 +61,8 @@ nv10_bo_update_tile_region(struct drm_device *dev, =
-struct nouveau_drm_tile *reg,
-> struct nvkm_fb *fb =3D nvxx_fb(drm);
-> struct nvkm_fb_tile *tile =3D &fb->tile.region[i];
->=20
-> - nouveau_fence_unref(&reg->fence);
-> + dma_fence_put(reg->fence);
-> + reg->fence =3D NULL;
->=20
-> if (tile->pitch)
-> nvkm_fb_tile_fini(fb, i, tile);
-> @@ -81,7 +82,7 @@ nv10_bo_get_tile_region(struct drm_device *dev, int =
-i)
-> spin_lock(&drm->tile.lock);
->=20
-> if (!tile->used &&
-> -    (!tile->fence || nouveau_fence_done(tile->fence)))
-> +    (!tile->fence || dma_fence_is_signaled(tile->fence)))
-> tile->used =3D true;
-> else
-> tile =3D NULL;
-> @@ -95,13 +96,18 @@ nv10_bo_put_tile_region(struct drm_device *dev, =
-struct nouveau_drm_tile *tile,
-> struct dma_fence *fence)
-> {
-> struct nouveau_drm *drm =3D nouveau_drm(dev);
-> + struct dma_fence *old;
->=20
-> - if (tile) {
-> - spin_lock(&drm->tile.lock);
-> - tile->fence =3D (struct nouveau_fence *)dma_fence_get(fence);
-> - tile->used =3D false;
-> - spin_unlock(&drm->tile.lock);
-> - }
-> + if (!tile)
-> + return;
-> +
-> + spin_lock(&drm->tile.lock);
-> + old =3D tile->fence;
-> + tile->fence =3D dma_fence_get(fence);
-> + tile->used =3D false;
-> + spin_unlock(&drm->tile.lock);
-> +
-> + dma_fence_put(old);
-> }
+This prepares for setting PG_folio in page_rmappable_folio(): the flag will
+then be set when the page is frozen, and published together with the
+refcount.
 
+Signed-off-by: Zi Yan <ziy@nvidia.com>
+To: Vlastimil Babka <vbabka@kernel.org>
+To: Johannes Weiner <hannes@cmpxchg.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+To: David Hildenbrand <david@kernel.org>
+To: Gregory Price <gourry@gourry.net>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Brendan Jackman <brendan.jackman@linux.dev>
+Cc: Zi Yan <ziy@nvidia.com>
+Cc: "Liam R. Howlett" <liam@infradead.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
+Cc: Rakie Kim <rakie.kim@sk.com>
+Cc: Ying Huang <ying.huang@linux.alibaba.com>
+Cc: linux-mm@kvack.org
+Cc: linux-kernel@vger.kernel.org
+---
+ mm/compaction.c |  3 +--
+ mm/internal.h   | 15 +++++++++++++++
+ mm/mempolicy.c  |  9 ++++-----
+ mm/page_alloc.c |  5 +++--
+ 4 files changed, 23 insertions(+), 9 deletions(-)
 
-This is probably minor in practice but still worth adding,
-nv10_bo_get_tile_region() only polls dma_fence_is_signaled(), so
-shouldn=E2=80=99t it call dma_fence_enable_signaling(fence) (outside
-drm->tile.lock)? For non-nouveau fences from drivers that don=E2=80=99t
-implement .signaled, dma_fence_is_signaled() isn't guaranteed
-to ever turn true without signaling enabled. With patch 2 skipping
-the wait on TTM_PL_SYSTEM, a cancelled SYSTEM -> VRAM
-move after nouveau_bo_vm_bind() could then park an unsignaled
-fence on new_tile and hang there.
+diff --git a/mm/compaction.c b/mm/compaction.c
+index b4031348a7e61..a1dad032fdb36 100644
+--- a/mm/compaction.c
++++ b/mm/compaction.c
+@@ -1890,10 +1890,9 @@ static struct folio *compaction_alloc_noprof(struct folio *src, unsigned long da
+ 	post_alloc_hook(&dst->page, order, __GFP_MOVABLE, ALLOC_DEFAULT);
+ 	if (order)
+ 		prep_compound_page(&dst->page, order);
+-	set_page_refcounted(&dst->page);
+ 	cc->nr_freepages -= 1 << order;
+ 	cc->nr_migratepages -= 1 << order;
+-	return page_rmappable_folio(&dst->page);
++	return page_rmappable_folio_unfreeze(&dst->page);
+ }
+ 
+ static struct folio *compaction_alloc(struct folio *src, unsigned long data)
+diff --git a/mm/internal.h b/mm/internal.h
+index 3b7fe16091fb6..23c6b6d19b6af 100644
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -827,6 +827,21 @@ static inline struct folio *page_rmappable_folio(struct page *page)
+ 	return folio;
+ }
+ 
++/*
++ * Turn a freshly allocated, fully prepared page that is still frozen
++ * (refcount 0) into a rmappable folio with a refcount of 1. The folio is
++ * set up before it is unfrozen: speculative references (e.g., GUP-fast)
++ * can succeed as soon as the refcount is 1.
++ */
++static inline struct folio *page_rmappable_folio_unfreeze(struct page *page)
++{
++	struct folio *folio = page_rmappable_folio(page);
++
++	if (folio)
++		folio_ref_unfreeze(folio, 1);
++	return folio;
++}
++
+ static inline void prep_compound_head(struct page *page, unsigned int order)
+ {
+ 	struct folio *folio = (struct folio *)page;
+diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+index 4e08ab04909c3..dba9cd5958e25 100644
+--- a/mm/mempolicy.c
++++ b/mm/mempolicy.c
+@@ -2595,11 +2595,8 @@ struct folio *folio_alloc_mpol_noprof(gfp_t gfp, unsigned int order,
+ {
+ 	struct page *page = alloc_pages_mpol(gfp | __GFP_COMP, order, pol,
+ 			ilx, nid);
+-	if (!page)
+-		return NULL;
+ 
+-	set_page_refcounted(page);
+-	return page_rmappable_folio(page);
++	return page_rmappable_folio_unfreeze(page);
+ }
+ 
+ /**
+@@ -2675,7 +2672,9 @@ EXPORT_SYMBOL(alloc_pages_noprof);
+ 
+ struct folio *folio_alloc_noprof(gfp_t gfp, unsigned int order)
+ {
+-	return page_rmappable_folio(alloc_pages_noprof(gfp | __GFP_COMP, order));
++	struct page *page = alloc_frozen_pages_noprof(gfp | __GFP_COMP, order);
++
++	return page_rmappable_folio_unfreeze(page);
+ }
+ EXPORT_SYMBOL(folio_alloc_noprof);
+ 
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index eb64be8f8848e..a4695cd493afc 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -5635,9 +5635,10 @@ EXPORT_SYMBOL(alloc_pages_node_noprof);
+ struct folio *__folio_alloc_noprof(gfp_t gfp, unsigned int order, int preferred_nid,
+ 		nodemask_t *nodemask)
+ {
+-	struct page *page = __alloc_pages_noprof(gfp | __GFP_COMP, order,
++	struct page *page = __alloc_frozen_pages_noprof(gfp | __GFP_COMP, order,
+ 					preferred_nid, nodemask, ALLOC_DEFAULT);
+-	return page_rmappable_folio(page);
++
++	return page_rmappable_folio_unfreeze(page);
+ }
+ EXPORT_SYMBOL(__folio_alloc_noprof);
+ 
 
-Also nothing in nouveau_ttm_fini() / nouveau_drm_device_fini()
-drops drm->tile.reg[i].fence, so if the last op on a tile region before
-driver unload was an eviction out of VRAM, that fence ref still leaks.
-
->=20
-> static struct nouveau_drm_tile *
-> @@ -1128,7 +1134,7 @@ nouveau_bo_vm_cleanup(struct ttm_buffer_object =
-*bo,
-> {
-> struct nouveau_drm *drm =3D nouveau_bdev(bo->bdev);
-> struct drm_device *dev =3D drm->dev;
-> - struct dma_fence *fence;
-> + struct dma_fence *fence =3D NULL;
-> int ret;
->=20
-> ret =3D dma_resv_get_singleton(bo->base.resv, DMA_RESV_USAGE_WRITE,
-> @@ -1139,6 +1145,7 @@ nouveau_bo_vm_cleanup(struct ttm_buffer_object =
-*bo,
->=20
-> nv10_bo_put_tile_region(dev, *old_tile, fence);
-> *old_tile =3D new_tile;
-> + dma_fence_put(fence);
-> }
-
-Nit: nouveau_bo_move() calls this unconditionally on < TESLA even when
-*old_tile is NULL (untiled BOs, initial placement, etc). Returning early =
-when
-!*old_tile (after *old_tile =3D new_tile) would avoid doing a throwaway
-dma_resv_get_singleton() allocation/wait just for
-nv10_bo_put_tile_region() to no-op.
-
->=20
-> static int
-> diff --git a/drivers/gpu/drm/nouveau/nouveau_drv.h =
-b/drivers/gpu/drm/nouveau/nouveau_drv.h
-> index 5fc75dc750ed..b9b2a583231a 100644
-> --- a/drivers/gpu/drm/nouveau/nouveau_drv.h
-> +++ b/drivers/gpu/drm/nouveau/nouveau_drv.h
-> @@ -74,7 +74,7 @@ struct platform_device;
-> #include "nouveau_uvmm.h"
->=20
-> struct nouveau_drm_tile {
-> - struct nouveau_fence *fence;
-> + struct dma_fence *fence;
-> bool used;
-> };
->=20
->=20
-> --=20
-> 2.56.1
->=20
->=20
->=20
+-- 
+2.53.0
 
