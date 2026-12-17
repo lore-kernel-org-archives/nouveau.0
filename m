@@ -2,88 +2,165 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42B40606A31D
-	for <nouveau@archiver.kernel.org>; Thu, 17 Dec 2026 03:27:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A82E606A32D
+	for <nouveau@archiver.kernel.org>; Thu, 17 Dec 2026 04:03:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=umAxk9go
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=mW2kqKyY
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 249E310EAAA;
-	Thu, 17 Dec 2026 03:27:03 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 83A9C10E97E;
+	Thu, 17 Dec 2026 04:03:41 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 1A9DA4065D;
-	Thu, 17 Dec 2026 03:26:58 +0000 (UTC)
-ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1797478017;
- b=eyJQovQjRSUouLhZYYbEUvt7IfZjz52laVmQLjmgECDII8o2OwBICSNQeQf+PNJV3V4pX
- MYOpOm8xvkYjIr5tVZdnN3tzTIKO7/dFZT8GTn6qahgQs0JI5WMtWbtspR+o8AlOANPokyO
- sGCONhIf5CQ83nkmErAy4uabbVhjty/fj7/Ytyabrnj09tgk8/qp3GUltbCABr9Utiz5q7V
- As5mvY48SZpurTZ7nAOXsZ+CeApasL63sMmj0amQIrDQdNBXTglu2Kz/ZpzmNj79/T8sqj+
- l8FDzsclmvVWYDdGFEicz6v5xOxDJaFSKka7Z9qk7lO5ApAguPG2BmnWS3fg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1797478017; h=from : sender :
+	by kara.freedesktop.org (Postfix) with ESMTP id 7EBFB4065D;
+	Thu, 17 Dec 2026 04:03:36 +0000 (UTC)
+ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
+ s=20240201; t=1797480216;
+ b=tep0mIYWfkwWGAB288tZoS4ccY7SUIt2KOsLyA/SpbOwO4NKM2g/HH+P9LUo02CEbdWgN
+ VI1Pr5iX9sYjYqNxtBaTqJdlK+M0gNnRoFcWSLxzbugRLHR47xxfremUljF7FCEsPXXmvEW
+ nHgU2k4WthAR+Gi6exv9h5ZQOdA5/XtbRB6vCwS1oXQt16f/Ev4g9YXecyi4YrVxydnlWIj
+ v3JMaQKfMz3WMSHJyB2yZR7i37NvmeRwyonohSYVL+v8xQrqBTL/PA7Q604+F+/Mbk+Vc/i
+ ViSvKfdqghHdWvkg75IExY5iKEg0b9UtTqpUQwED3JvtoWsL0QL/6vGugZlQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+ d=lists.freedesktop.org; s=20240201; t=1797480216; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=60hEqDzsQWFtreZjTGpN5kBYCf2B+qy8PCWFLPyBXCM=;
- b=JocO3L3ufCiUuhZ/xx71k5y95430eCNQa+dQTtUD1oe4j5M90xgqkSTRgSt0sl7mTIOXG
- 3P+dz1730em7TrIq7+/ZYSgVAM3Db7h0EpmxEMtZk479gLBMgfXOGr6JcyaTLprue+ufJCp
- Ytyx+YRZG6zhhmU3lj6Zh8+vsFevasCgJWBfDblXllGa4EbmIIlaRqOawLPdO+F4NTot4cg
- X4WNu257Z+ATG39hJeym97OW/G78v76tW+c7as0oCOVowzBLDW1g0CjS4Sir16USTUlvW3S
- OhBQ7GN6pqMabfuzi0Z9XwY+6vZhpylZfTnxCrEhGIcGcvWEJkmPpr6NQqYA==
-ARC-Authentication-Results: i=1; mail.freedesktop.org;
- dkim=pass header.d=linux.dev;
- arc=none;
- dmarc=pass header.from=linux.dev policy.dmarc=none
-Authentication-Results: mail.freedesktop.org; dkim=pass header.d=linux.dev;
- arc=none (Message is not ARC signed);
- dmarc=pass (Used From Domain Record) header.from=linux.dev policy.dmarc=none
+ bh=yd8BlDTxs+owQ1h1S9rtnNsILHu8HZefEMuDCrPIj+I=;
+ b=hxtMDXxwKkjPO9cfEbz6SVPFb3L8Ryt/o+mGYi7X/FMUZ2a/Ngee6+lY2Y8xA4pEPGsf1
+ t/BwFnSRSdmLLsczVqXbrLyuvZOyFA/mgmkTi1RhRgnjO3hk9diT8GTWI2aFpts2QAqQRNn
+ vl/Cm1gVkYI3jXjKVf0VaaNFNfddraOnoQ3d8B3WNcog/Mt856d0F/7k/C4mfMGIt2/tcSE
+ u4cqz0sGxY7b1YKWsPSE95boVifSOz9sYykiB+dzcU7qWBxeuaWlb/B5npGNkiq8tEgOoWf
+ OUjGoCBvyMgpApSHHgBnMrZnvk/8SJJPRaLk6367Ox2vkVoSst5Mk9sym73w==
+ARC-Authentication-Results: i=2; mail.freedesktop.org;
+ dkim=pass header.d=Nvidia.com;
+ arc=pass;
+ dmarc=pass header.from=nvidia.com policy.dmarc=reject
+Authentication-Results: mail.freedesktop.org; dkim=pass header.d=Nvidia.com;
+ arc=pass;
+ dmarc=pass (Used From Domain Record) header.from=nvidia.com policy.dmarc=reject
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 6D25540026
-	for <nouveau@lists.freedesktop.org>; Thu, 17 Dec 2026 03:26:54 +0000 (UTC)
-X-Greylist: delayed 364 seconds by postgrey-1.36 at gabe;
- Thu, 17 Dec 2026 03:26:48 UTC
-Received: from mta0.migadu.com (out-90.mta0.migadu.com [91.218.175.90])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 9F1EB10E02F
-	for <nouveau@lists.freedesktop.org>; Thu, 17 Dec 2026 03:26:48 +0000 (UTC)
-X-Envelope-To: nouveau@lists.freedesktop.org
-DKIM-Signature: a=rsa-sha256; bh=thsJncJw7lneGfWOfs56U3kW1BB/FrZ+ZUy2kJTlCNI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797478006; v=1; x=1798082806;
- b=umAxk9gokeqhkoBy1H+TmyV7G5nLuK7DDIvDoR/IP2wL+iDB6FmVVcDm++uFO9V2rV3nLSni
- 0McZKzy9s2uOaGmdpLVy6rACFDmgeEmg9ovMopaon/FmZnOPp165z6qQuGg+grQs6bshBHQkbSh
- aHlAZyzVlcIcnli87VMc6jmg=
-X-Envelope-To: nouveau@lists.freedesktop.org
-Received: by smtp.migadu.com with ESMTPS id 7b8aededb625457e;
-	Thu, 17 Dec 2026 03:20:38 +0000
-X-Mizu-Trace-ID: 7b8aededb625457e
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=utf-8
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+	by kara.freedesktop.org (Postfix) with ESMTPS id AA89840026
+	for <nouveau@lists.freedesktop.org>; Thu, 17 Dec 2026 04:03:32 +0000 (UTC)
+Received: from CO1PR03CU002.outbound.protection.outlook.com
+ (mail-westus2azon11010059.outbound.protection.outlook.com [52.101.46.59])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 82DCB10E0C7;
+	Thu, 17 Dec 2026 04:03:27 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=zQdKmWOViiYf0N9TvRkpGvJtdczDQYTRJEtdwuJfkKcPjdyZP2Q43C/Rlc/mn1HVqz9n+llQgmLCb/zpK6PNEb9OC0TBizqVUJJFkL/rr2mP3qvTY7Nb48Yofdha8nEwMQql4+ZzPo8VH7yiTTHuN3+cwL1h15W/AS1/jIfjL8Vjagw09bR4BQAu/JoVjD/L69G5/ZPYtxNc+Ambdq9VNJgJBj8bg+iAt398joslu+Y/jsQWxMtq2dEIZPQcHBme4RYJ3+FwNIPh+H79NWmOxb1RUIngbqo/19pwiNeYjMUWvvU07iKY6e1mtGuUe/WEnszRMIJnSKQYe4lJTn/rVA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=yd8BlDTxs+owQ1h1S9rtnNsILHu8HZefEMuDCrPIj+I=;
+ b=dCUAhzrUJZ8yId9Q64vhLdP9jXI7xJhoQXht/j8Wmq1G4GjEgkhPvFBeRSJfyB2GZSIrsf64jLQ+I6dy+uQ/Lwrhn3YCUECfI9cWrcGqDVymOj5POSCe7KExTB1YrO0fPhpJtzMV4MjvwBRkedNEl7m2OkGpgHrwxr70EmDRUeyWAQNcWzFOiugVm1FRPZ2fuOJWGJo3oasrr5RFHE8YfRD4oQkMOCvKtd2aXNhuJ+JXX0Y3mp7ZJ8mizSWDfKxLqfsUeESgzHJIePD34qovY0Ae862QHsxHz+y5kx9deH/B/IAHWAjxr+Y8f/hmyFz7WTYEDvcKXgKfflvXv7ICJg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=yd8BlDTxs+owQ1h1S9rtnNsILHu8HZefEMuDCrPIj+I=;
+ b=mW2kqKyY7djVcgIf1w1WTUbUSo1AhpTfvqjZ7isMVLC//sG31TMfd2/pzpisxtJcII9Uy01QBRlLE6AwZFXztVEe7Ijfk+RWZv3IUSzCPAAwKcG/TQ3OD0OxpmSKpLIa+dfxXzUofJ5FINu/uLGRzlSkjPbCvuoJu8TXi32Q5qy2gFwTIKCP5TPZ+O9hLxi+ewAhl8w+DrLhnR5jb/S1KRYQ/tG8T9SrijRsfVZc5EJNfJg7ia1xaZR9Pdu1knuA/g5IBm4ycQpDEjjhtnMe3jK+UCrVwaoW0+xBJCyX4/985pVi5I/yqzxXLDXUsgDRShv/ARLqFBh1t4CxdhHp7A==
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
+ by IA3PR12MB807852.namprd12.prod.outlook.com (2603:10b6:208:715::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
+ 2026 04:03:22 +0000
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16%4]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 04:03:21 +0000
+From: Zi Yan <ziy@nvidia.com>
+To: Muchun Song <muchun.song@linux.dev>
 Subject: Re: [PATCH for 7.6 00/26] Use PG_folio to identify rmappable folios
  and their pages
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
-Date: Thu, 17 Dec 2026 11:20:13 +0800
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <0F796BAD-D4C2-4857-BCAE-B134D5E780BB@linux.dev>
+Date: Wed, 16 Dec 2026 23:03:17 -0500
+X-Mailer: MailMate (3.0r7038)
+Message-ID: <4857F316-E9B3-406E-83AA-4A1155890D09@nvidia.com>
+In-Reply-To: <0F796BAD-D4C2-4857-BCAE-B134D5E780BB@linux.dev>
 References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
-To: Zi Yan <ziy@nvidia.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-Message-ID-Hash: HRM5RPCABXCFDIUIPT5U2TLHOQWT3IZG
-X-Message-ID-Hash: HRM5RPCABXCFDIUIPT5U2TLHOQWT3IZG
-X-MailFrom: muchun.song@linux.dev
+ <0F796BAD-D4C2-4857-BCAE-B134D5E780BB@linux.dev>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-MS-Reactions: disallow
+X-ClientProxiedBy: MN2PR11CA0016.namprd11.prod.outlook.com
+ (2603:10b6:208:23b::21) To IA0PR12MB8374.namprd12.prod.outlook.com
+ (2603:10b6:208:40e::7)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|IA3PR12MB807852:EE_
+X-MS-Office365-Filtering-Correlation-Id: c5cbe5f5-a06f-4643-e2bb-08df5bf2b0a3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: 
+ BCL:0;ARA:13230040|1800799024|7416014|366016|23010399003|376014|11063799006|4143699003|56012099006|261009223027099003|18002099003|22082099003|261026140227099003|261022105027099003|261102123227099003|261021123027099003|261021121427099003|261028144727099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info: 
+ Ew9ywv1M08goR9Mg67cpVka2bw5v7LNOndxHYOpf+uHr3asjeM+FiLw4rE5w3N53QTEGQYkDt+D2KQ/A/skDDJI59nxGOEYFwVEEYTVSo926qQ4o4hJMHxFV5D7DL/vRifrDg7gmizAciVz2q+o3C7piZ/igYZaTsdmTE3B4hMkB/l0otUQKE/iS1pfWT0Bt/2e+wqRzlNWzOMwUXQi9ZJ21oNLoNh7EoCENdOcjZnMwW5/93jeV1XmMh2+SvjnxyawxqEyH/YXAaS/XprOWG430vWj1w7GFwtEay27l9waBQSXfIFUTaMT8X9JIJWPZfZiP1DKhp5lKhtd4TdGWLeWBlnbYk3lJe7RhCyYcEJn194Y8wAmQNyBH/CM+MTm4qX/VQXyrGiNYviN6qye1h69bPhsdl/lc4KBIE6l8QIa080sHOkB2unkRJEZtbFB+LXWhLO9nZmhNVblzA8dzNSYDTatkK/Ii3XhuAgXGzQDkLz2wI9XGEVp238BstrHbuazDcg/2F83QhKBNZDiRrY5z0Zr5hKlA563gqJkK03g7tGl1PCahMuJET7mk7l/fp7MJny9JIWyJzaMu2LSJr89MdhOIVGCy4PPNUIHaMxWhx9PruzYe/4jm04JsV5rVeLBnXCJ806MSVTOxzDbeEe6ALS1v15ZjoJoH5mrzjdQ=
+X-Forefront-Antispam-Report: 
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(366016)(23010399003)(376014)(11063799006)(4143699003)(56012099006)(261009223027099003)(18002099003)(22082099003)(261026140227099003)(261022105027099003)(261102123227099003)(261021123027099003)(261021121427099003)(261028144727099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: 
+ =?utf-8?B?MU1iU0hlZ3ZxbCtoNjcrcFYxNjdkNG5XcTlqWTVTeDFKVEdwMkFSZDJTclJI?=
+ =?utf-8?B?aDVkb0srNkMwMzF5S3FUY2pKMFk5T3Era3dUaDJtcU1HK3hwMGVramxEZjRa?=
+ =?utf-8?B?VGRDSEN3djdOSVV4Y2RSV01oeTA1OGZQY3I5SWJPTFV4Qm1oUzdFMERlNHEw?=
+ =?utf-8?B?bERZNHprYW91V0tqeW9IWFBEeGVVYnBCcU1PZHVxeWVDZmVOR2d0blNlcFVh?=
+ =?utf-8?B?TVZ3LzlZNWZrR0NBLy92ME1QbmMwR1dRSDFEMFByMzN5LzVyN3EycFpIOTZ3?=
+ =?utf-8?B?MWxLYmFjd1N1ZWQ0K3M3Y0JONWpMWlIyNnFNK1RNRWVQdzNPRVFEUlhJWGNl?=
+ =?utf-8?B?WHNWMHM5UHdDTGFwK2VSNVE4d1FCaWxCdkx4ckRKOVRzbVIzZkluajNVVkp6?=
+ =?utf-8?B?SDN0TWhscW02bURVTTQ1T0gvOTFZemxVK0ptT0xDT1JXeEdlMlBxR2pEZG5k?=
+ =?utf-8?B?WDZZbDdZVk5xK1dFeUFIeFhkTXh5dU4xanFRbjFQMzBMN3pPb3NXL0QzME1Y?=
+ =?utf-8?B?S0tOTS9UNmNseitsaTZDTnoyMzhET3pyYlk1dXZvSzlteE02RnlTeWNPZi9n?=
+ =?utf-8?B?UlQ4cC8rL1hxM25LcldTM1NOWHlNSzZRZ2NWaG5YK2dIQTFpNUNPSmJNQ0RD?=
+ =?utf-8?B?ZWJ2NHkwT1V4Z2JWSHpqNFlsL1pJVnZ5UHR1VHRBUEFHSldaQkQzSnJmY3Jh?=
+ =?utf-8?B?UHlVUkVsNVFuaEdQS1NrVGR6RTgrUWQ0eTIwYXd2VmdFL1dCNEpiQkNTY3Nr?=
+ =?utf-8?B?NzI0N2J1b29pdnh2eFI0aHplNWgxZzMwU1UrWHJ0bGt4TjhIem52NGRXYThB?=
+ =?utf-8?B?ZnFFa05JSlFSZFYxc0h2ZlRyNkd1eFlZQ2xSakdnbnpVeFp3MVNyWElkdFUr?=
+ =?utf-8?B?b3pIc0c5VVp4bWJpTlZ3Tzl1MkJnOHlXVm9mWEpUMkpVZnhDUmFnblY3WTFu?=
+ =?utf-8?B?eFl5K2JTMkZaeTdEaEQzT21XemhxdWhscGJYN051eElJcnkxZ1FBOUJ0ZlZZ?=
+ =?utf-8?B?SXo0SjZmZStjTzdwb0pzSkk0UDI5Ni93SG1QcERaWWNldEZrbTBUbDdaYXhq?=
+ =?utf-8?B?OUpWY29RMi9nSXhreE1DbGhOdDI4Vzc5d1NlQnpMWW1zUnB1Qmg5NlJWOThK?=
+ =?utf-8?B?Rk5UQWhWMGxrYjFZNVNjbTE2Ym12QzBzK3MxSjU1UTVJOTA0U04vTmVtNllE?=
+ =?utf-8?B?U0Y4aXlCWHhuK0QvbElwMC9zaGlaZVFHTzNnTmd6cVk0VEg4M0d5c1ZWMUNW?=
+ =?utf-8?B?ak1pS3dhbHlHQ3RzWXVQQ0Z3Z2JHQXgyQmxRVGJLQ3hSYWVvRHJVMnJ6MjVa?=
+ =?utf-8?B?c0M2TDB4VEM0VXhoZ1BzVVBxdi9ZRjlmRHNrd0hmN3ZDaWNoYXdtMTVTWGI0?=
+ =?utf-8?B?WWxKdmJLMW5ZRmQ5eVBFZmRINWVHZVdoNytLa0NIVFBWSnpGWGx0VG01MGVm?=
+ =?utf-8?B?Z0h0V2NUcXdnclFTNXJzYnlLUzBkV2diblYvbUszTkRRZGpmV0pDQkF2UzlQ?=
+ =?utf-8?B?VkRFODJwYTBwdWNCZ1Q3TzE4MGJpZzNpZUt6dVlQM09EbGE2em81Mldsa0E5?=
+ =?utf-8?B?V1djY2hvQ0R0TXpmY0g0eUhleXlCU2gwbG9zc1hOOW1jaUYrWkZZWDUrWkhk?=
+ =?utf-8?B?N3gwc2Z3dkZtRjhYKyt2dUs0b0NueHhkQ2pYekc3ci9HY1czcWdPU3ErZzdQ?=
+ =?utf-8?B?alJ6SXB1S1pTWkhvZXFYdlgyNURjb0xaSElOQXhDOEhDeSttaE9GVUVtWVJV?=
+ =?utf-8?B?NlcrOFNZeW96RnNWVy9nMUZxK3FEa2liM3o4SDF3d0tuYkdGNlROVCtNYkxQ?=
+ =?utf-8?B?SlAzNFZJd29EYXJYak0vYlJYbzU4MDZvK3JpaG1NbHpGcXIybnptUGtKNkl6?=
+ =?utf-8?B?TnZ5MkVsZ2p6SzdWaWFkS1lWWU5OMzNwOFBud0tqTjV5Q0tXMko3clVRSWpZ?=
+ =?utf-8?B?QmhzZWpHMU1yN05vT2oxbWNLTzJ3ekZWWklIL3NheWVsaStucGswRFgyNVN1?=
+ =?utf-8?B?ejVZT1NEVENQKzQ1ZTBlUDByVWlKMVVSRlNjd1F0bWNtODBjWnlQUVBRUnhu?=
+ =?utf-8?B?aTJuVkN0L1VrUFlvZHNzaFlVSnZqUjBsVFdpZlRsNHVkNzlGNTNqaEVOeTZN?=
+ =?utf-8?B?TC9ESDFMbEcvNVdDVUI5OEhzZlVHd3RXWnNjTzBhVGV4bHRMamFpdW5zZktZ?=
+ =?utf-8?B?ZWNOMHVZVmxkR0JEUmxYWkkrNVBNN084NEZJNnpFNlJtUE5hVEtacEdrc0lE?=
+ =?utf-8?B?Vm4zNlRwR2NJVWEza0E1WDRjME85RWVxZzhlZFRuSWd2bkdKODR6Vkx2UkUy?=
+ =?utf-8?Q?wUzQAtO3/VVP3QmOAh?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 
+ c5cbe5f5-a06f-4643-e2bb-08df5bf2b0a3
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 04:03:21.6080
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 
+ TqFnVYFR3bbis+85qdWupxwP6nOKrXXhQE009SYM419O1JfulOx2lLg05ifZrzJW
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR12MB807852
+Message-ID-Hash: FJ3WMEHCSNZL6NEIZ6OCBNDKFF3RAT6N
+X-Message-ID-Hash: FJ3WMEHCSNZL6NEIZ6OCBNDKFF3RAT6N
+X-MailFrom: ziy@nvidia.com
+X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
- banned-address; emergency; member-moderation; nonmember-moderation;
- administrivia; implicit-dest; max-recipients; max-size; news-moderation;
- no-subject; digests; suspicious-header
-CC: Muchun Song <muchun.song@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
+ banned-address; emergency; member-moderation
+CC: Andrew Morton <akpm@linux-foundation.org>,
  David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
  "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
  Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
@@ -116,7 +193,7 @@ CC: Muchun Song <muchun.song@linux.dev>,
  Madhavan Srinivasan <maddy@linux.ibm.com>,
  Felix Kuehling <Felix.Kuehling@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>,
- =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
  Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>,
  "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
  "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
@@ -135,9 +212,9 @@ X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/HRM5RPCABXCFDIUIPT5U2TLHOQWT3IZG/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/FJ3WMEHCSNZL6NEIZ6OCBNDKFF3RAT6N/>
 Archived-At: 
- <https://lore.freedesktop.org/0F796BAD-D4C2-4857-BCAE-B134D5E780BB@linux.dev/>
+ <https://lore.freedesktop.org/4857F316-E9B3-406E-83AA-4A1155890D09@nvidia.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -145,361 +222,87 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On 16 Dec 2026, at 22:20, Muchun Song wrote:
+
+>> On Dec 17, 2026, at 04:02, Zi Yan <ziy@nvidia.com> wrote:
+>>
+>> This series uses the PG_folio page flag (reserved by commit b26c65bedbff4
+>
+> Hi Zi Yan,
+>
+> I'd like to understand the semantics of the PG_folio page flag, both
+> currently and in the future.
+>
+> Judging by its name, my impression is that it marks whether a page (or
+> a contiguous memory block) is part of a folio. I understand that's not
+> what it does today — it seems more narrowly scoped. Is the intent that
+> it will become a general "this page belongs to a folio" marker in the
+> future, or will it remain a specialized flag for a specific subset of
+> folios?
+
+I want to clarify the definition of “folio” first. folio was added by
+willy to represent a chunk of memory managed as a whole (order-0 or
+compound pages), but as willy converted more and more struct page,
+we discovered that the initial definition of folio is too broad and
+wanted to limit it to only rmappable memory, i.e., anonymous memory
+and pagecache memory and give other kinds of folio different names.
+More details can be found at: https://kernelnewbies.org/MatthewWilcox/Memdescs.
+
+To answer your question, PG_folio is going to identify rmappable memory
+only. For other types of pages, we are planning to have different
+structs for them. For example, we already have struct slab and
+struct ptdesc, where the former can be a compound page. There will be
+more struct page types coming.
+
+>
+>> "mm/page-flags: remove PG_private") to identify pages belonging to
+>> non-hugetlb rmappable folios, and stops calling into rmap for user-mapped
+>> non-folio pages (e.g., driver buffers mapped via vm_insert*(),
+>> remap_vmalloc_range*(), or driver ->fault(), and vDSO).
+>>
+>> It is on top of mm-next-2026-12-16.
+>>
+>> It is almost the end of the year, but I would like to push this out, so
+>> that people are aware of the fundamental changes in MM.
+>>
+>> Happy New Year! :)
+>>
+>> Background and design
+>> =====================
+>>
+>> User-mapped driver/kernel pages have no anon_vma or page-cache mapping for
+>> reverse-mapping walks; calling into rmap only maintains mapcount,
+>> NR_FILE_MAPPED, and per-folio mlock state while preventing enforcing
+>> rmappable-folio invariants in rmap (see the TODO in
+>> __folio_rmap_sanity_checks() in the base tree).
+>>
+>> For ordinary buddy-allocated folios, PG_folio is set at allocation time in
+>> page_rmappable_folio() on every page of a non-hugetlb rmappable folio
+>
+> This is really frustrating. HugeTLB is getting singled out for special
+> treatment again. I haven't looked deeply into the code implementation, so
+> I just wanted to ask: can't we really unify this?
+
+It is the other way around. HugeTLB has its own code path in rmap code,
+that is why it does not get PG_folio. HugeTLB even does not have
+PG_large_rmappable set in current code base, so a lot more effort will
+be required to bring PG_folio, which can be seen as PG_rmappable for
+any order, to hugetlb.
+
+There were discussions on removing hugetlb special code and merging hugetlb
+into core-mm, but none got into real code changes. Adding PG_folio
+to hugetlb in current code base would add more !folio_test_hugetlb()
+checks in core-mm.
+
+Why do you want hugetlb to get PG_folio?
 
 
-> On Dec 17, 2026, at 04:02, Zi Yan <ziy@nvidia.com> wrote:
->=20
-> This series uses the PG_folio page flag (reserved by commit =
-b26c65bedbff4
-
-Hi Zi Yan,
-
-I'd like to understand the semantics of the PG_folio page flag, both
-currently and in the future.
-
-Judging by its name, my impression is that it marks whether a page (or
-a contiguous memory block) is part of a folio. I understand that's not
-what it does today =E2=80=94 it seems more narrowly scoped. Is the =
-intent that
-it will become a general "this page belongs to a folio" marker in the
-future, or will it remain a specialized flag for a specific subset of
-folios?
-
-> "mm/page-flags: remove PG_private") to identify pages belonging to
-> non-hugetlb rmappable folios, and stops calling into rmap for =
-user-mapped
-> non-folio pages (e.g., driver buffers mapped via vm_insert*(),
-> remap_vmalloc_range*(), or driver ->fault(), and vDSO).
->=20
-> It is on top of mm-next-2026-12-16.
->=20
-> It is almost the end of the year, but I would like to push this out, =
-so
-> that people are aware of the fundamental changes in MM.
->=20
-> Happy New Year! :)
->=20
-> Background and design
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->=20
-> User-mapped driver/kernel pages have no anon_vma or page-cache mapping =
-for
-> reverse-mapping walks; calling into rmap only maintains mapcount,
-> NR_FILE_MAPPED, and per-folio mlock state while preventing enforcing
-> rmappable-folio invariants in rmap (see the TODO in
-> __folio_rmap_sanity_checks() in the base tree).
->=20
-> For ordinary buddy-allocated folios, PG_folio is set at allocation =
-time in
-> page_rmappable_folio() on every page of a non-hugetlb rmappable folio
-
-This is really frustrating. HugeTLB is getting singled out for special
-treatment again. I haven't looked deeply into the code implementation, =
-so
-I just wanted to ask: can't we really unify this?
-
-Thanks,
-Muchun
-
-> before the folio is unfrozen, and cleared in __free_pages_prepare() =
-before
-> returning the pages to the buddy allocator. Restored memfd-LUO folios =
-and
-> ZONE_DEVICE folios (device-private/coherent, fsdax, devdax) set =
-PG_folio
-> in their respective initialization paths. Hugetlb folios keep their =
-own
-> rmap paths and do not set PG_folio.
->=20
-> Setting PG_folio per page aligns with the per-page memdesc direction,
-> where each page will carry its own type.
->=20
-> Overview
-> =3D=3D=3D=3D=3D=3D=3D=3D
->=20
-> 1. Preparation (patches 1-12):
->   - Mark folios rmappable before unfreezing them in the folio =
-allocators.
->   - Allocate or initialize folios directly in:
->       a) NOMMU ramfs (via alloc_folio_pages_exact()),
->       b) SquashFS bio reads,
->       c) KHO/memfd-LUO restored folios (standalone fix),
->       d) nouveau and test_hmm migration destinations,
->       e) Btrfs extent buffers, and
->       f) device-private order-0 callers (folding =
-zone_device_page_init()
->          into zone_device_folio_init()).
->   - Allocate the huge zero folio and movable_ops migration =
-destinations
->     without marking them rmappable.
->=20
-> 2. Mark rmappable folios and remove PG_large_rmappable (patches =
-13-18):
->   - Add PG_folio helpers and set PG_folio per-page in
->     page_rmappable_folio() and folio splitting.
->   - Set PG_folio on device-private/coherent, fsdax, and devdax pages,
->     introducing PGMAP_FOLIO-keyed shared vmemmap tail templates so
->     unmarked compound MEMORY_DEVICE_GENERIC users (e.g., mshv_vtl) =
-keep
->     PG_folio clear on shared tails.
->   - Remove PG_large_rmappable, switching readers to
->     folio_test_rmappable().
->=20
-> 3. Skip rmap for non-rmappable user-mapped pages and update docs
->   (patches 19-23):
->   - Add folio_maybe_mapped() and convert MIPS and SH aliasing D-cache
->     helpers (flushing the kernel alias in MIPS copy_user_highpage() on
->     aliasing caches when PG_dcache_dirty is clear for untracked =
-non-zero
->     sources).
->   - Gate rmap add, dup, and remove on folio_test_rmappable() while
->     preserving refcounts, RSS, and dirty-PTE *force_flush; skip =
-per-folio
->     mlock/munlock on non-rmappable pages; return false for
->     PM_MMAP_EXCLUSIVE; and fall back to PTEs in do_set_pmd().
->   - Document the procfs and pagemap behavior.
->=20
-> 4. Add debug assertions (patches 24-26):
->   - Replace the __folio_rmap_sanity_checks() TODO with head and
->     first/last subpage PG_folio checks, and assert PG_folio (or =
-hugetlb
->     where applicable) in folio_add_new_anon_rmap(),
->     folio_move_anon_rmap(), rmap_walk(), and rmap_walk_locked().
->   - Assert rmappability in __filemap_add_folio() (allowing hugetlb) =
-and
->     shmem_add_to_page_cache().
->=20
-> User-visible changes
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->=20
-> Non-rmappable user-mapped pages keep refcounts, RSS =
-(RssFile/RssShmem),
-> and VMA-level mlock accounting (VM_LOCKED / mm->locked_vm), but no =
-longer
-> participate in rmap mapcount, NR_FILE_MAPPED, or per-folio =
-mlock/munlock:
->=20
-> - /proc/meminfo (Mapped), /proc/vmstat (nr_mapped), and memcg
->  file_mapped/mapped_file no longer include them.
-> - /proc/PID/smaps and smaps_rollup: Rss is unchanged; shared =
-non-rmappable
->  pages (such as [vdso]) are accounted as Private_* and contribute =
-their
->  full (undivided) size to Pss.
-> - /proc/kpagecount reports 0, /proc/kpageflags clears KPF_MMAP,
->  /proc/PID/pagemap clears bit 56 (PM_MMAP_EXCLUSIVE), and
->  /proc/PID/numa_maps omits them from mapmax=3D.
-> - With CONFIG_TRANSPARENT_HUGEPAGE=3Dy, removing PG_large_rmappable =
-causes
->  hwpoison-inject debugfs (hwpoison_filter()) to treat compound
->  fsdax/devdax folios as KPF_THP (/proc/kpageflags still skips
->  ZONE_DEVICE).
-> - For some multiply-mapped driver pages, losing mapcount-based sharing
->  information can change move_pages() per-page status from -EACCES to
->  -EBUSY, cause mbind(MPOL_MF_STRICT | MPOL_MF_MOVE) to report -EIO =
-when
->  migration is attempted and fails, and stop NUMA hinting from setting
->  TNF_SHARED where sharing depends on mapcount.
->=20
-> THP allocation overhead
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->=20
-> Non-atomic __SetPageFolio() marks every page of a folio at allocation
-> time. The measurement ran in a VM (AMD Threadripper 3960X CPU, =
-identical
-> non-debug kernels without DEBUG_VM/KASAN/PAGE_OWNER/PAGE_TABLE_CHECK/
-> LOCKDEP, pinned to CPU 0, median of 3 runs) comparing patch 1 (before
-> PG_folio) against the full series:
->=20
->  Benchmark                         Base      Series       Delta
->  =
--------------------------------------------------------------------------
->  folio_alloc(o0)+put (500k)       71 ns       74 ns     +3 ns   =
-(+4.2%)
->  folio_alloc(o4)+put (200k)      129 ns      171 ns    +42 ns  =
-(+32.6%)
->  folio_alloc(o9)+put (100k)     1374 ns     2023 ns   +649 ns  =
-(+47.2%)
->  batch128 o9 alloc (no zero)     467 ns     1120 ns   +653 ns =
-(+139.8%)
->  batch128 o9 free  (no zero)    1108 ns     1104 ns     -4 ns   =
-(-0.4%)
->  folio_alloc(o9|ZERO) hot       31.7 us     32.6 us   +0.9 us   =
-(+2.8%)
->  batch128 o9 alloc (ZERO)      147.5 us    148.5 us   +1.0 us   =
-(+0.7%)
->  userspace 2M THP fault        154.3 us    154.2 us   -0.1 us  =
-(-0.06%)
->=20
-> The 512-page __SetPageFolio() loop adds ~650 ns (~1.27 ns/page) per 2 =
-MiB
-> THP allocation (+47.2% for unzeroed alloc+free, +139.8% for isolated
-> unzeroed batch alloc), with no measurable increase in free time since
-> __free_pages_prepare() already touches every subpage. Against batched
-> 2 MiB zeroing the increase is +0.7%, and userspace 2 MiB anonymous THP
-> faults (512 MiB, 20 rounds) were essentially unchanged. Folding the
-> marking into compound tail preparation (prep_compound_tail()) can be
-> explored later if unzeroed large-folio allocation overhead becomes a
-> concern.
->=20
-> Testing
-> =3D=3D=3D=3D=3D=3D=3D
->=20
-> Runtime testing in a VM with CONFIG_DEBUG_VM=3Dy, =
-CONFIG_DEBUG_VM_PGFLAGS=3Dy,
-> CONFIG_PAGE_TABLE_CHECK=3Dy, page_table_check=3Don, and emulated =
-devdax/fsdax
-> NVDIMMs (0 dmesg warnings, BUGs, bad_page, print_bad_pte, or
-> page_table_check errors):
->=20
-> - mm selftests (0 failures): cow (770 pass, 8 xfail), gup_longterm (50
->  pass, GUP_TEST=3Dy), hmm-tests (38 pass, 40 device-coherent skipped =
-with
->  test_hmm.ko), migration (6 pass), split_huge_page_test (19 pass, 43
->  skip), khugepaged (76 pass, 1 skip), uffd-unit-tests (111 pass, 11
->  skip), rmap (5 pass), mlock2-tests (15 pass), pagemap_ioctl (119 =
-pass),
->  ksm_functional_tests (11 pass, PROC_MEM_ALWAYS_FORCE=3Dy), and =
-hugetlb
->  selftests (hugetlb-mmap, hugetlb-mremap, hugetlb-madvise,
->  hugetlb_fault_after_madv, hugetlb-shm, hugetlb_madv_vs_map: 10 pass).
-> - Non-rmappable user mappings and net: compound PACKET_RX_RING =
-(order-4)
->  fork covering both 1-page and batched copy/zap paths, io_uring SQ/SQE
->  mmap + fork, fork + ptrace write (CoW) into vDSO, and KVM vCPU mmap +
->  mlock + fork (PM_MMAP_EXCLUSIVE =3D=3D 0 verified on all four =
-original
->  non-rmappable mappings before CoW); psock_tpacket (V1/V2/V3 RX/TX),
->  tcp_mmap -z -i (1 GiB zerocopy loopback), and uprobes.
-> - Filesystems and DAX: Btrfs remount metadata readback (256 MiB, 400
->  files, drop_caches + sha256sum), XFS fsdax (-o dax=3Dalways) mmap + =
-fork +
->  ftruncate, devdax 1 GiB PUD-aligned mmap + fork, and a test module
->  verifying distinct shared vmemmap tail templates (PageFolio set vs.
->  clear) on the same ZONE_DEVICE node in both cold creation orders =
-(order
->  9 marked->unmarked and order 7 unmarked->marked).
->=20
-> Build testing:
-> - x86-64: full bzImage with THP=3Dn + DEBUG_VM + HUGETLB + =
-PAGE_TABLE_CHECK,
->  NUMA=3Dn (patch 1 and HEAD), and
->  DEBUG_VM/PAGE_MAPCOUNT/THP/HUGETLB/ZONE_DEVICE combinations.
-> - Cross builds: riscv64 NOMMU (nommu_virt_defconfig + ramfs), =
-MIPS32/64
->  Malta, PowerPC64 LE (radix/hash 4K/64K), arm64 (4K/64K), and x86-32.
->=20
-> LLM use
-> =3D=3D=3D=3D=3D=3D=3D
->=20
-> LLMs were used to plan, review, and test the patchset.
->=20
-> Note
-> =3D=3D=3D
-> The pages/folios restored via kho_restore_folio() in
-> memfd_luo_retrieve_folio() are already refcounted and can be seen by =
-PFN
-> walkers, a separate fix is needed to prevent that by restoring =
-pages/folios
-> in frozen state.
->=20
-> Signed-off-by: Zi Yan <ziy@nvidia.com>
-> ---
-> Zi Yan (26):
->      mm: mark folios rmappable before unfreezing them
->      mm/page_alloc: add alloc_folio_pages_exact() for NOMMU
->      ramfs: use alloc_folio_pages_exact() in =
-ramfs_nommu_expand_for_mapping()
->      squashfs: use folio_alloc() in squashfs_bio_read()
->      mm/memfd_luo: mark restored memfd folio rmappable
->      drm/nouveau: allocate folio instead of page when order is 0
->      lib/test_hmm: allocate folio instead of page when order is 0
->      btrfs: use btrfs_alloc_folio_array() for folio allocation
->      mm/zone_device: use zone_device_folio_init() for device private =
-folios
->      mm/zone_device: convert zone_device_page_init() to =
-zone_device_folio_init()
->      mm: stop allocating zero_folio with folio_alloc()
->      mm/compaction,migrate: do not mark movable_ops destination pages =
-rmappable
->      mm: add PG_folio for rmappable folios except hugetlb
->      mm/zone_device: set PG_folio in zone_device_folio_init()
->      fs/dax: set PG_folio on a fsdax folio at its initialization
->      mm/vmemmap-optimization: support PG_folio on shared tail pages
->      mm/memremap, dax: set PG_folio on devdax pages
->      mm: remove PG_large_rmappable and its users
->      mm: add folio_maybe_mapped() helper
->      mips/mm: use folio_maybe_mapped() in aliasing D-cache helpers
->      sh/mm: use folio_maybe_mapped() in aliasing D-cache helpers
->      mm: skip rmap operations for non-rmappable folios/pages
->      docs/mm: document procfs and pagemap behavior for non-rmappable =
-pages
->      mm/rmap: make sure only rmappable and hugetlb folios can enter =
-rmap code
->      mm/filemap: __filemap_add_folio() only gets rmappable folios and =
-hugetlb
->      mm/shmem: shmem_add_to_page_cache() only gets rmappable folios
->=20
-> Documentation/admin-guide/mm/pagemap.rst  | 12 ++++++--
-> Documentation/filesystems/proc.rst        | 13 ++++++--
-> Documentation/mm/vmemmap-optimization.rst |  9 +++---
-> arch/mips/mm/c-r4k.c                      |  2 +-
-> arch/mips/mm/cache.c                      |  3 +-
-> arch/mips/mm/init.c                       | 16 ++++++++--
-> arch/powerpc/kvm/book3s_hv_uvmem.c        |  2 +-
-> arch/sh/mm/cache-sh4.c                    |  2 +-
-> arch/sh/mm/cache.c                        |  9 +++---
-> drivers/dax/device.c                      | 16 ++++++++++
-> drivers/gpu/drm/amd/amdkfd/kfd_migrate.c  |  2 +-
-> drivers/gpu/drm/nouveau/nouveau_dmem.c    |  2 +-
-> fs/btrfs/extent_io.c                      |  6 ++--
-> fs/dax.c                                  | 16 +++++++++-
-> fs/proc/page.c                            |  4 +--
-> fs/proc/task_mmu.c                        |  3 ++
-> fs/ramfs/file-nommu.c                     | 15 ++-------
-> fs/squashfs/block.c                       |  8 +++--
-> include/linux/gfp.h                       |  6 ++++
-> include/linux/memremap.h                  | 25 +++++++++------
-> include/linux/mm.h                        | 40 =
-++++++++++++++++++++----
-> include/linux/page-flags.h                | 27 +++++++++++++---
-> include/linux/rmap.h                      | 16 +++-------
-> include/linux/vmemmap-optimization.h      |  5 +--
-> lib/test_hmm.c                            |  3 +-
-> mm/compaction.c                           |  9 ++++--
-> mm/filemap.c                              |  2 ++
-> mm/huge_memory.c                          | 22 ++++++-------
-> mm/hugetlb.c                              |  2 +-
-> mm/internal.h                             | 33 ++++++++++++++++++--
-> mm/memfd_luo.c                            |  1 +
-> mm/memory.c                               | 24 ++++++++++-----
-> mm/mempolicy.c                            |  9 +++---
-> mm/memremap.c                             | 22 ++++++++-----
-> mm/migrate.c                              |  9 +++++-
-> mm/migrate_device.c                       |  1 -
-> mm/mlock.c                                |  3 +-
-> mm/mm_init.c                              | 11 +++++--
-> mm/mm_init.h                              |  2 +-
-> mm/page_alloc.c                           | 51 =
-+++++++++++++++++++++++++++++--
-> mm/rmap.c                                 | 10 ++++++
-> mm/shmem.c                                |  1 +
-> mm/sparse-vmemmap.c                       | 15 +++++++--
-> mm/vmemmap-optimization.c                 | 24 ++++++++++-----
-> 44 files changed, 379 insertions(+), 134 deletions(-)
-> ---
-> base-commit: f9da99da569df51c36eaadb488334009533e9858
-> change-id: 20261011-add_pg_folio-256def804701
->=20
-> Best regards,
-> -- =20
-> Yan, Zi
->=20
-
+Best Regards,
+Yan, Zi
