@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92824606A320
-	for <nouveau@archiver.kernel.org>; Thu, 17 Dec 2026 05:54:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D77E606A320
+	for <nouveau@archiver.kernel.org>; Thu, 17 Dec 2026 05:54:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mN7ehfhG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AG3W8ur7
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 7E39D11285B;
-	Thu, 17 Dec 2026 05:54:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 1581E112D2E;
+	Thu, 17 Dec 2026 05:54:15 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 948D040705;
-	Thu, 17 Dec 2026 05:54:09 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 1BF90406EE;
+	Thu, 17 Dec 2026 05:54:13 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1797486849;
- b=gPEg5MS+/9ZOn981ci5ShWSeuk4TsB0SeUyC78AlGenNpxJtvVCMK9KyCZrg9piyGfKE1
- bHNwQC3/+PJh1yjpyyJqBq4ZRmDC1qWfQFVw1mW3ahvfCdiJogl4pBbSeJwnPq4qcw1+gOG
- pGXapdyTfG7Nz9l4TRRQsVZi1vdJLrMDvyBUfUQV/UuW3aRSWn57GR9CWA3bAT5pKAmKY+S
- 8/JqrGh58dlCARikcJLFSHdGQbAdUlmUqI2E9nv4H/VFASaEu/54ciXw8xoq9GakbBpWbpj
- clEhdsHxgkVNIZqvF8SUzd6u8foKgkF/AXJBVESXmrfihmqv4pEtHz6hmSaQ==
+ s=20240201; t=1797486852;
+ b=WGD2+6URjrjDt4T4X2R2g4gP1ENMR7VYXX9Po2tDN+/qNibC3Vy6XlMdvdRVkJljGUYCi
+ RdPaIjK06SHoSZwOl6NfisHbRjHI+WsRIu062OjgAbWvF+5SbYgkNgMvdyH3Bw8ck9yJsuz
+ rzlF9VRSpzJgwNxoDZ/jwueIx04khHr6B2CqJIxorQiqY5sN99BWSC/YUEue0kyROKEGehN
+ Zue8hrNQkM8274ggKn7nQEdMODmcMfnkt7gRpGwvvX31XSgvZAF73QWU/rxWfyQhMRQE3th
+ KLhOUxvuOebdcglUDCAmCpecmO2cGPrNDYcm3PzcMULYOY476JVj3tS0DxdA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1797486849; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1797486852; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=HcLbbRE3CM8mctH+N7t5MIhNVtdYI5iXa0Z5RqakeCE=;
- b=TNfsqZrCiw1pCeMwkfPZcexoH/SBxIZ7xL4rCEJiBxXPclNDovaAhOsv4dulCkrVskoBt
- E3+mmYadE1uNYrI9SyNGmAAQ8LZUwarlmReqgC1XRYWT04KxRUflOKOY4os4TukGBdYO3Ic
- BVWP4EIsZeRrSs/gHMGksqe4guuzyZqAn1k6ImuGl5ZlV/16hXC0SEGzXz5R9BZSJuM6YjL
- vuaRu6ex9WAcQrvNjixdFcezuBnlGYFaLQJBw6pmTS5CDE7r08p1Ne8El8fYlwTO8kKxxXi
- AI2SBRpExDws4caxAnrTZiHTVy4bKIwW/2RRfPf7GZYDvkQXZ8FGLGgkYMBA==
+ bh=sVuyQrfQDjW96xgHM4FUlvj0tMLdVggF/b7PMB7uWUk=;
+ b=SLEMqz63MdQna0dckgqaQhzUmxH+6CIjwqs9Wu9peCfKCxDTEDQVliKLV2iFNYwgryKPk
+ pGLi1ChaRdXPwAr9GEaiVH8Wnig5AbajJyRaJlw71Zpo4IAF/ajNUVd1oiqqls/qnXt40sq
+ 7F9Ia7RawoE1vuD3utN/YmLWWaxqRWnQD6Ziyo5HyZzw5KTeI39IwEeNCbhazfvuZUx18lX
+ MyiQNX/4w2rbz9v0fWtupo8orsSgzmURTWfAMaW2MWTGjtIVHbhOPc5PbGDpnSqYqLjhKud
+ pNpxBWr5dpy4jbTqo1PclVtXJ4uaspitpSCf/8AtgCTAMTq9kOfrxVdTH0oA==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
  dkim=pass header.d=kernel.org;
  arc=none;
@@ -42,35 +42,34 @@ Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
  dmarc=pass (Used From Domain Record) header.from=kernel.org
  policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 9A1204056F
-	for <nouveau@lists.freedesktop.org>; Thu, 17 Dec 2026 05:54:06 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTPS id 1B0D2403C3
+	for <nouveau@lists.freedesktop.org>; Thu, 17 Dec 2026 05:54:11 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 8B0FB112D0B;
-	Thu, 17 Dec 2026 05:54:01 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 0B35A112A47;
+	Thu, 17 Dec 2026 05:54:06 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 60B9D44423;
+	by sea.source.kernel.org (Postfix) with ESMTP id E490F4327D;
+	Thu, 17 Dec 2026 05:54:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E0B31F0156F;
 	Thu, 17 Dec 2026 05:54:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5EA71F01564;
-	Thu, 17 Dec 2026 05:53:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797486841;
-	bh=HcLbbRE3CM8mctH+N7t5MIhNVtdYI5iXa0Z5RqakeCE=;
+	s=k20260515; t=1797486845;
+	bh=sVuyQrfQDjW96xgHM4FUlvj0tMLdVggF/b7PMB7uWUk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=mN7ehfhG/wxFhHF1/B2kD3vUxGOQmlxTyz8qVUBE6Ygi/12xDW1BIVbfZkoyJmacz
-	 I5Edn+QDZfBahU+6/Z41AwbTFjyFajFaP72mTM0zn9hM57svZppVsWFCak7buA5MnR
-	 1NLJPhtXpaK+lmemA7oK3mSYmOAlh6LejrONxQnQI5Kv51hY6ArOsLIrfHdU2WXzZA
-	 OWrtsjcDRW0TJID+J4Zzj4D/OQrXEMaEMOW268AdVS1PKcClHTknIUpPNR1G+B4+6r
-	 UwXS2XNZtUQMUx5C8hnEoSqeafZKQ7j3T61Xc1ONicksIaRjbMtcVImSz/sJ1bUpP0
-	 VaHl1R1FNk0mw==
+	b=AG3W8ur71cDHJWREtVloY86hqCUr9NswLhF288gKqKL4sSy+I8jM3biLpY4kfiEa7
+	 SlLPzSbQ4YNYv6phqwWquZ2Llkmtw6/Y2il4tsspTwkL/QSZU9F76fRctzjfQvgvFF
+	 V/UhDQtBL8dtgJB0fOa+qmf3AWjvXi2GJ/XEdNVUmAMCs0j5zog4ym9IDJq0iw3FnN
+	 ZfYLsNk3P4t6CeHH3h882j3s/nc39PYbFp//6XKNN6hhw2936IJo1KyJmTrdLO8kWQ
+	 Zi0uq9r0yErtM9/Lu1ZAt/vIzyMQd7/9+qoVQG85mdbRntc3KC6RZ0TPNmjZJi1k+V
+	 TqMZDTgJfyznw==
 From: Mario Limonciello <superm1@kernel.org>
-Date: Wed, 16 Dec 2026 23:52:55 -0600
-Subject: [PATCH v3 12/14] rust: drm: add DeviceType and
- UnregisteredDevice::set_type()
+Date: Wed, 16 Dec 2026 23:52:56 -0600
+Subject: [PATCH v3 13/14] drm/nova: report the device type
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-amd-staging-drm-next-v3-12-d86f404866f2@kernel.org>
+Message-Id: <20261216-amd-staging-drm-next-v3-13-d86f404866f2@kernel.org>
 References: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 In-Reply-To: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
@@ -104,8 +103,8 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Alexandre Courbot <acourbot@nvidia.com>,
  =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
 X-Mailer: b4 0.16.0
-Message-ID-Hash: X4PX3GABNUUUB2GATTNERJVRZAS5TFIN
-X-Message-ID-Hash: X4PX3GABNUUUB2GATTNERJVRZAS5TFIN
+Message-ID-Hash: FW7SXONL5OWFSUYIGYPLJJ23W25ZHUAQ
+X-Message-ID-Hash: FW7SXONL5OWFSUYIGYPLJJ23W25ZHUAQ
 X-MailFrom: superm1@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
@@ -122,9 +121,9 @@ X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/X4PX3GABNUUUB2GATTNERJVRZAS5TFIN/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/FW7SXONL5OWFSUYIGYPLJJ23W25ZHUAQ/>
 Archived-At: 
- <https://lore.freedesktop.org/20261216-amd-staging-drm-next-v3-12-d86f404866f2@kernel.org/>
+ <https://lore.freedesktop.org/20261216-amd-staging-drm-next-v3-13-d86f404866f2@kernel.org/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -139,98 +138,28 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Expose enum drm_dev_type as drm::DeviceType and provide
-UnregisteredDevice::set_type() wrapping drm_dev_set_type(), so Rust DRM
-drivers can report their device type before registration.
+Set the DRM device type via UnregisteredDevice::set_type() so that the
+generic dev_type sysfs attribute reports Nova GPUs as discrete.
 
 Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
- rust/helpers/drm.c        |  7 +++++++
- rust/kernel/drm/device.rs | 28 ++++++++++++++++++++++++++++
- rust/kernel/drm/mod.rs    |  1 +
- 3 files changed, 36 insertions(+)
+ drivers/gpu/drm/nova/driver.rs | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/rust/helpers/drm.c b/rust/helpers/drm.c
-index 65f3f22b0e1d2..1767dd7c49954 100644
---- a/rust/helpers/drm.c
-+++ b/rust/helpers/drm.c
-@@ -1,11 +1,18 @@
- // SPDX-License-Identifier: GPL-2.0
+diff --git a/drivers/gpu/drm/nova/driver.rs b/drivers/gpu/drm/nova/driver.rs
+index 44a52e60b3c76..ec65626ebd3ba 100644
+--- a/drivers/gpu/drm/nova/driver.rs
++++ b/drivers/gpu/drm/nova/driver.rs
+@@ -71,7 +71,8 @@ fn probe<'bound>(
+     ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
+         try_pin_init!(Self::Data {
+             reg <- {
+-                let drm = drm::UnregisteredDevice::<Self>::new(adev, Ok(()))?;
++                let mut drm = drm::UnregisteredDevice::<Self>::new(adev, Ok(()))?;
++                drm.set_type(drm::DeviceType::Discrete);
  
-+#include <drm/drm_device.h>
- #include <drm/drm_gem.h>
- #include <drm/drm_gem_shmem_helper.h>
- #include <drm/drm_vma_manager.h>
- 
- #ifdef CONFIG_DRM
- 
-+__rust_helper void rust_helper_drm_dev_set_type(struct drm_device *dev,
-+						enum drm_dev_type type)
-+{
-+	drm_dev_set_type(dev, type);
-+}
-+
- __rust_helper void rust_helper_drm_gem_object_get(struct drm_gem_object *obj)
- {
- 	drm_gem_object_get(obj);
-diff --git a/rust/kernel/drm/device.rs b/rust/kernel/drm/device.rs
-index 6b88ade28e242..4a368387dd1bc 100644
---- a/rust/kernel/drm/device.rs
-+++ b/rust/kernel/drm/device.rs
-@@ -73,6 +73,26 @@ macro_rules! drm_legacy_fields {
-     }
- }
- 
-+/// Kind of device a [`Device`] drives.
-+///
-+/// Corresponds to the C `enum drm_dev_type`. Exposed to userspace through the
-+/// `"dev_type"` sysfs attribute when set on an [`UnregisteredDevice`] via
-+/// [`UnregisteredDevice::set_type()`].
-+#[repr(u32)]
-+#[derive(Copy, Clone, Debug, Default, Eq, PartialEq)]
-+pub enum DeviceType {
-+    /// The driver does not report the device type.
-+    #[default]
-+    Unknown = bindings::drm_dev_type_DRM_DEV_TYPE_UNKNOWN,
-+    /// An integrated device on the host SoC, for example an APU or SoC
-+    /// GPU/accelerator.
-+    Integrated = bindings::drm_dev_type_DRM_DEV_TYPE_INTEGRATED,
-+    /// A discrete device separate from the host SoC.
-+    Discrete = bindings::drm_dev_type_DRM_DEV_TYPE_DISCRETE,
-+    /// A virtual or software-emulated device.
-+    Virtual = bindings::drm_dev_type_DRM_DEV_TYPE_VIRTUAL,
-+}
-+
- /// A trait implemented by all possible contexts a [`Device`] can be used in.
- ///
- /// A [`Device`] can be in one of the following contexts:
-@@ -259,6 +279,14 @@ pub fn new(
-         // won't be called during its lifetime and that the device is unregistered.
-         Ok(Self(unsafe { ARef::from_raw(raw_drm) }, NotThreadSafe))
-     }
-+
-+    /// Set the device type reported through the `"dev_type"` sysfs attribute.
-+    pub fn set_type(&mut self, dev_type: DeviceType) {
-+        // SAFETY: `self.as_raw()` is a valid pointer to an unregistered `struct drm_device`, and
-+        // `UnregisteredDevice` is `!Send` / `!Sync` with exclusive `&mut self` access, so there
-+        // is no concurrent access to `dev_type`.
-+        unsafe { bindings::drm_dev_set_type(self.as_raw(), dev_type as bindings::drm_dev_type) };
-+    }
- }
- 
- /// A typed DRM device with a specific [`drm::Driver`] implementation and [`DeviceContext`].
-diff --git a/rust/kernel/drm/mod.rs b/rust/kernel/drm/mod.rs
-index fd6ed35bc35a9..fa701eb473d94 100644
---- a/rust/kernel/drm/mod.rs
-+++ b/rust/kernel/drm/mod.rs
-@@ -11,6 +11,7 @@
- 
- pub use self::device::Device;
- pub use self::device::DeviceContext;
-+pub use self::device::DeviceType;
- pub use self::device::Ioctl;
- pub use self::device::Normal;
- pub use self::device::Registered;
+                 let reg_data = DrmRegData {
+                     api: NovaCoreApi::of(adev)?,
 
 -- 
 2.53.0
