@@ -2,145 +2,131 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C21B606A31D
-	for <nouveau@archiver.kernel.org>; Thu, 17 Dec 2026 04:37:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D04606A696
+	for <nouveau@archiver.kernel.org>; Thu, 17 Dec 2026 05:53:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g3RklPLg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hlms58B6
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 6371210FD09;
-	Thu, 17 Dec 2026 04:37:01 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 0F71B1122C2;
+	Thu, 17 Dec 2026 05:53:22 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 191AE407C5;
-	Thu, 17 Dec 2026 04:36:48 +0000 (UTC)
-ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1797482207;
- b=e6VZqm0x1d1fPNnQ+HnH0KV4mRmqMZBAaf2mj1u0FPZUUw/cyXP1vyyCTkSNLFuKfcx7O
- aUCfZuT6eOVNNgjRmz09b4r4nC1eIYKAvEqpRSzxi3oP6ZE8zDgQVpfKc4AEqO2gOrq82ry
- L+arSScgkxSpF4UqPbG/kvpP9IcjfOvnCf95bez86OFfsMSdxohgyBXOZtVQ+fEqdpId3JF
- Y+askrVb/BaECzy6bJEKQU0nlNOy4tF46khhDJmEPz+1C9FG78vG/KKpF0RkIkktMobkg+G
- +6Ire6eQtTY1Icw2LDqpzJq/oP+HB3m+Cn+UkF2FJpz2XM6tBW1eKqigQg6w==
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1797482207; h=from : sender :
+	by kara.freedesktop.org (Postfix) with ESMTP id D6D0A4065F;
+	Thu, 17 Dec 2026 05:53:16 +0000 (UTC)
+ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
+ s=20240201; t=1797486796;
+ b=dMXTdVwq9TXRVoMP/J4GFlvy2UzA2vivWTFnyFVYI41mp2LGCYRyF000SKXMsBdxJAcou
+ yIDzi0fQpCw+8CUhyITS/S4f5dip4v2R/5vNEXe1J2WoZ5P79ujXhFpvOsRtpa0LS1CEzX3
+ DNsa1syppGNp/8whdB4dcIKewPs1xCNMyEyWLUchE0xxdxqhqRqmwNJ/Zr9j9PVRTfQNxnB
+ R75IJOVRzXyMVlzxIu2KU4r1zoOlN3GNGBwrSngz8CkyFi4NzN1XatxewFAqaRCuyqA3wJN
+ 1DXwo+kYkhd04kop/UR9nUX9n5d9xU7F63OCRFsTHxj1mbht58RtsLg9OMxA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=lists.freedesktop.org; s=20240201; t=1797486796; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=3d5I2U/bBbshssgWdzsK01h3b/vSQM2KkWK6lJyTCCc=;
- b=IPgXpzd3QLfEb0dBxAvqMHrZui6eNK+uHgSVb/xqBMiAgDsFpxkNsnVPPH2vBmdGFa8AT
- vD1V3v2TnZO2GtGA7FEIrQxqttv1h74HFbmhmOT+itletWKygTboO44h7IMIGu3YGa98Ecc
- m+Aoy1qZu1Uf2TtO7Gl0ceN2N4UvpSGpIIC7CfRyRHMuMDTptb4Ly+bHGUl4TEQAkLhNSOf
- pSh0dRcVi1A73Zi/NHmi3R115d/eJPOOIDghwDQG6z3UNOHCLXTp6ZFXv8BtvLOsD9wj7/e
- sQzleH7A0opMpvo5vf3JQgRlecSK/fAdVwkJeZxsym1EkehF1RQg/7/fXp3w==
-ARC-Authentication-Results: i=2; mail.freedesktop.org;
+ bh=i+G7HnkVA0glO57wwHmki3ExCF4rjOjYyZYI8vPt8Ag=;
+ b=VA4IV373/gyVGKswOsdjclSqyQRTUvwy8vrHxpo4gyGOpxB971Z379dnw0CWF/5eWe6E0
+ CfVJE7iBD1+ZGXP8Eyw051ddzd1qgEpcCdxTe35ydRXV9iiDJQEm+WApJ500g4b8Vhc2r0X
+ avCOSmnZrrTiyb+ccHDrvKLq5icE1gkg9DG+yjnNmO4zYy3v1GB8VYd3j14jWpX7H/FEwna
+ /OQqUChLRIw3yf5X0rIt2ZGMx7y7BVdNPJFLL1NR9wd8W7EPTHgPp3LAQ+sDKGuREbJnR3q
+ U9I/s3eFIIPbs8IeTq/U8y2LHdYkeN05tDJgC6l1NKFPn3EpGy5w1UINlK2A==
+ARC-Authentication-Results: i=1; mail.freedesktop.org;
  dkim=pass header.d=kernel.org;
- arc=pass;
+ arc=none;
  dmarc=pass header.from=kernel.org policy.dmarc=quarantine
 Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
- arc=pass;
- dmarc=pass (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
+ arc=none (Message is not ARC signed);
+ dmarc=pass (Used From Domain Record) header.from=kernel.org
+ policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 39EE9403C3
-	for <nouveau@lists.freedesktop.org>; Thu, 17 Dec 2026 04:36:44 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTPS id 534FF403C3
+	for <nouveau@lists.freedesktop.org>; Thu, 17 Dec 2026 05:53:13 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 17D4A10E97E;
-	Thu, 17 Dec 2026 04:36:39 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 22CED10E49B;
+	Thu, 17 Dec 2026 05:53:08 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1F13360F94;
-	Thu, 17 Dec 2026 04:36:38 +0000 (UTC)
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797482197;
-	b=eplfod/HPVUkXP3L1r35pEXOmDSgi/19zwZEFpmvsk5CLJO7GiXSd7h/erG/SzgJXFhs
-	 UAOq7xBEj0544iZbIzzgBdwDIX4FwqJAK4fc8Z1lWx62myqBe6ZaRbhY1YXgdoOKYQaaE
-	 hfjy2X/Sp+H7GIC4nA0WpGEBip9sK1Y8JBi5cDmehJOcnWn09XTYPsyLRK6lhbIG8mtf+
-	 NTxVgOJUI1yZXX971ySnFhJRvQBX69dOzfDSDoAt0VIrJgd0bP++oP4ZTDlAwFdiluQxR
-	 uWWB2O5v12EUv/jYGyy5GvmDwzI623yW/jMN6jzSwB3C318QA7CM274MfMUzvnHCBiw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797482197;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3d5I2U/bBbshssgWdzsK01h3b/vSQM2KkWK6lJyTCCc=;
-	b=xdOkofpcgdZti/Rj9iYnH1N02yfB8+g4Nui6duQznmzRca0MHgirUHHouQtUQD40jy7o
-	 40R8A+foO6yWABVqeVIajo8Vj1YE2NM8BBPClHKt48bqhn7U/onn4WcF/lkdE/NmMez1V
-	 uGjHfLCpmtsmK4cCsy5w2bAwFBrLoMVzBnR+EYl60bjnfVXGfqW9W458ch36paxcUx7O9
-	 3TNmCQ6XlOmTI+bSjnSf8c7qbzyu3xnmCyxIJK3INRNWbDErP/Eyc8vqurFYdWduRAhG4
-	 5Qu8WK0UkWc8xBARlFIlbZeevPBBO5AnDmCVpwUXfwRicDNSYVluHUJfPWElskwp/Dw==
-ARC-Authentication-Results: i=1; smtp.kernel.org;
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
- SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 199BA1F01565;
-	Thu, 17 Dec 2026 04:36:37 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 2748A61F8B;
+	Thu, 17 Dec 2026 05:53:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 897B01F0156D;
+	Thu, 17 Dec 2026 05:53:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797482197;
-	bh=3d5I2U/bBbshssgWdzsK01h3b/vSQM2KkWK6lJyTCCc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=g3RklPLguDR1skMi6K7cdCcbVk3InuInfBtlCqRqpChUIv1dOZxtw3/HbdBC5lcKx
-	 Iqqf/tLekhEVkDoy4mM1nDIrfs4L5iZ5PSjHXFD4EGdFx5AitY4dejKvPY3iFzSUjf
-	 Ndotvo9kh2YHu92zLnCqUWTXFNMWNbexJGmRHdPVTMec46Tky07RWMtdpLyLGAK7qq
-	 UDn3OXLPRBKJ6eYgewDJAVm5YwZQDyJO0816oVNgfnAH2+8QzqnC9jPVEnn1+DVnj6
-	 pnM0JdO2KQPH3eMPWalTFZj58nWeMl1rWddSWnyfvN15o9qAR+q7Rlp7PUPyJvGePm
-	 wTNh+yWWvjhQw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9C38154A50;
-	Thu, 17 Dec 2026 04:36:36 +0000 (UTC)
-From: Dave Airlie via B4 Relay <devnull+airlied.redhat.com@kernel.org>
-Date: Thu, 17 Dec 2026 14:36:28 +1000
-Subject: [PATCH v5 2/2] drm/nouveau: don't wait for buffer idle on every
- move
+	s=k20260515; t=1797486786;
+	bh=i+G7HnkVA0glO57wwHmki3ExCF4rjOjYyZYI8vPt8Ag=;
+	h=From:Subject:Date:To:Cc;
+	b=Hlms58B64qjTydSgrXDTzurBkcSUJtpbg90cA+DPT27PdVmxQNNIjfhWJFQmmYppg
+	 AKk83Ouiozxd5YoGA5xgDkL4Ge3isHpPzCJgMap6nteyXrcQZbbnZL2/pmPLF+/Mfg
+	 n7bsmhxGwthwn8Ah9DTgWWLJdefagvn8YqZD6k7lLrglLF39j96yqu6YXMUvGtyfyV
+	 +HmQJaEuUl0OoOamMH8FN4AUk1KCdCGptV/U9j+fr4D8KUpjefkzvzr4Q4rNPwDC65
+	 NrRusJwF4mfl4j6FMAVNKI1uFjiB3v7K6iSPNUIqihWhCSKtYwfXhBn2w+fjjkMku+
+	 6V+j72uQ9m7XQ==
+From: Mario Limonciello <superm1@kernel.org>
+Subject: [PATCH v3 00/14] drm: add a generic dev_type sysfs attribute
+Date: Wed, 16 Dec 2026 23:52:43 -0600
+Message-Id: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-nouveau-bo-wait-v5-2-17adcaaedddc@redhat.com>
-References: <20261217-nouveau-bo-wait-v5-0-17adcaaedddc@redhat.com>
-In-Reply-To: <20261217-nouveau-bo-wait-v5-0-17adcaaedddc@redhat.com>
-To: Lyude Paul <lyude.paul@maintainer.cc>,
- Danilo Krummrich <dakr@kernel.org>, David Airlie <airlied@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3433; i=airlied@redhat.com;
- h=from:subject:message-id;
- bh=XVSu0Q5XZWMXtO8sRoCiE86VEm5s8mOFYhKET42a5AQ=;
- b=owEBbQKS/ZANAwAKAQx081l5xIa+AcsmYgBrI2bTkg+eHdJ2vwZx1BcbyMkbKLPHoozR7tcSd
- USOt6PvmgqJAjMEAAEKAB0WIQQQptkdobBb0p9t66wMdPNZecSGvgUCayNm0wAKCRAMdPNZecSG
- vpijD/4xQE1IUdxr9IjLoZvxaH5h/VURMDQtnLkT0WsNuQwkS1i/KdH2HDDZ5sZZa4b60Z6DMrz
- qUfKRkxHbxDOz2CjxLz6TYNjEVIGMK1cOAiSFiWDZpLtfFxSlvuPL64XZX3zqXk+NfZ18kkppWb
- xGmID3facxzRe1AXyO7DvxE7Tv0qUyiDgoGMSeMwTxAPwBi9Dy0ZZ9NwWJc/RD27PTaj6nn8LHy
- rzFnKPv+H4uYvPCaZocW3kcHr+aN9QuWv5zM8gzwysGAjxtFnpVgX1T/jcq5hZFx1KNEyXUNo1j
- bMxPCFAkibD7XS64FZF1sEWenvwtNNVhJPl2kJX0/nQP/D0lCdw8XnKzVybPsOhUAbKBMXN9XCT
- jxXnhdlIE0prlCxh0zVocj08NeBUwUNhT+GQkS+EDVjn5RU9Q9cKw9ycUq6qsPMt+WqIkOcWSpd
- bI2PY1zBHxHQ0V53TdudqRN9Ur4WzKW/65ntgT5D0pQMT2jURWOQvzqlmIC9psVGJZHL+I2toTz
- rXVg1uhSq6ezb+zzu75aq+Vr4bEEOxnebyq5UbWZ5SsSFXFL6BZm+2YkmKWKFmkjrY/4qPFkFJM
- HWtA4guY2MFUw1hiUgk3ww7cWg+1ZYpwxiB3goUz1E58/TILkrn7JYR8RgXxNMkl331rOj9T/39
- 7KHHLekRV5EwGdw==
-X-Developer-Key: i=airlied@redhat.com; a=openpgp;
- fpr=10A6D91DA1B05BD29F6DEBAC0C74F35979C486BE
-X-Endpoint-Received: by B4 Relay for airlied@redhat.com/default with
- auth_id=1321
-X-Original-From: Dave Airlie <airlied@redhat.com>
-Content-Transfer-Encoding: 7bit
-Message-ID-Hash: 5XWIJ5CZAFNXPMA5XHEJTYM6JTHWSNYG
-X-Message-ID-Hash: 5XWIJ5CZAFNXPMA5XHEJTYM6JTHWSNYG
-X-MailFrom: devnull+airlied.redhat.com@kernel.org
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0Jm7RhKsagr72FYlHaAMaGQthIM4
+ e4WPIDLl7z//gqBPFOAe7aCp5kDjy6BPGVgeu06QraJocgLJYr8inqwGKLu2HVo/YCOlogqFxc
+ tlTRVKSFNJ08tL0f2Wf84vJsXmbi3dqPnEEf/OX5nsXt/LmaBAo26tZVubFMK+Uja2YwD1Nu2f
+ QEmN3USyAAAAA==
+X-Change-ID: 20261208-amd-staging-drm-next-6015a363c743
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jani Nikula <jani.nikula@linux.intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>,
+ Matthew Brost <matthew.brost@intel.com>,
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
+ Zack Rusin <zack.rusin@broadcom.com>,
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+ David Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Dmitry Osipenko <dmitry.osipenko@collabora.com>,
+ Gurchetan Singh <gurchetansingh@chromium.org>,
+ Chia-I Wu <olvaffe@gmail.com>, Louis Chauvet <louis.chauvet@bootlin.com>,
+ Haneen Mohammed <hamohammed.sa@gmail.com>,
+ Melissa Wen <melissa.srw@gmail.com>, Oarora Etimis <oaroraetimis@gmail.com>,
+ Min Ma <mamin506@gmail.com>, Lizhi Hou <lizhi.hou@amd.com>,
+ Oded Gabbay <ogabbay@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>,
+ Alexandre Courbot <acourbot@nvidia.com>,
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+X-Mailer: b4 0.16.0
+Message-ID-Hash: WADAL2WAMSJYFNK2C43W6R4NB5SB3NXO
+X-Message-ID-Hash: WADAL2WAMSJYFNK2C43W6R4NB5SB3NXO
+X-MailFrom: superm1@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
  administrivia; implicit-dest; max-recipients; max-size; news-moderation;
  no-subject; digests; suspicious-header
-CC: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- "Thomas H.P. Andersen" <phomes@gmail.com>, Dave Airlie <airlied@redhat.com>
+CC: Mario Limonciello <superm1@kernel.org>, Lijo Lazar <lijo.lazar@amd.com>,
+ Ian Forbes <ian.forbes@broadcom.com>, linux-kernel@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ nouveau@lists.freedesktop.org, virtualization@lists.linux.dev,
+ spice-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org,
+ nova-gpu@lists.linux.dev
 X-Mailman-Version: 3.3.10
 Precedence: list
-Reply-To: airlied@redhat.com
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/5XWIJ5CZAFNXPMA5XHEJTYM6JTHWSNYG/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/WADAL2WAMSJYFNK2C43W6R4NB5SB3NXO/>
 Archived-At: 
- <https://lore.freedesktop.org/20261217-nouveau-bo-wait-v5-2-17adcaaedddc@redhat.com/>
+ <https://lore.freedesktop.org/20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -155,111 +141,137 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Dave Airlie <airlied@redhat.com>
+Userspace has no generic way to tell whether a DRM or accel device is
+integrated into the host SoC, discrete, or virtual.  This series adds a
+dev_type file on card, render, and accel nodes that reads "integrated",
+"discrete", or "virtual", and has amdgpu, i915, xe, radeon, nouveau,
+vmwgfx, virtio, qxl, vkms, amdxdna, nova, and tyr report it.
 
-When bo waits were moved into drivers, nouveau took the big hammer
-approach and waited on every move.
+The file is not present for drivers that don't set the type.
 
-Null moves and moves from system placement need no wait: they don't
-access the buffer contents, and can't race an async VM_BIND map job,
-which validates the buffer out of system placement first.
-
-This keeps waits in the software copy paths, and also other moves
-still need them for bookkeeping reservations due to async VM_BIND.
-
-Link: https://gitlab.freedesktop.org/drm/nouveau/-/work_items/524
-Reported-by: Thomas H.P. Andersen <phomes@gmail.com>
-Tested-by: Thomas H.P. Andersen <phomes@gmail.com>
-Signed-off-by: Dave Airlie <airlied@redhat.com>
+Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
- drivers/gpu/drm/nouveau/nouveau_bo.c | 42 +++++++++++++++++++-----------------
- 1 file changed, 22 insertions(+), 20 deletions(-)
+Changes in v3:
+- Rename the sysfs attribute from gpu_type to dev_type (and enum
+  drm_gpu_type to drm_dev_type), expose it on accel nodes as well as
+  card and render nodes, and report it in amdxdna, as suggested by Lijo
+  Lazar.
+- Add an inline drm_dev_set_type() helper (and Rust drm::DeviceType /
+  UnregisteredDevice::set_type() bindings) and use it across C and Rust
+  drivers (including nova and tyr), as suggested by Matthew Brost and
+  Jani Nikula.
+- Add DRM_DEV_TYPE_VIRTUAL ("virtual") as requested by Ian Forbes, and
+  report it in vmwgfx, virtio, qxl, and vkms.
+- Clarify documentation to describe host SoC locality (integrated vs
+  discrete vs virtual).
+- Pick up Christian König's Reviewed-by on amdgpu and radeon, and
+  Acked-by on i915, xe, and nouveau (and Matthew Brost's Reviewed-by on
+  xe).
+- Link to v2: https://patch.msgid.link/20261209-amd-staging-drm-next-v2-0-8d301401c16b@amd.com
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_bo.c b/drivers/gpu/drm/nouveau/nouveau_bo.c
-index d7ff4085d426..db104659befd 100644
---- a/drivers/gpu/drm/nouveau/nouveau_bo.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_bo.c
-@@ -1172,6 +1172,7 @@ nouveau_bo_move(struct ttm_buffer_object *bo, bool evict,
- 	struct drm_gem_object *obj = &bo->base;
- 	struct ttm_resource *old_reg = bo->resource;
- 	struct nouveau_drm_tile *new_tile = NULL;
-+	bool null_move;
- 	int ret = 0;
- 
- 	/* Request the bounce before changing mappings or claiming a tile. */
-@@ -1184,6 +1185,17 @@ nouveau_bo_move(struct ttm_buffer_object *bo, bool evict,
- 		return -EMULTIHOP;
- 	}
- 
-+	/* These moves neither copy data nor replace a GPU-accessible source.
-+	 * VM_BIND map jobs validate their BOs out of SYSTEM before queuing.
-+	 */
-+	null_move = !old_reg || (old_reg->mem_type == TTM_PL_SYSTEM &&
-+				 (!bo->ttm || new_reg->mem_type == TTM_PL_TT));
-+	if (!null_move) {
-+		ret = ttm_bo_wait_ctx(bo, ctx);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	if (new_reg->mem_type == TTM_PL_TT) {
- 		ret = nouveau_ttm_tt_bind(bo->bdev, bo->ttm, new_reg);
- 		if (ret)
-@@ -1192,9 +1204,6 @@ nouveau_bo_move(struct ttm_buffer_object *bo, bool evict,
- 
- 	drm_gpuvm_bo_gem_evict(obj, evict);
- 	nouveau_bo_move_ntfy(bo, new_reg);
--	ret = ttm_bo_wait_ctx(bo, ctx);
--	if (ret)
--		goto out_ntfy;
- 
- 	if (drm->client.device.info.family < NV_DEVICE_INFO_V0_TESLA) {
- 		ret = nouveau_bo_vm_bind(bo, new_reg, &new_tile);
-@@ -1202,15 +1211,7 @@ nouveau_bo_move(struct ttm_buffer_object *bo, bool evict,
- 			goto out_ntfy;
- 	}
- 
--	/* Fake bo copy. */
--	if (!old_reg || (old_reg->mem_type == TTM_PL_SYSTEM &&
--			 !bo->ttm)) {
--		ttm_bo_move_null(bo, new_reg);
--		goto out;
--	}
--
--	if (old_reg->mem_type == TTM_PL_SYSTEM &&
--	    new_reg->mem_type == TTM_PL_TT) {
-+	if (null_move) {
- 		ttm_bo_move_null(bo, new_reg);
- 		goto out;
- 	}
-@@ -1224,16 +1225,17 @@ nouveau_bo_move(struct ttm_buffer_object *bo, bool evict,
- 	}
- 
- 	/* Hardware assisted copy. */
--	if (drm->ttm.move)
--		ret = nouveau_bo_move_m2mf(bo, evict, ctx,
--					   new_reg);
--	else
--		ret = -ENODEV;
-+	if (drm->ttm.move) {
-+		ret = nouveau_bo_move_m2mf(bo, evict, ctx, new_reg);
-+		if (!ret)
-+			goto out;
- 
--	if (ret) {
--		/* Fallback to software copy. */
--		ret = ttm_bo_move_memcpy(bo, ctx, new_reg);
-+		/* The failed move may have added a fence. */
-+		ret = ttm_bo_wait_ctx(bo, ctx);
-+		if (ret)
-+			goto out;
- 	}
-+	ret = ttm_bo_move_memcpy(bo, ctx, new_reg);
- 
- out:
- 	if (drm->client.device.info.family < NV_DEVICE_INFO_V0_TESLA) {
+Changes in v2:
+- Replace the amdgpu-only apu file with a generic gpu_type file in the
+  DRM core, as suggested by Alex.
+- Report "integrated" or "discrete" from an enum, and hide the file
+  when the driver does not set it.
+- Convert i915, xe, radeon and nouveau as well as amdgpu.
+- Link to v1: https://patch.msgid.link/20261208-amd-staging-drm-next-v1-1-c69f7abdb413@amd.com
 
--- 
-2.56.1
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Alex Deucher <alexander.deucher@amd.com>
+To: Christian König <christian.koenig@amd.com>
+To: Jani Nikula <jani.nikula@linux.intel.com>
+To: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+To: Rodrigo Vivi <rodrigo.vivi@intel.com>
+To: Tvrtko Ursulin <tursulin@ursulin.net>
+To: Matthew Brost <matthew.brost@intel.com>
+To: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+To: Lyude Paul <lyude@redhat.com>
+To: Danilo Krummrich <dakr@kernel.org>
+To: Zack Rusin <zack.rusin@broadcom.com>
+To: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
+To: David Airlie <airlied@redhat.com>
+To: Gerd Hoffmann <kraxel@redhat.com>
+To: Dmitry Osipenko <dmitry.osipenko@collabora.com>
+To: Gurchetan Singh <gurchetansingh@chromium.org>
+To: Chia-I Wu <olvaffe@gmail.com>
+To: Louis Chauvet <louis.chauvet@bootlin.com>
+To: Haneen Mohammed <hamohammed.sa@gmail.com>
+To: Melissa Wen <melissa.srw@gmail.com>
+To: Oarora Etimis <oaroraetimis@gmail.com>
+To: Min Ma <mamin506@gmail.com>
+To: Lizhi Hou <lizhi.hou@amd.com>
+To: Oded Gabbay <ogabbay@kernel.org>
+To: Miguel Ojeda <ojeda@kernel.org>
+To: Boqun Feng <boqun@kernel.org>
+To: Gary Guo <gary@garyguo.net>
+To: Björn Roy Baron <bjorn3_gh@protonmail.com>
+To: Benno Lossin <lossin@kernel.org>
+To: Andreas Hindborg <a.hindborg@kernel.org>
+To: Alice Ryhl <aliceryhl@google.com>
+To: Trevor Gross <tmgross@umich.edu>
+To: Daniel Almeida <daniel.almeida@collabora.com>
+To: Tamir Duberstein <tamird@kernel.org>
+To: Alexandre Courbot <acourbot@nvidia.com>
+To: Onur Özkan <work@onurozkan.dev>
+Cc: Lijo Lazar <lijo.lazar@amd.com>
+Cc: Ian Forbes <ian.forbes@broadcom.com>
+Cc: linux-kernel@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: amd-gfx@lists.freedesktop.org
+Cc: intel-gfx@lists.freedesktop.org
+Cc: intel-xe@lists.freedesktop.org
+Cc: nouveau@lists.freedesktop.org
+Cc: virtualization@lists.linux.dev
+Cc: spice-devel@lists.freedesktop.org
+Cc: rust-for-linux@vger.kernel.org
+Cc: nova-gpu@lists.linux.dev
 
+---
+Mario Limonciello (14):
+      drm/sysfs: add a dev_type attribute
+      drm/amdgpu: report the device type
+      drm/i915: report the device type
+      drm/xe: report the device type
+      drm/radeon: report the device type
+      drm/nouveau: report the device type
+      drm/vmwgfx: report the device type
+      drm/virtio: report the device type
+      drm/qxl: report the device type
+      drm/vkms: report the device type
+      accel/amdxdna: report the device type
+      rust: drm: add DeviceType and UnregisteredDevice::set_type()
+      drm/nova: report the device type
+      drm/tyr: report the device type
+
+ Documentation/ABI/testing/sysfs-class-drm | 11 ++++++++
+ drivers/accel/amdxdna/amdxdna_pci_drv.c   |  2 ++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c   |  3 ++
+ drivers/gpu/drm/drm_sysfs.c               | 46 +++++++++++++++++++++++++++++++
+ drivers/gpu/drm/i915/i915_driver.c        |  3 ++
+ drivers/gpu/drm/nouveau/nouveau_drm.c     | 10 +++++++
+ drivers/gpu/drm/nova/driver.rs            |  3 +-
+ drivers/gpu/drm/qxl/qxl_drv.c             |  2 ++
+ drivers/gpu/drm/radeon/radeon_drv.c       |  3 ++
+ drivers/gpu/drm/tyr/driver.rs             |  3 +-
+ drivers/gpu/drm/virtio/virtgpu_drv.c      |  2 ++
+ drivers/gpu/drm/vkms/vkms_drv.c           |  2 ++
+ drivers/gpu/drm/vmwgfx/vmwgfx_drv.c       |  2 ++
+ drivers/gpu/drm/xe/xe_device.c            |  3 ++
+ include/drm/drm_device.h                  | 42 ++++++++++++++++++++++++++++
+ rust/helpers/drm.c                        |  7 +++++
+ rust/kernel/drm/device.rs                 | 28 +++++++++++++++++++
+ rust/kernel/drm/mod.rs                    |  1 +
+ 18 files changed, 171 insertions(+), 2 deletions(-)
+---
+base-commit: 3e35b724b6b352cc8c251014306ed73a968f38f4
+change-id: 20261208-amd-staging-drm-next-6015a363c743
+
+Best regards,
+--  
+Mario Limonciello <superm1@kernel.org>
 
