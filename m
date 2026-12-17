@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D04606A696
-	for <nouveau@archiver.kernel.org>; Thu, 17 Dec 2026 05:53:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30D7C606A31D
+	for <nouveau@archiver.kernel.org>; Thu, 17 Dec 2026 05:53:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hlms58B6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NSymBIaq
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 0F71B1122C2;
-	Thu, 17 Dec 2026 05:53:22 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 193D511238F;
+	Thu, 17 Dec 2026 05:53:27 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id D6D0A4065F;
-	Thu, 17 Dec 2026 05:53:16 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 4B3C440705;
+	Thu, 17 Dec 2026 05:53:19 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1797486796;
- b=dMXTdVwq9TXRVoMP/J4GFlvy2UzA2vivWTFnyFVYI41mp2LGCYRyF000SKXMsBdxJAcou
- yIDzi0fQpCw+8CUhyITS/S4f5dip4v2R/5vNEXe1J2WoZ5P79ujXhFpvOsRtpa0LS1CEzX3
- DNsa1syppGNp/8whdB4dcIKewPs1xCNMyEyWLUchE0xxdxqhqRqmwNJ/Zr9j9PVRTfQNxnB
- R75IJOVRzXyMVlzxIu2KU4r1zoOlN3GNGBwrSngz8CkyFi4NzN1XatxewFAqaRCuyqA3wJN
- 1DXwo+kYkhd04kop/UR9nUX9n5d9xU7F63OCRFsTHxj1mbht58RtsLg9OMxA==
+ s=20240201; t=1797486798;
+ b=Q3dXZiEAELW/xkXHPLK3xcn7TentIoiTj/YdF8YGbaTA0yNhyUeEy94l29CTaCdXp7KCR
+ ZorVeCAeP33llKKudMmpxDufwkLvur7lQGJiri4FqeECOT3JiWzhZFTi4phiALIiM7yWiqn
+ f0iRgurqn+j3FmxxbaBB7UHltCfsJZaM1c70u+mGZr5WdCa+Fy4SnciBSg4OvCrs+rYFMNq
+ 2Hip7Sn8GWaeuCKvNCfLNBSl2hNCyMQp4DbaAtWl7ZPRsnOBD3QN1kxY7K0Umgp/3LrR6Uh
+ /0yHrOOlg8jFXN9YAVfUQgI73GkQ2KnEOdkyHMWo/69ZYnJ9oZSXxAwNCCEg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1797486796; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1797486798; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=i+G7HnkVA0glO57wwHmki3ExCF4rjOjYyZYI8vPt8Ag=;
- b=VA4IV373/gyVGKswOsdjclSqyQRTUvwy8vrHxpo4gyGOpxB971Z379dnw0CWF/5eWe6E0
- CfVJE7iBD1+ZGXP8Eyw051ddzd1qgEpcCdxTe35ydRXV9iiDJQEm+WApJ500g4b8Vhc2r0X
- avCOSmnZrrTiyb+ccHDrvKLq5icE1gkg9DG+yjnNmO4zYy3v1GB8VYd3j14jWpX7H/FEwna
- /OQqUChLRIw3yf5X0rIt2ZGMx7y7BVdNPJFLL1NR9wd8W7EPTHgPp3LAQ+sDKGuREbJnR3q
- U9I/s3eFIIPbs8IeTq/U8y2LHdYkeN05tDJgC6l1NKFPn3EpGy5w1UINlK2A==
+ bh=1D00G4Tx8agilsLMuva1zoBthKnu3OsAVptzMOaD/pg=;
+ b=wkr+62gtcqoVhfGW/MlczuQBvW8/JHqfoMU/UMKSjjimg+5UyvADjhPPjREjIP8LACgoU
+ AAobhCHG0WC4cpH9sTZeNFT3ulPOoJQKQmDSggZgWjxtpRxMpBV9u0scaPEIcDx2+n/8+2j
+ BMTniZSKQieV7pg8uU2TJl+LmP39lq7mun2EPy8o3fogxrDKtqchAH3IP3LTDJzxy+Iiy6w
+ XusvgwAN59s1kF4mtNBpyeQEFmfxfinGNhctKN3EZKoCY0fKkUB/cYbkAEfpHXrFgocggvy
+ 7v6ec2f6duvGyxVR2w7SICSufkwkLTjzlL3qpIpbkRckyhnDkWJXDS8ewLGQ==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
  dkim=pass header.d=kernel.org;
  arc=none;
@@ -42,39 +42,36 @@ Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
  dmarc=pass (Used From Domain Record) header.from=kernel.org
  policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 534FF403C3
-	for <nouveau@lists.freedesktop.org>; Thu, 17 Dec 2026 05:53:13 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 22CED10E49B;
-	Thu, 17 Dec 2026 05:53:08 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTPS id 16BE540669
+	for <nouveau@lists.freedesktop.org>; Thu, 17 Dec 2026 05:53:17 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 080EA10E73D;
+	Thu, 17 Dec 2026 05:53:12 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2748A61F8B;
+	by sea.source.kernel.org (Postfix) with ESMTP id 7CEC041B29;
+	Thu, 17 Dec 2026 05:53:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B07E1F01577;
 	Thu, 17 Dec 2026 05:53:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 897B01F0156D;
-	Thu, 17 Dec 2026 05:53:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797486786;
-	bh=i+G7HnkVA0glO57wwHmki3ExCF4rjOjYyZYI8vPt8Ag=;
-	h=From:Subject:Date:To:Cc;
-	b=Hlms58B64qjTydSgrXDTzurBkcSUJtpbg90cA+DPT27PdVmxQNNIjfhWJFQmmYppg
-	 AKk83Ouiozxd5YoGA5xgDkL4Ge3isHpPzCJgMap6nteyXrcQZbbnZL2/pmPLF+/Mfg
-	 n7bsmhxGwthwn8Ah9DTgWWLJdefagvn8YqZD6k7lLrglLF39j96yqu6YXMUvGtyfyV
-	 +HmQJaEuUl0OoOamMH8FN4AUk1KCdCGptV/U9j+fr4D8KUpjefkzvzr4Q4rNPwDC65
-	 NrRusJwF4mfl4j6FMAVNKI1uFjiB3v7K6iSPNUIqihWhCSKtYwfXhBn2w+fjjkMku+
-	 6V+j72uQ9m7XQ==
+	s=k20260515; t=1797486791;
+	bh=1D00G4Tx8agilsLMuva1zoBthKnu3OsAVptzMOaD/pg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=NSymBIaqtXsLx+MeZ2Ukwpt98EcOCz+uB5cG0guUB1ncGbIYiKogotQiPdjgOI1/k
+	 be0hhG3VV7BwGfVB3YIdMG6URDfRQbYQYHyc4rGVcFfztpZ7UgbrQgSU+2TzNqePtk
+	 y4mESlHpatLhBnu0KHjvKe7lMbA+o36HSqF9TsjKDAQM+VYCzs5OXj5fs0s1Gh+TD7
+	 aAe2+gaB3s5lVOxsEp3gEhLZLestWUXo/K+XthbVz5eepH9ZNy32aVpDkl8tHGR+wM
+	 S3RmxjafIlC1boWXEizf+4jGixE9RU5vlfoSxogX7h+OJwANzMFxEUCFDVIl9R/MBH
+	 K27wkuFbgE0Mw==
 From: Mario Limonciello <superm1@kernel.org>
-Subject: [PATCH v3 00/14] drm: add a generic dev_type sysfs attribute
-Date: Wed, 16 Dec 2026 23:52:43 -0600
-Message-Id: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
+Date: Wed, 16 Dec 2026 23:52:44 -0600
+Subject: [PATCH v3 01/14] drm/sysfs: add a dev_type attribute
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0Jm7RhKsagr72FYlHaAMaGQthIM4
- e4WPIDLl7z//gqBPFOAe7aCp5kDjy6BPGVgeu06QraJocgLJYr8inqwGKLu2HVo/YCOlogqFxc
- tlTRVKSFNJ08tL0f2Wf84vJsXmbi3dqPnEEf/OX5nsXt/LmaBAo26tZVubFMK+Uja2YwD1Nu2f
- QEmN3USyAAAAA==
-X-Change-ID: 20261208-amd-staging-drm-next-6015a363c743
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-amd-staging-drm-next-v3-1-d86f404866f2@kernel.org>
+References: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
+In-Reply-To: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
@@ -106,8 +103,8 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Alexandre Courbot <acourbot@nvidia.com>,
  =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
 X-Mailer: b4 0.16.0
-Message-ID-Hash: WADAL2WAMSJYFNK2C43W6R4NB5SB3NXO
-X-Message-ID-Hash: WADAL2WAMSJYFNK2C43W6R4NB5SB3NXO
+Message-ID-Hash: QWEQYH42T5O7RHFARDYJTEQ6LSLBAFD3
+X-Message-ID-Hash: QWEQYH42T5O7RHFARDYJTEQ6LSLBAFD3
 X-MailFrom: superm1@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
@@ -124,9 +121,9 @@ X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/WADAL2WAMSJYFNK2C43W6R4NB5SB3NXO/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/QWEQYH42T5O7RHFARDYJTEQ6LSLBAFD3/>
 Archived-At: 
- <https://lore.freedesktop.org/20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org/>
+ <https://lore.freedesktop.org/20261216-amd-staging-drm-next-v3-1-d86f404866f2@kernel.org/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -142,136 +139,176 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Userspace has no generic way to tell whether a DRM or accel device is
-integrated into the host SoC, discrete, or virtual.  This series adds a
-dev_type file on card, render, and accel nodes that reads "integrated",
-"discrete", or "virtual", and has amdgpu, i915, xe, radeon, nouveau,
-vmwgfx, virtio, qxl, vkms, amdxdna, nova, and tyr report it.
+integrated into the host SoC, discrete, or virtual.  A sysfs file can be
+read directly by scripts and udev rules, while an IOCTL needs a program
+to open the device and issue it.
 
-The file is not present for drivers that don't set the type.
+Add a drm_dev_type enum and drm_dev_set_type() inline helper to
+struct drm_device that drivers can set before registering the device,
+and expose it as a read-only dev_type file on card, render, and accel
+nodes.  It reads "integrated", "discrete", or "virtual".
+
+The file is only present when a driver sets the type, so a driver that
+has not been converted does not report a wrong answer.
 
 Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
-Changes in v3:
-- Rename the sysfs attribute from gpu_type to dev_type (and enum
-  drm_gpu_type to drm_dev_type), expose it on accel nodes as well as
-  card and render nodes, and report it in amdxdna, as suggested by Lijo
-  Lazar.
-- Add an inline drm_dev_set_type() helper (and Rust drm::DeviceType /
-  UnregisteredDevice::set_type() bindings) and use it across C and Rust
-  drivers (including nova and tyr), as suggested by Matthew Brost and
-  Jani Nikula.
-- Add DRM_DEV_TYPE_VIRTUAL ("virtual") as requested by Ian Forbes, and
-  report it in vmwgfx, virtio, qxl, and vkms.
-- Clarify documentation to describe host SoC locality (integrated vs
-  discrete vs virtual).
-- Pick up Christian König's Reviewed-by on amdgpu and radeon, and
-  Acked-by on i915, xe, and nouveau (and Matthew Brost's Reviewed-by on
-  xe).
-- Link to v2: https://patch.msgid.link/20261209-amd-staging-drm-next-v2-0-8d301401c16b@amd.com
-
-Changes in v2:
-- Replace the amdgpu-only apu file with a generic gpu_type file in the
-  DRM core, as suggested by Alex.
-- Report "integrated" or "discrete" from an enum, and hide the file
-  when the driver does not set it.
-- Convert i915, xe, radeon and nouveau as well as amdgpu.
-- Link to v1: https://patch.msgid.link/20261208-amd-staging-drm-next-v1-1-c69f7abdb413@amd.com
-
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-To: Maxime Ripard <mripard@kernel.org>
-To: Thomas Zimmermann <tzimmermann@suse.de>
-To: David Airlie <airlied@gmail.com>
-To: Simona Vetter <simona@ffwll.ch>
-To: Alex Deucher <alexander.deucher@amd.com>
-To: Christian König <christian.koenig@amd.com>
-To: Jani Nikula <jani.nikula@linux.intel.com>
-To: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-To: Rodrigo Vivi <rodrigo.vivi@intel.com>
-To: Tvrtko Ursulin <tursulin@ursulin.net>
-To: Matthew Brost <matthew.brost@intel.com>
-To: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-To: Lyude Paul <lyude@redhat.com>
-To: Danilo Krummrich <dakr@kernel.org>
-To: Zack Rusin <zack.rusin@broadcom.com>
-To: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
-To: David Airlie <airlied@redhat.com>
-To: Gerd Hoffmann <kraxel@redhat.com>
-To: Dmitry Osipenko <dmitry.osipenko@collabora.com>
-To: Gurchetan Singh <gurchetansingh@chromium.org>
-To: Chia-I Wu <olvaffe@gmail.com>
-To: Louis Chauvet <louis.chauvet@bootlin.com>
-To: Haneen Mohammed <hamohammed.sa@gmail.com>
-To: Melissa Wen <melissa.srw@gmail.com>
-To: Oarora Etimis <oaroraetimis@gmail.com>
-To: Min Ma <mamin506@gmail.com>
-To: Lizhi Hou <lizhi.hou@amd.com>
-To: Oded Gabbay <ogabbay@kernel.org>
-To: Miguel Ojeda <ojeda@kernel.org>
-To: Boqun Feng <boqun@kernel.org>
-To: Gary Guo <gary@garyguo.net>
-To: Björn Roy Baron <bjorn3_gh@protonmail.com>
-To: Benno Lossin <lossin@kernel.org>
-To: Andreas Hindborg <a.hindborg@kernel.org>
-To: Alice Ryhl <aliceryhl@google.com>
-To: Trevor Gross <tmgross@umich.edu>
-To: Daniel Almeida <daniel.almeida@collabora.com>
-To: Tamir Duberstein <tamird@kernel.org>
-To: Alexandre Courbot <acourbot@nvidia.com>
-To: Onur Özkan <work@onurozkan.dev>
-Cc: Lijo Lazar <lijo.lazar@amd.com>
-Cc: Ian Forbes <ian.forbes@broadcom.com>
-Cc: linux-kernel@vger.kernel.org
-Cc: dri-devel@lists.freedesktop.org
-Cc: amd-gfx@lists.freedesktop.org
-Cc: intel-gfx@lists.freedesktop.org
-Cc: intel-xe@lists.freedesktop.org
-Cc: nouveau@lists.freedesktop.org
-Cc: virtualization@lists.linux.dev
-Cc: spice-devel@lists.freedesktop.org
-Cc: rust-for-linux@vger.kernel.org
-Cc: nova-gpu@lists.linux.dev
-
----
-Mario Limonciello (14):
-      drm/sysfs: add a dev_type attribute
-      drm/amdgpu: report the device type
-      drm/i915: report the device type
-      drm/xe: report the device type
-      drm/radeon: report the device type
-      drm/nouveau: report the device type
-      drm/vmwgfx: report the device type
-      drm/virtio: report the device type
-      drm/qxl: report the device type
-      drm/vkms: report the device type
-      accel/amdxdna: report the device type
-      rust: drm: add DeviceType and UnregisteredDevice::set_type()
-      drm/nova: report the device type
-      drm/tyr: report the device type
-
  Documentation/ABI/testing/sysfs-class-drm | 11 ++++++++
- drivers/accel/amdxdna/amdxdna_pci_drv.c   |  2 ++
- drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c   |  3 ++
  drivers/gpu/drm/drm_sysfs.c               | 46 +++++++++++++++++++++++++++++++
- drivers/gpu/drm/i915/i915_driver.c        |  3 ++
- drivers/gpu/drm/nouveau/nouveau_drm.c     | 10 +++++++
- drivers/gpu/drm/nova/driver.rs            |  3 +-
- drivers/gpu/drm/qxl/qxl_drv.c             |  2 ++
- drivers/gpu/drm/radeon/radeon_drv.c       |  3 ++
- drivers/gpu/drm/tyr/driver.rs             |  3 +-
- drivers/gpu/drm/virtio/virtgpu_drv.c      |  2 ++
- drivers/gpu/drm/vkms/vkms_drv.c           |  2 ++
- drivers/gpu/drm/vmwgfx/vmwgfx_drv.c       |  2 ++
- drivers/gpu/drm/xe/xe_device.c            |  3 ++
  include/drm/drm_device.h                  | 42 ++++++++++++++++++++++++++++
- rust/helpers/drm.c                        |  7 +++++
- rust/kernel/drm/device.rs                 | 28 +++++++++++++++++++
- rust/kernel/drm/mod.rs                    |  1 +
- 18 files changed, 171 insertions(+), 2 deletions(-)
----
-base-commit: 3e35b724b6b352cc8c251014306ed73a968f38f4
-change-id: 20261208-amd-staging-drm-next-6015a363c743
+ 3 files changed, 99 insertions(+)
 
-Best regards,
---  
-Mario Limonciello <superm1@kernel.org>
+diff --git a/Documentation/ABI/testing/sysfs-class-drm b/Documentation/ABI/testing/sysfs-class-drm
+index d23fed5e29a74..22c809a472e6f 100644
+--- a/Documentation/ABI/testing/sysfs-class-drm
++++ b/Documentation/ABI/testing/sysfs-class-drm
+@@ -6,3 +6,14 @@ Description:
+ 		used to display the boot sequence.  If a display connected to
+ 		the device was used to display the boot sequence the file will
+ 		be present and contain "1".
++
++What:		/sys/class/drm/.../dev_type
++What:		/sys/class/accel/.../dev_type
++Date:		March 2027
++Contact:	Linux DRI developers <dri-devel@vger.kernel.org>
++Description:
++		This file indicates the locality/kind of the device.  It
++		contains "integrated" (integrated into the host SoC),
++		"discrete" (discrete from the host SoC), or "virtual"
++		(virtual or software-emulated device).  The file is not
++		present if the driver does not report the device type.
+diff --git a/drivers/gpu/drm/drm_sysfs.c b/drivers/gpu/drm/drm_sysfs.c
+index 7b16d32b6ff65..4819ad847f8a7 100644
+--- a/drivers/gpu/drm/drm_sysfs.c
++++ b/drivers/gpu/drm/drm_sysfs.c
+@@ -543,8 +543,53 @@ static const struct attribute_group display_attr_group = {
+ 	.is_visible = boot_display_visible,
+ };
+ 
++static ssize_t dev_type_show(struct device *dev, struct device_attribute *attr,
++			     char *buf)
++{
++	struct drm_minor *minor = dev_get_drvdata(dev);
++
++	switch (minor->dev->dev_type) {
++	case DRM_DEV_TYPE_INTEGRATED:
++		return sysfs_emit(buf, "integrated\n");
++	case DRM_DEV_TYPE_DISCRETE:
++		return sysfs_emit(buf, "discrete\n");
++	case DRM_DEV_TYPE_VIRTUAL:
++		return sysfs_emit(buf, "virtual\n");
++	default:
++		return -ENODEV;
++	}
++}
++static DEVICE_ATTR_RO(dev_type);
++
++static struct attribute *dev_type_attrs[] = {
++	&dev_attr_dev_type.attr,
++	NULL
++};
++
++static umode_t dev_type_visible(struct kobject *kobj, struct attribute *a,
++				int n)
++{
++	struct drm_minor *minor = dev_get_drvdata(kobj_to_dev(kobj));
++
++	if (minor->dev->dev_type == DRM_DEV_TYPE_UNKNOWN)
++		return 0;
++
++	return a->mode;
++}
++
++static const struct attribute_group dev_type_attr_group = {
++	.attrs = dev_type_attrs,
++	.is_visible = dev_type_visible,
++};
++
+ static const struct attribute_group *card_dev_groups[] = {
+ 	&display_attr_group,
++	&dev_type_attr_group,
++	NULL
++};
++
++static const struct attribute_group *accel_dev_groups[] = {
++	&dev_type_attr_group,
+ 	NULL
+ };
+ 
+@@ -563,6 +608,7 @@ struct device *drm_sysfs_minor_alloc(struct drm_minor *minor)
+ 	if (minor->type == DRM_MINOR_ACCEL) {
+ 		minor_str = "accel%d";
+ 		accel_set_device_instance_params(kdev, minor->index);
++		kdev->groups = accel_dev_groups;
+ 	} else {
+ 		if (minor->type == DRM_MINOR_RENDER)
+ 			minor_str = "renderD%d";
+diff --git a/include/drm/drm_device.h b/include/drm/drm_device.h
+index 75f030d027ee4..8856195807a5d 100644
+--- a/include/drm/drm_device.h
++++ b/include/drm/drm_device.h
+@@ -67,6 +67,23 @@ enum switch_power_state {
+ 	DRM_SWITCH_POWER_DYNAMIC_OFF = 3,
+ };
+ 
++/**
++ * enum drm_dev_type - kind of device a &drm_device drives
++ */
++enum drm_dev_type {
++	/** @DRM_DEV_TYPE_UNKNOWN: The driver does not report the device type. */
++	DRM_DEV_TYPE_UNKNOWN = 0,
++	/**
++	 * @DRM_DEV_TYPE_INTEGRATED: An integrated device on the host SoC, for
++	 * example an APU or SoC GPU/accelerator.
++	 */
++	DRM_DEV_TYPE_INTEGRATED,
++	/** @DRM_DEV_TYPE_DISCRETE: A discrete device separate from the host SoC. */
++	DRM_DEV_TYPE_DISCRETE,
++	/** @DRM_DEV_TYPE_VIRTUAL: A virtual or software-emulated device. */
++	DRM_DEV_TYPE_VIRTUAL,
++};
++
+ /**
+  * struct drm_device - DRM device structure
+  *
+@@ -105,6 +122,17 @@ struct drm_device {
+ 	 */
+ 	struct device *dma_dev;
+ 
++	/**
++	 * @dev_type:
++	 *
++	 * Whether the device is integrated, discrete, or virtual. Drivers that
++	 * know should set this via drm_dev_set_type() before calling
++	 * drm_dev_register(). It is exposed to userspace through the
++	 * "dev_type" sysfs attribute, which is hidden while this is
++	 * %DRM_DEV_TYPE_UNKNOWN.
++	 */
++	enum drm_dev_type dev_type;
++
+ 	/**
+ 	 * @managed:
+ 	 *
+@@ -404,4 +432,18 @@ static inline struct device *drm_dev_dma_dev(struct drm_device *dev)
+ 	return dev->dev;
+ }
+ 
++/**
++ * drm_dev_set_type - set the device type for a DRM device
++ * @dev: DRM device
++ * @type: device type to report
++ *
++ * Sets the device type reported through the "dev_type" sysfs attribute.
++ * Drivers should call this before drm_dev_register().
++ */
++static inline void drm_dev_set_type(struct drm_device *dev,
++				    enum drm_dev_type type)
++{
++	dev->dev_type = type;
++}
++
+ #endif
+
+-- 
+2.53.0
 
