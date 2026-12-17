@@ -2,180 +2,142 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E69E2606A31D
-	for <nouveau@archiver.kernel.org>; Thu, 17 Dec 2026 18:36:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33BB8606A31D
+	for <nouveau@archiver.kernel.org>; Thu, 17 Dec 2026 19:58:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JfB8NxmV
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X8MWdfhz
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id CDA57113307;
-	Thu, 17 Dec 2026 18:36:45 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 1ECE010F086;
+	Thu, 17 Dec 2026 19:58:05 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id AECF14065F;
-	Thu, 17 Dec 2026 18:36:40 +0000 (UTC)
-ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1797532600;
- b=t0Ii0tcxcTZ98evd24emro49bNfUeY739FNTIzNx8FkLuqcRqjwQVKhITNwjc+aoukbmd
- EQQOBsDEviYukQLTbMiFT0O4+/25Kv58YaD8S4eskaBhz+TQ1a0C5rAqOPneZbmE5SX1NcN
- LHiB92TFpPzGtuuDP5SqVPk8yeL5DsnMpIF5LHUZp/oFg+V4r3oZZxmfIluONU135Qx6YXI
- T3rQ9KQfZNWiUQ/xooKhDAKsUtiCzsfwnX+3nVIBPYtX6nsysODbCKK0xMS8BjinUgbAGJx
- n1PRZ5xOML16cB04ntwRnht4w152APvp0Y9y3WrCWZ8If5L4Zr99r2lTc1JQ==
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1797532600; h=from : sender :
+	by kara.freedesktop.org (Postfix) with ESMTP id 0A21E4065F;
+	Thu, 17 Dec 2026 19:58:00 +0000 (UTC)
+ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
+ s=20240201; t=1797537479;
+ b=HPE/k3qsiDa8Ag0U4JiDlcWFGlIyHaga0W+/1DiBtQlAKziJWJs+Ye3dP7+iHqoXvdRlf
+ jFssp15Gb5NQwvvbl1EvJ1iGUQfuHambFXDm1K8B9fKKFqES2dl80/2z6Xc/CnuKqX5eSUN
+ xpxc7lZwlXiEB3k61HVGINaq5hX/j2CUVWW55DzmuQz1IZQO/B29yES+4K+joUZrY7phlcz
+ 3ImDiMHDogeq1PpqbLBC25JV9+DAM1X+6wGdevJA3UFIEWs72SAObRLP/ewb0G7sMt+bORO
+ c5ou6cilB2dCMAHPHgPCMMWigL5hvc6STowwowbyUrw6jPOuDNPDyJ3YyUKA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=lists.freedesktop.org; s=20240201; t=1797537479; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=HjhY5y/A9FVLGKmyqg0qdorFsLLq8pPTwN4UIAba+ag=;
- b=kJr4uG3BgGxp+ob1LlhC0O/zDw/DigRm/WE7jkjT4nHR+a6i/x+gBI08fKe9QdC9kjUro
- 69j8afvzrLGzNoDX0axpplC2G2M0w4lr24J3wMkKosqF1/lrtbZhIBIgszZw6qdGjDCc+1G
- 83cJQdSCioAwqHy9yesrhQhRO/K+3G953e6fKMjstkUwjdKy36zKmG1KmqmBLGEWuNArp0a
- +V/6fRR7dfNfIeOkVQlQdB5dqPyBDAlAZCHekJX3dO1wIvvx6LxMNkGROi2F7lOGOMIEHtX
- Da2gBIjx0UvsSYeNeu0XbK/qrCSp8sNtJqpw7PLGWauP2ztYr51mTPn0Hbfw==
-ARC-Authentication-Results: i=2; mail.freedesktop.org;
- dkim=pass header.d=Nvidia.com;
- arc=pass;
- dmarc=pass header.from=nvidia.com policy.dmarc=reject
-Authentication-Results: mail.freedesktop.org; dkim=pass header.d=Nvidia.com;
- arc=pass;
- dmarc=pass (Used From Domain Record) header.from=nvidia.com policy.dmarc=reject
+ bh=1n4FTMExyvnfb0o3l679uGXg5+Rv7zs5mVpf48T+4E8=;
+ b=vZ88SxGK3UFIoQtSV4KxHr0Hv2WTNvm6pihmZmlaAztNNaEFkGN22+WxIrc22uTUNXuFo
+ 3sMkuJJ8FeKelAOouJK6FhES1yWV0YLNIedEAibIbCy2f9x77T/ipZDpMUBW7lkHeQJe6FO
+ 6pV2TNZUi/P7RsIKR2wFO+G+HRRvqzcWR30Ff0QIEbVHyZ1dGu/pH0xqWQ4kqz4shQQLuA8
+ J69FJwq7nZY/FPR9kMAS3AmUoclzCE+xWQXTZFd/9BQwIBzq0wI5/Bf8EO47RdGrh31+EBc
+ hsv2IfVWr4s3Rwv4pTS7MuDvecGftxx74zKRACjxsroR+40sowV/oAfO0Kmg==
+ARC-Authentication-Results: i=1; mail.freedesktop.org;
+ dkim=pass header.d=gmail.com;
+ arc=none;
+ dmarc=pass header.from=gmail.com policy.dmarc=quarantine
+Authentication-Results: mail.freedesktop.org; dkim=pass header.d=gmail.com;
+ arc=none (Message is not ARC signed);
+ dmarc=pass (Used From Domain Record) header.from=gmail.com
+ policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 2EE0F403C3
-	for <nouveau@lists.freedesktop.org>; Thu, 17 Dec 2026 18:36:37 +0000 (UTC)
-Received: from BL2PR02CU003.outbound.protection.outlook.com
- (mail-eastusazon11011010.outbound.protection.outlook.com [52.101.52.10])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id EDF3710F005;
-	Thu, 17 Dec 2026 18:36:31 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=P/SqUCJiBCZmE/Q+MGGAaLGlt8ldPv+nemY/k0LAGDWBTGOIt2RvtOp0wpSpLXhLRnLjcBDznNiq78gnJEjgijB7wZF3TrQToJbTEu9If7z0Hjy8Sle3gq0AihRFeSKmcbE4vO/7NaJ88wOi7P+cfqi5H1syG/ZgDxz7at16weoV623K85/WdaGhAVoqoqEpEv/PofNExZCDi/hvMsnOW1DD1Q0i0eEje9cQPWUru2kdqqwUIOn7ydzx75QemHae+Jsh6IkAJBKE9/xrv+b/Q2Ms9wnGYLdpYfKEKZOs1JTs3ABm4EOvt/Rfv0O3Hn5IvZILLML9XyRa6oaPyDe4iQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=HjhY5y/A9FVLGKmyqg0qdorFsLLq8pPTwN4UIAba+ag=;
- b=drvBnR0L5vBVvPk1TTRGDSYKFKKdIp8kp1ZkjVG7ET8hlEZ1cKnm1P3cQFEel0bgUEXJbmORe1+cWuMmtebOJmUZ7Sx6GtOUa3ii8k00XnhSMfnhuvfHzKEmYINOmkCKjq4A9YKApMz05QyZ9z81RdOTjUWXAl5ZdRHgkqsCsC0wMiY8J+x3fCPFTqAcsKwfBHMYX2EjP5XiOwwlAcg3vTUuqDyhNc1Dn031SOYLEY7hwAfIJ02PqzR/atZzN2BhL35wJi/ofzfVK6cY7fB/BkPhnoYn9taIrSGH68jumHYc53JDjzhWuleIuAdAs2CfMG/xxHCuZMLxg6RcmcJ0Fg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=HjhY5y/A9FVLGKmyqg0qdorFsLLq8pPTwN4UIAba+ag=;
- b=JfB8NxmVn6AY63p4x+3Fiv2ZLPxcD3C1agxEFQPK18TwBsCWHkGojTY0zKRCt+yq76J1lEdBG7MgFlQ8xoiBX4ohu4CAsa+m5pKWzGUXqgLHUi9YqdeqrwgIc9BgCK8FT6J8Aw08yVozJq04iHjvJ05w3oLfhtIs+bXFN+QYKxzmWx+zupmlcLvSPYV05q0VrMV9SQbS74I0YSOxgUOG0GKkcUbu8xiaAdWsga4hwv5R7X3rST4yr3o7lEFsf1aU70C7sPxCV06PQYlI5hLmtpQWVYk9HphoCcr0/6Hr9bRyNNI5H0SMd96inyCn8iibw8ZbqzsUdYHYJRzvoUSpyg==
-Received: from MN6PR12MB8568.namprd12.prod.outlook.com (2603:10b6:208:471::19)
- by SJ5PPF0529573EF.namprd12.prod.outlook.com (2603:10b6:a0f:fc02::987) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
- 2026 18:36:24 +0000
-Received: from MN6PR12MB8568.namprd12.prod.outlook.com
- ([fe80::f13:fa29:e7b3:4d3a]) by MN6PR12MB8568.namprd12.prod.outlook.com
- ([fe80::f13:fa29:e7b3:4d3a%4]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
- 18:36:24 +0000
-From: Timur Tabi <ttabi@nvidia.com>
-To: "lyude.paul@maintainer.cc" <lyude.paul@maintainer.cc>,
-	"jedacev07@gmail.com" <jedacev07@gmail.com>, "dakr@kernel.org"
-	<dakr@kernel.org>
-Subject: Re: [RFC PATCH 0/2] drm/nouveau/gr: Try R580 firmware on GV100
-Thread-Topic: [RFC PATCH 0/2] drm/nouveau/gr: Try R580 firmware on GV100
-Thread-Index: AQHdjjvvTCHMhZu71ECq1MwNEtiQxLdhgXOAgAAIKgCAAATzgA==
-Date: Thu, 17 Dec 2026 18:36:23 +0000
-Message-ID: <1a9e856de4e4334881e427d633b5b33d0d8528af.camel@nvidia.com>
-References: <179726111635.85809.18138761194638772466@gmail.com>
-	 <7dabdca9f391926580a63ca7051897acafb255e8.camel@nvidia.com>
-	 <70cb2066-524e-404f-a08c-39e273b2a72e@gmail.com>
-In-Reply-To: <70cb2066-524e-404f-a08c-39e273b2a72e@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-user-agent: Evolution 3.56.2-9 
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: MN6PR12MB8568:EE_|SJ5PPF0529573EF:EE_
-x-ms-office365-filtering-correlation-id: 76601d7c-97c4-4667-57b1-08df5c6ca72d
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: 
- BCL:0;ARA:13230040|10070799003|23010399003|366016|376014|1800799024|56012099006|4143699003|11063799006|261009223027099003|38070700021|22082099003|18002099003|261102123227099003|261026121527099003|261022113327099003|261022075727099003|261028144727099003|261022115727099003|261022105027099003|261021121427099003|261026140227099003|10067099003;
-x-microsoft-antispam-message-info: 
- BRfmCcVC/FOQpkDoEVU8HcEI+tKcBjzuZrNdXkr+x+Ju9Qd4P215AywurGVY0KPy09ljltMsFmg38hZFHtYP6VDJ4ttE56f93VV+vyvKxxjLkw/XQw6nUmrEYtuoQ7j3dnvIGoCEQE8vko8RYHdXkioE8PwLxTpYmVGWPCqIYKw1tAQNHVVkPXGVz5ZP4f5CbMJ/sUpYDhEHmkFNl2bibVReYix+iU6HT8/lY3vWc9DnIZ2pHaGWyKtPgzYjpgJsTA+2AcAAeuox8c+FaRquWTl0ljDgfDqKaawd3zyRtYoJFZOd9+2n3E0E9DgShNMu3NmIZTcubpFU7V4nL5Qs79N6iCTVQ0SIOiQghQRSVYfNQoE22TcyCwX4whAIx6goRdap+DAaVljLVIUou5GMQF2dIm0Gvn8SpiAR8gwt6cA/WOpxNrBp066wOsnJ/6utzNFjNxLHvwnqm8BxogBXvEojfvFKL8oU7EdbSGuFYiyk1PuBYgmjAAVz+RjbXjJGhqjzZXXLIcAcHPibi2Tncto/R5fZ4WgrmCNecrVV1V53hmUlhE4kwY4rCvJrHtRgPnl4e/daazDPTPUkwNp5Z2egAqvTSsbHQI576TxkDQd+aAXj5OvVG50V1NGP558fK/7qygpQ3W+dcoWQOMbHpnhTWV0QZImdgabruUCWxcLnBPyZCm/iR15HAsXITm6LV2lTJxk2ZvXvpSlmPax4kXm3jm4DTZUiL1z7fNPbq/o=
-x-forefront-antispam-report: 
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MN6PR12MB8568.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(23010399003)(366016)(376014)(1800799024)(56012099006)(4143699003)(11063799006)(261009223027099003)(38070700021)(22082099003)(18002099003)(261102123227099003)(261026121527099003)(261022113327099003)(261022075727099003)(261028144727099003)(261022115727099003)(261022105027099003)(261021121427099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 2
-x-ms-exchange-antispam-messagedata-0: 
- =?utf-8?B?azBCRTJicWtKc083N2FZbDdnZmVCOWVaaDFET2pwcFpXVUpLaDlKYzVxWGxl?=
- =?utf-8?B?UzUweTdaeXMvU0FYVmNycko3QkN3VGtNcCtDNXFURld1Mm1ESFdHRFROZmds?=
- =?utf-8?B?Vy9iMjRTVG5teVlQR1paTUYxUWZXaEMySFYxalc1RWJNeTFZRXR3VCtRTEQz?=
- =?utf-8?B?NkF6enp2QVRCR3BNdlZ1aWZTdFkvWmpJVjMwdTl3cCtNUHhsY0RwUXNvdTBK?=
- =?utf-8?B?QTRaNm8wTnJjTkM4SVd6YnhkV3g3THRaZ3JRSVZLS2FnS0UzSjU3Vzl6aGM1?=
- =?utf-8?B?ZkVjdzdLMVlubUVzZU9TL2ZKdWxmdFdRYStIL3FEREZabHdpN1JXZHpzVUFj?=
- =?utf-8?B?ak11ZnZ3S0Y3Yk83VDMvd0o0NXdOdFFlaTM0c2I0dUNITytMbjZIaFZmbkMv?=
- =?utf-8?B?cEt4OHBENDg1dTM2eDFMTyt6MWpFMUczeGdWdzJTMlBVTCtJZTc1TDBhVjl0?=
- =?utf-8?B?Ly9zYW9wTFVhWGxoYkl6cXE0YmlLRUtzaUVWakE5a0VOMklHZGlHWlJ4WXB5?=
- =?utf-8?B?cWsxMm5Beno5OWhqODZWc2ZYQVhsY21sYktkejVsQTViMld3Mlo3SEJNZkhP?=
- =?utf-8?B?ZWd1aFFmNTRxTXZOaUhIZTN5Qm1DUFVXOEc4TWxYai9ZSHY0R05pNCtINkow?=
- =?utf-8?B?cStBU0g1VkJBME9COXczUXlrSzljczFTRHAwQTlxOUh0TDVGUmw0NWM2N0xp?=
- =?utf-8?B?VFBQcUhXN2xmMlAwVGRxR1N4ZU9JQ2pBMHVOZko1TEVPS1hGeTJiT29Ib29V?=
- =?utf-8?B?R3NUeFdPaWE3bmVaV1R1c01kMjduaWpRaTlkUnY3dm1CSGduM0dDSlRmRVFm?=
- =?utf-8?B?RWRjZkR1cVdCdE1BSHowREhEdzBNNXplenZvYlRpSVg2OW1lZXlabzhKZEc2?=
- =?utf-8?B?ZW95WTF2K08zeHNGT01WRmZiMWlrckJzbm1MNTZCaUgwdnJBN0tiWXcxWERQ?=
- =?utf-8?B?cXJINjRCQ1dPY0QwMDFWYzUzNHdHdWVnbkNDUHFBbGRydzQrS1pjZjlicTl3?=
- =?utf-8?B?V1NYc2lpSExYa0ZtYVMrZS9LMHVjVjFqU2N1dmdERXo2T3BFcVlPc1FyZitT?=
- =?utf-8?B?SmlTeW52ZHFxZUtxd3FNMGNabXlMZDV5UDR6Yy90VnJRcnlKMTRZYUZuSEg2?=
- =?utf-8?B?RVhYTW1CUVhkZElneGhHL1plSFI5ZVlwZStsb1ZUWUlqYnA5UjM2eDJVa05H?=
- =?utf-8?B?UnNLS3FRbXFqdnhtZDBJL0YwMkJBbTZBTm1ObkxsRjlvZE42clRiSlhxWVB0?=
- =?utf-8?B?RnVTOWJNRTV6Vm9LbWtNMklVNTh0a05neGNiZUlqbjN1Ylp6WTgzMGExWFJx?=
- =?utf-8?B?cUp5VU9yNzNDcXN4VDdML29NMnowQ282dnF4VXNqZ1RTcmN4QmpXVVBjZWZ5?=
- =?utf-8?B?QmhJS0tOamNrU210U2NqSUNTbm15ekYyY0lsd0psTnRDUThtZThMbnhRZzhm?=
- =?utf-8?B?czdKWjBHb0VmNTRUSVJTb3B5Z3UxVkQ3OGVCQ2FwK0dPajlZSUdzem9NODg2?=
- =?utf-8?B?R0l0NUdPaUxMRFByWUxjTTByK0ZmOFlySW1MQXN6NXNZUEMxK25oY0VqMWlx?=
- =?utf-8?B?QTdVRnRkaXZXcHBpQ0p4YnNvQzNRY2hzRUpwZENNNmpBNWhwQXFrdE5rMjc5?=
- =?utf-8?B?ZUpyTmRVaThPVW40dVVsVjU1V2lPZTNBK0owOVdIS3NVcnBkNlN0TlJ2dG5N?=
- =?utf-8?B?dHR0WWl6aVNVckhuRUFDbXRza1Ivc2lpWjdGMy92ZDJ6RW81WlpTRjdPc2c1?=
- =?utf-8?B?bjlmblNYWGZQeERUN0pZYys0bzNRaEFKbmRqTytQT2ptNW5xeUQ4UGZyMG5q?=
- =?utf-8?B?UjRaVktRWEdzeW51STF6elU0cm1razlTdmJ1bFM5bW9mZm9ER213UmxQdit0?=
- =?utf-8?B?S1Z6cFF2WXJOa3lRV3ROdWg1RzdpMVpPK1FMeUdUVHNWbkJaR1VKcUpja2dr?=
- =?utf-8?B?VjBiU211VTUrVEtXRkpCT3NZK29NLzcyL0praVppTHN6T0hxMy9RY0xjdEc0?=
- =?utf-8?B?MVZuZ29XU1VteDl5VHNIdHF1cHhsUU1ESGRQUkREalFuc2NnUEdYNzh5TUlK?=
- =?utf-8?B?UEUvTnArQTRITVQ0N3UzTDBEQks0dlQycTBSdTlYWHp2T2ZIVkNxSGVJZlpU?=
- =?utf-8?B?cU9yVkdFM0lpT2VZVElkQkZRUzZyUmdaUFNwWXc2Ui9OS2hjUHl6Y0FEdFg1?=
- =?utf-8?B?cVZHMEI1Nm8vTHZZNEMweG5qVGtLY1dPLzRDeDFSczJFQkFsOVpwNXJtbmd5?=
- =?utf-8?B?U3BIM2VCRG4xaTBIUVJXVSttVmhwYUlkZWVTQVVnTks1dnhmelc5dEdnMENi?=
- =?utf-8?B?RnUrRkFKZlN3bkhnYk9wUVR6Y3J1TmVDQ3EyQ0R5bVEzdXkxejJ5ZXJRYXBV?=
- =?utf-8?Q?EumlT1kr+n8uI1yW1gmS1epiIpWx71BvlHtNoJ1RBNGBp?=
-x-ms-exchange-antispam-messagedata-1: tvx8a2ZeBT9sjg==
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <10279576DC56194BB59AF2BC5FA5428B@namprd12.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	by kara.freedesktop.org (Postfix) with ESMTPS id 1D817403C3
+	for <nouveau@lists.freedesktop.org>; Thu, 17 Dec 2026 19:57:58 +0000 (UTC)
+Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com
+ [74.125.231.138])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 0B26B10E635
+	for <nouveau@lists.freedesktop.org>; Thu, 17 Dec 2026 19:57:52 +0000 (UTC)
+Received: by mail-oo2-f10.google.com with SMTP id
+ 46e09a7af769-8654beabcaaso400257a34.1
+        for <nouveau@lists.freedesktop.org>;
+ Thu, 17 Dec 2026 11:57:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797537472; x=1798142272;
+ darn=lists.freedesktop.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1n4FTMExyvnfb0o3l679uGXg5+Rv7zs5mVpf48T+4E8=;
+        b=X8MWdfhzvXr1xi8PzgaU1V/QnBb92suYXgomBzNcMTPs7XtYnGEyaEOArFSI+M9NIj
+         DmUo4goq80bZKU6iN07L+oyEey5I+oqJKhF610bR5MKjEEh4z/HRpX841Cpn+1RigMTy
+         DDmSElw7HDHD3oF6C215KTJ7GoMFYvvcigANBFNzBdvOVTlz045YOhSSSqACeM0MRrCJ
+         VGQGbzA9kyvu4aEGD7Fl/G4NqgoIViyqE7GZwhkw+4tgCmVIcbGsagizbcAKHjgTQ7eD
+         RgpojeOh1jliIxhpmQam1mR743Prr0sib/808sNdgwEas81QcJ7rKeeA46cskQ3bbo6V
+         QISA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797537472; x=1798142272;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1n4FTMExyvnfb0o3l679uGXg5+Rv7zs5mVpf48T+4E8=;
+        b=2rNV9EfjKVftpn502/Rac/plxJBVPMQmsGlL3R7U9A0s9C5d0CvviCSShJx2C3UMPP
+         egBVlJ5pEtcLJC79EzYUo/tQvwiUL5bhAkG1CF6hiNTuROTatpgW2imqFOa+5p3fi+UJ
+         kyoJfpIsbxE13yJmCVBbxlIJ7u0SjeSAtm8pA3TiB3xTOwD0tSTCk+EhDbQVx2t1tGr1
+         83J/1aF/aNBP+eMB4aWD3L8qvVPxflDxPDYOAkQNW9tsE9ZFHyCgxvq04fZZmq+gYFFR
+         A8yvzGh0OyY5MM3JmYOoscrCY6AFqdotEsZ0ao/n/byb4W8k8pRvS18HbgIr27bwuVLu
+         5suQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGvYWaa/Ub77NRM+XWwxwqTwzgkU7jSf110E50tPqACfC64VMfWFzcWUhAkCYn6oWpDUa0oqHXf@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFM9ucUg1dJ3hu3dprsFHrM5B2s4vk229zIf6QBy5MwpfoujYtc
+	9BGzaCeqdsXAmlvNT9uEiMk53Z5WW05fRpq6Vbw4r1LYw4M1b8fVIeAv
+X-Gm-Gg: AZFdTZd3EWCH5zbDs+EYY4ZB811RptICaFFKndmQxIMFTU7WhqNTk0bW8yL++7IEr9D
+	0uD5naxNkFBXQMYrpIZYA907QnSnj9ZJvnP/KCfY4Azar5An5bXmtgCz3F0SUpPqhPr1xreGMhX
+	9feiiFK16974YkylJyiDzu/rvSqYwkyiqMErkdGmh12pPS67f/3ZwJ2hp2PptOpQEJgg2GSVHHT
+	avC0/BlTHmF7WICaWwrjyr9UR16eCpWY1DNBMJu/W1w8RTM8xH3F+XMsjCho224hgAZkt19E5je
+	GEIEYCalRU0SXb8rSH8EphwCHCSKrT5X+e3poiSRo/sgVhjj6zQP/jJMyQMXb+5G8AP7kVbEpoq
+	fyvAVTh5vJ1Yd9oEPnKVy8h26j/mK0LTpmOYAvh9dvzvA7DH7xZ0nMLNYE91WZAK0mW0T7r/4zP
+	tDXUgtgwK199u2BKR4W/opblD6aaYGUX54qo4K8o/fwtAFQ3seEyFKW8sTC6DLI6XY3jvnZ4vsN
+	s9TMk10AL2IQCbzyztTnfEntNdN4A1RyfA339Or6KisUWUCM/5TXgstuo5XRGGdkUWGVOSRrMrq
+	Ia6wbnzkbktqaYwLnDN6ralTBYMDwcdD32B8iwtDmgLeIvnMDufPIj/pTRm9wJq5TTc=
+X-Received: by 2002:a05:6830:4127:b0:866:fc1:58ae with SMTP id
+ 46e09a7af769-866304aa5dfmr2407678a34.12.1797537472066;
+        Thu, 17 Dec 2026 11:57:52 -0800 (PST)
+Received: from ?IPV6:2600:8804:5716:d800::591a? ([2600:8804:5716:d800::591a])
+        by smtp.gmail.com with ESMTPSA id
+ 46e09a7af769-865920d896esm9555012a34.1.2026.12.17.11.57.50
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 11:57:51 -0800 (PST)
+Message-ID: <b7f82a7b-d37a-476a-a822-e520f4aff31c@gmail.com>
+Date: Thu, 17 Dec 2026 13:57:49 -0600
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MN6PR12MB8568.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 
- 76601d7c-97c4-4667-57b1-08df5c6ca72d
-X-MS-Exchange-CrossTenant-originalarrivaltime: 17 Dec 2026 18:36:24.0480
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 
- RIRDkv9Fa8lyDDLb5xTvs0hQbT2E2tP3BtOnHAkbGoPtuX0cdD6UyS5tRLuygiuEJKhWPxuKrDbye9sUSCEbow==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPF0529573EF
-Message-ID-Hash: QIMEKJ2CSMDNEJOAYP6AWVBYU6EDPQC4
-X-Message-ID-Hash: QIMEKJ2CSMDNEJOAYP6AWVBYU6EDPQC4
-X-MailFrom: ttabi@nvidia.com
-X-Mailman-Rule-Hits: member-moderation
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] PCI/PME: Handle PMEs without an interrupt on runtime
+ resume
+To: Priyank Rathod <rathodpriyank@google.com>
+References: <20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com>
+ <sashiko-outbox-274606@kernel.org>
+ <151ac8f7-523f-420a-a952-275258fdb9db@gmail.com>
+ <20261217180611.1137866-1-rathodpriyank@google.com>
+Content-Language: en-US
+From: Ryan Brue <ryanbrue.dev@gmail.com>
+In-Reply-To: <20261217180611.1137866-1-rathodpriyank@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+Message-ID-Hash: 2FBEFCNBUFMUSXJXICIMD5CIAKEKAVRM
+X-Message-ID-Hash: 2FBEFCNBUFMUSXJXICIMD5CIAKEKAVRM
+X-MailFrom: ryanbrue.dev@gmail.com
+X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
- banned-address; emergency
-CC: "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
- "nouveau@lists.freedesktop.org" <nouveau@lists.freedesktop.org>
+ banned-address; emergency; member-moderation
+CC: Bjorn Helgaas <bhelgaas@google.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Mika Westerberg <westeri@kernel.org>, Lyude Paul <lyude.paul@maintainer.cc>,
+ "Derek J. Clark" <derekjohn.clark@gmail.com>,
+ Mark Pearson <mpearson-lenovo@squebb.ca>, linux-pci@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-acpi@vger.kernel.org,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ nouveau@lists.freedesktop.org, stable@vger.kernel.org
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/QIMEKJ2CSMDNEJOAYP6AWVBYU6EDPQC4/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/2FBEFCNBUFMUSXJXICIMD5CIAKEKAVRM/>
 Archived-At: 
- <https://lore.freedesktop.org/1a9e856de4e4334881e427d633b5b33d0d8528af.camel@nvidia.com/>
+ <https://lore.freedesktop.org/b7f82a7b-d37a-476a-a822-e520f4aff31c@gmail.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -183,33 +145,49 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-2.3 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gVGh1LCAyMDI2LTEyLTE3IGF0IDE0OjE4IC0wNDAwLCBqZWQgd3JvdGU6DQo+IEhpIFRpbXVy
-LA0KPiANCj4gVGhhbmtzIGZvciBnZXR0aW5nIGJhY2sgdG8gbWUuIEp1c3QgdG8gY2xhcmlmeSwg
-SSdtIHRhcmdldGluZyB0aGUgDQo+IHN0YW5kYWxvbmUgRkVDUyBhbmQgR1BDQ1MgZmlybXdhcmUg
-b24gR1YxMDAgaGVyZS4gTm91dmVhdSBkb2Vzbid0IHVzZSANCj4gR1NQLVJNIG9uIFZvbHRhLCB3
-aGljaCBpcyB3aHkgSSB3ZW50IHdpdGggUjU4MCwgdGhlIGxhc3QgZHJpdmVyIGJyYW5jaCANCj4g
-c3VwcG9ydGluZyBpdC4NCg0KQWgsIGluIHRoYXQgY2FzZSwgdmVyeSBsaXR0bGUgb2Ygd2hhdCBJ
-IHNhaWQgYXBwbGllcyENCg0KPiBUaGUgdHdlbHZlIGZpbGVzIHdvdWxkIGFkZCBhYm91dCA4MyBL
-aUIgdW5jb21wcmVzc2VkLiBUaGUgaW1hZ2VzIA0KPiBjdXJyZW50bHkgaW4gbGludXgtZmlybXdh
-cmUgZGF0ZSBiYWNrIHRvIEF1Z3VzdCAyMDE3LCB3aGlsZSB0aGUgb25lcyBJIA0KPiBmb3VuZCBp
-biA1ODAuMTk2LjExIGRhdGUgdG8gSmFudWFyeSAyMDI1Lg0KPiANCj4gV291bGQgTlZJRElBIGJl
-IHdpbGxpbmcgdG8gcHVibGlzaCB0aG9zZSBpbWFnZXM/IEkgaGFkIGEgbG9vayBhdCANCj4gZXh0
-cmFjdC1maXJtd2FyZS1ub3V2ZWF1LnB5LCBidXQgaXQgYXBwZWFycyB0byB0YXJnZXQgR1NQLVJN
-LiBJcyB0aGVyZSBhIA0KPiBzZXBhcmF0ZSB0b29sIGZvciBleHRyYWN0aW5nIGZpcm13YXJlIGZv
-ciBwcmUtVHVyaW5nIEdQVXM/DQoNCkFoLCB0aGF0J3MgYSBiaWcgcXVlc3Rpb24gdG8gYXNrIHJp
-Z2h0IGJlZm9yZSBJIGdvIG9uIHZhY2F0aW9uLg0KDQpUaGVyZSdzIG5vIHN1Y2ggdG9vbCB0byBt
-eSBrbm93bGVkZ2UuICBGb3IgcHJlLUdTUCBmaXJtd2FyZSwgc29tZW9uZSBlbHNlIGluIHRoZSBj
-b21wYW55IGhhbmRsZWQNCnRoYXQgaW4gdGhlIHBhc3QsIGFuZCBJIGJlbGlldmUgdGhlIHByb2Nl
-c3Mgd2FzIG1vc3RseSBtYW51YWwgYW5kIHJlcXVpcmVkIGxlZ2FsIGFwcHJvdmFsIGluDQphZHZh
-bmNlLg0KDQpZb3UgbWlnaHQgYmUgYWJsZSB0byBoYWNrIHVwIHRoZSBzY3JpcHQgdG8gZXh0cmFj
-dCB0aGUgaW1hZ2VzIHlvdSBkbyB3YW50LCBpZiB5b3UgY2FuIGZpbmQgdGhlbQ0KaW4gdGhlIG9w
-ZW5ybSBzb3VyY2UgY29kZS4gIEknbSBjdXJyZW50bHkgbm90IGluIGEgcG9zaXRpb24gdG8gbG9v
-ayB0aGF0IHVwLg0KDQpSZW1pbmQgbWUgYWZ0ZXIgdGhlIE5ldyBZZWFyLCBhbmQgSSB3aWxsIGhl
-bHAgeW91IG91dC4NCg==
+Hi Priyank, thanks for looking.
+
+On 12/17/26 12:06 PM, Priyank Rathod wrote:
+> Instead of scheduling data->work and downgrading the spurious-interrupt
+> pci_info() globally, clearing PCI_EXP_RTSTA_PME synchronously in
+> pcie_pme_runtime_resume() under data->lock (with spin_lock_irq) might
+> be cleaner.
+>
+> pci_pm_default_resume() has already cleared the port's PMCSR.PME_Status
+> and pci_pm_bridge_power_up_actions() has already resumed subordinate, so
+> pcie_pme_handle_request() ends up walking an active bus for nothing and
+> still shouldn't clear port->pme_poll when no IRQ fired. Clearing
+> RTSTA_PME directly avoids the pcie_pme_suspend()/D3cold races, keeps
+> pme_poll intact, and lets hardware raise any PME Pending event via a
+> normal IRQ.
+>
+> Thanks,
+> Priyank
+
+
+That's a lot simpler, and after testing that approach it indeed works on 
+my 16APH8 :) I will change v2 to use that approach.
+
+I did have to clear it in a small bounded loop, because the pending PME 
+doesn't raise an interrupt here. If Root Status is 00030009 on resume, 
+clearing it once gives 00010009, the port's interrupt count doesn't 
+change, and the port keeps waking up. Clearing it again fixes that.
+
+
+One question though: pci_pm_bridge_power_up_actions() only runs when 
+resuming from D3cold. From D3hot, could this lose a PME that the port 
+reports on behalf of a conventional PCI device? If that matters, would 
+you limit this to D3cold if it were you?
+
+Best regards,
+
+Ryan Brue
+
