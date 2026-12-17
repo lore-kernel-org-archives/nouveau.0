@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F1DB606A322
-	for <nouveau@archiver.kernel.org>; Thu, 17 Dec 2026 05:53:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67C55606A31D
+	for <nouveau@archiver.kernel.org>; Thu, 17 Dec 2026 05:53:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cva+0ORX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltQ8fkuc
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 518ED1127BF;
-	Thu, 17 Dec 2026 05:53:42 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 519D41122C8;
+	Thu, 17 Dec 2026 05:53:47 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id ACB2040705;
-	Thu, 17 Dec 2026 05:53:37 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 702094067F;
+	Thu, 17 Dec 2026 05:53:43 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1797486817;
- b=ut+yVVkTLbh06BJwlCaOLDne8UEnT0VtFkyzQwj39+hQ5h+5klGztvE76I6uye0JWq6KX
- Q4jyaSXbeRGGjLpv1Oz+kkE9z9d0/HLO/ShTgR8uiRlEiabLQ46cvtgTm4+riXl6kQnun3M
- PmWjbhQzddhQ0pf+mHIbYDFS8Qy8zqRB53TyZNkioBRoY0LSiV+tUwyYXWP8N/DlGVHyTcs
- tbuCN7QaM1QBV9hr7KcTjBOozOKne2TUpeUvyvprx9h7EiPxUIPDy2UkzJtcd4itY0H6nNK
- uVyumTjhZ4fpotKOd9uqnj0R0eTZpXvi8PMZfZALbP4XmN9gdVgdFZ6WRnXw==
+ s=20240201; t=1797486822;
+ b=DvfVfSqaGAgSkvdWHnuMUaBr26mlvlfYoSfmn+Vf+VACa1JtcT0Hov8DCHiFhXSzN8NVJ
+ rUoYHBzD/cA6NR7erbATPUHPJqdwLe/TPng9JQS/vxKb4lXB60azycmqiuCib2gB0YhcBvM
+ DqaDSONoGEsgDT5wz26pIs87A1aRYtp36EBqoRuLrECTUSB6KuhdUPnujwqnXKpXLc9eX1V
+ 6viD8BEso32fBg+0V2HjeaK68Axk3NR7M022G4NDwCMgvn7qMn/cgyOy4l/kU0fC8Z+XRSE
+ cDBt4DhujRC2eRazzvS1dgsre+R5fpz/3Yhm7MA+CjtV9SXjUKhqCLVqjYQA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1797486817; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1797486822; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=1wDazLVczdO55jnC8F0FDzXi8p/hs9puWr9Q0tlVj7I=;
- b=meJ1RnjA3o5qYtPSeGoKUTzrLhDIa5kjQMAwWvxfS2L5fxAybGBvbiz5yKDHu3rhmFn5v
- 7JMbcKV3MDc+3vL65HgUolXFPtDLkbDYmhBogphbr6qzK4gpepg/rmA5fk4GAf+Svmu0M4b
- GwH07xEgbpSnhGZ2/ZTD/UwSmLNdV2+qmY/xNwCCm9Tw9ooEfCc0ePuISuW3ZS9mjwOidXp
- aEkR+kXkl/RvIE6PDAsKS/7Q4lhIeHKbX0ht0kRv/RGB/cqZSuSrDC4wIbgxG4DFWuRTA40
- ICs0lfYBgZnAr2b/p8sugD4Elk0gYPpidOJjfnP9vo9P6i0PKe2RWT+JBQuQ==
+ bh=fILP2TBMulDabN6BTYlb2k7GlMW2P96qnjLWfv9xt20=;
+ b=Gc9iOokvrDTVDs19EvbGMj95Sp+Jr00xDvvgUiBQCRb39pa4yb0V+UIIEyBV7sQjv2BxN
+ rgq/HQW//vECkz77/94UsvVUi4UQKlgkuAnhHLU72r/jdStQgzjEHYmKQUZvlJRkIwfBUsN
+ ScY5uf/D4vSl8Z1KeqKIfyclEPA3B/bLjhOD3kquGsRtY//Ua9+5CQNeb1CZYOBBDJVAu/7
+ gUNkl5Hg3bZfwCzonqkSwurTgjQtniwcffDkRK9sQv1+r/onNzQCNzbgDeqGViVVyCVX9w1
+ yppD3nMGKu78i6ISf+6HrhGX+avVYIHwMlIQ8lPkc0GRaWzlLSTfJKToci8g==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
  dkim=pass header.d=kernel.org;
  arc=none;
@@ -42,34 +42,34 @@ Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
  dmarc=pass (Used From Domain Record) header.from=kernel.org
  policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 6BFF5406F3
-	for <nouveau@lists.freedesktop.org>; Thu, 17 Dec 2026 05:53:35 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTPS id E83454070A
+	for <nouveau@lists.freedesktop.org>; Thu, 17 Dec 2026 05:53:39 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 428551122C8;
-	Thu, 17 Dec 2026 05:53:30 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id C31CA1120BF;
+	Thu, 17 Dec 2026 05:53:34 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B6AB262029;
+	by tor.source.kernel.org (Postfix) with ESMTP id 44A9361FEC;
+	Thu, 17 Dec 2026 05:53:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A91D21F01565;
 	Thu, 17 Dec 2026 05:53:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24C401F0180B;
-	Thu, 17 Dec 2026 05:53:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797486809;
-	bh=1wDazLVczdO55jnC8F0FDzXi8p/hs9puWr9Q0tlVj7I=;
+	s=k20260515; t=1797486814;
+	bh=fILP2TBMulDabN6BTYlb2k7GlMW2P96qnjLWfv9xt20=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Cva+0ORXOmN84xujBnK0gd4bdqBkMptHD3Bt2mpy3HRwZi7YI3P0hPlpecafDjw3H
-	 2JTC5t88uu0H21fQowEbb1klWeuueJuLNxQClRDYvGkxMJ8VBs+2aLhmp9SPaMN+V+
-	 zxOVwhMRjqNRG2Fub8d4l7Zd9EYRriFJHoknbAud/OBuo4WjZUO8EoTR/aeNOucSLd
-	 tWiILMaDuzx8VtPlpdEJ8nAGMdbL3Mew4sLWEF1GGfyW3UJhdUA+ugSd6LMJuEuwNi
-	 fVRv4KxgvARO0JtWYgFq+sl5Vv30Lfwn7c0hbWfAE4J2XZTIInJT3AWrStKiydau29
-	 Zk/5DSvQ7mwVw==
+	b=ltQ8fkuc+etu8XmCPVlE8Fd2TWo07EIE8Le4bNFZ7bLiIQi6ClVhsU+0viNs5stCR
+	 Gk2rf1u1iD5YZcZg+zMRoClMt8j6+u06Jea56Q086hYyAxEHtDfiFXejznuPeNI3gP
+	 +5YhZdnPvdQ5u6WS/coLvqAeoaU9/tCVi0PXMO4KRVofainSq6sB8pGU/DgF0XaKuD
+	 HEMqLGvHdpnc7F1MZzHHoDdDswHzJqCdMltnEn4M6ZMOPvXbqQsOy1Rv+H3GR+GUPQ
+	 sk55EwRpQA+uflpRVN/l6gTyAnw5vtn/baG/w5+XppXfZBJk028y/PPofhRBhK8oJc
+	 i5jCR7HpZLNfg==
 From: Mario Limonciello <superm1@kernel.org>
-Date: Wed, 16 Dec 2026 23:52:48 -0600
-Subject: [PATCH v3 05/14] drm/radeon: report the device type
+Date: Wed, 16 Dec 2026 23:52:49 -0600
+Subject: [PATCH v3 06/14] drm/nouveau: report the device type
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261216-amd-staging-drm-next-v3-5-d86f404866f2@kernel.org>
+Message-Id: <20261216-amd-staging-drm-next-v3-6-d86f404866f2@kernel.org>
 References: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 In-Reply-To: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
@@ -103,8 +103,8 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Alexandre Courbot <acourbot@nvidia.com>,
  =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
 X-Mailer: b4 0.16.0
-Message-ID-Hash: BASQ546JT4V4VJUSK5TYOX7KNLOHUU6T
-X-Message-ID-Hash: BASQ546JT4V4VJUSK5TYOX7KNLOHUU6T
+Message-ID-Hash: YFERWOAFA5FCQ46LYF2FXBVIP3NGLFGI
+X-Message-ID-Hash: YFERWOAFA5FCQ46LYF2FXBVIP3NGLFGI
 X-MailFrom: superm1@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
@@ -121,9 +121,9 @@ X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/BASQ546JT4V4VJUSK5TYOX7KNLOHUU6T/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/YFERWOAFA5FCQ46LYF2FXBVIP3NGLFGI/>
 Archived-At: 
- <https://lore.freedesktop.org/20261216-amd-staging-drm-next-v3-5-d86f404866f2@kernel.org/>
+ <https://lore.freedesktop.org/20261216-amd-staging-drm-next-v3-6-d86f404866f2@kernel.org/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -139,29 +139,37 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Set the DRM device type via drm_dev_set_type() so that the generic
-dev_type sysfs attribute reports whether the device is discrete or an
-IGP/APU.  The type comes from the RADEON_IS_IGP flag.
+dev_type sysfs attribute reports whether the device is discrete.
+Chipset-integrated (IGP) and Tegra (SOC) devices, as reported in the
+NVIF platform, are integrated.
 
-Reviewed-by: Christian König <christian.koenig@amd.com>
+Acked-by: Christian König <christian.koenig@amd.com>
 Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
- drivers/gpu/drm/radeon/radeon_drv.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/gpu/drm/nouveau/nouveau_drm.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/drivers/gpu/drm/radeon/radeon_drv.c b/drivers/gpu/drm/radeon/radeon_drv.c
-index 53d06053dec8a..5b4b95b5be38b 100644
---- a/drivers/gpu/drm/radeon/radeon_drv.c
-+++ b/drivers/gpu/drm/radeon/radeon_drv.c
-@@ -347,6 +347,9 @@ static int radeon_pci_probe(struct pci_dev *pdev,
- 	if (ret)
- 		goto err;
+diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c b/drivers/gpu/drm/nouveau/nouveau_drm.c
+index 30311688618cc..3b0ec9b104793 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_drm.c
++++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
+@@ -695,6 +695,16 @@ nouveau_drm_device_init(struct nouveau_drm *drm)
+ 		pm_runtime_put(dev->dev);
+ 	}
  
-+	drm_dev_set_type(ddev, rdev->flags & RADEON_IS_IGP ?
-+			 DRM_DEV_TYPE_INTEGRATED : DRM_DEV_TYPE_DISCRETE);
++	switch (drm->client.device.info.platform) {
++	case NV_DEVICE_INFO_V0_IGP:
++	case NV_DEVICE_INFO_V0_SOC:
++		drm_dev_set_type(drm->dev, DRM_DEV_TYPE_INTEGRATED);
++		break;
++	default:
++		drm_dev_set_type(drm->dev, DRM_DEV_TYPE_DISCRETE);
++		break;
++	}
 +
- 	ret = drm_dev_register(ddev, flags);
- 	if (ret)
- 		goto err;
+ 	ret = drm_dev_register(drm->dev, 0);
+ 	if (ret) {
+ 		nouveau_drm_device_fini(drm);
 
 -- 
 2.53.0
