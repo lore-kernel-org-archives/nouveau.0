@@ -2,142 +2,148 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FFAC606A31D
-	for <nouveau@archiver.kernel.org>; Thu, 17 Dec 2026 04:13:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86793606A321
+	for <nouveau@archiver.kernel.org>; Thu, 17 Dec 2026 04:36:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VNEht9RJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+XCo0Yu
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 5671910EA25;
-	Thu, 17 Dec 2026 04:13:39 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 4AC9710EE7F;
+	Thu, 17 Dec 2026 04:36:51 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 434FA4065D;
-	Thu, 17 Dec 2026 04:13:34 +0000 (UTC)
-ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1797480813;
- b=U/9qpC1GeZcx8SpFElgNEgax7/wd+maoa7Qx+9ERD/jbaywvNKa8QEYf2ZV8gAO1j0ORX
- DL4VEhBfSCLZ6JW0ubumM3rzVwcRd1uDXLgi7wEMCSqkk/UFpYBeUlH4dGTauxb7eG5MFk2
- C++KGIPebCrBMY/tiY7V6AbhVhNj7B5++OfguqHuYFskrOp3YB7U3jOqWIQYn2NVX1TZj+W
- yWXA57K2KLLtlVOVT597jDPk+JbGFY+2+nZDJ0DorHECpiRJmbm2BgxYD8yrqrg4h8hLxTr
- ij280ecNKsOl+eNh1YSjRb7had3VvcTJKtKgvMubCkqCfGBmor8GEYaNitCA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1797480813; h=from : sender :
+	by kara.freedesktop.org (Postfix) with ESMTP id 4BCB64065F;
+	Thu, 17 Dec 2026 04:36:46 +0000 (UTC)
+ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
+ s=20240201; t=1797482205;
+ b=zRccq10i3b8jbbkOcUrFn0t51zwDsLMRZoKYnaUMvS6iCQEzTYkk2FvK3FSuUCxk0CRhi
+ /Gtiud7CgZx6ETBO6lf8HK4QjVNXFBCvvQwcezKFdCEbzmOLFWEaSYuKBWK0IW9FtbETlH+
+ c7j1q7wW+lHqatelHOmtGJ/UKbGWS4VqRlLCKuLf9MKzJpG/mRTa/InDGvyEip/Lx8N8LW+
+ oR4r2JeD7X2u4Y0rIkAIhOADDZ8gjiPP/ojGbA6PA7NmUI8XAFd4sSnJ5jh7cD3CTiLhW90
+ 4plmZLpJJq6xG9I7HLXmjms5qFV0TxiOW2FcHDjWHatwoSYBV9g6e2TL39Gg==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+ d=lists.freedesktop.org; s=20240201; t=1797482205; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=LgtpfHHhIFbwzhMamil49XNpXfK1GQN1kunROjlsWw4=;
- b=nbYWXejatlxfRZ9jF3mWz08D6lpPYQIpYS74GpBFL/47rQznegr71KtmGIBwC/loBgb5K
- /70m5rko9TbwFTwT/gNnJaYEW5eYNmo4m170QzhZqzs8scLQ0ttsakw8zmaQ3S/vc/Ti7kZ
- xlGqKoms/lxNX+lv6Vh0p5/soJweaiRF6ZJx96cVNWrXzYcvFFvQtC/t2cq8HRNG9u2oaYP
- 3dgl2imYJvJcQPer887ePIRd+1QGPsIkNONz9rduEdIXoNAdsT5QGQ5gUBg0iar34dVLSTA
- TZAbCoR04CeqKXAMw7qe6gXSGKRtCEb7nGryXR01ko27an0hW8YGNGk2fsiQ==
-ARC-Authentication-Results: i=1; mail.freedesktop.org;
- dkim=pass header.d=linux.dev;
- arc=none;
- dmarc=pass header.from=linux.dev policy.dmarc=none
-Authentication-Results: mail.freedesktop.org; dkim=pass header.d=linux.dev;
- arc=none (Message is not ARC signed);
- dmarc=pass (Used From Domain Record) header.from=linux.dev policy.dmarc=none
+ bh=hJI6aKeqieVjonXUWtNRJxYkpeidG4SjpJap0e/jiYw=;
+ b=kdm9KJa0mCl9V+jo7CItNJWyyb++fXg4MwzhO4YP3OuZB6faeTDjL7/J1WTrCSepqHfsS
+ hzgEUymK/zuElTgalTLb6i3YHdeLr/YUmI6of9GPSA8r1bI3uK1LbDwdr1gYpeufs7IbZMH
+ xAlWoyu8Wo8Ry53oSlGzygNAYVUQi2TfHKUtB6KaQ5IDFXQMI/TAbeC1QRb1SWAHWRPXLBw
+ WzSLJJe1pxKLNgF2JdJlmIKTKSIIfF5SZd4768AsznXKgyWWSLcrUqF/2eo/UiSQDcXoCLe
+ GfNWBhB3VEY6tL1zNLI+xNqSdqOuxNgwvVQfGQQcRH04LeLdnCZykWrrQvdg==
+ARC-Authentication-Results: i=2; mail.freedesktop.org;
+ dkim=pass header.d=kernel.org;
+ arc=pass;
+ dmarc=pass header.from=kernel.org policy.dmarc=quarantine
+Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
+ arc=pass;
+ dmarc=pass (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id CCC1C40026
-	for <nouveau@lists.freedesktop.org>; Thu, 17 Dec 2026 04:13:31 +0000 (UTC)
-Received: from mta0.migadu.com (out-199.mta0.migadu.com [91.218.175.199])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 7445910E547
-	for <nouveau@lists.freedesktop.org>; Thu, 17 Dec 2026 04:13:26 +0000 (UTC)
-X-Envelope-To: nouveau@lists.freedesktop.org
-DKIM-Signature: a=rsa-sha256; bh=LgtpfHHhIFbwzhMamil49XNpXfK1GQN1kunROjlsWw4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797480804; v=1; x=1798085604;
- b=VNEht9RJVvSDxZpXJ9nTCORkwPighlRSqoYf1oEW7hsZQmm/yF7O45DMML+0z1qOu6/GUo3o
- 4AEbYucT2/ksL2jXeHRFjb7lIL0KaiC3OA8RbVKLSpOX+bnWb7AtcU+az8YKcwpjf2N/+4M5Zvh
- u9ScctVvsW2D0EuXuF2GBvqk=
-X-Envelope-To: nouveau@lists.freedesktop.org
-Received: by smtp.migadu.com with ESMTPS id 931437447141a998;
-	Thu, 17 Dec 2026 04:13:23 +0000
-X-Mizu-Trace-ID: 931437447141a998
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=utf-8
+	by kara.freedesktop.org (Postfix) with ESMTPS id CAE0D403C3
+	for <nouveau@lists.freedesktop.org>; Thu, 17 Dec 2026 04:36:42 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id B464410E8C1;
+	Thu, 17 Dec 2026 04:36:37 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 6D66341209;
+	Thu, 17 Dec 2026 04:36:37 +0000 (UTC)
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797482197;
+	b=WTHJ1zUuXLyhSS7WZwUrzMngJtfpsbhqQWs+K/1sjxxX0ZgqOt549vu3t5wuuqv4Vnds
+	 NRs4ar+d3m6cZO3bkf8kEAJMOWNO3dj6i7RJouTzwAPCDbX5QtsARO+AolnUGB4MWO/d6
+	 KF+ydPHwwMX0gYcPg3fzYgonEgUaaMePzey10Rna6XNm1Ayvla1QW/CSjbztrjQ3Ml++2
+	 wz5Jih0j7G1fsSyRHzJykubG/PppYzS5q2nHq24Otzztft2cvSV4dSJNLZvJhSlzAz61S
+	 v/XFAlhnmmHXpw4xLBMX7eYys4s/2zusyyQH4zf8DEZbhO92UvKq6n9czTQsim5AdDg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797482197;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=hJI6aKeqieVjonXUWtNRJxYkpeidG4SjpJap0e/jiYw=;
+	b=2C0W7ElPku/0M+aDWEVyqkDkDMfvYj2M/q4emA7fa2j5pZrOU9dCLIXbgwRqDwolljQT
+	 H7hR5NvH1LpxdH7tmM0/nQuJ4JXuaRF59WoFJ8NtyK5B5GRvKkF0TgUSRzup6ztVBbsZp
+	 KUFEEmM1hsZDh1bCD+0NH5a11K1twkfqrOdbfWhjKmkIzpFvSib5tp+UK+09H8gryzh27
+	 B7hSdPC70yMwaD3G4eYPQiNBAD40B52nZAtqi5+rRBq89dNZH9mS3SljO8KWDHSUHUnYB
+	 EEWY8J8MKEXh5yO0ehM2RAYczT/swVkES0WnlEarcmFQh+6kshFGwz5EM74p//fyWeQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org;
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
+ SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C2BA01F00936;
+	Thu, 17 Dec 2026 04:36:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797482197;
+	bh=hJI6aKeqieVjonXUWtNRJxYkpeidG4SjpJap0e/jiYw=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Y+XCo0YuwEyZplu1Qyd9HY0hnSHrnIAhn7iJTgjOKxarGf0aIIH0po8MuPJoSJfYU
+	 iK1TcFamt2EF6kuS00Daz3xSyVDWHh1SueD5tjSPEnXKZLlBxIumqmgwaP5SXqGKU+
+	 eIya2AYYxmjsGmQmeQgBaXSmg3hQgFiFdHdOAOjYWc6yHPEDcpOzVXC6ej8kls7G17
+	 So2h2M1TmDCv+whMQ7V1mjm3ciBI/izOwFt/ThHxtSDBfEMd61CjjSwsOOE7P4Ynpp
+	 mqiKvx60P2Te+5e0SSmCzvJQYJ0tzJquv/2FJcwhjlIvDmjYrmahWE8fKrEpGALw1I
+	 ihiYu1xZpsjSw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 24D8354A4C;
+	Thu, 17 Dec 2026 04:36:36 +0000 (UTC)
+From: Dave Airlie via B4 Relay <devnull+airlied.redhat.com@kernel.org>
+Subject: [PATCH v5 0/2] drm/nouveau: don't wait for fences on bo moves
+ always
+Date: Thu, 17 Dec 2026 14:36:26 +1000
+Message-Id: <20261217-nouveau-bo-wait-v5-0-17adcaaedddc@redhat.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH for 7.6 00/26] Use PG_folio to identify rmappable folios
- and their pages
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <4857F316-E9B3-406E-83AA-4A1155890D09@nvidia.com>
-Date: Thu, 17 Dec 2026 12:12:45 +0800
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <D28F2AEA-B037-433B-9A2A-D189089805E0@linux.dev>
-References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
- <0F796BAD-D4C2-4857-BCAE-B134D5E780BB@linux.dev>
- <4857F316-E9B3-406E-83AA-4A1155890D09@nvidia.com>
-To: Zi Yan <ziy@nvidia.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-Message-ID-Hash: Z6IDIIJU5ZDTDGRGLJ43PQCBBRHQCBO5
-X-Message-ID-Hash: Z6IDIIJU5ZDTDGRGLJ43PQCBBRHQCBO5
-X-MailFrom: muchun.song@linux.dev
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XNS47CMAyA4augrDFKnLRpWXEPNIs8HJoFDUpLZ
+ kaodyewAlWI5W/Zn29sohxpYvvNjWUqcYpprNFsN8wNZjwRRF+bIcdWIO9hTNdC5go2wa+JM1A
+ ngmu9dbZpWL26ZArx7ykef2oPcZpT/n8+KOIx/WwVAQKCaqUixbVw/pDJD2beuXRmD6zgFwArQ
+ DagcMr3dWsFyBdAqDUggYPsqbN9FzhqXAHqFdBrQFVAt1r5BqXkxr4By7LcAeexmJdyAQAA
+X-Change-ID: 20261209-nouveau-bo-wait-e81fc6dbcb55
+To: Lyude Paul <lyude.paul@maintainer.cc>,
+ Danilo Krummrich <dakr@kernel.org>, David Airlie <airlied@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1445; i=airlied@redhat.com;
+ h=from:subject:message-id;
+ bh=p045jCnmwVSms9sXeRKGHBW5VaArmFaPHXSKcK4UAm4=;
+ b=owEBbQKS/ZANAwAKAQx081l5xIa+AcsmYgBrI2bMb6aLRmxOoPpwklqCCjCgn1HYqSdyq8waX
+ mRyaEV6242JAjMEAAEKAB0WIQQQptkdobBb0p9t66wMdPNZecSGvgUCayNmzAAKCRAMdPNZecSG
+ vsYFEACgXu0L7kBWVwCxTubobSQcW6zU8OIxnQsmVixzxfNGuvNZM/l4r8CJXQH8UTCHO+XC6LJ
+ aDKeEDLt33sicsEPS60T667VH6zHfCvo2za7tXQBAJlb3mPgTKtpKmECN3g0pC+z0XisJ2uZbJm
+ GE2IFzgHf0bB+94QFimC9hDtK70oYF/wKZV9DHZ4SRP/+wht4meeyppp+AIe182mXo6cdB2p3Gp
+ 6Sal7fcUx88qH0oO4CJVILrsnA0Q7QqiH6mFgxnVZ/fpRX8BT0ygBA8OvDI0sOMFNoe9r/CVqTE
+ THavlpqKUubXLAgL1drfVe/DLwg3DmMq94ykVHCElmFn3N3SVh3hJaTRdq9eBrXR7xJFl0moZNg
+ 3oE5ELmC3zyJbuvqkQCKL57iG4PpYZSrUXrZRXpz+IpxT9PkyGKoYJI+Rufh4+O5hqFDSAa9E/v
+ XHCCh7d3TEwqcMWSJ5itPORJd0onVR4ff9D1swCQNy0NUK6+6vQrZ5DW0LQ63VWW75toaQz8reA
+ TOFzR3gg9nyrIopDyQzY0g9uVDQU8cuVkxf6Mw3fNUkNPQ4OO3bVPIcX9qzwx0jhi8v0PFz8SCH
+ ZXoCdgwen3G6RE6A9AREQmZKDkoQOFvjrGsoqeyqPz8dD+4WPwxPdMSlhrrJGvBiKvFyYVJFoPC
+ hgpSFlc5tpEGYEA==
+X-Developer-Key: i=airlied@redhat.com; a=openpgp;
+ fpr=10A6D91DA1B05BD29F6DEBAC0C74F35979C486BE
+X-Endpoint-Received: by B4 Relay for airlied@redhat.com/default with
+ auth_id=1321
+X-Original-From: Dave Airlie <airlied@redhat.com>
+Message-ID-Hash: ILRX3B2VEHWVOYP4S7QOJB5IJWOVQGL6
+X-Message-ID-Hash: ILRX3B2VEHWVOYP4S7QOJB5IJWOVQGL6
+X-MailFrom: devnull+airlied.redhat.com@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
  administrivia; implicit-dest; max-recipients; max-size; news-moderation;
  no-subject; digests; suspicious-header
-CC: Muchun Song <muchun.song@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>, Johannes Weiner <hannes@cmpxchg.org>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>,
- Hugh Dickins <hughd@google.com>, Oscar Salvador <osalvador@suse.de>,
- Alistair Popple <apopple@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
- Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
- Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
- Usama Arif <usama.arif@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
- linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- nvdimm@lists.linux.dev, linux-mips@vger.kernel.org, linux-sh@vger.kernel.org,
- linux-doc@vger.kernel.org, Phillip Lougher <phillip@squashfs.org.uk>,
- Pratyush Yadav <pratyush@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>,
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
- David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>, Dan Williams <djbw@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>,
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
- Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>,
- Alison Schofield <alison.schofield@intel.com>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>,
- John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Pasha Tatashin <tatashin@kernel.org>,
- Lyude Paul <lyude.paul@maintainer.cc>
+CC: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ Dave Airlie <airlied@redhat.com>, "Thomas H.P. Andersen" <phomes@gmail.com>
 X-Mailman-Version: 3.3.10
 Precedence: list
+Reply-To: airlied@redhat.com
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/Z6IDIIJU5ZDTDGRGLJ43PQCBBRHQCBO5/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/ILRX3B2VEHWVOYP4S7QOJB5IJWOVQGL6/>
 Archived-At: 
- <https://lore.freedesktop.org/D28F2AEA-B037-433B-9A2A-D189089805E0@linux.dev/>
+ <https://lore.freedesktop.org/20261217-nouveau-bo-wait-v5-0-17adcaaedddc@redhat.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -145,125 +151,50 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Sashiko identified a bug in nv10->40 fence handling while reviewing
+fixes for this. That and Moham review identified even more problems.
 
+Fix those and add the completed fix for not waiting for bo moves.
 
-> On Dec 17, 2026, at 12:03, Zi Yan <ziy@nvidia.com> wrote:
->=20
-> On 16 Dec 2026, at 22:20, Muchun Song wrote:
->=20
->>> On Dec 17, 2026, at 04:02, Zi Yan <ziy@nvidia.com> wrote:
->>>=20
->>> This series uses the PG_folio page flag (reserved by commit =
-b26c65bedbff4
->>=20
->> Hi Zi Yan,
->>=20
->> I'd like to understand the semantics of the PG_folio page flag, both
->> currently and in the future.
->>=20
->> Judging by its name, my impression is that it marks whether a page =
-(or
->> a contiguous memory block) is part of a folio. I understand that's =
-not
->> what it does today =E2=80=94 it seems more narrowly scoped. Is the =
-intent that
->> it will become a general "this page belongs to a folio" marker in the
->> future, or will it remain a specialized flag for a specific subset of
->> folios?
->=20
-> I want to clarify the definition of =E2=80=9Cfolio=E2=80=9D first. =
-folio was added by
-> willy to represent a chunk of memory managed as a whole (order-0 or
-> compound pages), but as willy converted more and more struct page,
-> we discovered that the initial definition of folio is too broad and
-> wanted to limit it to only rmappable memory, i.e., anonymous memory
-> and pagecache memory and give other kinds of folio different names.
-> More details can be found at: =
-https://kernelnewbies.org/MatthewWilcox/Memdescs.
->=20
-> To answer your question, PG_folio is going to identify rmappable =
-memory
-> only. For other types of pages, we are planning to have different
-> structs for them. For example, we already have struct slab and
-> struct ptdesc, where the former can be a compound page. There will be
-> more struct page types coming.
+---
+Changes in v5:
+- rework fence ordering to avoid possible legacy fence hang (Sashiko)
+- Link to v4: https://lore.kernel.org/r/20261217-nouveau-bo-wait-v4-0-7674d52330ab@redhat.com
 
-Thank you very much for sharing.
+Changes in v4:
+- fix the old fence paths even more (Sashiko + Moham)
+- Link to v3: https://lore.kernel.org/r/20261214-nouveau-bo-wait-v3-0-39e8b98f0272@redhat.com
 
->=20
->>=20
->>> "mm/page-flags: remove PG_private") to identify pages belonging to
->>> non-hugetlb rmappable folios, and stops calling into rmap for =
-user-mapped
->>> non-folio pages (e.g., driver buffers mapped via vm_insert*(),
->>> remap_vmalloc_range*(), or driver ->fault(), and vDSO).
->>>=20
->>> It is on top of mm-next-2026-12-16.
->>>=20
->>> It is almost the end of the year, but I would like to push this out, =
-so
->>> that people are aware of the fundamental changes in MM.
->>>=20
->>> Happy New Year! :)
->>>=20
->>> Background and design
->>> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->>>=20
->>> User-mapped driver/kernel pages have no anon_vma or page-cache =
-mapping for
->>> reverse-mapping walks; calling into rmap only maintains mapcount,
->>> NR_FILE_MAPPED, and per-folio mlock state while preventing enforcing
->>> rmappable-folio invariants in rmap (see the TODO in
->>> __folio_rmap_sanity_checks() in the base tree).
->>>=20
->>> For ordinary buddy-allocated folios, PG_folio is set at allocation =
-time in
->>> page_rmappable_folio() on every page of a non-hugetlb rmappable =
-folio
->>=20
->> This is really frustrating. HugeTLB is getting singled out for =
-special
->> treatment again. I haven't looked deeply into the code =
-implementation, so
->> I just wanted to ask: can't we really unify this?
->=20
-> It is the other way around. HugeTLB has its own code path in rmap =
-code,
-> that is why it does not get PG_folio. HugeTLB even does not have
-> PG_large_rmappable set in current code base, so a lot more effort will
-> be required to bring PG_folio, which can be seen as PG_rmappable for
-> any order, to hugetlb.
->=20
-> There were discussions on removing hugetlb special code and merging =
-hugetlb
-> into core-mm, but none got into real code changes. Adding PG_folio
+Changes in v3:
+- fix the old fence tile paths (Sashiko)
+- add back the wait for software copies (Sashiko)
+- Link to v2: https://lore.kernel.org/r/20261209-nouveau-bo-wait-v2-1-ebf21c4d9026@redhat.com
 
-This is a wonderful vision.
+Changes in v2:
+- Handle sashiko review, and just ship sync for new bos
+- Link to v1: https://lore.kernel.org/r/20261209-nouveau-bo-wait-v1-1-f4634e4071cd@redhat.com
 
-> to hugetlb in current code base would add more !folio_test_hugetlb()
-> checks in core-mm.
+---
+Dave Airlie (2):
+      drm/nouveau: fix fence handling in the pre-Tesla tiling code
+      drm/nouveau: don't wait for buffer idle on every move
 
-Again, this is really frustrating.
+ drivers/gpu/drm/nouveau/nouveau_bo.c  | 98 +++++++++++++++++++++--------------
+ drivers/gpu/drm/nouveau/nouveau_drv.h |  2 +-
+ 2 files changed, 61 insertions(+), 39 deletions(-)
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261209-nouveau-bo-wait-e81fc6dbcb55
 
->=20
-> Why do you want hugetlb to get PG_folio?
-
-Just curious. Because as you said PG_folio is meant to rmappable memory, =
-but
-hugetlb is also rmappable.
-
-Thanks.
-
->=20
->=20
-> Best Regards,
-> Yan, Zi
+Best regards,
+-- 
+Dave Airlie <airlied@redhat.com>
 
 
