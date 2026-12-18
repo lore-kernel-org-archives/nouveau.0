@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 626DD606A32F
-	for <nouveau@archiver.kernel.org>; Sat, 19 Dec 2026 16:39:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA8D7606A32F
+	for <nouveau@archiver.kernel.org>; Sat, 19 Dec 2026 16:39:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ilhsl32Z
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X9WaMXDm
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 4ABF110F374;
-	Sat, 19 Dec 2026 16:39:40 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id A677510F34D;
+	Sat, 19 Dec 2026 16:39:44 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 19E2440707;
+	by kara.freedesktop.org (Postfix) with ESMTP id 7471B40804;
 	Sat, 19 Dec 2026 16:39:36 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1797698375;
- b=BB10oM3Ua2S9Ungw4nVaJqrfoU+6xAyEvoLFjrUTzh55mfhc2fId3r6XJIbNlJVOrqUS4
- Y8WkNZjp5rvy7MwgRpTKR47Yqa/2Cw9Rr1jQAakhP9Nkt8nO5FPTXMnx1JGI7GyyCByhyNC
- 5TenHz85A/bOu9EX3293OWSDkPBohdYnYCIXhXQNWvN21CtNNch6Qxgmx0inxbJSC20IGGn
- RczOrKIqb8y+hQbAkQrfRvCyATmnziP8FEafg1dYYpcYNJKZ1hRWUsz2Okktp+7jiQ0N3mv
- taSfCz/vHw5Kunss2EATCeqYEswN+XrpguFCF4I6n3aN71lARpM1CPixKRVQ==
+ s=20240201; t=1797698376;
+ b=cqzEIuPTLKsYmHF4rQg7m5sqQH0onLSMWb0YWxZaYUJt6bpez9oqoIX0kAGUmwpZkp3d1
+ jIUFCFRc2q1W9CK2RUQLyXB/ed8ydQvJuh00uHFrLAo6BIaVMlaO6nUfJ5GSqDOAPJHKTSY
+ RBMeCQ/+5N/LzLhP20sBLZafxRsVtdVLTlvRwv6yjAHoQ/f1tldkBniKJdCB5fm8e52lRYv
+ 0i++WwOT+c+Q342vuj/46t7bKK6vZx7tyHS7A8C1fSB2IC+k9iUW196jvvt+U2j6JcX2Kll
+ /xNLUAU6aMoNO0oCfXHAWW4q0QfFjNzioNIAT8cUP2sr7L6ucLKaPkgaNSPg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1797698375; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1797698376; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=KXX1vmqoV3lcIMvaU5ChK1f216Ln/E2vrCe01F774AY=;
- b=WcYROjaZ333GM4R/owYvH8lAxXthzHioKJG0JMkNf3WFYWxyzoSmhwaGEej+42/fVu/Et
- PX7SWozW0GFUsaj/9hTftjQRQeThnUsfDdytHuk4rHQbHTuO9EIxHzrt7D8/OrgtNaJU4zy
- z6VPxQKjYasFsIh+kZwYpJfUN/pbO3nhA1K9gpyiPdGOLgpdydF7BjsMUIQ6pkWRDBG3XS/
- 5EfZAtbpuJfvTB6BWhpI8vkjNp7WBv0CVwLGApimccCrFVN2/Nu7HlWfe3ObaLgXoUxVe8n
- 6j9wSx+Olco+ZbsRqkW1GCTrNppSVZCrGcwNwtG5lTQX74s+0UST0EI9jyhw==
+ bh=6XbikBANM1rkdNR8BVNHxneLKrQmYoXzLhDBAfkFXU8=;
+ b=qjXAd5vwYussSWtwhlxwUe4UxmhJLvM5wgLPDTDI371+DR9JQ3nBhqr5tgML0PxPwgj3h
+ 1PXEF26ntaBML3e2cOzDZh5lRwCQCQ35JeHEcu7emBSnHd2dYZU04MJaLMUbyKrGfQn7Ntm
+ XdNAGd6Ymg9CrjdQrAHo9ig3oTIkEwKpvBJbfo+GmIey6JZhsTZf512aor4wqidwyBuyhhG
+ Guq2ILaqR4N/MFfm1tFQ3wVCfgZ0G2WoP1mOCgtfgz46Fu3G7u/1zqE1GujBhybMshE4awI
+ exM01AEKyfNVE069aZ3bfZujpZF1EgJaC31Htb4LegfdjhDcRnTHaeNxiH/g==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
  dkim=pass header.d=gmail.com;
  arc=none;
@@ -42,72 +42,71 @@ Authentication-Results: mail.freedesktop.org; dkim=pass header.d=gmail.com;
  dmarc=pass (Used From Domain Record) header.from=gmail.com
  policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 370D940348
-	for <nouveau@lists.freedesktop.org>; Fri, 18 Dec 2026 21:51:44 +0000 (UTC)
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com
- [209.85.208.44])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 3171A10E78B
-	for <nouveau@lists.freedesktop.org>; Fri, 18 Dec 2026 21:51:39 +0000 (UTC)
-Received: by mail-ed1-f44.google.com with SMTP id
- 4fb4d7f45d1cf-6b86fcbd647so1624789a12.1
+	by kara.freedesktop.org (Postfix) with ESMTPS id 3B48440348
+	for <nouveau@lists.freedesktop.org>; Fri, 18 Dec 2026 21:51:49 +0000 (UTC)
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com
+ [209.85.208.45])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id CF99F10EB1A
+	for <nouveau@lists.freedesktop.org>; Fri, 18 Dec 2026 21:51:42 +0000 (UTC)
+Received: by mail-ed1-f45.google.com with SMTP id
+ 4fb4d7f45d1cf-6b4bd3d98bfso2773093a12.1
         for <nouveau@lists.freedesktop.org>;
- Fri, 18 Dec 2026 13:51:39 -0800 (PST)
+ Fri, 18 Dec 2026 13:51:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797630697; x=1798235497;
+        d=gmail.com; s=20260707; t=1797630701; x=1798235501;
  darn=lists.freedesktop.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KXX1vmqoV3lcIMvaU5ChK1f216Ln/E2vrCe01F774AY=;
-        b=ilhsl32ZXwqZI9nach6AEBBpC5RKPY4OC2Y3rxWyiNmIRMMLZAKeRMivmCzor7PgoL
-         tg2p3EHhbv0NOdpeMA+7CEc8DiyHUjdyEmwVaw6VdVd2W4YN7QiC2lMKtAY31PjDQtGd
-         MM+6IP6t9ZT22Z1RP3/k+InT9LnAx6IKA6xnzg2YU57qOYosz16l+NeKx4LyXXYLcqa8
-         GljYoHhdaHAW2NozVth1C4UeS/KnrlenvNxOisKTCa85rMwsrEakXv5xRSjxDiqLNETH
-         h/FpbC6yv3sO0NQ9NpHGpKiCyxFuWDKM7lQjxduAvTW+tf6jv3IwHqww7G4Y8l3PbhYt
-         sd3Q==
+        bh=6XbikBANM1rkdNR8BVNHxneLKrQmYoXzLhDBAfkFXU8=;
+        b=X9WaMXDmv3zmFMq2bgOScE40+7OD3KgoiDxBjprS10PfELLcOgmq+xpGgQiE7WvMyX
+         5hi3DEWY1OfFU9ZtGQwa5qS6BerfETAYA5QEIATF37YIcCXdMM5q1IUHYLcNNIqe3K15
+         +6Awu3lHbW8oQIWmXN4Q8PHXqTi5G86ZL8+rQqDnHQm6sbr0nW1MnkIUDYp9XaIVjd7R
+         HoKhoBCgl+EcIgygs4CMkO7ww7hmdPto/2KdvXlP3IP8DCfTvu4yy3+fV6Q5lbVEJmkh
+         rcQkCSiwfoWgOkHcfXK3w8SdMC/jSPkBWaIM51FPVGzfcGrcDONe2fjjudT3mBOCRtO2
+         6fSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797630697; x=1798235497;
+        d=1e100.net; s=20260707; t=1797630701; x=1798235501;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KXX1vmqoV3lcIMvaU5ChK1f216Ln/E2vrCe01F774AY=;
-        b=BTrgs+ZGZvoZw7YNTfrLFtj9YwJlgPtk52lgHIDHvlYPbFLYxPF6y7xzlYwis55Y1V
-         bjvQcoLxvxbWzcDrzNYa7hUQ+rp1QaPqendM/QfjRXr+C3oDoqxn6UTc3W0Wp/GjXU4C
-         8jhkYdPWiPxS8QfRz7/hg3y50lKmz7F+0qIINTl3VkZFJvoZE9tZvw/K3OT0Kv2uNGQU
-         Hf/5M1WR0zr0qd5LOrdbqk9+6YRoRGn8TeTjIjGOUjQZfsUGSrMgBBjC49M9h0Rs4yqh
-         ozAn+SfZAtmKAgxMh89VSQlFD/hn/y884M5bkWEf11uiCQ/6diPE9IGr1s1+EDtGxwNn
-         VXUQ==
+        bh=6XbikBANM1rkdNR8BVNHxneLKrQmYoXzLhDBAfkFXU8=;
+        b=rj+tWfan+NLXFVdL5ioMw9QBZPQDBdfdm2yA/mP8kbMxJPLGoSaev0QlYmkufhMCGM
+         9ppKea3BzW7LSg85dYYRqUIosjyu8nfL74JzpTJ5uKQeHHL7h8lvmK5BXw6RUrduirNp
+         lsrkuH/2x+vm+Z06bSEfdy6oarEgykbOTBSgbDtDpsQzQ1DX7kQ7JGwok6S7TeNAfA85
+         spOEaOj4BYFY6Ja6byAT8Lbnrs+SwRXqevxhjL3TZ5dcUOfM4PEjk4c7lcPsWoHivBfU
+         zHVuqgcH1uA80h+0UHb4y78zelviYafVNzTAgu/5buhvkjmwafQqH5V0G0yUBrxTWCF1
+         WazQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErEnfE9t4NrUs8luhHGiV0Z2K3+q7esE0JpQviLEzJVKIHgJVaUjkXkHDdmOES+xpYT/omGVyOdZ@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uH7sqxQMbNz0G9eDGkMdTAGgVAb+Vy7nWnKt0UDcopTNh3VHe87
-	11pnhNrecdl3DxW65j1Ah0yg98a6+wYfzuEH06Z6sUcwlhWt8k+xbrAU
-X-Gm-Gg: AZFdTZfHlg4BNskUc3BaWpraA9OOK5oIXarrWGOxxVTPQHAiv+z45Uesokido+/N7tw
-	+oGIK3BX/za2J/gZG2h+h/eYL5qZ4UcVmAGOCM8JIaUGVAakM44xMndJn+scIGO6urZPc99hKu9
-	gVqqzVXeNA/HEE2quse1opjVb0qAyIF80eYdrva0jWmWD2h7acLyRZIF0GRctVTPn2EDW2/EyLg
-	qPnfc1vh8XcUSqTrKF7UwEI5jAmKK9QGtSUfkJakOSs19/6bfw1pXub3Rw/V0CuYxozj89obMFV
-	gYllPGRl7APczvoj0WArGEu2upiUrpcFJWphL+1jk6mr/kPhnMnk9Tnmej32S0tLjVBnnYoGi1t
-	/mUEs3BRJEdJNMX5rIHPi/DEBtqS5REgO2ruYDiZjXx3b7KnOWoT6WytqpV2W/nq9pcHnV42Yg1
-	H4JQn9t38MFExEyXYEESPdIdK48515TtgMDe5f547TASx9lf31Eve24yUaf4ZceUS2HgniLrMTl
-	Cj1AZtuGbLgWiCUX4PrPUt8KuyCtLnDQid/oFC1ERHslIx/zD6qdBJ2IPgxbK8r2uZSItpUB+HF
-	P6GQx1pC9x5+6tzB85Z5gxJOx5jOKka1pAVtdBGt7vr0j6zuXShiJfTrZM5YAsewbiBymwXwZGY
-	/YCzH19ifJqOdUUd6kMWAGXiPpdJDEDT3vR0xJqcSY+bqWG/9WA2scsBRasdHb2c0yqC4Y26MsK
-	bSYvtk214ummZ0c3hzCmnMTpW+O/8avSuRUg==
-X-Received: by 2002:a05:6402:548c:b0:6a9:8863:ada4 with SMTP id
- 4fb4d7f45d1cf-6cdb43a8ef7mr763634a12.3.1797630697480;
-        Fri, 18 Dec 2026 13:51:37 -0800 (PST)
+ AL+hErFJlU8tu2ZB5mp4zzefQFo50lCQYZCGnMRszlMWB8PPoocSMDBUW3X9ajzgZgp9OTxiOVCvlgN4@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGqBk5+QDWXdWO0bDENt0Mnmt3jdSDOGNd86ynvVg2cWmEYz5dc
+	IUwqhNYI84PwnnFIZrKCoDt2D1Mq+c8UnCUcsU0JnHoKGGULVyXOYwJS
+X-Gm-Gg: AZFdTZdvW+W5KpR6uyAzmULJCgjnqWY1Y6yEN1aGC8edF19tjwRB18uD/sP0jesQSUQ
+	D17WNTHNCMT8EE8Y/UBnx8zYFWH0rQgcNdoiG3iQ+GDjaNDe4BnmSwGC/+DV+TceHKIdJ39OroM
+	REiVEll3MF7GDwsNdh2ITrrIO6w4foTxybvLshrnpb4QUprDSpLh52cjcGkKSxmUegTJGzcVVOw
+	whGw8jnDonmeCJ0BzJExoNI1ZA2YRb9z0P7r2n4ypCRDl+LGohO/iqyIdws/KZLkreb6LBFGhO9
+	72nDCcInE9o5y0vboEd9U+p5PqNot87Fs2MpIi8ZHBQDlosUYUEVvMjiR6dUOKlxVPP1LQslAYq
+	fgOhuYwsVF1H+q0PhBCRgpHoASdddKL0H3u3aveU4W1GwyDHzoTSFeLgdoD1cmWMjKdvgQK3kvi
+	9jGHIbI2lXq9kgHw1OfA48te5yxK7X2EXxtAA3mpktrFpBLyuz/+EhWwsB6YEUoLxkYUv8vbPMf
+	WUk/hojOFS6z3XSPXM+9no7zsVWiYl0hYDpHdcA/RVr1QRjkZ1TYnm1TmE1nsKRFBUBui2cn+XN
+	9sfrOQotXYQcO+x82h+3yeJ81hsp+JFQYldBmvafrZ2wd1lpbqqjVrkP3vp1Jx6oVXjeSUZQNLS
+	WucVGGVORd0bv+nyjnobBD2VYM95HmHDmSTizXOqY/4T36blggyXjhPXpaUKsMi0NVk1ttexjqJ
+	+1wUXoxUw/l8Em36tYPOPv/WVqiH3WKL9fgg==
+X-Received: by 2002:a05:6402:c70c:20b0:6b6:4dcd:967e with SMTP id
+ 4fb4d7f45d1cf-6cb345d7894mr3106021a12.20.1797630700942;
+        Fri, 18 Dec 2026 13:51:40 -0800 (PST)
 Received: from MacBookPro.lan ([2a10:3781:41a3:0:1d35:2350:642b:1849])
         by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6c971a5955fsm3177344a12.27.2026.12.18.13.51.35
+ 4fb4d7f45d1cf-6c971a5955fsm3177344a12.27.2026.12.18.13.51.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 13:51:36 -0800 (PST)
+        Fri, 18 Dec 2026 13:51:39 -0800 (PST)
 From: Jan van der Lugt <janlugt@gmail.com>
 To: Danilo Krummrich <dakr@kernel.org>,
 	Lyude Paul <lyude.paul@maintainer.cc>,
 	nouveau@lists.freedesktop.org
-Subject: [PATCH 3/4] drm/nouveau: don't wait for idle when a BO gets its first
- backing
-Date: Fri, 18 Dec 2026 22:50:26 +0100
-Message-ID: <20261218215027.21486-4-janlugt@gmail.com>
+Subject: [PATCH 4/4] drm/nouveau: add job_timeout_ms module parameter
+Date: Fri, 18 Dec 2026 22:50:27 +0100
+Message-ID: <20261218215027.21486-5-janlugt@gmail.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261218215027.21486-1-janlugt@gmail.com>
 References: <20261218215027.21486-1-janlugt@gmail.com>
@@ -118,22 +117,21 @@ X-MailFrom: janlugt@gmail.com
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation
-Message-ID-Hash: DYALTGTTFBU5IFGORXDL2NMEQ5O63AGW
-X-Message-ID-Hash: DYALTGTTFBU5IFGORXDL2NMEQ5O63AGW
+Message-ID-Hash: XX4C3AG2SYZGW5B4WYNR7BM4JHC3HM2F
+X-Message-ID-Hash: XX4C3AG2SYZGW5B4WYNR7BM4JHC3HM2F
 X-Mailman-Approved-At: Sat, 19 Dec 2026 16:39:32 +0000
 CC: Ben Skeggs <bskeggs@nvidia.com>, Dave Airlie <airlied@redhat.com>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>,
  Thierry Reding <thierry.reding@kernel.org>, dri-devel@lists.freedesktop.org,
- linux-tegra@vger.kernel.org, Jan van der Lugt <janlugt@gmail.com>,
- stable@vger.kernel.org
+ linux-tegra@vger.kernel.org, Jan van der Lugt <janlugt@gmail.com>
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/DYALTGTTFBU5IFGORXDL2NMEQ5O63AGW/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/XX4C3AG2SYZGW5B4WYNR7BM4JHC3HM2F/>
 Archived-At: 
- <https://lore.freedesktop.org/20261218215027.21486-4-janlugt@gmail.com/>
+ <https://lore.freedesktop.org/20261218215027.21486-5-janlugt@gmail.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -150,58 +148,52 @@ X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since commit b88baab82871 ("drm/nouveau: implement new VM_BIND uAPI"),
-buffers created with NOUVEAU_GEM_DOMAIN_NO_SHARE use the VM's
-reservation object, which also holds the fences of all GPU work
-submitted in that VM. nouveau_bo_move() calls ttm_bo_wait_ctx()
-unconditionally, so moving such a buffer waits for all outstanding GPU
-work in the VM, even when nothing on the GPU can be using the buffer:
-when it has no backing memory yet, or when it moves from SYSTEM to TT.
+The DRM scheduler timeout for nouveau jobs is fixed at 10 seconds.
+Compute jobs can legitimately take longer than that, especially on
+small GPUs such as Tegra's; when they do, the job is treated as hung
+and the channel is killed.
 
-ttm_bo_wait_ctx() gives up after 15 seconds and returns -EBUSY. While a
-long-running job is in flight, creating a new buffer therefore fails,
-and userspace sees an out-of-memory error (VK_ERROR_OUT_OF_DEVICE_MEMORY
-in NVK).
+Add a job_timeout_ms module parameter so the timeout can be raised. The
+default stays at 10 seconds.
 
-Skip the wait when the buffer has no previous placement, or when it
-moves out of SYSTEM placement into TT or has no pages allocated yet. In
-those cases the GPU cannot have pending accesses to the buffer's memory.
-
-Tested on a Jetson TX2 (Tegra186, GP10B) with NVK: a llama.cpp
-benchmark whose compute jobs run for more than 15 seconds failed with
-VK_ERROR_OUT_OF_DEVICE_MEMORY; with this patch it completes.
+Tested on a Jetson TX2 (Tegra186, GP10B) with NVK: llama.cpp prompt
+processing hit the 10 second timeout ("job timeout, channel killed",
+followed by a device lost error); with job_timeout_ms=120000 it
+completes.
 
 The cause was found and this patch and commit message were written with
 the help of an AI coding assistant; the testing above was done on real
 hardware.
 
-Fixes: b88baab82871 ("drm/nouveau: implement new VM_BIND uAPI")
-Cc: stable@vger.kernel.org # v6.6+
 Signed-off-by: Jan van der Lugt <janlugt@gmail.com>
 ---
- drivers/gpu/drm/nouveau/nouveau_bo.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/nouveau/nouveau_sched.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_bo.c b/drivers/gpu/drm/nouveau/nouveau_bo.c
-index 6dcb92575eb4..a5bfeac0870b 100644
---- a/drivers/gpu/drm/nouveau/nouveau_bo.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_bo.c
-@@ -1162,9 +1162,12 @@ nouveau_bo_move(struct ttm_buffer_object *bo, bool evict,
+diff --git a/drivers/gpu/drm/nouveau/nouveau_sched.c b/drivers/gpu/drm/nouveau/nouveau_sched.c
+index 680ddffefca1..7bc9267dc5ad 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_sched.c
++++ b/drivers/gpu/drm/nouveau/nouveau_sched.c
+@@ -14,6 +14,10 @@
  
- 	drm_gpuvm_bo_gem_evict(obj, evict);
- 	nouveau_bo_move_ntfy(bo, new_reg);
--	ret = ttm_bo_wait_ctx(bo, ctx);
--	if (ret)
--		goto out_ntfy;
-+	if (old_reg && !(old_reg->mem_type == TTM_PL_SYSTEM &&
-+			 (!bo->ttm || new_reg->mem_type == TTM_PL_TT))) {
-+		ret = ttm_bo_wait_ctx(bo, ctx);
-+		if (ret)
-+			goto out_ntfy;
-+	}
+ #define NOUVEAU_SCHED_JOB_TIMEOUT_MS		10000
  
- 	if (drm->client.device.info.family < NV_DEVICE_INFO_V0_TESLA) {
- 		ret = nouveau_bo_vm_bind(bo, new_reg, &new_tile);
++static unsigned int nouveau_job_timeout_ms = NOUVEAU_SCHED_JOB_TIMEOUT_MS;
++MODULE_PARM_DESC(job_timeout_ms, "GPU job timeout in ms (default 10000)");
++module_param_named(job_timeout_ms, nouveau_job_timeout_ms, uint, 0444);
++
+ /* Starts at 0, since the DRM scheduler interprets those parameters as (initial)
+  * index to the run-queue array.
+  */
+@@ -411,7 +415,7 @@ nouveau_sched_init(struct nouveau_sched *sched, struct nouveau_drm *drm,
+ 		.ops = &nouveau_sched_ops,
+ 		.num_rqs = DRM_SCHED_PRIORITY_COUNT,
+ 		.credit_limit = credit_limit,
+-		.timeout = msecs_to_jiffies(NOUVEAU_SCHED_JOB_TIMEOUT_MS),
++		.timeout = msecs_to_jiffies(nouveau_job_timeout_ms),
+ 		.name = "nouveau_sched",
+ 		.dev = drm->dev->dev
+ 	};
 -- 
 2.50.1 (Apple Git-155)
 
