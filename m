@@ -2,151 +2,109 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16FED606A31A
-	for <nouveau@archiver.kernel.org>; Mon, 21 Dec 2026 12:17:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 290F3606A33D
+	for <nouveau@archiver.kernel.org>; Mon, 21 Dec 2026 16:03:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zmHbsXC1
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=sfx/jd6v
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 0099110F5D1;
-	Mon, 21 Dec 2026 12:16:57 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 136F010F767;
+	Mon, 21 Dec 2026 16:03:04 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id D8FFE4067F;
-	Mon, 21 Dec 2026 12:16:51 +0000 (UTC)
-ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1797855411;
- b=V2syrgENx8bYxa0jgpVHGcXmhmreZmBOoG6kdyiwq9BlyMRLuHtmYf03DxbR/MhsVveLn
- QKVglDVu3ryfrq5glRm3ealZoJ6ZChb02pBhGJlxAa2GZRdpc/Xd7vZwiy4Syt3b3tl2X2N
- JfmrvhnXyGApU9374/aa8z2K/+6WGItxHwbaiVajKk4kF23SGUfgQiTk1yNkrgEleuftKYp
- tUqMPOafHFXuuwCVp/g7BTbwaY4ZmQZ4XFfBiBfnaVZLQxIraS1bxtZNcCooWcTNg8gm6bh
- eNO3+cdwpRrHZWIzb03Wug6y8PjXMfxue2UJfLteS6kdNdpIhOlb+Oq7Q3rw==
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1797855411; h=from : sender :
+	by kara.freedesktop.org (Postfix) with ESMTP id EFD034067D;
+	Mon, 21 Dec 2026 16:02:58 +0000 (UTC)
+ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
+ s=20240201; t=1797868978;
+ b=Xrq2KQPw51FxNgifyZmbWFKzV7S+EjiJI0qpvR8L436GYMVM+P6f5mxwlqOfiQx085Tu9
+ L2N2SkeFJ8iMwViCqNtm3FeRXVojmo5YcCbFpItq5W7csjvEn/pkLlIlBthJyPA5SD+GJ7S
+ ggdHEqdyI6ztlqfNtuY83VyFA+CkfnB7rt9bZfRxCpJL2sRIO1VAbRahFpKDaSYP1FpNiQc
+ ND+GHPkeSd+7kd4dqyC7HG86yDMb7rqGizFOpc8dy1XYooHXA0GwXDmkrwMuy1vOBBide87
+ wA/w+0VzI/22zTBvV9B5p14BKbmGX91EqotFY1Z3BCtiHws41sL50F03fWyA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=lists.freedesktop.org; s=20240201; t=1797868978; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=6w005wNrywXjxFeJNkVEpIqMQR1bw2qhsMSWqUDSIEg=;
- b=G6svuyNaRcTvaNgTMudz8tSYS4cyOujuN1jPvLZ6ntxFDdMOIIOv6RUCJoJT562iO1uC3
- k8yd2ra6hx4WqLUcPaK14qufio5mLI/ib3rLIW1np8I6BrNJ0sdbncy1ddZ7Wr6GiyADKdJ
- 4QLFLNOv+kTjRR/HXbtFmPJys9O4vTl+0sWK8H1oAyXPy77kFn4pZe2UmttpQ93tihrVhRK
- mrFGWCwJmgZ9mSuRASJbGawUQr2TyJmAaYF8V13DK+qi4+mc4E85OSur0+hyIsPtIIvMAyd
- ax/My76no/4IvR+YL2zcuqdQ3sgx1g259QjFvAkrzuX9wbk0c/FWu1W98/jg==
-ARC-Authentication-Results: i=2; mail.freedesktop.org;
- dkim=pass header.d=gmail.com;
- arc=pass;
- dmarc=pass header.from=gmail.com policy.dmarc=quarantine
-Authentication-Results: mail.freedesktop.org; dkim=pass header.d=gmail.com;
- arc=pass;
- dmarc=pass (Used From Domain Record) header.from=gmail.com policy.dmarc=quarantine
+ bh=cdRjuQoK860GEkmQFid52L7FWdN5HeDJizkvhwr5n1s=;
+ b=A2yr2VAw9tmK9Kw8yzgMsSd1rb9imE/qqXG9FvwqbToKRYMx1DQjcZcuXcEBWPWnLYWCW
+ Ui5ReDZg89W5n6f0pOUptDcKg0tFcaBgof9vcAltmLJWcQmLYBcwfLOl2cncjAL/xz7+PFV
+ bg0nUF6nay5GNOGybhigROmiqaAgFCUsLsavUJRlsYc4WZJafXE+kRFjiIzw9lOWJi3REJU
+ S5Elf/kkn8UPm/7c/ouQMmzE/K5Oyz/HHvYaVG+DsSk+PFssPGFXwc+sHOlJSkWYnvGFcmL
+ VpUsOT5tGsR920yWA1sYLq0oNG5X1LmRxPFG26LK/qrEyfY8p9rsWrWJfE8w==
+ARC-Authentication-Results: i=1; mail.freedesktop.org;
+ dkim=pass header.d=protonmail.com;
+ arc=none;
+ dmarc=pass header.from=protonmail.com policy.dmarc=quarantine
+Authentication-Results: mail.freedesktop.org;
+ dkim=pass header.d=protonmail.com; arc=none (Message is not ARC signed);
+ dmarc=pass (Used From Domain Record) header.from=protonmail.com
+ policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 0273840348
-	for <nouveau@lists.freedesktop.org>; Mon, 21 Dec 2026 12:16:48 +0000 (UTC)
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com
- [209.85.208.54])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id E3C3910E461
-	for <nouveau@lists.freedesktop.org>; Mon, 21 Dec 2026 12:16:42 +0000 (UTC)
-Received: by mail-ed1-f54.google.com with SMTP id
- 4fb4d7f45d1cf-6c7f70dd51aso6086149a12.3
-        for <nouveau@lists.freedesktop.org>;
- Mon, 21 Dec 2026 04:16:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797855401; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Ffrh3gnkqtWl5Ou0d+eJ/MYJlpSSIGmWwSzswBiSgPEky8Rqy3bbmGyRLK0Emb8sA2
-         r2Q9+jcu+wUVIKQ+8zDA2usuXBQAjY/hRu3pCBlXlcFq2xS+/Yx8FlZno1I3AKGnPMAE
-         MjB6OJB+Etg6xHXSp1QMjpdQgLfMJcqRLlH1XRLnC4PB5mTU3Npfjrx3QkjWZgX71tIf
-         ZqYngGcXGHmhtPQe0vkV0XOVIsPcW3BTmR7CarpTJY4SqdsOCC++TblZn3NtDg8+Epq0
-         UF77RhBhlcPdAyX5m73vzWx1zVWj+nimGxDgEyeTCiTxVYdnc+v8gEm0dsummb3cP2Mi
-         o/8w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=6w005wNrywXjxFeJNkVEpIqMQR1bw2qhsMSWqUDSIEg=;
-        fh=Wa87u1N5/1YcfqfzcQyQW0E/qfOpgsPL48sy4RHrT44=;
-        b=F2wb9msKCF1WpITVMa4q2Ip2ajYbt5y44ITDEzJdhMnJfPM2TACgrzKtWZxqFa9uwi
-         OX+d9M6uXq2spKz7fq04WS+RVLzcLWaLdzHx0o5OmDbVjW9DP9kYkZDzNkuS9cmC3zK5
-         +lDF3OilrfD8YjNooGgLPk5I/WCA7+hoinl+wFlG6qJF6VWXpJxtCRhjiHMElFY+M+gT
-         4KGKM4lsC+0hY6WLWQAZwcUWkfGr8mo7M8V/y1yVV6TwU+ZespovWl0Dbt4pIGVIf72s
-         p114YHM2S64m82csA+0fExvo0LXTsKw48GE3x8nMjgss4zorNNOqdMBZnMkNReoryLus
-         Yt3g==;
-        darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797855401; x=1798460201;
- darn=lists.freedesktop.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6w005wNrywXjxFeJNkVEpIqMQR1bw2qhsMSWqUDSIEg=;
-        b=zmHbsXC1oTxnjP+WkRyw2ET3mU08rHZjRy6ZtkgEGZcJMit3JIxxVxXQoikWumBCcz
-         QkEcRB1tGGrBGAeR8gxifiepHv6qGsGeNo21bJpM3gDDga9kOqqyOVeoNZr71GK2800k
-         8i7pRY/yyEO8QKbs+4nv2EbrTvbbiy1jk9dI38rnpJwFvghPd1plMd6W9wU+vGVei5TY
-         qQeeFueCJhPp3/x7iHARHkehaV7CRvUe9MIDFyCTJJLjfV0CFu03jc1WmU3YqammfXtl
-         Hjv+NXvyYvrUGOb0aCrt7g1Y8XJVCDUkrFeWhq/6JubXOrlCICanKHrHAP/QRQ0Rp9Zs
-         5N9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797855401; x=1798460201;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6w005wNrywXjxFeJNkVEpIqMQR1bw2qhsMSWqUDSIEg=;
-        b=dd1IMaZFERPDh2bTaWONsjbrwKuvkpI6zPfg1KMtZAok3dF23zogDApiRUxZVfuv1t
-         og9hvG9j18Wzcny+Tl8gr+fQcvScSsdM0Skb1zAFPCMUzY5saqQ8O4caym3BdF8d/r95
-         QnPNKsnmz9b6cqU0+bIo+DINb36QhbAQvqbVSZppYLCIY8YKl6jMRP04YAel6e+6rnsG
-         ceW0Ya9uQgI+00ykWXlTaWHGMns70SCy8e4m/6tvPXt2E9LCPrz1mX2QFJO520Q276np
-         kgwpFU/c1pfT1pxOtbGKFJUgehnDL79gegoRT5401VRuB0OONP2Hl/aM1LBVbe74iZ+L
-         eO5A==
-X-Forwarded-Encrypted: i=1;
- AL+hErHrmDboSPUvUM44q/giGzVBaEhTNrZ/6vh/1+GSto4uz/DT78NxcEznv9dMNlhdCbR5Xp80L+XL@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEnhrghXwcs0I+R9s/1i0OUFwEZRxYESWwKzgoQFwugqJRlY1Lw
-	cBxYB0Z/wv2rqaXt4XtCzLY3FACHEqHyNA2B6nO5VqvMOYbI0suxEt51mIiU0HLUsR/kt3wyYuf
-	mFsFd3ogiECfbGbEBY01HNn+KFtY5bw==
-X-Gm-Gg: AZFdTZf1UMjzGoWg1SgfvEVJlApAY21hWPuD4vVD9UYThVjcyzDwtvXK3Yr/YMDYjd3
-	VoUY8QyrjydFht/prD9ITvyQq4LWIR/Fm6tSKYKk4vnmTSm6rkP4QCBc5ps546q7Rk5X8e0srub
-	SEu6Pt1mnPDtzK4gXfizC1sjmcVT8Wcwg6+ErF+PZKZHyc6dIYCsmT9M4FDR80bD3fuub+vD9dD
-	Spcay3Za1tGBEPOArkfZG/GQLci1FpXFIOG9NmpJ1TtiLue1Zv1uW93QwNLcVY8jSPwPKFps+pD
-	SoMtom7wmDVoIgAvBr2UzfqEj1/JMEXfwvn7k4ZHx1U5CLg00pDUs2ozMBYTPVbUD+IIB0xNwFm
-	BtQEkxc457S1BfurRBodZ6uFu6AChEKCXm6pWwmLxNPDSVnVBomdT3OI2CUkXyTE7AvuS6kQGcE
-	vUbZKY6fBDG1S4Jg6lpEs=
-X-Received: by 2002:a17:907:3f28:b0:c56:7578:fc8 with SMTP id
- a640c23a62f3a-c599c656a5dmr424749166b.19.1797855400878; Mon, 21 Dec 2026
- 04:16:40 -0800 (PST)
+	by kara.freedesktop.org (Postfix) with ESMTPS id DB24740348
+	for <nouveau@lists.freedesktop.org>; Sun, 20 Dec 2026 18:51:54 +0000 (UTC)
+Received: from mail-4321.protonmail.ch (mail-4321.protonmail.ch
+ [185.70.43.21])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id A251010E2F7;
+	Sun, 20 Dec 2026 18:51:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797792683; x=1798051883;
+	bh=cdRjuQoK860GEkmQFid52L7FWdN5HeDJizkvhwr5n1s=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=sfx/jd6vAwDvsKNVtGqas21LMk4R0qlqer8o2Lo1ioQhOPPenH1JCHztjTf5ZMy3q
+	 UJt7YowLhLC98Hmq5krxp2wkcVprEBX93ciRdJi5MIk4YHMZtB9tDoWtm4RHV69dDf
+	 gH9lEGEXaYQiDwK8Tm0HFzew6+p5fWqsdI5SCTOv0VMRCttMhI9axYaH+sWXsB+fV/
+	 VYzPufh5dHMXDo2U/sxIUSSn7cjPCH7yRAkLvZ0zbB/UqVVwJEvO/bWdJVSt08ylqk
+	 ze9PsCbNeE2N1s54w4JrHuVaGhT06PO06WM1DHTuI22XcFwpP82PYZjOk4ssTEB8rx
+	 Rqh2uwJdA2VHQ==
+Date: Sun, 20 Dec 2026 18:51:13 +0000
+To: Kai Vehmanen <kai.vehmanen@linux.intel.com>
+From: Gary Dotzler <geldot@protonmail.com>
+Subject: Re: [PATCH v2 0/2] drm: Populate ELD Port_ID to identify audio
+ endpoints
+Message-ID: 
+ <-c80uTEawK6UzQyBhCMaPWKy10DWqdVcEueF6rcf0GRAIBq4ZkewWBX7Fl1-oYXJQrfm3iIqYDz4mS5eQVSs3tNTxa7-8gPvurmpBI5Ql_U=@protonmail.com>
+In-Reply-To: <289a66c1-af26-a8ba-b826-703da36c30ce@linux.intel.com>
+References: <20261130142352.635531-1-kai.vehmanen@linux.intel.com>
+ <289a66c1-af26-a8ba-b826-703da36c30ce@linux.intel.com>
+Feedback-ID: 219410145:user:proton
+X-Pm-Message-ID: 81b63b7af2e7c5c5c5f911b19a09acf58f92a30f
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261209024615.80090-1-phomes@gmail.com>
- <sashiko-outbox-259136@kernel.org>
-In-Reply-To: <sashiko-outbox-259136@kernel.org>
-From: "Thomas H.P. Andersen" <phomes@gmail.com>
-Date: Mon, 21 Dec 2026 13:16:29 +0100
-X-Gm-Features: Aa3M54pQoRmdd7T3pWRl5faAn4rNlEQBEAfCqQ-2By3gYvAwvYlkrEgFNp2e9no
-Message-ID: 
- <CAJ+BJszqWuVM9swtGJUKoaVfWrK-4=92XuXR07MKkRiRuoj87A@mail.gmail.com>
-Subject: Re: [PATCH] drm/nouveau/kms/nv50-: don't truncate the cursor offset
- to 32 bits
-To: Lyude Paul <lyude.paul@maintainer.cc>, Dave Airlie <airlied@redhat.com>,
-	"Thomas H.P. Andersen" <phomes@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Message-ID-Hash: IO6KQMD4NHBRVYV75G3NBNOIE2DV4KMC
-X-Message-ID-Hash: IO6KQMD4NHBRVYV75G3NBNOIE2DV4KMC
-X-MailFrom: phomes@gmail.com
+X-MailFrom: geldot@protonmail.com
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation
-CC: Danilo Krummrich <dakr@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org
+Message-ID-Hash: 23UDVBSDULDFU4SYLQWHZVGVYRXDAH6H
+X-Message-ID-Hash: 23UDVBSDULDFU4SYLQWHZVGVYRXDAH6H
+X-Mailman-Approved-At: Mon, 21 Dec 2026 16:02:56 +0000
+CC: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, dri-devel@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ Jani Nikula <jani.nikula@linux.intel.com>,
+ =?utf-8?Q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>, Simona Vetter <simona@ffwll.ch>,
+ Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>,
+ linux-sound@vger.kernel.org, Harry Wentland <harry.wentland@amd.com>,
+ Leo Li <sunpeng.li@amd.com>, Alex Deucher <alexander.deucher@amd.com>,
+ amd-gfx@lists.freedesktop.org, Danilo Krummrich <dakr@kernel.org>,
+ =?utf-8?Q?Tom=C3=A1=C5=A1_Hnyk?= <tomashnyk@gmail.com>,
+ Wim Taymans <wtaymans@redhat.com>, nouveau@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/IO6KQMD4NHBRVYV75G3NBNOIE2DV4KMC/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/23UDVBSDULDFU4SYLQWHZVGVYRXDAH6H/>
 Archived-At: 
- <https://lore.freedesktop.org/CAJ+BJszqWuVM9swtGJUKoaVfWrK-4=92XuXR07MKkRiRuoj87A@mail.gmail.com/>
+ <https://lore.freedesktop.org/-c80uTEawK6UzQyBhCMaPWKy10DWqdVcEueF6rcf0GRAIBq4ZkewWBX7Fl1-oYXJQrfm3iIqYDz4mS5eQVSs3tNTxa7-8gPvurmpBI5Ql_U=@protonmail.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -154,51 +112,92 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 9, 2026 at 5:06=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] drm/nouveau: missing Fixes trailer for curs507a_prepare() bug
->   fix
-> --
->
-> commit 2dfbfaef49dbd454909ecb7ae64d7446c1c6b976
-> Author: Thomas H.P. Andersen <phomes@gmail.com>
->
-> > drm/nouveau/kms/nv50-: don't truncate the cursor offset to 32 bits
-> >
-> > curs507a_prepare() stores the cursor surface offset in a u32. When the
-> > cursor buffer is placed above 4 GiB in VRAM the cursor is scanned out
-> > from the wrong address, and shows a 256x256 square of whatever other
-> > buffer is there.
-> >
-> > This happens in games that fill up VRAM.
-> >
-> > Use a u64, like the rest of the offset handling.
-> >
-> > Signed-off-by: Thomas H.P. Andersen <phomes@gmail.com>
->
-> [Severity: Low]
-> This fixes a 32-bit truncation introduced when nv50_curs_prepare()
-> (later split into curs507a_prepare()) stored the cursor offset in a
-> local u32.  Should this include:
->
->   Fixes: e6db95799b1b ("drm/nouveau/kms/nv50: skip core channel cursor up=
-date on position-only changes")
+On Thursday, 17 December 2026 at 16:03, Kai Vehmanen <kai.vehmanen@linux.in=
+tel.com> wrote:
+>=20
+> > Pipewire added support for "Port_ID" in merge request:
+> > https://gitlab.freedesktop.org/pipewire/pipewire/-/merge_requests/3025
+>=20
+> a friendly ping on this series. Patches 1-2 have reviews from=20
+> sound and xe/i915 maintainers. No comments from other GPU drivers.
+>=20
+> Is the common bit ok for drm-misc?
+>=20
+> To clarify the merge path: would drm-misc maintainers be okay with acking=
+=20
+> patch 1 so the whole series can go through drm-intel-next (or should I=20
+> split patch 1 out for drm-misc-next)?
+>=20
 
-yes that is correct:
+Hi Kai,
 
-Fixes: e6db95799b1b ("drm/nouveau/kms/nv50: skip core channel cursor
-update on position-only changes")
-Cc: stable@vger.kernel.org
+I've been running your patchset successfully on a Minisforum AI X1 Pro (Ryz=
+en AI 9 HX 370, Radeon 890M) under Fedora 45.
 
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209024615.80=
-090-1-phomes@gmail.com?part=3D1
+This is a single-iGPU multiseat multiuser setup. Users in other rooms now e=
+ach have their HDMI and DP audio routed to their respective seats via their=
+ display cables, which allowed us to decommission ageing workstations with =
+a cheap mini PC (in conjunction with the DRM lease device-node RFC series).
+
+Please feel free to fold this into your series. Codex/GPT-6.3-Astra helped =
+with the initial patch.
+
+
+-- >8 --
+From: Gary Dotzler <geldot@protonmail.com>
+Subject: [PATCH] drm/amd/display: Populate ELD Port_ID for HDA
+
+Populate ELD Port_ID to allow userspace to associate audio endpoints
+with their DRM connectors. Handle partial reads without modifying the
+cached ELD.
+
+Signed-off-by: Gary Dotzler <geldot@protonmail.com>
+---
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c | 14 ++++++++++++-=
+-
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c b/driv=
+ers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c
+index 199f339839b2..c495b8182c49 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c
+@@ -47,7 +47,7 @@ static int amdgpu_dm_audio_component_get_eld(struct devic=
+e *kdev, int port,
+ =09struct drm_connector *connector;
+ =09struct drm_connector_list_iter conn_iter;
+ =09struct amdgpu_dm_connector *aconnector;
+-=09int ret =3D 0;
++=09int len, ret =3D 0;
+=20
+ =09*enabled =3D false;
+=20
+@@ -66,7 +66,17 @@ static int amdgpu_dm_audio_component_get_eld(struct devi=
+ce *kdev, int port,
+ =09=09*enabled =3D true;
+ =09=09mutex_lock(&connector->eld_mutex);
+ =09=09ret =3D drm_eld_size(connector->eld);
+-=09=09memcpy(buf, connector->eld, min(max_bytes, ret));
++=09=09len =3D min(max_bytes, ret);
++=09=09memcpy(buf, connector->eld, len);
++=09=09if (ret >=3D DRM_ELD_PORT_ID + DRM_ELD_PORT_ID_LEN &&
++=09=09    len > DRM_ELD_PORT_ID) {
++=09=09=09u8 eld[DRM_ELD_PORT_ID + DRM_ELD_PORT_ID_LEN];
++
++=09=09=09/* A short read may end in the middle of Port_ID. */
++=09=09=09drm_eld_set_port_id(eld, connector);
++=09=09=09memcpy(buf + DRM_ELD_PORT_ID, eld + DRM_ELD_PORT_ID,
++=09=09=09       min(len - DRM_ELD_PORT_ID, DRM_ELD_PORT_ID_LEN));
++=09=09}
+ =09=09mutex_unlock(&connector->eld_mutex);
+=20
+ =09=09break;
+
