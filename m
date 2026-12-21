@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACE31606A31A
-	for <nouveau@archiver.kernel.org>; Tue, 22 Dec 2026 15:55:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A029606A31A
+	for <nouveau@archiver.kernel.org>; Tue, 22 Dec 2026 15:55:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ApNsA+AZ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fh3u2457
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 46D5010FB72;
-	Tue, 22 Dec 2026 15:55:30 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 4CE3C10FB7E;
+	Tue, 22 Dec 2026 15:55:35 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 631AE4073E;
-	Tue, 22 Dec 2026 15:55:20 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id DA9854085D;
+	Tue, 22 Dec 2026 15:55:21 +0000 (UTC)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1797954920;
- b=WOrP+0fue8a52QEt8gibrlevRU3QpsB6db5aG98vS57zGSMC8MrntydtXveKhu2QgVQig
- Ow3L6KER8qgT7OdWNiaVjPyXqLuyZ1pS6vr96NXN3HLSfgLrvf+VbAzkt8JIxy34fz/c8El
- RHlOOaGwLshpkTgYYxadQRnuGvmak9Sbw3hvM5kxnt8UnsQSOxknwD75G4Qn+UoBtCcUBe6
- slbhKQiAxeadm9fx9ds/DIx9wS7sNVLQ1CfpiXBbOaW4HqUdmiLiozvBI077ol3yRi6MfSD
- UF7p4F1MUbS1NmlTgjCDaNMLouYTeCgKyHvdto8XmT6lpb30/fyqtZj698YA==
+ s=20240201; t=1797954921;
+ b=SDj3fKf4MQWe/2AjU/9GyA8Exl15BlAmsjLBvwlAHb0OueGMF2QSzHjK/oCO3IVmlmgd1
+ 7n6qf0SH2v82nXr7lIND5n76Vl5PHsGHePpYhyVeetvq5wUkbKXIUR1+1lG56WRWBvn8wXh
+ CkZXaXV1ilzrugfAl2fWyBwMZ2XmJcUoa1j435Z2QE0gCWkl8MkqGK7TGozczUYENg6bP3d
+ TzB3NRufbQ0uGB94xhMHQf5Vkno0jgZBC91BDpbCnBLbF3uu3ffQpNAool2uWWxRyp3RZw0
+ AuGvOq872BUK8z0FD6WtuX4fS5aYES8YSdCR8+es8tqpAOUwXiVO1eoIy28A==
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1797954920; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1797954921; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=mDSBpwuhR5Yi//0fJGv0iaL6q1U86o16HTsmyHx0l90=;
- b=I4F8tO3Nj/FKABx/BJS1uz52IRn8cQ9Yi6+0CKb69MhYQuzV3jnRKhwCiuu64QIiZvq37
- XT2mtwZE0fqxzcrnTqlR8Sl0KSlTsGR8e1MJDnjV/WRCl/bK+Z7NcrEbRHt6xiPKhb0zNHC
- aATZQiSEHRQUCiXg+az6yAqc3rWdvtENw7P+DNh/2w339l3cEHlTQXLy3MAJfri0Recbxed
- Q/KCt51o61u67Nr/ft4V0TTfEHgLDOhusqEW/wnhjzU7ZEslXVs57cN+qLUjU5SkIRVfU4X
- v6rcSFZ+oExmaxcVxqHIj+3ooZnljPunkIis+OICXgOiCZnMmA2LMqyKxE+A==
+ bh=DmRzCkMGlnXfBwD3FA2hz0y1ySFbIedWqa6xKX0LmII=;
+ b=EGW0ZVYKTsIeiaYqAUbTuoUAiAKs9hNyPjj0wJ27qxoX32Ofxw/wc+Wkr0y0bAy+TwSpp
+ RCipPT3eqRmyPZNpVU74cl+m/v5dd2kYGAS48ET1G3F5WABTP2uDRqUcXl8qw9DNRACUUVS
+ +lR8uB7IQLxBtLaWF6XX1sDHfG3kVMgFCYXfMJrTrkQg6XIjCl6R/UsTxlFIFLLBWM8Y2ch
+ 6xky/fEuyTSSV9l18sY9oJDdiWcVt594lLThHssmFmDBDREj7IpP4sIMUClzTzktsthGqIN
+ gmitLS72kZixB1ukiTaPPuCfKhPAV5ohpNkS7OhAh7lX2eMUQPtfzudWAlaw==
 ARC-Authentication-Results: i=2; mail.freedesktop.org;
  dkim=pass header.d=gmail.com;
  arc=pass;
@@ -41,101 +41,102 @@ Authentication-Results: mail.freedesktop.org; dkim=pass header.d=gmail.com;
  arc=pass;
  dmarc=pass (Used From Domain Record) header.from=gmail.com policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id A0F4F40348
-	for <nouveau@lists.freedesktop.org>; Mon, 21 Dec 2026 23:52:04 +0000 (UTC)
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com
- [209.85.208.44])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 9C27810E421
-	for <nouveau@lists.freedesktop.org>; Mon, 21 Dec 2026 23:51:59 +0000 (UTC)
-Received: by mail-ed1-f44.google.com with SMTP id
- 4fb4d7f45d1cf-6c30ea07359so285455a12.2
+	by kara.freedesktop.org (Postfix) with ESMTPS id DFF0840348
+	for <nouveau@lists.freedesktop.org>; Mon, 21 Dec 2026 23:52:19 +0000 (UTC)
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com
+ [209.85.218.44])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id DA36410E3E7
+	for <nouveau@lists.freedesktop.org>; Mon, 21 Dec 2026 23:52:14 +0000 (UTC)
+Received: by mail-ej1-f44.google.com with SMTP id
+ a640c23a62f3a-c59da68672dso44700366b.3
         for <nouveau@lists.freedesktop.org>;
- Mon, 21 Dec 2026 15:51:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797897118; cv=none;
+ Mon, 21 Dec 2026 15:52:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797897133; cv=none;
         d=google.com; s=arc-20260327;
-        b=s5XgOlVLlzyHFCXD8KdmIzRHZT9QSexcgHP99he90Vq4lxbxafSOvvIJWcA+ISpcYM
-         inPqonzQUHxEptBAxKiNG61uGmr/pmC9DFEMvBAlKxg+DB5+k5NAHVi+3bMphYp+bHi3
-         NO6iwO3Ti0MciO9JaW9RqN4//F1KEtQGQFXXjzxRbHuBpORbL5TG8Kfv+k+MfoctuARI
-         0iuX+S1NGR+/UHG26PXOlucgCFV/CWhEiq+POBsPlutsWXWVwW42yzr5l3fwnPRnJrX1
-         A3HbjUCLeKfVFd8kCwEEzX93c8v2HrDbHo2eDlrv2o+GcufAQSeDz2PR9WHeR+84rrr9
-         xDuA==
+        b=fMIngljdmk5zMlZ+poUuwZvBYGQTJSG/v6kNuw6yz2RAIj+N/A+QBXUT6mZMkDOAF7
+         EKf+gNk/nhN0NVe8/lEHGRFyI6yh3CEgnHBcKRcEXSliU8KceZx9nxZErU1uSz1EFiLE
+         p2Bk9toOa3+BMCGzP5enbCFFyvFO8OoTbLwCZWZPa3kcbLMZWeePWBuwvjuHzpUWgnLv
+         UDzpTNsnltVllK930if4wvJkXV9CDfV8/Bivj7m9L9aVC87PFCG1elrbfaDMS0Cdn2sz
+         Nvp7ouAauoQZsJk6RkRASDYpMP900m3vbjS/GF4B+03jmq8KR8Mj5uJodhffBSvu9x5N
+         cGPQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327;
         h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=mDSBpwuhR5Yi//0fJGv0iaL6q1U86o16HTsmyHx0l90=;
+        bh=DmRzCkMGlnXfBwD3FA2hz0y1ySFbIedWqa6xKX0LmII=;
         fh=z09CUlJKKDekJ8G1BJ36lynoocBRBHbb7sFldR7koIc=;
-        b=MX3tc9AjnKfIHuVa2Z0zdQpP9xYm+I3CmbE38Iuq4v8MM27csFNWmcHRTOdSbacHg7
-         7fZGdFldOld5LMnsAIf2pltWwR248SA/Xp7WI6AHtL+E4vTaTpbsAdBtA28prM2m/7H/
-         JnoPeDrHuqkS60nnVyNEQveMDnPGncMQ/F+UtUrJB5YlJ3CyFASQCot4BvBCjdQ/h8vC
-         1JWK25SDUY5EO5bKEt4llZrDrA/zlGNe9sBojWbbVYHBNLnta7RlY2uSFCGxxPVSg+xV
-         piDnKEfoKDNSCWNrNxkKaKpRXM7cXIzeGLXSeDZFPzEr/OlP8uVJ4+k+a01FOaQ1FEkQ
-         oQtA==;
+        b=IWaupz8bEFQKaZShED9oTygvFdoFv/H0EZTHawEweM0JgqD03pYXQQUlb/S6YgJCqU
+         DrEP9mBh6Ru0KqJ8roIuH5p1UVJfG7ZLII9JxMupbSv4ryOA7wO/sv7NvBwx2TQaXkk9
+         Qy27ZpRxRrAFeOV3XotdJIbD/HCt3U5t2Kz+lAl+UFdx34ARuNXka0jVW6p/A6pb5Sqd
+         zMdchkbIS6zJmgs621B+K65bQQptpb/ex6kGRt4qLVC++ry8kNx5kaF90QBiBZJdlgKD
+         kTl6ZL6j6i9Gt1RanQC1x8up3qThHQ4HIPeS9amkOj9gbkBmaNHW1/7T6bd1baVeR3D2
+         ZmFQ==;
         darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797897118; x=1798501918;
+        d=gmail.com; s=20260707; t=1797897133; x=1798501933;
  darn=lists.freedesktop.org;
         h=content-type:cc:to:subject:message-id:date:from:mime-version:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mDSBpwuhR5Yi//0fJGv0iaL6q1U86o16HTsmyHx0l90=;
-        b=ApNsA+AZtUlcpmVt9j3QLnO5tozx6H+1tJyK+WOtZGhruPuCxA0VkKDVfqYQH8V6t/
-         9VaE/yO2E7u84DYwnBo4wAkNXNgyjAApZM+BNNHb14pgBX6p8fK/0pbU053F84QQVs8H
-         llXh3HeuEitR0a6IGSEAroLnYFiqSRT+Ix7Dl53Ikan5S2axLuGs/vvhMSC6s4QbfNKG
-         yxtQ2vI37E/fz/+8fzygLgFvTeWtAAMKbV7Jhb9jNNPBC2FurTTkTFu1rcFCnsSrXi1Y
-         UxABwj6jlLMdkmsoxKQPFdeg/f4h4QgaX1EJDxa+BJEl94AG7YLjyNp8f/TCcWrMsgAg
-         smag==
+        bh=DmRzCkMGlnXfBwD3FA2hz0y1ySFbIedWqa6xKX0LmII=;
+        b=Fh3u24570/yLQKlP6giM/u4KLvNuzURmZotw74qZp+k7kLdsxCzfcFPf0Gq6qn9aVR
+         fsX541gcwgDrxeIJQvaPJS/o7ptI9KBkxUBL2yGba6OaOOjzAX05lPuKjjZTTSAqr24l
+         PvDeRqCGawMaPruH8X7E00RNYTNU/Zf+bfHgQHxCgEYh7zsI9KukAU9Rp0+yERvsCz/h
+         SKuqJQ5OOqifhZybuYfh0k1/nxrMB4AzwBLoPWLISzcMMqbllb2cH5e5WAWa7qW1V94h
+         3iaHbuZdOE11vY41VW5AGzEVhBRCjiiiZSr16Qg0PpruMlqZU6EmE3NYKygsnbxYu+6m
+         /n9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797897118; x=1798501918;
+        d=1e100.net; s=20260707; t=1797897133; x=1798501933;
         h=content-type:cc:to:subject:message-id:date:from:mime-version
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=mDSBpwuhR5Yi//0fJGv0iaL6q1U86o16HTsmyHx0l90=;
-        b=eYICwZ2N9G2I/i36G7ljkvoXkwajpcCcSy4OLdyUypQ9A8Rg4mimRFGpbjH9iZd6dn
-         hGJIEN+rMzCNK5eSsMqUKtc2NSnOvzP83TrNpiKHTNVg7RcWsyNEavFqUIoSo3gaUMFb
-         txZyOPKllfl/Q/Wtd+O1NIWKvBP89TZbfoV/dhCvzEKT1mEcaayIsfQbjxXRqhvkieSR
-         emaevuRCb9BKehhWoTbx8UXAkWRxtX1Fw8waiCv+/jyXWvaWUgwQYxDdXn7BG6qcqXFT
-         dZHVKod321o8ucY8a2sTAqzeiSNbf3Y+3NBSb+k5yg/YaeljSKSZNkEgDh3ROm7WTFaB
-         MyEA==
-X-Gm-Message-State: AB4q+uHInGtR/WHXQTHM/KHBQpOWl0dE6sIvhoUNqMpinFG1oecS/1LE
-	wLSI/o8EEv7bhVeInofy/eRa1MNP1ayqKtDhinRlzuiJs1Jnt949nql2R0EarhBJ1S7rTC57yqt
-	enyxkK77pzyZt3YEkAD+RcLSN6IyeSGaweQ==
-X-Gm-Gg: AZFdTZdWSxsflFBtPgB90dBQiSdp/ID+ZsrBfP5GJ7cDjkz2irm4rzNrHM4rhnZXw1f
-	7gD/nerZWTE27f3ZkXiwJjHkJ9LbGCsHDcAeZXRa7yc3Fq4Dms1RsKhUXq1rxBnkSF2TXUQB88n
-	c98g+i5UqVr8zNJlIcFJqCkO3G2DPGlWGd4OA/GatCTM29/fOcH7hII9i9zhQIY1b6zibE8157J
-	awZtBaNvmXpwZPaVXFV69XUfZheiM8o6R8XrEpx7XJ+PjkaJmJ1qUW008OqR4Z4V1Q0JbR2UK9g
-	yXqXA2iOhzJ63Flg4Az0U1U0oOQ85iR7ZXzzxVvvvnTmSY62Me9YzwXJtNS+iDjQO2dC7z40KgK
-	2ebYHLJaVjnjRr5wY1rPfZryromwt/wrDQa++QvQn+AgHrHB53UvrvkWJjSz2
-X-Received: by 2002:a05:6402:5106:b0:6b7:8ace:4be0 with SMTP id
- 4fb4d7f45d1cf-6d2fed37720mr104314a12.15.1797897117653; Mon, 21 Dec 2026
- 15:51:57 -0800 (PST)
+        bh=DmRzCkMGlnXfBwD3FA2hz0y1ySFbIedWqa6xKX0LmII=;
+        b=qPrkJYiCjabcRh95Lv9WBQ+LWhn2a0jKj4aT7lzNX6T2R6DtJf0NRpUwDlmbZtlbkP
+         A+CeJapg6V89pywKOtkU7b+LP8Kvm+8hQg2L/Lub0MouoY8WkTsGCKpu+xG81G7vglul
+         PEUVR20GIMH4WVJn49XrdE5gUo1wjucYpFw5MUPY7jfgeGUXF/+1yJIeoO/giSdHi7OU
+         MIYIv4ejY3Hhq1ewv3cRCSjdVkmlZCQCgMC46QojZqbLz98ccXHJjuThJQB9tt227CoW
+         oYDjJvXebCHT3O1Sfg1TnXXJTSpkSASZBultJ9yxquhChrvTrfHK+aS29irwdnMbRDkM
+         NgBQ==
+X-Gm-Message-State: AB4q+uFiMC9355SfmXXmMM1aw30N2MJQUOkeHzPedYbiGbs66D/K2K1d
+	pErmWCVQfoE91pfxgQT+4q5eNxKj0or4OjHMz2uL5714YqRiGgCFND67wjr0fKBL6eTKwwHNoDV
+	KSyoQwL6o3b7nQnyG6GiigX9svdI53LDWPA==
+X-Gm-Gg: AZFdTZevOFKuzsm/zgXyM2Vrx8WRQuf6ujJVfh27YzS+FUupxLiRw2wxb0B3trIB36J
+	tc3ZUU8UkMMvMksDNrlI6Pj8SFTmNzbHu5TNbgacXrnBgAkGhjcUIZBu9PErDC+HlbFA4O3K4PJ
+	8d13uyyS9Nxu876spXCXzpJJFqOG2enxQxsY/Yfwb2fDdqU8uzGNNeYnnKAgp7GjpyzYE/K6nm0
+	tQWwFUCB9kp2lQlrIIjQhX6KpZPJ5VwW1OS2DUZCFyuyJaVDvMR8ManUnU+xqM5EWAsvxvIA2c+
+	KxsvAg/AnIHLzSli81lk79OuSTUZQIU/l7K/bsiiqZ5PL8cXlzG5aOcEtSaT5i9RcEUe9kqOJZF
+	AAj7RE02pLv02d+Te40BaO+VJug9zfuIzwelk5i+94itXKODrd67drzv0/jkLrb3fk76T3CDiNT
+	S+f9wa6w==
+X-Received: by 2002:a17:907:9309:b0:c55:930d:ff34 with SMTP id
+ a640c23a62f3a-c59ea9363e6mr4989266b.44.1797897132957; Mon, 21 Dec 2026
+ 15:52:12 -0800 (PST)
 Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 21 Dec 2026 15:51:57 -0800
+ Mon, 21 Dec 2026 15:52:12 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 From: john3909@gmail.com
-Date: Mon, 21 Dec 2026 15:51:57 -0800
-X-Gm-Features: Aa3M54qxE8I_OJIQNAk1igqEh2uczpM-vGf25UFVsYHmFV2Fmpft_VhsG3oUdpE
+Date: Mon, 21 Dec 2026 15:52:12 -0800
+X-Gm-Features: Aa3M54qcaruT4WRDAVRBL2ceeDxoeGu7EnyR4-wCKYRk-mpib22ORyfmYQJPkfw
 Message-ID: 
- <CAG_2M5-uHSv08xvEatC2-LTQEuwVEXJbnEvmPOuc3zL098cCeg@mail.gmail.com>
-Subject: [RFC PATCH 02/13] drm/nouveau: check VRAM evacuation and suspend
- errors
+ <CAG_2M5-5mjTdy3rSUg2SJtOYtK_bCif+azeC-X3wR=+BPieMKA@mail.gmail.com>
+Subject: [RFC PATCH 03/13] drm/nouveau/bo: wait before remapping migrated
+ buffers
 To: nouveau@lists.freedesktop.org
 Content-Type: text/plain; charset="UTF-8"
 X-MailFrom: john3909@gmail.com
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation
-Message-ID-Hash: ZZ6GAU65O5T4NLA2FGOVD2FH67SDLS2L
-X-Message-ID-Hash: ZZ6GAU65O5T4NLA2FGOVD2FH67SDLS2L
-X-Mailman-Approved-At: Tue, 22 Dec 2026 15:55:17 +0000
+Message-ID-Hash: VDPNXSNINMYDO47IIDPAYXEPLCNXD5A4
+X-Message-ID-Hash: VDPNXSNINMYDO47IIDPAYXEPLCNXD5A4
+X-Mailman-Approved-At: Tue, 22 Dec 2026 15:55:18 +0000
 CC: dri-devel@lists.freedesktop.org, lyude.paul@maintainer.cc, dakr@kernel.org
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/ZZ6GAU65O5T4NLA2FGOVD2FH67SDLS2L/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/VDPNXSNINMYDO47IIDPAYXEPLCNXD5A4/>
 Archived-At: 
- <https://lore.freedesktop.org/CAG_2M5-uHSv08xvEatC2-LTQEuwVEXJbnEvmPOuc3zL098cCeg@mail.gmail.com/>
+ <https://lore.freedesktop.org/CAG_2M5-5mjTdy3rSUg2SJtOYtK_bCif+azeC-X3wR=+BPieMKA@mail.gmail.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -151,165 +152,62 @@ X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Check and propagate evacuation and runtime suspend failures. Add
-instrumentation to identify failures in the suspend path during the
-GK107 investigation.
+Wait for outstanding buffer operations before updating GPU virtual
+mappings following a move. Record remapping errors for the suspend
+corruption investigation.
 
 Signed-off-by: John Syne <john3909@gmail.com>
 ---
- drivers/gpu/drm/nouveau/nouveau_display.c     |  1 +
- drivers/gpu/drm/nouveau/nouveau_drm.c         | 22 ++++++++++++--
- .../drm/nouveau/nvkm/subdev/instmem/nv04.c    | 30 +++++++++++++++++--
- 3 files changed, 49 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/nouveau/nouveau_bo.c   | 8 +++++---
+ drivers/gpu/drm/nouveau/nouveau_uvmm.c | 5 ++++-
+ 2 files changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_display.c
-b/drivers/gpu/drm/nouveau/nouveau_display.c
-index d71dcfc..d57a3c0 100644
---- a/drivers/gpu/drm/nouveau/nouveau_display.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_display.c
-@@ -773,6 +773,7 @@ nouveau_display_suspend(struct drm_device *dev,
-bool runtime)
- 			if (IS_ERR(disp->suspend)) {
- 				int ret = PTR_ERR(disp->suspend);
- 				disp->suspend = NULL;
-+				drm_client_dev_resume(dev);
- 				return ret;
- 			}
- 		}
-diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c
-b/drivers/gpu/drm/nouveau/nouveau_drm.c
-index 2c7077a..faca4fd 100644
---- a/drivers/gpu/drm/nouveau/nouveau_drm.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
-@@ -945,6 +945,8 @@ nouveau_do_suspend(struct nouveau_drm *drm, bool runtime)
- {
- 	struct drm_device *dev = drm->dev;
- 	struct ttm_resource_manager *man;
-+	bool gk107 = drm->client.device.info.chipset == 0xe7;
-+	u64 vram_before = 0;
- 	int ret;
+diff --git a/drivers/gpu/drm/nouveau/nouveau_bo.c
+b/drivers/gpu/drm/nouveau/nouveau_bo.c
+index 6dcb925..ac700b0 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_bo.c
++++ b/drivers/gpu/drm/nouveau/nouveau_bo.c
+@@ -1154,6 +1154,11 @@ nouveau_bo_move(struct ttm_buffer_object *bo, bool evict,
+ 	struct nouveau_drm_tile *new_tile = NULL;
+ 	int ret = 0;
 
- 	nouveau_svm_suspend(drm);
-@@ -955,13 +957,22 @@ nouveau_do_suspend(struct nouveau_drm *drm, bool runtime)
- 		NV_DEBUG(drm, "suspending display...\n");
- 		ret = nouveau_display_suspend(dev, runtime);
- 		if (ret)
--			return ret;
-+			goto fail_subsystems;
- 	}
-
- 	NV_DEBUG(drm, "evicting buffers...\n");
-
- 	man = ttm_manager_type(&drm->ttm.bdev, TTM_PL_VRAM);
--	ttm_resource_manager_evict_all(&drm->ttm.bdev, man);
-+	if (gk107)
-+		vram_before = ttm_resource_manager_usage(man);
-+	ret = ttm_resource_manager_evict_all(&drm->ttm.bdev, man);
-+	if (gk107)
-+		NV_INFO(drm, "GK107 suspend VRAM: before=%llu after=%llu eviction=%d\n",
-+			vram_before, ttm_resource_manager_usage(man), ret);
-+	if (ret) {
-+		NV_ERROR(drm, "VRAM eviction failed during suspend: %d\n", ret);
-+		goto fail_display;
-+	}
-
- 	NV_DEBUG(drm, "waiting for kernel channels to go idle...\n");
- 	if (drm->cechan) {
-@@ -1000,6 +1011,11 @@ fail_display:
- 		NV_DEBUG(drm, "resuming display...\n");
- 		nouveau_display_resume(dev, runtime);
- 	}
-+
-+fail_subsystems:
-+	nouveau_led_resume(dev);
-+	nouveau_dmem_resume(drm);
-+	nouveau_svm_resume(drm);
- 	return ret;
- }
-
-@@ -1171,6 +1187,8 @@ nouveau_pmops_runtime_suspend(struct device *dev)
-
- 	nouveau_switcheroo_optimus_dsm();
- 	ret = nouveau_do_suspend(drm, true);
++	/* GPU address mappings must remain valid until outstanding work completes. */
++	ret = ttm_bo_wait_ctx(bo, ctx);
 +	if (ret)
 +		return ret;
- 	pci_save_state(pdev);
- 	pci_disable_device(pdev);
- 	pci_ignore_hotplug(pdev);
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/nv04.c
-b/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/nv04.c
-index c6859a7..27444bf 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/nv04.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/nv04.c
-@@ -159,30 +159,49 @@ void
- nv04_instmem_resume(struct nvkm_instmem *imem)
- {
- 	struct nvkm_instobj *iobj;
-+	unsigned int restored = 0;
-+	u64 bytes = 0;
-
- 	list_for_each_entry(iobj, &imem->boot, head) {
--		if (iobj->suspend)
-+		if (iobj->suspend) {
-+			bytes += nvkm_memory_size(&iobj->memory);
-+			restored++;
- 			nvkm_instobj_load(iobj);
-+		}
- 	}
-
- 	nvkm_bar_bar2_init(imem->subdev.device);
-
- 	list_for_each_entry(iobj, &imem->list, head) {
--		if (iobj->suspend)
-+		if (iobj->suspend) {
-+			bytes += nvkm_memory_size(&iobj->memory);
-+			restored++;
- 			nvkm_instobj_load(iobj);
-+		}
- 	}
 +
-+	if (imem->subdev.device->chipset == 0xe7)
-+		nvkm_info(&imem->subdev, "GK107 resume: restored %u instance
-objects (%llu bytes)\n",
-+			  restored, bytes);
- }
+ 	if (new_reg->mem_type == TTM_PL_TT) {
+ 		ret = nouveau_ttm_tt_bind(bo->bdev, bo->ttm, new_reg);
+ 		if (ret)
+@@ -1162,9 +1167,6 @@ nouveau_bo_move(struct ttm_buffer_object *bo, bool evict,
 
- int
- nv04_instmem_suspend(struct nvkm_instmem *imem)
- {
- 	struct nvkm_instobj *iobj;
-+	unsigned int saved = 0, skipped = 0;
-+	u64 bytes = 0, skipped_bytes = 0;
+ 	drm_gpuvm_bo_gem_evict(obj, evict);
+ 	nouveau_bo_move_ntfy(bo, new_reg);
+-	ret = ttm_bo_wait_ctx(bo, ctx);
+-	if (ret)
+-		goto out_ntfy;
 
- 	list_for_each_entry(iobj, &imem->list, head) {
- 		if (iobj->preserve) {
- 			int ret = nvkm_instobj_save(iobj);
- 			if (ret)
- 				return ret;
-+			bytes += nvkm_memory_size(&iobj->memory);
-+			saved++;
-+		} else {
-+			skipped_bytes += nvkm_memory_size(&iobj->memory);
-+			skipped++;
+ 	if (drm->client.device.info.family < NV_DEVICE_INFO_V0_TESLA) {
+ 		ret = nouveau_bo_vm_bind(bo, new_reg, &new_tile);
+diff --git a/drivers/gpu/drm/nouveau/nouveau_uvmm.c
+b/drivers/gpu/drm/nouveau/nouveau_uvmm.c
+index 2026fe6..cf11637 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_uvmm.c
++++ b/drivers/gpu/drm/nouveau/nouveau_uvmm.c
+@@ -1848,8 +1848,11 @@ nouveau_uvmm_bo_map_all(struct nouveau_bo
+*nvbo, struct nouveau_mem *mem)
+ 	drm_gem_for_each_gpuvm_bo(vm_bo, obj) {
+ 		drm_gpuvm_bo_for_each_va(va, vm_bo) {
+ 			struct nouveau_uvma *uvma = uvma_from_va(va);
++			int ret = nouveau_uvma_map(uvma, mem);
+
+-			nouveau_uvma_map(uvma, mem);
++			if (ret)
++				NV_ERROR(mem->drm, "GPU VA remap failed: addr=%llx size=%llu
+kind=%u error=%d\n",
++					 va->va.addr, va->va.range, uvma->kind, ret);
+ 			drm_gpuva_invalidate(va, false);
  		}
  	}
-
-@@ -192,8 +211,15 @@ nv04_instmem_suspend(struct nvkm_instmem *imem)
- 		int ret = nvkm_instobj_save(iobj);
- 		if (ret)
- 			return ret;
-+		bytes += nvkm_memory_size(&iobj->memory);
-+		saved++;
- 	}
-
-+	if (imem->subdev.device->chipset == 0xe7)
-+		nvkm_info(&imem->subdev,
-+			  "GK107 suspend: saved %u instance objects (%llu bytes), skipped
-%u (%llu bytes)\n",
-+			  saved, bytes, skipped, skipped_bytes);
-+
- 	return 0;
- }
-
 -- 
 2.55.0
