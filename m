@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7263A606A69B
-	for <nouveau@archiver.kernel.org>; Mon, 21 Dec 2026 17:17:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86EE3606B9AB
+	for <nouveau@archiver.kernel.org>; Mon, 21 Dec 2026 17:39:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T8PZPVmP
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7Cg2f6i
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 5D62110F826;
-	Mon, 21 Dec 2026 17:17:23 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 70CC310F8FF;
+	Mon, 21 Dec 2026 17:39:21 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 3D4484067D;
-	Mon, 21 Dec 2026 17:17:18 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 5AEA84067D;
+	Mon, 21 Dec 2026 17:39:16 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1797873437;
- b=HP7hzJZKQ0mTRvFdz37+p7euNqyZsBxld7HrpWwvFv9AM2q0I1OvVSfBCYiguGlMcpxS0
- Bi5GviU14aU7oHcrNHj72RcKhAzueJ+u7hHE0nBCziBum71ZUmWcCrKwsYZEeP+FBXZ0qY/
- ia6Xug3MYIuI3Fl2l+ZiIVyBFjbAI479cQFqsKwylFtOx4zVOfIMiOf/RJCHMPbZsmCB1gD
- NntCxUxCrMhISTH3eiHHOs2JsGT9ysh1CE734USZWySurZsIzYtnnfVS+KXSTWBvo11qlPa
- jBznlzimf2MMJbFSFqF7STZxb77+jpsnqq+gzN6q1FWx5A215zUKPEJ88nTw==
+ s=20240201; t=1797874755;
+ b=iZYXYvYiNuilhtRJt4M4rf7zL4RPumH8HIDeX7JFCA0oJLcfVPtklIIq4eldXqdOHHl4S
+ 9e8VGnII6+LwKfNOlXsrq1n9Jhe+3jV0pbMR6b5Ju/SfHo9+EVr+Lsj0UigYRzQAuXHR5nn
+ RjlxRjOnIfW2wAmBgkceoTERveo6pz3Ue9DYNwuKb0VvVb49ew1tSQCAlxJJKuBxDtJpl0c
+ Gnx5d+FwjUmhU69PcFAKrbZs0usy/FbtgPn3vlv0Ao70DayhgmOFojsJ8iFdJrOVp4xDmhs
+ ceLjfS448UxrnGiIPEnxwUC9Uc8N1NRiE9QEW7RJ5aGqCZOwZ0UKLP15rLig==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1797873437; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1797874755; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=ISZF5//2VZD0O58W18C/emASDg29kRbv9GpToy8yQd4=;
- b=LpCCoxpY+0vdGW9dFSBCVhc6KCoIlQ5q5qRh0eOXV+qWDYY2Hc4tYXrWdcVEccDB8rOaq
- JCIqHcctw/9UKAalWW1qewlafG9XTCiW92Xp0JizA0O9AONJ5segLtUT7AoHH98m359tno6
- sqO5ipie5z5+zsrXvtF+3X7UW5m1lF3QUv+M7jqPYS+J0LYgmqPyVfZo4jbvKhVUQuaLQyq
- 6MJ1yNGUOgaY+GR0xOTTsoRSxL1KvFCUZna/U3ExhxSAfxTRNAaVJ4KoTxOSl1n2ZRsawcE
- gZiqEh6Q8fEqKO5aGkVbPWTiN7obcwE+ksmF/ElRfdYjxO6DBklOk5HxceFA==
+ bh=9RTbR/PizksTzEO/CLhIs3+V+ATJ0VzCyeeL1SfSCsg=;
+ b=0+8cD4hC46lD1gCv6jeGsNsKlGqqT47sZB9Rv3xc0u3XCNsVeCPbSt6B1ApGCT0JuQKcW
+ 90W/sWPs4Am0+pCldIsaOTK26h8Zu8AZa9bjmlW3eWfi6quTSEw/NrWuP4NmLi4T+RyS/ba
+ NJeDvBk2Rec7JHAaGh44toQgNcMWFGBXAoIGR86RGdvzbhXWJjWcAtr6SlH3ZhOcEBmi4pT
+ 8u/FLRG9kg2tv46eed4Ow5/MadhJOZ4TKuMJ+k8WYrJbZxXzUYRovIm4ck7s6cj7pLBtUyf
+ aBHEaHxsBReiWoJ4YgKZZWf4oPOQH0hpecqmplEjwOpVux/0iSmZa4cOuFFQ==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
  dkim=pass header.d=kernel.org;
  arc=none;
@@ -42,33 +42,33 @@ Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
  dmarc=pass (Used From Domain Record) header.from=kernel.org
  policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 3E06340348
-	for <nouveau@lists.freedesktop.org>; Mon, 21 Dec 2026 17:17:15 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 0E8DF10F7E1;
-	Mon, 21 Dec 2026 17:17:10 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTPS id C1F2040348
+	for <nouveau@lists.freedesktop.org>; Mon, 21 Dec 2026 17:39:12 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id B8ABA10F8ED;
+	Mon, 21 Dec 2026 17:39:07 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7792262232;
-	Mon, 21 Dec 2026 17:17:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D468D1F000D9;
-	Mon, 21 Dec 2026 17:17:07 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 87C04456D0;
+	Mon, 21 Dec 2026 17:39:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FF701F00ACA;
+	Mon, 21 Dec 2026 17:39:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873429;
-	bh=ISZF5//2VZD0O58W18C/emASDg29kRbv9GpToy8yQd4=;
+	s=k20260515; t=1797874747;
+	bh=9RTbR/PizksTzEO/CLhIs3+V+ATJ0VzCyeeL1SfSCsg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T8PZPVmPMGZMG99MRouvPHuoJvvxux4yKm+52EE24woNdjzA8hlSVPiecFxsBx6qh
-	 lLYcAyFPrnjn0K0QL090AuAgxBpiHh9/7rt/WAoxNAU03rgg6Yy8mDuDmF0bYMjhHH
-	 Mb0QRMgbCV1e+L8Scv12zlfFZOF46FescIxS35aRAi7m6zbntiLTit4ShQabjf0w4C
-	 npm20ZQyrdwdlgdSQvyCDReXDeDNke6pUAEXHJwuWBD6dh9l8iMFkzbigZP4pfjILV
-	 zkmp13jtzsBPdNvabiL4odnxR3IkxIzFtkkx+sK860IsJ2ov7m8xCzNTVSSSH6WcXl
-	 Rn+nzXRQ1X7aQ==
+	b=E7Cg2f6i2Fb0IB19WPtw3wUVYk6ta7jqXNm/QUo3lp6PK4lIyKo71aelJoYiVYq5V
+	 j7N+oubcI6BDuIYOg+6EX61QdIjr54WERuWokffn0dUhEMD6/pUIvm6eIzy5/1WP+G
+	 Lr9djwiJB5iEcoRSPOBlR5rb01RjXhJHaSo3EygLp7+j6Tn9+lWpmbm3EefIlVW05I
+	 B19ibyoht0B4is9WErweUoF3TSIasfsf9WvKITLWyt4mMtS8xPtveTMiX+SWreCvUo
+	 JRL8dv8zePSqF5gaBoGDKA77xIce+hkWj0hngA84PbbMP/wGRv/CjsoWrFNJgfIyw8
+	 Z6IY07yy3mb0w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] drm/nouveau: Fix cleanup bug in
- nouveau_drm_device_new()
-Date: Mon, 21 Dec 2026 11:50:38 -0500
-Message-ID: <20261221171316.1184659-123-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] drm/nouveau: prevent NULL deref of gr in
+ GETPARAM_GRAPH_UNITS
+Date: Mon, 21 Dec 2026 12:02:33 -0500
+Message-ID: <20261221171316.1184659-838-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -79,24 +79,24 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: YP76YNMAQHEOLBHHOWXL4R56P4H7FHZW
-X-Message-ID-Hash: YP76YNMAQHEOLBHHOWXL4R56P4H7FHZW
+Message-ID-Hash: AM3VCP2VBXO24N5UZXPZNDL5H4ENOXVD
+X-Message-ID-Hash: AM3VCP2VBXO24N5UZXPZNDL5H4ENOXVD
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
  administrivia; implicit-dest; max-recipients; max-size; news-moderation;
  no-subject; digests; suspicious-header
-CC: Dave Airlie <airlied@redhat.com>, Sasha Levin <sashal@kernel.org>,
- bskeggs@redhat.com, kherbst@redhat.com, daniel@ffwll.ch,
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
+CC: Zhenhao Wan <whi4ed0g@gmail.com>, Yuhao Jiang <danisjiang@gmail.com>,
+ Sasha Levin <sashal@kernel.org>, bskeggs@redhat.com, kherbst@redhat.com,
+ daniel@ffwll.ch, dri-devel@lists.freedesktop.org,
+ nouveau@lists.freedesktop.org, linux-kernel@vger.kernel.org
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/YP76YNMAQHEOLBHHOWXL4R56P4H7FHZW/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/AM3VCP2VBXO24N5UZXPZNDL5H4ENOXVD/>
 Archived-At: 
- <https://lore.freedesktop.org/20261221171316.1184659-123-sashal@kernel.org/>
+ <https://lore.freedesktop.org/20261221171316.1184659-838-sashal@kernel.org/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -107,419 +107,178 @@ List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Lyude Paul <lyude@redhat.com>
+From: Zhenhao Wan <whi4ed0g@gmail.com>
 
-[ Upstream commit db684a65df75ebd5c592b331e5b1beac10950523 ]
+[ Upstream commit f569473c1393c0a0f2d9061a4c34cb3f7cefc8fe ]
 
-Sashiko caught this while reviewing the patches for enabling atomic by
-default - if we fail to allocate the DRM device pointer, we'll attempt to
-free the error pointer that it returns rather than the actual struct.
-Let's fix this while we're at it.
+nouveau_abi16_ioctl_getparam() fetches the graphics engine with
+gr = nvxx_gr(drm) (i.e. drm->nvkm->gr) and, for the
+NOUVEAU_GETPARAM_GRAPH_UNITS parameter, passes it straight to
+nvkm_gr_units(), which dereferences gr->func with no NULL check.
 
+When graphics-engine construction returns -ENODEV, NVKM treats it as an
+optional absent engine: the NVKM_LAYOUT_ONCE device constructor deletes
+the subdevice, leaves device->gr == NULL and continues probing, and
+Nouveau still registers a render node. An unprivileged client holding a
+/dev/dri/renderD* fd can then issue DRM_IOCTL_NOUVEAU_GETPARAM with
+NOUVEAU_GETPARAM_GRAPH_UNITS and oops the kernel on the NULL gr.
+
+Report 0 units when gr is absent. This matches nvkm_gr_units() itself,
+which already returns 0 when the engine exposes no units callback.
+
+Reported-by: Yuhao Jiang <danisjiang@gmail.com>
+Assisted-by: LLM
+Signed-off-by: Zhenhao Wan <whi4ed0g@gmail.com>
+Reviewed-by: Lyude Paul <lyude@redhat.com>
 Signed-off-by: Lyude Paul <lyude@redhat.com>
-Reviewed-by: Dave Airlie <airlied@redhat.com>
-Link: https://patch.msgid.link/20260813204803.2097176-2-lyude@redhat.com
+Link: https://patch.msgid.link/20260812-nouveau-nvkm-absent-subdev-null-deref-v1-2-7e057f6aeba0@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The buggy `goto done` path is in this tree (v7.3.6) and turns a failed
-`drm_dev_alloc()` during nouveau probe into an invalid-pointer
-dereference. The fix is a two-line error-path correction and applies on
-its own.
+## Backport analysis: drm/nouveau GETPARAM_GRAPH_UNITS NULL gr
+dereference (tree: v7.3.6)
 
-## Phase 1: Commit message forensics
+**Verdict: YES.** An unprivileged process with a render-node fd can oops
+the kernel with one ioctl. This happens on a common configuration
+(Maxwell2 or newer GPU without signed firmware installed). The fix is a
+one-line NULL guard and the buggy code exists in this tree.
 
-**Step 1.1**
-Record: [drm/nouveau] [Fix] cleanup bug in `nouveau_drm_device_new()`
-when DRM device allocation fails.
+### Phase 1: Commit message
+- **1.1** Subject: `drm/nouveau`, verb "prevent". It prevents a NULL
+  dereference of `gr` in the `GETPARAM_GRAPH_UNITS` ioctl.
+- **1.2** Tags:
+  - Reported-by: Yuhao Jiang
+  - Reviewed-by and Signed-off-by: Lyude Paul (nouveau maintainer)
+  - Assisted-by: LLM
+  - Link: patch.msgid (v1, patch 2 of a series on absent nvkm subdevs)
+  - No Fixes: or Cc: stable tag, which is expected for this review.
+- **1.3** The message describes the bug:
+  - When the gr constructor returns -ENODEV, the `NVKM_LAYOUT_ONCE`
+    device constructor deletes the subdev and leaves `device->gr` NULL.
+    The render node is still registered.
+  - `DRM_IOCTL_NOUVEAU_GETPARAM` with `GRAPH_UNITS` then calls
+    `nvkm_gr_units(NULL)`, which oopses.
+- **1.4** This is an explicit bug fix, not a hidden one.
 
-**Step 1.2**
-Record: Tags present in the commit:
-- Signed-off-by: Lyude Paul \<lyude@redhat.com\>
-- Reviewed-by: Dave Airlie \<airlied@redhat.com\>
-- Link:
-  https://patch.msgid.link/20260813204803.2097176-2-lyude@redhat.com
+### Phase 2: Diff
+- **2.1** One line changed in `nouveau_abi16_ioctl_getparam()`.
+- **2.2** Before: `nvkm_gr_units(gr)` is called unconditionally. After:
+  it returns 0 when `gr` is NULL.
+- **2.3** Category: NULL-pointer dereference. Verified that
+  `nvkm_gr_units()` in `nvkm/engine/gr/base.c:73-77` dereferences
+  `gr->func` with no check.
+- **2.4** The fix is obviously correct. Returning 0 matches what
+  `nvkm_gr_units()` already returns when there is no `units` callback.
+  Regression risk is essentially zero.
 
-No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable tag.
-Absence of Fixes: and Cc: stable is expected for this review. The
-message-id suffix `-2-` matches patch 1/5 of the series (cover letter is
-`-1-`).
+### Phase 3: Git history
+- **3.1** Buggy code is present in this tree: `gr = nvxx_gr(drm)` at
+  `nouveau_abi16.c:253` and the unguarded call at `nouveau_abi16.c:309`.
+  This is long-standing ABI16 code.
+- **3.2** No Fixes: tag to follow.
+- **3.3** Recent file history (f1ef16495b494, 6ccf996a0dec1,
+  15dcf7609fc04) touches nothing that conflicts with this line.
+- **3.4** The author is not a regular contributor. The maintainer
+  reviewed and applied the patch.
+- **3.5** No prerequisites. The other patches in the series address
+  other absent subdevs; this one stands alone.
 
-**Step 1.3**
-Record: If `drm_dev_alloc()` fails, the error path frees the `ERR_PTR`
-it returned instead of the `struct nouveau_drm` that was allocated.
-Found by Sashiko during review of the “enable atomic by default” series,
-not from a crash report. No kernel version range is named. Root cause as
-stated by the author: the shared cleanup runs on the error pointer.
+### Phase 4: Mailing list
+Not fetched in this run (b4/lore not consulted). The patch is v1 with a
+maintainer Reviewed-by. I did not check for review objections or stable
+discussion; this is listed under unverified below.
 
-**Step 1.4**
-Record: This is an explicit bug fix, not a hidden one. The subject says
-“Fix”. The series it rode in with is a behavior change; this patch is
-the drive-by correctness fix.
+### Phase 5: Reachability
+The path is `DRM_IOCTL_NOUVEAU_GETPARAM` →
+`nouveau_abi16_ioctl_getparam`. The ioctl is available on render nodes,
+so an unprivileged user can reach it. Verified ways for `gr` to end up
+NULL in this tree:
+- **Missing firmware:** `gm200_gr_nofw()` returns -ENODEV with "firmware
+  unavailable". It is the fallback for gm200, gm20b, gp100, gp102,
+  gp104, gp107, gp108, gp10b and gv100. Any Maxwell2/Pascal/Volta system
+  without NVIDIA signed firmware installed gets a NULL `gr` and an oops
+  from one ioctl.
+- **GSP-RM:** `tu102_gr_new()` and `ga102_gr_new()` return -ENODEV when
+  `nvkm_gsp_rm()` is true.
+- **Constructor handling:** the `NVKM_LAYOUT_ONCE` macro calls
+  `nvkm_subdev_del()` and tolerates -ENODEV.
 
-## Phase 2: Diff analysis
+### Phase 6: This tree
+- The code exists and the context matches upstream exactly, so it should
+  apply cleanly.
+- No earlier fix for this is present.
 
-**Step 2.1**
-Record: One file, `drivers/gpu/drm/nouveau/nouveau_drm.c`. The
-functional change is +2/−1 in `nouveau_drm_device_new()`. Single-
-function, single-file surgical fix.
+### Phase 7: Subsystem
+- nouveau DRM driver, IMPORTANT tier (widely used on distro desktops).
+- Actively developed.
 
-**Step 2.2**
-Record: On `IS_ERR(drm->dev)` after `drm_dev_alloc()`:
-- Before: `ret = PTR_ERR(drm->dev); goto done;`, and `done` calls
-  `nouveau_drm_device_del(drm)` whenever `ret` is nonzero.
-- After: `kfree(drm); return ERR_PTR(ret);` and the shared cleanup is
-  skipped.
+### Phase 8: Impact
+- **Affected users:** nouveau users on GPUs where gr fails to load,
+  which is common without linux-firmware's nvidia blobs.
+- **Trigger:** a single ioctl from an unprivileged local user.
+- **Failure mode:** kernel oops, i.e. a local DoS. Severity HIGH.
+- **Risk vs benefit:** benefit high, risk negligible (one line).
 
-`nouveau_drm_device_del()` does this first:
+### Phase 9: Synthesis
+Against: nothing material.
 
-```715:728:drivers/gpu/drm/nouveau/nouveau_drm.c
-static void
-nouveau_drm_device_del(struct nouveau_drm *drm)
-{
-        if (drm->dev)
-                drm_dev_put(drm->dev);
-        // ... nvif dtors, mutex_destroy, kfree(drm)
-}
-```
+Stable rules checklist:
 
-`drm_dev_put()` only skips a NULL device:
+| Criterion | Result |
+|---|---|
+| Obviously correct | PASS |
+| Fixes a real bug | PASS |
+| Important (user-triggerable oops) | PASS |
+| Small and contained (1 line) | PASS |
+| No new features or APIs | PASS |
+| Applies to this tree | PASS |
 
-```955:959:drivers/gpu/drm/drm_drv.c
-void drm_dev_put(struct drm_device *dev)
-{
-        if (dev)
-                kref_put(&dev->ref, drm_dev_release);
-}
-```
+No exception category applies; it qualifies on its own merits.
 
-An `ERR_PTR` is non-NULL, so `kref_put()` dereferences it (`struct
-drm_device`’s `ref` sits after `if_version`). That is an invalid kernel
-access. `__drm_dev_alloc()` has already freed its own allocation and
-returned the error pointer, so there is no `drm_device` to put.
-
-At the point of failure, `kzalloc_obj()` has zeroed `drm` and only
-`drm->nvkm` has been stored. `dev_set_drvdata`, `nvif_parent_ctor`,
-`mutex_init`, and the nvif constructors all run after this check.
-`kfree(drm)` is the whole cleanup this path needs. Both callers free the
-`nvkm` device themselves when `nouveau_drm_device_new()` returns an
-error pointer (`nouveau_drm_probe` → `fail_nvkm`,
-`nouveau_platform_device_create` → `err_free`).
-
-**Step 2.3**
-Record: Memory-safety / error-path bug. `IS_ERR` pointer passed to
-`drm_dev_put()` → `kref_put()`. The fix returns before that cleanup. The
-nvif destructors are safe on a zeroed object
-(`nvif_object_constructed()` is false when `client` is NULL;
-`nvif_user_dtor()` checks `user.func`), and they are not required here
-because those objects were never constructed. `mutex_destroy()` of the
-not-yet-initialized mutex is also skipped; with `CONFIG_DEBUG_MUTEXES`
-that call is real, and without it, it is a no-op. The oops is in
-`drm_dev_put()`, which runs first.
-
-**Step 2.4**
-Record: Obviously correct and minimal. The success path and the later
-`goto done` paths (real `drm_device`, mutex initialized, nvif objects
-constructed) are unchanged. Regression risk is limited to this
-allocation-failure path. No API or structure change.
-
-## Phase 3: Git history
-
-**Step 3.1**
-Record: The `goto done` on `IS_ERR(drm->dev)` comes from
-`961ae5f9807bb1` (“drm/nouveau: handle pci/tegra drm_dev_{alloc,
-register} from common code”, Ben Skeggs, 2024-07-26). `git merge-base
---is-ancestor 961ae5f9807bb1 HEAD` is true. That commit is an ancestor
-of v6.12 as well. The bug has been in this driver since that refactor.
-
-**Step 3.2**
-Record: No Fixes: tag. The introducing commit was identified by blame,
-not by a tag. It is in this tree.
-
-**Step 3.3**
-Record: Recent history of `nouveau_drm.c` in this tree includes other
-real fixes (autosuspend teardown, nvif double-free, nvkm leak on
-aperture removal). `git log --grep="cleanup bug in
-nouveau_drm_device_new" -- drivers/gpu/drm/nouveau/nouveau_drm.c` is
-empty, so this fix is not already applied. The patch is 1/5 of “Enable
-atomic modesetting by default”. Patches 2–5 change the default modeset
-behavior and the driver-selection shape of this function. This patch
-does not need them: its pre-image matches the function still in this
-tree, which still takes a `const struct drm_driver *`.
-
-**Step 3.4**
-Record: Lyude Paul is a regular nouveau author (GSP, display, KMS
-commits in this tree). Dave Airlie (DRM maintainer) is the recorded
-reviewer. Danilo Krummrich (nouveau maintainer) was on the Cc list of
-the submission.
-
-**Step 3.5**
-Record: No prerequisite commit. `drm_dev_alloc`,
-`nouveau_drm_device_del`, and both callers are already in this tree. The
-series base `9b388fc3d0e63a4f5b022d326151e176e8d82e25` exists as a git
-object and is not an ancestor of HEAD. The hunk context still matches
-lines 748–756 of the local file, so the patch stands alone here.
-
-## Phase 4: Mailing list
-
-`b4 dig -c` could not be used: this commit is not in the local history,
-so there is no hash to look up. The Link message-id was used instead.
-
-**Step 4.1**
-Record: Submission is https://lore.freedesktop.org/nouveau/2026081320480
-3.2097176-2-lyude@redhat.com/ — `[PATCH RESEND v7 1/5]`. Cover letter: h
-ttps://lore.freedesktop.org/nouveau/20260813204803.2097176-1-
-lyude@redhat.com/ (“Enable atomic modesetting by default”). Revisions
-visible in the changelog and on lore: the same two-line fix is in v5,
-v6, v7, and RESEND v7. Earlier review notes in the patch:
-- v3: do not use devm; it breaks unbind (Sashiko)
-- v5: rebasing error fixed; error handling returned to the direct
-  `kfree` because a second `drm_driver` allocation was dropped
-
-The fetched v7/RESEND pages show the patch and no public NAK. The
-applied commit adds Reviewed-by: Dave Airlie. No reviewer asked for Cc:
-stable in the text that was retrieved.
-
-**Step 4.2**
-Record: To: dri-devel, linux-kernel, nouveau. Cc: Maarten Lankhorst,
-Simona Vetter, Maxime Ripard, Danilo Krummrich. Openwall’s copy of the
-resend also lists David Airlie and Thomas Zimmermann. The DRM and
-nouveau maintainers were on the submission.
-
-**Step 4.3**
-Record: No bugzilla, syzbot, or user crash report. The bug was found by
-code review. Severity is from the code path, not from a reporter.
-
-**Step 4.4**
-Record: Series of 5, all in `nouveau_drm.c` (cover letter: +71/−45
-overall). Only patch 1 is this fix. Patches 2–5 print `nouveau.atomic`,
-rework `drm_driver` selection, restrict atomic to NV50+, and turn atomic
-on by default. Those are a behavior change and are not required for this
-fix.
-
-**Step 4.5**
-Record: A stable-list search for this subject did not turn up a stable
-discussion or a reason it was rejected. kernel.org lore itself returned
-an anti-bot page to a direct fetch; the thread was read from
-lore.freedesktop.org.
-
-## Phase 5: Code semantics
-
-No semcode tools are available in this session. Call sites were found
-with search and direct reads.
-
-**Step 5.1**
-Record: Function modified: `nouveau_drm_device_new()`.
-
-**Step 5.2**
-Record: Two callers, both probe paths:
-- `nouveau_drm_probe()` (PCI driver `.probe`) at line 886
-- `nouveau_platform_device_create()` (Tegra platform device) at line
-  1470
-
-Not an interrupt or syscall hot path. Reachable when nouveau binds a
-device.
-
-**Step 5.3**
-Record: On the fixed path the function calls `kzalloc_obj()`,
-`drm_dev_alloc()`, then `kfree()`. `drm_dev_alloc()` →
-`__drm_dev_alloc()` → `drm_dev_init()`, which can fail with `-ENOMEM`
-(device, inode, minor, GEM, unique name, managed action), `-ENODEV` (DRM
-core not initialized), or `-EINVAL` (missing parent or illegal driver-
-feature mix). Both callers pass a real `struct device`, so the missing-
-parent case is not hit from these call sites.
-
-**Step 5.4**
-Record: PCI/Tegra probe → `nouveau_drm_device_new()` → `drm_dev_alloc()`
-failure → `nouveau_drm_device_del()` → `drm_dev_put(ERR_PTR)` →
-`kref_put()`. Userspace does not call this directly. It runs when the
-driver probes, including module load and device bind. An unprivileged
-user does not have a normal way to force this except by causing the
-allocation failure during a probe that is already happening.
-
-**Step 5.5**
-Record: The later failure labels in the same function still use `goto
-done` after `drm->dev` is a real pointer. Those paths are the ones
-`nouveau_drm_device_del()` was written for. No sibling copy of this
-`IS_ERR` + `goto done` pattern showed up in the two callers.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`). The buggy `goto done` is at
-`drivers/gpu/drm/nouveau/nouveau_drm.c:751-753`. Introduced by
-`961ae5f9807bb1` in 2024, which is an ancestor of this checkout.
-
-**Step 6.2**
-Record: Clean apply. Local lines 748–756 match the patch context
-(`drm->nvkm = device`, `drm_dev_alloc`, `IS_ERR`, `goto done`, then
-`drm->dev->dev_private = drm`). No rework needed.
-
-**Step 6.3**
-Record: No earlier fix for this cleanup bug in this file’s history.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: DRM nouveau (NVIDIA GPU driver). Criticality: IMPORTANT for
-machines using nouveau, not core kernel.
-
-**Step 7.2**
-Record: The file is still actively changed in this tree (GSP, PM, leak
-fixes). The buggy cleanup itself has been stable since the 2024
-refactor.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Driver-specific. PCI NVIDIA GPUs probed by nouveau, and Tegra
-platform devices behind `CONFIG_NOUVEAU_PLATFORM_DRIVER`.
-
-**Step 8.2**
-Record: Trigger is `drm_dev_alloc()` failing during probe. The realistic
-cause is allocation failure inside DRM device setup. It is not the
-success path and not a typical boot. When it happens, it is
-deterministic, not a race. An unprivileged user is not the usual
-trigger.
-
-**Step 8.3**
-Record: Failure mode is an oops: `drm_dev_put()` dereferences the error
-pointer in `kref_put()`. Probe is process context, so the oops hits the
-probe task; with `panic_on_oops` it panics the machine. That replaces a
-clean `-ENOMEM`/`-ENODEV` probe failure. Severity: HIGH (oops on a real
-error path; trigger is uncommon).
-
-**Step 8.4**
-Record: Benefit is stopping a probe oops on every nouveau bind that
-fails DRM device allocation. Risk is very low (two lines, failure path
-only, callers already expect `ERR_PTR`). Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-
-For backporting:
-- Deterministic invalid-pointer dereference in `drm_dev_put()` when
-  nouveau probe cannot allocate a DRM device.
-- Bug is in this tree and has been since `961ae5f9807bb1`.
-- Fix is two lines, matches the local function, and leaves the success
-  path alone.
-- `kfree(drm)` matches ownership: the wrapper is the only object this
-  function owns at that point; callers free `nvkm`.
-- Reviewed by Dave Airlie; nouveau maintainer was Cc’d; earlier review
-  dropped a devm approach that would have broken unbind.
-- Does not depend on the atomic-by-default patches.
-
-Against backporting:
-- No user or syzbot report; found in review.
-- Trigger is allocation failure during probe, so it is uncommon.
-- It shipped inside a five-patch feature series. Only this patch belongs
-  in stable. The other four change the atomic default.
-
-Unresolved: no public reply text on the RESEND v7 page beyond the patch
-itself; the Reviewed-by is in the commit that was submitted for review,
-and that commit object is not in this checkout. kernel.org lore blocked
-a direct fetch. Neither gap changes the code-level result.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. The error-pointer path is visible
-   in the local function and in `drm_dev_put()`. The patch went through
-   v3–v7 with review comments incorporated. Dave Airlie reviewed the
-   committed form. No separate Tested-by.
-2. Fixes a real bug that affects users? PASS. Nouveau probe oopses
-   instead of failing when `drm_dev_alloc()` fails.
-3. Important issue? PASS. Kernel oops on device probe. Severity HIGH,
-   not a routine warning.
-4. Small and contained? PASS. +2/−1 in one function.
-5. No new features or APIs? PASS. The atomic-default work is other
-   patches in the series.
-6. Can apply to this tree? PASS. Context matches v7.3.6.
-
-**Step 9.3**
-Record: Not a device-ID, quirk, DT, build, or documentation exception.
-It qualifies as a normal bug fix.
-
-**Step 9.4**
-
-Backport this patch to v7.3.6. It stops `nouveau_drm_device_new()` from
-handing `drm_dev_alloc()`’s error pointer to `drm_dev_put()` during PCI
-and Tegra probe. The change is small, matches this tree, and does not
-need the rest of the atomic-modesetting series.
-
-Verification:
-- [Phase 1] Parsed subject and tags from the given commit: Reviewed-by
-  Dave Airlie, Link message-id
-  `20260813204803.2097176-2-lyude@redhat.com`. No Fixes:, Reported-by:,
-  or Cc: stable.
-- [Phase 2] Read `nouveau_drm_device_new()` and
-  `nouveau_drm_device_del()` in `drivers/gpu/drm/nouveau/nouveau_drm.c`
-  (lines 715–799). Failure path is `goto done` →
-  `drm_dev_put(drm->dev)`.
-- [Phase 2] Read `drm_dev_put()` / `__drm_dev_alloc()` in
-  `drivers/gpu/drm/drm_drv.c`. `drm_dev_put()` dereferences any non-NULL
-  pointer; alloc failure frees the container and returns `ERR_PTR`.
-- [Phase 2] Read `kref_put()` in `include/linux/kref.h` and `struct
-  drm_device.ref` in `include/drm/drm_device.h`.
-- [Phase 2] Read both callers (`nouveau_drm_probe`,
-  `nouveau_platform_device_create`): on `IS_ERR` they only
-  `nvkm_device_del()`.
-- [Phase 2] Read `nvif_mmu_dtor`, `nvif_device_dtor`,
-  `nvif_client_dtor`, `nvif_object_dtor`, `nvif_user_dtor`,
-  `nvif_parent_dtor`, and `mutex_destroy`. Zeroed nvif objects are not
-  constructed; the oops is the `drm_dev_put()` call, which happens
-  first.
-- [Phase 3] `git blame -L 748,756` → `961ae5f9807bb1`. `git merge-base
-  --is-ancestor 961ae5f9807bb1 HEAD` succeeded. Same check against v6.12
-  succeeded.
-- [Phase 3] `git log --oneline -20 --
-  drivers/gpu/drm/nouveau/nouveau_drm.c` and `--grep` for the subject:
-  fix not present. Lyude Paul has other nouveau commits in this tree.
-- [Phase 3] `git cat-file -t 9b388fc3d0e63a4f5b022d326151e176e8d82e25`
-  is a commit; `git merge-base --is-ancestor` of that base vs HEAD
-  failed. Local hunk text still matches the patch.
-- [Phase 4] `b4 dig` not run: commit is not in this git history. Fetched
-  the RESEND v7 patch and the 0/5 cover letter from
-  lore.freedesktop.org. v5–v7 carry the same diff. v3/v5 changelog
-  records Sashiko’s devm objection. Stable-list web search found no
-  discussion of this patch. Direct kernel.org lore fetch hit an anti-bot
-  page.
-- [Phase 5] `nouveau_drm_device_new` references: definition plus the two
-  probe callers only.
-- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Buggy lines are present; grep
-  shows the fix is not.
-- [Phase 8] Failure mode is from the code path above (invalid
-  `kref_put`), not from an executed oops.
-- UNVERIFIED: No runtime repro of the oops. No separate mail reply from
-  Dave Airlie was fetched; Reviewed-by is taken from the commit message
-  under review.
+### Verification
+- [Phase 3] `git describe HEAD` gives v7.3.6.
+- [Phase 3] Grepped `nouveau_abi16.c`: `gr = nvxx_gr(drm)` at line 253,
+  unguarded `nvkm_gr_units(gr)` at line 309.
+- [Phase 3] `git log` on the file: last three commits don't touch the
+  GETPARAM path.
+- [Phase 2] Read `nvkm_gr_units()` in `gr/base.c`: dereferences
+  `gr->func` without a NULL check.
+- [Phase 5] Read `gm200_gr_nofw()`: returns -ENODEV; grep shows it is
+  used as the fallback by the gm200 through gv100 gr variants.
+- [Phase 5] Read `tu102_gr_new()` and `ga102_gr_new()`: return -ENODEV
+  under GSP-RM.
+- [Phase 5] `device/base.c` `NVKM_LAYOUT_ONCE`: calls
+  `nvkm_subdev_del()` and tolerates -ENODEV.
+- UNVERIFIED: lore review thread and stable-list discussion (b4 dig not
+  run).
+- UNVERIFIED: whether GSP mode recreates `gr` through another path. This
+  doesn't affect the verdict; the missing-firmware path is enough on its
+  own.
 
 **YES**
 
- drivers/gpu/drm/nouveau/nouveau_drm.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/nouveau/nouveau_abi16.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c b/drivers/gpu/drm/nouveau/nouveau_drm.c
-index 6424d0fa1f39b..8a1269ea336b3 100644
---- a/drivers/gpu/drm/nouveau/nouveau_drm.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
-@@ -755,7 +755,8 @@ nouveau_drm_device_new(const struct drm_driver *drm_driver, struct device *paren
- 	drm->dev = drm_dev_alloc(drm_driver, parent);
- 	if (IS_ERR(drm->dev)) {
- 		ret = PTR_ERR(drm->dev);
--		goto done;
-+		kfree(drm);
-+		return ERR_PTR(ret);
- 	}
- 
- 	drm->dev->dev_private = drm;
+diff --git a/drivers/gpu/drm/nouveau/nouveau_abi16.c b/drivers/gpu/drm/nouveau/nouveau_abi16.c
+index e876f154963d0..edf867c1fdcb0 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_abi16.c
++++ b/drivers/gpu/drm/nouveau/nouveau_abi16.c
+@@ -306,7 +306,7 @@ nouveau_abi16_ioctl_getparam(ABI16_IOCTL_ARGS)
+ 		getparam->value = 1;
+ 		break;
+ 	case NOUVEAU_GETPARAM_GRAPH_UNITS:
+-		getparam->value = nvkm_gr_units(gr);
++		getparam->value = gr ? nvkm_gr_units(gr) : 0;
+ 		break;
+ 	case NOUVEAU_GETPARAM_EXEC_PUSH_MAX: {
+ 		int ib_max = getparam_dma_ib_max(device);
 -- 
 2.53.0
 
