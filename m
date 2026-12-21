@@ -2,143 +2,143 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13F4D606A31A
-	for <nouveau@archiver.kernel.org>; Mon, 21 Dec 2026 21:00:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC3D3606A33F
+	for <nouveau@archiver.kernel.org>; Tue, 22 Dec 2026 15:55:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MXjv28af
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mC0slW5x
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id F2C6610FA06;
-	Mon, 21 Dec 2026 21:00:43 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id D0C7510FB5A;
+	Tue, 22 Dec 2026 15:55:11 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id D91754067F;
-	Mon, 21 Dec 2026 21:00:38 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id B58C74067D;
+	Tue, 22 Dec 2026 15:55:06 +0000 (UTC)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1797886838;
- b=abe7qjRyTwu9bxbPCnbrIrJr+1K4OQKtxgp7Mtn4au1WJ8R+HIhv96qTU++VSw5j/fc25
- hRtIxCqPM5eteUcyeiKUM2SPUnAQQBKj7KWTHGAUoSS79B0w8C/g+Ur/5ybbWIbJGN08bZ8
- XC9cKJSyvtTYA3bDDTJSqzBBK5lAcSIM6xZq0KW3gKF3E+HJKQCuhL6vRxUATukPtZ2R7Ua
- Yx5RVF6HSraAGYhv7724ms4pBx0E4eSZMLAah/PMy1U3Ibj3f2oBN9Rn+ug+AexqhXd6HJL
- cDK8MkGn71cNvC/VYWkkXbsicGMl3g/DYfU/SeNKnQl/oI8Ww96yHidDsiOA==
+ s=20240201; t=1797954906;
+ b=VXI4UtufhsNGUvJyOjzPRNE/GfaZdQliuIqE2x+zCFY/IVgggzBL4Tv3vefCp/WlIdQ2Z
+ RarIXP66jtJFIDkei8AN1p9ABwsUSNMCKRMuGr7EONCe0aApUvozuXSUy4ZeC49t47T8PeI
+ PKX9NGtD8wj18CxtZVZtdwFl08OIeNYcmlZ7tmE40I7aYULkbog4Ak0gVPJ04Ez/cRHahgi
+ 9vhs5yEYf4k65P8a8zqVWzbuCsJHpKCtMfAav1Wm6qb+fJD56dXaqXZ3L2XHE/bu80DWKuJ
+ XHBRxyUJ/6skqT3hTrfnjPXgCrEGErv2xN7B+nPYw1YH7qdQxfXxNJ0ZU/4w==
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1797886838; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1797954906; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=n2mgEOiUXTBsnZdwUeEF2wOzEo7dIbcMgA21Melp76w=;
- b=crTkGa3tsg7KIVkzaYUVtk1MviSPa1xrJsX0V12JKbjPSwjnR1IVB4Rw9BZQ9jFGfEZhM
- O1G7cOI3N2OSMKga0KQM2JqUkJg64Jih5j5FeTvJ0aiIQtNqK8oNeGCWG+VjNxs/gdq/nwW
- 1j1CpleqRdagVxEL6iPxICKKLMUhVpd+zqiHI6T/xAJ9j0ckNUCTW/02oCyXWzjTf6HR0p7
- wMrMXwBTrAUV7Z/YF0MmScvIlSAQQah3B+Xb0sqFTEpXBNNMkgHQ89rcjujahdQP/fX7IZZ
- WzcNg6ADz3CFx8jH502LPwc+r4/xyjLQZhobbZoYd+IqdkgRAOaiGAu3D5aw==
+ bh=TJtTwIVEtCGQyAbyr0i7c29Q/jENx4zLUE/tcTT9bSM=;
+ b=ZmfzUX7ZsknsqQH0h1Y/RTOWZilWJDBeF2g2kSVPtucFGHEaxmgjK/7GTQ/y5OqzONJW2
+ rMOOZL4z1SQ4Uh0r+stP8QagtJJ6rV/whniSeeCtXtegKgyVOp2Re/6/UficHSs7ix8fF6S
+ YZesTasL+CD1guf1pljzrOBUZyj+hX2GzQYdc/e2JKTMlILynGwIzRzCKOeu3+JL/xBBRwA
+ H2NLURFhPbuUWeig3k77BMufv/WTebNwS6npony7/l+JsnkZlxe4W3+wTtRqEEOgyyQsTzU
+ WDfVQCK/bgKKopCC0y0MyFkXE2g8Qr/IEcMf4a13GxcCb9OgDybSh/r36szg==
 ARC-Authentication-Results: i=2; mail.freedesktop.org;
- dkim=fail header.d=kernel.org;
+ dkim=pass header.d=gmail.com;
  arc=pass;
- dmarc=fail header.from=kernel.org policy.dmarc=quarantine
-Authentication-Results: mail.freedesktop.org; dkim=fail header.d=kernel.org;
+ dmarc=pass header.from=gmail.com policy.dmarc=quarantine
+Authentication-Results: mail.freedesktop.org; dkim=pass header.d=gmail.com;
  arc=pass;
- dmarc=fail (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
+ dmarc=pass (Used From Domain Record) header.from=gmail.com policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id DEF2B40348
-	for <nouveau@lists.freedesktop.org>; Mon, 21 Dec 2026 21:00:35 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id B217710EA60;
-	Mon, 21 Dec 2026 21:00:30 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DC45160E4B;
-	Mon, 21 Dec 2026 21:00:29 +0000 (UTC)
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797886829;
-	b=RdGXr3ZRjrofgFuS89jiuYWmwzIU3PjuQ+wA5+1BP11TeMe0fGsSH5Dow+LvDxM+DLZM
-	 aZxC/dciACiQ0MuawVKdtfzX0NEbL6sQuPm2pp6D5bUk5CPZ5WpgodC5WgoN5GgrMfZCj
-	 WDcZz8Q4vaIwwNdBYLvJfJLHZyjJrvjwEOtZx1GeqGpKbUow8RyK+y/AvTmaIty3uY0vu
-	 KM1/OBnDV7Ep28Txv4VBWDdWHgM5Efn83Yc+XgtiyAxT1639ZPjDVrxqvGxEaECCMKOIu
-	 tV5G11LGNdUAZuxou+QyW+qhOop59owP/rbb61N96KMcXO4Glqihu/SUBWN+vYirEgQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797886829;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=n2mgEOiUXTBsnZdwUeEF2wOzEo7dIbcMgA21Melp76w=;
-	b=Y+QloRnuXOvlXq6ooHlQCGFIMWZIJtCfuFAuMeEHtcEnUZUH3UaU9tLgOYcLNBj1VfyI
-	 eILWi/LltzNkqBvP2DhIy43HYRy0T6p8SQaf7VxNT7Rfx4WHxVuLLfjh10RUyljVimyOn
-	 E5hhb0jVmhj0DC7hWGrz3as3q6QcZCQnQR4SKq9deFu7GkfOsmHKUGTW0ZxBl8kIunj+V
-	 ZRt6h5r1QJGJLgKQ73IcNXNiqEvoyFSKgQqfAmrE6Sa/WqORCknmMLLpiR91+Tb9DycVj
-	 r2KOWJ/sQ+cgfKZUyGvuaDLIrSHk3GVUF/ZZbLA32LunCAztJzrJCJ8oJkDq5+OEqdg==
-ARC-Authentication-Results: i=1; smtp.kernel.org;
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
- SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DBC621F000D9;
-	Mon, 21 Dec 2026 21:00:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797886829;
-	bh=n2mgEOiUXTBsnZdwUeEF2wOzEo7dIbcMgA21Melp76w=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=MXjv28afbD1Q4J1hkRDnq8VGGab+QXIQJrgkADJnxMS/42jbnUOtvPXlY1Z0k1ht4
-	 CNSlYglXGXwOdwe3cb2ZK6KwauMU5HtRLU0tjDbhjvItmXtND5VKC6KjGzTEqYdtiW
-	 z0IDwJGf4NQnZdM5WFrRJdgDo+4q0MD+IOVzgTH5xt+4Q+RBTEZ7L8FVKWFiizNCLI
-	 y/ebKOwMtjAM0NBE3wO6kfzfg77BS0A7zuf3BYvk1pvX95ZqBZPzWJ4jBXk7f5ohPP
-	 WI/xrPXRGwcXlD9j1Mh6f0hIhYpPeJyPccJKfMoS4dDbBzKaVhdxJd3Bc6UxtfP8CJ
-	 4w1n2SGoTyqJQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3AFE856460;
-	Mon, 21 Dec 2026 21:00:28 +0000 (UTC)
-From: Shivam Kalra via B4 Relay <devnull+shivamkalra98.zohomail.in@kernel.org>
-Date: Tue, 22 Dec 2026 02:29:06 +0530
-Subject: [PATCH] drm/nouveau/disp: Ignore ACPI_VIDEO_NOTIFY_PROBE for other
- GPUs
+	by kara.freedesktop.org (Postfix) with ESMTPS id F2FA240348
+	for <nouveau@lists.freedesktop.org>; Mon, 21 Dec 2026 23:51:37 +0000 (UTC)
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com
+ [209.85.218.42])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id E04E210E421
+	for <nouveau@lists.freedesktop.org>; Mon, 21 Dec 2026 23:51:32 +0000 (UTC)
+Received: by mail-ej1-f42.google.com with SMTP id
+ a640c23a62f3a-c5588e01920so108103966b.0
+        for <nouveau@lists.freedesktop.org>;
+ Mon, 21 Dec 2026 15:51:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797897091; cv=none;
+        d=google.com; s=arc-20260327;
+        b=RqClXTeCinDn8Nj8KxXfDO7SujgkOU86EDl+fA7gMwkwE+q3VdFwN8iipcMjDfkhDQ
+         fK4YxVmPKtdGqgtLh5Av333912vDGiq2+k4660wEl+c43YCLqZlq4RHC9+n11M5mzxTk
+         /FNehg2TGFcqYWrcUufgTjbzLKmVjVWCCd+jnvOIA99GBb2Bb3E89JrLMr+qABqLEyib
+         mX8S1sBDqf+D+HRrQ+e+05r80eiQHemIV0hEoB1oSHLyxXVahZrU3I0naS3V2W3FBlmb
+         hLYXAlOr8wuBpW17YaRSMyWdrBD02uKn8GrQDvBFUi8wa4JcAAroBiB7eWvY7GK/so7S
+         ppCQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :mime-version:dkim-signature;
+        bh=TJtTwIVEtCGQyAbyr0i7c29Q/jENx4zLUE/tcTT9bSM=;
+        fh=z09CUlJKKDekJ8G1BJ36lynoocBRBHbb7sFldR7koIc=;
+        b=rHI+OttpOWxSVUJLhmfvD/ptC2usAyshZxgftinO/tsFW51ZrgFmpqxB4LbgiOEqe5
+         qRgoeV37rcyZsu18jmVp2RFeKZDBpOEQF+NUCFh6fAZL92w2SYE/szUO7eERPcN08hKl
+         2PJ5jRFEncKeMx0COor6Ig10KMuahzcDiFkrQ0lcOUfMw0PWDDsKaEu1SndpMKJDc24B
+         VxsRzRjNhcN4Fe1qtNLPnJFRBGWHCWyqxZz4MTbRQSid5ayK+kuiGzCUJDNcRYd7wGHc
+         IJRLSTa/UJB44R8UieX/bMj/hdfMxVmPNEnxQEBLf86QbJJOiVLvaTAEumVBqkZFPUQY
+         SYmA==;
+        darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797897091; x=1798501891;
+ darn=lists.freedesktop.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TJtTwIVEtCGQyAbyr0i7c29Q/jENx4zLUE/tcTT9bSM=;
+        b=mC0slW5xiL+d4Ks3QWmoemTNUCBiWh7ScO2IH5R8pGWFaCU6HlMgFKy2vHE/zNTF6q
+         0CJdoIGd3ciOrRtqLoByqc3KcT5d2eykr/PR6DEe0RVE67kN70qsH78LNUnKqKaQeLGe
+         LqH6w7CjLEgFtsPKbpEChJZrS7CSb2gsTqu2j0azR/dBvVB75i8KkJAKbvE4lEGyO4Sg
+         ty6LZm1qCF02j5y82DhfUOEcideA7d3hx1G4tvOieJ8fTfR0x46CGYbWxOuevGBL0p/G
+         4+5aXFe+nAMGrnlTtU4dI+UfPjYvHC9sgrjNbPr5toMvxpxTlHCXP2EIGiaDUODEQt4w
+         CbiQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797897091; x=1798501891;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=TJtTwIVEtCGQyAbyr0i7c29Q/jENx4zLUE/tcTT9bSM=;
+        b=efoD5ATPyqoTe09OhNtWss4wMniWszYpgkFUSRIYiYMpXCDb18T3dzD4F9Tvh1ze30
+         Uj6siO6pJ8nzt/AjzY11vklN0iS7v2ASbaqR7mCkvfhiLRlN3Q0uxmnUfG/o2m8AcTdG
+         tsEbrRRS8rdVstsuARsbueie3QSGFLysAoTX1KR3jNbVyZNapLoj2qD7sy/m1ER/5e75
+         Sen4fYIdtk/gxZAqiBfuWcr1Jmxbp3V6IdDMsGIgcfpfFspWdpPcZEXP3S2jup9r9Sse
+         RpfYklPulembxRODU2gYMrmKi0AOg1Q8LvOXYvL8c4QB++f2ok6u3zrTq+2/kuvoD29v
+         ILKw==
+X-Gm-Message-State: AB4q+uEOHRQPzu4zETW2VXcg0ATzdD+y2ajm7PS0PAa4m7SRE9WkaNn9
+	Mlc9MZ5Uvh5Kld6f6THMWj2h2Qbkd6nSFUfkw6raoLXqJPOJua6YV/fBIqu+EOYn1S31/7jjDm9
+	G2II2HXDQXeTGEVyJTVLMceN+Sw53lP/OYQ==
+X-Gm-Gg: AZFdTZfXsph7LNJD7Cam0hWNQhMUF9iyoyvq0FvQUNJbBVH+yRIBfralw6CkLrwMjge
+	BvgOUEetgBpcvwgkU5NiaiGldmY2i4gk0cFhXrBX6o3Bt0NLGwT8QFuCdoI3ujr2+YA6Sc8vLij
+	cDs9SNEdJk6JYtT3V7bNoyHNMWKY71AGBMYBgvs90+bsR/sANFzgUQ0GETVu+BmHXUPpoUy4UlS
+	i7M+meKnvVLq4kHoHgIAFlITjEjYlAjbm8hLcsyJBgDwRrjcZpvUMBifRWhLQE8cnIV1CX58zUp
+	aYd4wEo0krV5EpS6mzMJvOUzcD91apBCEKAaVcRQ+NUwWlu2v5nDz58PyGF8n6+McUtRlkai97+
+	LbbzAoiRVIxIlzHoPVFEbLxdiVZxJvyckPJjBEOH+cWk99tf6WGmRzamSXLk=
+X-Received: by 2002:a17:907:d310:b0:c3e:2224:1b86 with SMTP id
+ a640c23a62f3a-c59ea5d4c59mr7672466b.2.1797897091069; Mon, 21 Dec 2026
+ 15:51:31 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 21 Dec 2026 15:51:29 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: 
- <20261222-b4-nouveau-acpi-probe-filter-v1-1-bad7230b6774@zohomail.in>
-X-B4-Tracking: v=1; b=H4sIABmTKWsC/yXMwQrCMAwA0F8ZORuwUXrwV8RDE1ONSFvadQzG/
- t2qx3d5GzStpg0u0wZVF2uW04A7TCDPkB6Kdh8GOpJ3RIR8xpT7oqFjkGJYambFaO9ZK0pkz+L
- dKQYPoyhVo62//nr7u3V+qczfE/b9Ayi4d5qAAAAA
-X-Change-ID: 20261222-b4-nouveau-acpi-probe-filter-cfb6bc613fa6
-To: Lyude Paul <lyude.paul@maintainer.cc>,
- Danilo Krummrich <dakr@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Hans de Goede <hansg@kernel.org>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797886827; l=3069;
- i=shivamkalra98@zohomail.in; s=20260402; h=from:subject:message-id;
- bh=mycAbcsdIxl1d2YdPT5knaXih7/DE+9xeW5Lx9QilhY=;
- b=3mB79QgXe5brfQAT0f1a80u5cN4AX5Z7eM+WHEexVJgmkRmHUI1StLG8r7bl5pgGttG7lg+DL
- kO7gh0hY114BK2xBOk088Hxe3TLa849MP4Ag9UQe/813JIFBNZOq73W
-X-Developer-Key: i=shivamkalra98@zohomail.in; a=ed25519;
- pk=U8kQSxcte8P8iZ6zB7phIj+Yl+i/5ntifBGuclgypx8=
-X-Endpoint-Received: by B4 Relay for shivamkalra98@zohomail.in/20260402
- with auth_id=716
-X-Original-From: Shivam Kalra <shivamkalra98@zohomail.in>
-Content-Transfer-Encoding: 7bit
-Message-ID-Hash: D6HAQRL5HJDQ7EIHJNFFWEJ235OHARU2
-X-Message-ID-Hash: D6HAQRL5HJDQ7EIHJNFFWEJ235OHARU2
-X-MailFrom: devnull+shivamkalra98.zohomail.in@kernel.org
+From: john3909@gmail.com
+Date: Mon, 21 Dec 2026 15:51:29 -0800
+X-Gm-Features: Aa3M54r73DTX8jukarE14KFYsL3nwQhhTnyEYxME3dDF5yhics3UKFhUw3uC0A4
+Message-ID: 
+ <CAG_2M5_4iW0rsveq58qDRN0ZEhK-9fx33qrqVSCsi8XzzvPk1w@mail.gmail.com>
+Subject: [RFC PATCH 00/13] drm/nouveau: GK107 suspend/resume corruption on
+ MacBookPro10,1
+To: nouveau@lists.freedesktop.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-MailFrom: john3909@gmail.com
+X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
- banned-address; emergency; member-moderation; nonmember-moderation;
- administrivia; implicit-dest; max-recipients; max-size; news-moderation;
- no-subject; digests; suspicious-header
-CC: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- Shivam Kalra <shivamkalra98@zohomail.in>
+ banned-address; emergency; member-moderation
+Message-ID-Hash: GFVGEBSKEMWS3SBXYYDZAQGCZOLJCULR
+X-Message-ID-Hash: GFVGEBSKEMWS3SBXYYDZAQGCZOLJCULR
+X-Mailman-Approved-At: Tue, 22 Dec 2026 15:55:04 +0000
+CC: dri-devel@lists.freedesktop.org, lyude.paul@maintainer.cc, dakr@kernel.org
 X-Mailman-Version: 3.3.10
 Precedence: list
-Reply-To: shivamkalra98@zohomail.in
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/D6HAQRL5HJDQ7EIHJNFFWEJ235OHARU2/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/GFVGEBSKEMWS3SBXYYDZAQGCZOLJCULR/>
 Archived-At: 
- <https://lore.freedesktop.org/20261222-b4-nouveau-acpi-probe-filter-v1-1-bad7230b6774@zohomail.in/>
+ <https://lore.freedesktop.org/CAG_2M5_4iW0rsveq58qDRN0ZEhK-9fx33qrqVSCsi8XzzvPk1w@mail.gmail.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -146,85 +146,114 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Shivam Kalra <shivamkalra98@zohomail.in>
+Hello Nouveau maintainers,
 
-nouveau_display_acpi_ntfy() handles every ACPI_VIDEO_NOTIFY_PROBE (0x81)
-event on the global ACPI notifier chain regardless of which ACPI video
-device emitted it.
+I am requesting review of a series developed while investigating suspend an=
+d
+resume failures on a 2012 Retina MacBook Pro (MacBookPro10,1). The machine =
+has
+an NVIDIA GeForce GT 650M (GK107M, chipset 0xe7, PCI 10de:0fd5) and Intel H=
+D
+Graphics 4000 (i915). GMUX routed the internal panel to NVIDIA at both ends=
+ of
+the recorded suspend cycles.
 
-On hybrid AMD + NVIDIA laptops (observed on an HP OMEN 16), power-source
-changes emit AMD ATIF's Notify(VGA_, 0x81) for the AMD iGPU. Ignoring
-info->bus_id causes nouveau to spuriously wake the dGPU from D3cold and
-return NOTIFY_BAD, stopping the notifier chain so amdgpu_acpi_event()
-never receives the event when nouveau registers first.
+The original symptom was a hard hang on wake from deep sleep, requiring a
+long press of the power button. Switching to s2idle made resume possible,
+but GTK terminal and editor windows still showed scrambled glyphs and windo=
+w
+decorations. Focusing or typing in a window could reproduce the corruption.
+There was also one Vulkan device-loss episode, requiring force-closing the
+terminal windows.
 
-When the nouveau device's ACPI companion is an ACPI video device, check
-info->bus_id against acpi_device_bid(adev) and return NOTIFY_DONE on
-mismatch. Keep the existing behavior when no ACPI video companion exists.
+The series was developed against Ubuntu 26.10's Linux 7.3.0-15.15 source an=
+d
+prepared headers, with Mesa 26.2.4-1ubuntu1. It covers global graphics cont=
+ext
+preservation, migration ordering and VRAM residency, diagnostic snapshots,
+and GPU cache synchronization. The final patch drains the kernel channels,
+flushes pending BAR writes, flushes dirty L2 contents, invalidates L2, and
+queues the all-page-directory GPU translation invalidation after VRAM
+restoration. The last operation was the change most closely associated with
+consistent visual recovery.
 
-Fixes: 3a6536c51d5d ("drm/nouveau: Intercept ACPI_VIDEO_NOTIFY_PROBE")
-Cc: stable@vger.kernel.org # v7.3+
-Signed-off-by: Shivam Kalra <shivamkalra98@zohomail.in>
----
-Tested on an HP OMEN 16 (AMD Rembrandt iGPU at VGA_, NVIDIA GA104 dGPU
-at PEGP) with nouveau probing ahead of amdgpu, tracing an AC unplug via
-ftrace on a TTY (display manager stopped to isolate kernel ACPI handling):
+Testing: seven recorded s2idle cycles on the same machine. On the last two,
+all windows stayed clear, including when focusing a terminal and entering
+commands. All 414 originally VRAM-resident buffers returned to VRAM and all
+149 saved instance-memory objects compared byte-for-byte on readback. The
+logs reported early L2 invalidation, final flush and invalidation completed=
+,
+and the MMU invalidation queued. The rebuilt module matched all 672 importe=
+d
+symbol version CRCs for 7.3.0-15-generic. Its srcversion was
+18D91F14459431B838D8A5E.
 
-Before (nouveau wakes 0000:01:00.0 from D3cold and returns NOTIFY_BAD,
-skipping amdgpu_acpi_event on the acpi_video_bus_notify kworker):
-  kworker/6:2-236   [006]  405.219556: acpi_video_bus_notify
-  kworker/6:2-236   [006]  405.220653: nouveau_display_acpi_ntfy
-  kworker/6:2-236   [006]  405.220659: rpm_resume: 0000:01:00.0 flags-5 cnt-1 ...
+This is a request for technical feedback on the cumulative experimental
+series and on which changes would make sense upstream. Patches 4=E2=80=937 =
+are
+investigation instrumentation and may be inappropriate for merging as-is.
+The changes have only been built and hardware-tested as a cumulative series
+on the Ubuntu kernel. I have not established which subset is sufficient,
+validated deep-sleep resume, or tested a second Kepler system. I have not
+rebased the series onto drm-misc-next. I would particularly appreciate
+feedback on the ordering and scope of the final LTC and MMU operations.
 
-After (nouveau returns NOTIFY_DONE, amdgpu_acpi_event receives the event,
-and 0000:01:00.0 has zero rpm_resume events and remains suspended):
-  kworker/8:1-45434 [008] 8330.037814: acpi_video_bus_notify
-  kworker/8:1-45434 [008] 8330.038678: nouveau_display_acpi_ntfy
-  kworker/8:1-45434 [008] 8330.038686: amdgpu_acpi_event
----
- drivers/gpu/drm/nouveau/nouveau_display.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+The investigation and patch implementation were assisted by OpenAI Codex.
+I directed the investigation, performed the lid-close/wake and focus tests,
+and supplied the screenshots and logs. Codex assisted with the source
+audit, code changes, diagnostic scripts, builds, and preparation of this
+submission. The patch descriptions and this cover letter were also prepared
+with Codex assistance.
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_display.c b/drivers/gpu/drm/nouveau/nouveau_display.c
-index 07882624a7f6..ae397a73ac5d 100644
---- a/drivers/gpu/drm/nouveau/nouveau_display.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_display.c
-@@ -36,6 +36,8 @@
- #include <drm/drm_probe_helper.h>
- #include <drm/drm_vblank.h>
- 
-+#include <linux/acpi.h>
-+
- #include "nouveau_crtc.h"
- #include "nouveau_gem.h"
- #include "nouveau_connector.h"
-@@ -517,6 +519,12 @@ nouveau_display_acpi_ntfy(struct notifier_block *nb, unsigned long val,
- 
- 	if (!strcmp(info->device_class, ACPI_VIDEO_CLASS)) {
- 		if (info->type == ACPI_VIDEO_NOTIFY_PROBE) {
-+			struct acpi_device *adev = ACPI_COMPANION(drm->dev->dev);
-+
-+			if (acpi_dev_is_video_device(adev) &&
-+			    strcmp(info->bus_id, acpi_device_bid(adev)))
-+				return NOTIFY_DONE;
-+
- 			ret = pm_runtime_get(drm->dev->dev);
- 			if (ret == 1 || ret == -EACCES) {
- 				/* If the GPU is already awake, or in a state
+Thank you for reviewing the findings.
 
----
-base-commit: 5fe591913550e288e3f19ef56d22f50481b397e8
-change-id: 20261222-b4-nouveau-acpi-probe-filter-cfb6bc613fa6
+John Syne
 
-Best regards,
---  
-Shivam Kalra <shivamkalra98@zohomail.in>
+John Syne (13):
+  drm/nouveau/gr: preserve GK107 global context buffers during suspend
+  drm/nouveau: check VRAM evacuation and suspend errors
+  drm/nouveau/bo: wait before remapping migrated buffers
+  drm/nouveau: capture paired GK107 suspend and resume state
+  drm/nouveau: extend GK107 engine state diagnostics
+  drm/nouveau/instmem: verify resumed instance memory contents
+  drm/nouveau: omit GK107 diagnostic register reads that fault
+  drm/nouveau/bo: restore GK107 VRAM residency after resume
+  drm/nouveau/bo: handle unavailable VRAM restore buffers
+  drm/nouveau/ltc: invalidate GK107 L2 cache during system resume
+  drm/nouveau/mmu: invalidate all GK107 GPU translations after resume
+  drm/nouveau/ltc: arm GK107 L2 invalidation only for wake
+  drm/nouveau: flush and invalidate GK107 L2 after VRAM restoration
 
+ drivers/gpu/drm/nouveau/Kbuild                |   1 +
+ .../drm/nouveau/include/nvkm/subdev/instmem.h |   2 +
+ .../gpu/drm/nouveau/include/nvkm/subdev/ltc.h |   2 +
+ .../gpu/drm/nouveau/include/nvkm/subdev/mmu.h |   1 +
+ drivers/gpu/drm/nouveau/nouveau_bo.c          | 217 ++++++++-
+ drivers/gpu/drm/nouveau/nouveau_bo.h          |  10 +
+ drivers/gpu/drm/nouveau/nouveau_debugfs.c     |  19 +
+ drivers/gpu/drm/nouveau/nouveau_display.c     |   1 +
+ drivers/gpu/drm/nouveau/nouveau_drm.c         |  78 +++-
+ drivers/gpu/drm/nouveau/nouveau_drv.h         |   3 +
+ .../drm/nouveau/nouveau_suspend_snapshot.c    | 420 ++++++++++++++++++
+ .../drm/nouveau/nouveau_suspend_snapshot.h    |  14 +
+ drivers/gpu/drm/nouveau/nouveau_uvmm.c        |   5 +-
+ .../gpu/drm/nouveau/nvkm/engine/gr/gf100.c    |   9 +-
+ .../drm/nouveau/nvkm/subdev/instmem/base.c    |   7 +-
+ .../drm/nouveau/nvkm/subdev/instmem/nv04.c    | 112 ++++-
+ .../drm/nouveau/nvkm/subdev/instmem/priv.h    |   1 +
+ .../gpu/drm/nouveau/nvkm/subdev/ltc/base.c    |   6 +
+ .../gpu/drm/nouveau/nvkm/subdev/ltc/gf100.c   |  47 +-
+ .../drm/nouveau/nvkm/subdev/mmu/vmmgf100.c    |  20 +
+ 20 files changed, 950 insertions(+), 25 deletions(-)
+ create mode 100644 drivers/gpu/drm/nouveau/nouveau_suspend_snapshot.c
+ create mode 100644 drivers/gpu/drm/nouveau/nouveau_suspend_snapshot.h
 
+--=20
+2.55.0
