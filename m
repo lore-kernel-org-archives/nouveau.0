@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E9C0606A31A
-	for <nouveau@archiver.kernel.org>; Mon, 21 Dec 2026 05:39:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C06B3606A31A
+	for <nouveau@archiver.kernel.org>; Mon, 21 Dec 2026 05:45:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yZSrv55x
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VwbTvmHF
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 2796410E862;
-	Mon, 21 Dec 2026 05:39:28 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id AB39010E8AD;
+	Mon, 21 Dec 2026 05:45:43 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 19A384067D;
-	Mon, 21 Dec 2026 05:39:23 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 94FA44067D;
+	Mon, 21 Dec 2026 05:45:38 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1797831562;
- b=K8Q+jqNU5PSAqOAr5/W0mkoYgG86W7goFau2xnivfs9x5CVLF3J/UeK1461pkLX+FyUE/
- jOTo8sGDkAoUYPwuso2Y5jUVP5WxFHzaRo1KT9OKiuH2JpNUY3V68PaCo+L7Heym8LsGCYK
- /62rJwqn2JpCUUNR9Blxg6Y3ZKLXg6ZoSC5BeMpFfvKlmF+tj/ExA9aqjWjo+PY5Mcn5AGI
- 5mHTkjPt8QkX1QUJTtDmhoz0nDVnx68v9kTsmIbCHpRIokRrlWBWIzkqpFPaEF+aSsgZ9V8
- 6gGZIkbKhaPLVLzxJXkt/sI9/llBYWMSjNdvVmh1JHHbEhZT/ivDVoCQzdHA==
+ s=20240201; t=1797831938;
+ b=lmUGlVuEvKUCduze77AK6U76kBnLx6n99Z3uk00dEOati8kLhmbmrEiIuAR8SejIhlcuv
+ ZEE90Ou8RupPRMY2BoLkNq7ZI01YULZKsE4BoLnx82xKvzIoYvcUd5f04VmHoPXc2QxkYrP
+ /Y65IGuHOw+kYx4avheb1rUU59jdV9U2zniMUsCje7Mknd+5i/rWg3zMdVcfRQE4FTonvRt
+ 3/RoOZXwcM0iTUv3q/RPqs0MPXJGqjCwDW0kwyHBrtFv5vo3Y3HWPZ0t/nc2HfylTNOJ7Uq
+ KEc5NMOM/428H4IenEHW6OxPYZOA5psjUV+wBcWBPI9CZRTxyPf49Gp+hwdQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1797831562; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1797831938; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=DF9+zCpnBEw3nvQvBnIuZkLfuK0XovKT18DKYMBlcmo=;
- b=0dYNhAqB4l/RFchhNUe5wKjtCN0ILTn7gkbp5tIRbbpAxMhMrJsJT+ZeN9xFS3bInSw71
- 0WBUnIZK8SCnpJl5+PpzUsLxClFs6MLwG1HSBPh3ssOmK5eYuY+XklcCmDehMeP7Buv8brU
- vTCFzou2iaCXnd0jYYN9JoPHquOmMTeGcj9AaE5MaAyRRSwcY/FVJpwXTx6wyvzUkjKHAx1
- adix0jjChxPPOur0mdPto0KMm77dF7yoKBQ+OnLeh18htm+mtPweqmnxVBZeW9ywC0N7RiI
- 3PY6B0NPZKzGHP4QvMB32eVIlJONNkZqspcdxPv776SbssIawlAZhU4a0Puw==
+ bh=Jf42gm3tb38Lg5bsigCBtLWCD4/9Cw99mZti5gvnDsc=;
+ b=h0z0z72axYMGelxRbblIRCByNi6EuyDyV4zeQAjDNq6NGdojNJifGmdZRIglV/LLox15a
+ expMD5vZXN/So9S9IjzWXWQl5WFmxshyPCSNZcoe/skZlm+ddhgxNUpE/ScKxtn7TwOEzg0
+ ZWdR25dDx6DkCWg8VKZVwRj9ysweHwgL4HR2SCqeracz6JMU4HWlP3DDqlRpXYCcO3wen0K
+ hwkMvXzP47GXaNf6wJXMb3B5IaIA1JLlLcHWhCaYG7LxYeH5hjDEdehgw+H/2uY07MoHA90
+ GDKxJWrZjriqMER2KMlIylNMZIUwfzGaveJH9Ds6S7hhiEXi/WGJcwd93Abw==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
  dkim=pass header.d=gmail.com;
  arc=none;
@@ -42,102 +42,108 @@ Authentication-Results: mail.freedesktop.org; dkim=pass header.d=gmail.com;
  dmarc=pass (Used From Domain Record) header.from=gmail.com
  policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 7105940348
-	for <nouveau@lists.freedesktop.org>; Mon, 21 Dec 2026 05:39:20 +0000 (UTC)
-Received: from mail-oo2-f8.google.com (mail-oo2-f8.google.com
- [74.125.231.136])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 5C4CD10E362
-	for <nouveau@lists.freedesktop.org>; Mon, 21 Dec 2026 05:39:15 +0000 (UTC)
-Received: by mail-oo2-f8.google.com with SMTP id
- 006d021491bc7-730cf8b59ecso18719eaf.1
+	by kara.freedesktop.org (Postfix) with ESMTPS id E37F540348
+	for <nouveau@lists.freedesktop.org>; Mon, 21 Dec 2026 05:45:36 +0000 (UTC)
+Received: from mail-oo2-f7.google.com (mail-oo2-f7.google.com
+ [74.125.231.135])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id D1B9C10E726
+	for <nouveau@lists.freedesktop.org>; Mon, 21 Dec 2026 05:45:31 +0000 (UTC)
+Received: by mail-oo2-f7.google.com with SMTP id
+ 46e09a7af769-86667e950fcso133160a34.0
         for <nouveau@lists.freedesktop.org>;
- Sun, 20 Dec 2026 21:39:15 -0800 (PST)
+ Sun, 20 Dec 2026 21:45:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797831554; x=1798436354;
+        d=gmail.com; s=20260707; t=1797831931; x=1798436731;
  darn=lists.freedesktop.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DF9+zCpnBEw3nvQvBnIuZkLfuK0XovKT18DKYMBlcmo=;
-        b=yZSrv55xcaBEUuSy0BqKHmNFVTDkNaouuAU30qV/cSCwfR5kDcozq8RGKw9sJXXEE5
-         N14RK9yEnoAA/6rCgkQWvGhIlG9tnldFVwuJ+77jU0VZ27iNKADtGCfTdKq6OlC5Zb88
-         voJOTP+90z5C3HbDRozCRRFVdQRngyOU8WTJZO02i5nBU15b+8Voc7kzOFsya3TgrIr/
-         ejApSzKllYVrP5m4X3GEoMujSe+q+C1ZYyjSOXbhQlofUWXJ2Rh3puM7jialFfFZHSBB
-         f358/otS9Nz4zTgVhN7h98fKevWNbbXTFX425EnTKjOlvuPv3G1o6u946xiZwCWNuY6N
-         +kYQ==
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Jf42gm3tb38Lg5bsigCBtLWCD4/9Cw99mZti5gvnDsc=;
+        b=VwbTvmHFchHQC56J/Gk1YgYlgollyS4w4k4ppfbQi+3ICSpUtDVf3jg8I9AUYo5Tih
+         9g8hlMaIbUzFDiGlrghClAuDCF7dj0Ksi0n6F7WrqpGdyxyNY0xbfIjfr4WuyVqGSsio
+         uGZVcgomv47rT6womerC1IiH2BHPk7o7rq0uVvrKQxDVhpP0HaaZJ3jDX4+QceiQZjpC
+         3sNm3q3hI6Kte6lzk763/61vbcjFsKRvHvXOnB71/zeKjtJ5Pwe91djiqUJv4CFHHzxQ
+         jrm2/ZBzRYRhA1GyXIkJtn3OqWsxQBW0zdzCUl22u6rP1o6BCTxZN7Ihe5gjYlBeSKAB
+         tK6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797831554; x=1798436354;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DF9+zCpnBEw3nvQvBnIuZkLfuK0XovKT18DKYMBlcmo=;
-        b=fdOGKoDsWu/s1gT+GY+4pr8hRmEp4kkfcSrqVHcwYPBe0mEsGbCu3Z2eniF9Lsujo7
-         XCBisAgGqO+mTfuXvK3+UaNvW+T+lD2coYYVDvuvU4vEu1UX367upywSV2npImGHc1hO
-         oGXGwUcbJ11caNMVX81OerX2yBLe6Vy3aSCCj/qs32yysNimIMTlBQdzWa8CUi4h3py6
-         +ATaeAusjzLZ3+//fzRGfhgVbEYS+e9numQtE2DHdpO4Fx8bogbaRU81KWXsfZ91lSNJ
-         8DUeyTeFbDWiUnafJ75AKfE/DQStCW5HYt46KGVlt4gTpf+hU//Q+E4oloIbGfq7W5Vs
-         lLzA==
+        d=1e100.net; s=20260707; t=1797831931; x=1798436731;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=Jf42gm3tb38Lg5bsigCBtLWCD4/9Cw99mZti5gvnDsc=;
+        b=baBK18N1wLud/tb7c0MD1HRFclqyTrb/nktzTvZkTyyUE55FrDU9xIIuDUOSq104Qx
+         JalynxBGCt0HqjV7/ecTL0oeejxvUGcsfGSy9mVFl7G+R4dvFAyrEkSBUhCAELPHJGx7
+         y++QMkma8bvjOGp8FaNsdgWi/8zaTXp9xYJljyziVq7zxtLc5g4NBNOOdwzyMZfhRuDq
+         KSv25wYkywqYt5GDCIsiSzTwqYytE8ktWV+0/ezRFNCRVHJnMu/YsQhq4WBuXixGksxD
+         txrZHGF6bTORLPHGEQg77cpWfKck/KEXSI79n/XeuzeusudtK9p4i6bqVx2buc1NxOX8
+         InbQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFEdrji6rVi7VB7tXLKlLDCMkd6ihvvAnoBRgSzJjqHWH2Cg2sHEo6Q1pkxLdVc5UkmlpyucmFM@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uE0dQWPdPGigFRcWMThWJ3PAYYWP9W+sbfn6D7w4LUmcG8cTZmx
-	GGFetB1tJ+G7yOy/OAzLqxJe/5ZNQ9tUDtl3DGZcBsKo8ZFDmPReoJ0A
-X-Gm-Gg: AZFdTZeBOVDAMQSMfdkQrYhiLhJ17ET+RSgs0IXw0XmsUs5OMsutoeH7lVj0AgkyKYl
-	+lyyCWrgjsz/W4gcjO8AJhLBeB5Xs6qkRLVt2lxhXBWT8ZX7U/fKXSDiKwbrRan7t6nc/7ulHTf
-	NJpBoBipPD9k3l1QBm9xsYS+29LxSqaa9Z98UoyvkecAJDs28Y7e61My0sRBddsU7Mds+gvDxFm
-	FBEJw9GIvjoAONU7PNBjSkQdzTM+HKGhSnkk5Z390bLjt1AIrHZ1HJ4kJ0KK4l07MvX2CZ68ntt
-	iiNtgPCibAT9zYafzwShyT6h7LR8XEiAanMCOT1I3c0VWruJEHaqHAIFgP2oGh0P8Rub0P82o0z
-	D54Y+Dwya2HobkjIvTdmwPx5utUWZJ2YwoAqks8zTnBKavlFntp5SrsjbyFQCmB+ktZbjEb+04S
-	n/MF1YeAySbIgVG9uchu/2K3LbzyZz4BTgXGSOz+6Gj/RtcSwsG3K8ddXmMPvZcRW/LVIfEOwxB
-	zZf2PNqgccpzY8TZxAkLS8u4NyiZyq1J2iajVQ7bcgDDaVxNfS39nFesW5bOkWnlNMH1S9s6EvI
-	/X+acLO2QWgvFDfHn75IAW1KbzptVnn2uE4LB+QVM6JBumvqnBz8f4aijwJOo9ZXkbypdfC+JMs
-	6SOg=
-X-Received: by 2002:a05:6820:81ce:b0:715:21d1:b87 with SMTP id
- 006d021491bc7-72eb458058dmr3480930eaf.0.1797831554445;
-        Sun, 20 Dec 2026 21:39:14 -0800 (PST)
+ AL+hErG+76bhTy/T24JMo92XMRpV/YpZQ33aidmabmPshVjzKNawSs6Y+EhwQ7/aV0hCo6g2MFW1ImIp@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGGoBuDRawyoYQZAaDbiiMoJvb+QYEAJLjmjbtI6IMjIv3Dra9A
+	SINCiLTiay0BKJgceILgwD56G/1eFCgCPigSpPEzPFcp2dxsi7gUMeg4
+X-Gm-Gg: AZFdTZeN4SuEm9jsqoDTCIuOiOhCb2fnlat+52OBXPeFGPT+xzzdYKTYDUq7rR6NaFr
+	lhNCrz4FwAMB7/pnZwJbBZCeQ4Xxwkj8PyTm3Uy5UYJc2pcWJiVJYh8+XfLjIM9jtXpcXWqD2g7
+	CcF3Zuex6u7EAZQvkgFb9aO+6Dnv0AiQ5N1oLMR8ydp1QxiEu3Fm+L2FxqIsB9GjdUV3Vx8gnI4
+	SEZJjkkEVmgd4h6ZOQ3Q3cw736Ls2YRbp57UiMG7163ZnRRXwZrrenrahKeaXMEig2XZUS8BErR
+	Vf+UtcFYEWzueGpbb1ckAf2vXuGGfSAq/ch4TiEhCcYFLKgyAMLRhkpVv/GP9GS0uwCkPn/OlJ2
+	ZdVPyRdvT6GE1dWFNJ3QA985YsULYHcOGeqHD9V9ZV5w1EbO+rSn6Z0BgW5PKPjsij7e99MX5sR
+	pjptxoB4DGLLxfuVGQA7H97LJWHIXTcL9ZbccfVJxU+/uqn4oNQ6J2t+mc99cuKDPzh7YArG5An
+	mRxPdbFNtCvruDLM9KLZYUvdoXeJJKCmubULsBaxXEigAY0B4YH5HdeMwdTQ5kL/MPW5BdtmoAu
+	AHOp6t9B2teuqSwVvPRtI9G/51duc+HAO91cxTewPAP32aDQLeF8bKT/uQ==
+X-Received: by 2002:a05:6830:230f:b0:862:c6cb:2e09 with SMTP id
+ 46e09a7af769-8664e8c5286mr4442397a34.13.1797831930882;
+        Sun, 20 Dec 2026 21:45:30 -0800 (PST)
 Received: from [192.168.0.118] ([50.26.120.197])
         by smtp.gmail.com with ESMTPSA id
- 006d021491bc7-732d3ee8ac4sm2263833eaf.8.2026.12.20.21.39.11
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 20 Dec 2026 21:39:13 -0800 (PST)
-Message-ID: <6e4fede9-c1a3-4159-83e7-9af130457e29@gmail.com>
-Date: Sun, 20 Dec 2026 23:39:10 -0600
+ 46e09a7af769-866537172e9sm5729664a34.2.2026.12.20.21.45.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 21:45:29 -0800 (PST)
+From: Ryan Brue <ryanbrue.dev@gmail.com>
+Date: Sun, 20 Dec 2026 23:45:24 -0600
+Subject: [PATCH v3] PCI: Clear stale PME Status on AMD Phoenix Root Ports
+ on resume
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] PCI/PME: Clear stale Root Port PME on runtime resume
-To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
- Bjorn Helgaas <bhelgaas@google.com>, "Rafael J. Wysocki"
- <rafael@kernel.org>, Priyank Rathod <rathodpriyank@google.com>
-References: <20261217-clear-root-pme-d3cold-v2-1-0180141b1de2@gmail.com>
- <c5817930-2cad-450a-a7dc-48889b9f5eb9@gmail.com>
- <35fcb7ae-a480-4f6e-af10-d6a0838f9df4@oss.qualcomm.com>
-Content-Language: en-US
-From: Ryan Brue <ryanbrue.dev@gmail.com>
-In-Reply-To: <35fcb7ae-a480-4f6e-af10-d6a0838f9df4@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID-Hash: TCWQXTVNAW7EMLT5YMROQH4BMQDW7SEZ
-X-Message-ID-Hash: TCWQXTVNAW7EMLT5YMROQH4BMQDW7SEZ
+Message-Id: <20261220-clear-root-pme-d3cold-v3-1-33c1e56f44af@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/43NQQqDMBBA0auEWTslk0Sbuuo9SheajBrQRqJIi
+ 3j3olDoptDtX7y/wsQp8ASlWCHxEqYQH1AKnQlwXfVoGYOHUoCSqiBFBbqeq4QpxhnHgdFrF3u
+ PrrGXWrqc80JDJmBM3ITn4d7umYAuTHNMr2Oz0F4/4vmHuBASOt1YZWprtJHXdqhCf3JxgF1c1
+ F+KQkJJVpKhmjyrb2Xbtjdbwp39AAEAAA==
+X-Change-ID: 20261216-clear-root-pme-d3cold-cf89b0c5e563
+To: Bjorn Helgaas <bhelgaas@google.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797831927; l=4467;
+ i=ryanbrue.dev@gmail.com; s=20261217; h=from:subject:message-id;
+ bh=rpsvDLXtvCHiREMEd0ERhNzZogt+xCymVMmqpm2gK94=;
+ b=wptK0eBZySVXSLfLAvV70m5Rx62ilCQyIfSkRmHHzXmpYN0GUAYjizG40ZTOe8KJQ7wo5o897
+ iFYg+U9gPRjDlX0J+fodBa9RLMrbW6aebnjPoCBrWQUoj2Zv/kAp4dc
+X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
+ pk=lHwLMCz2WUWpOw8xFJojfw46M6Y4vlnANWryXC4RZFw=
+Message-ID-Hash: 3XEAQ5VNOWJ35YFNI3YC3ICGFBJXHNW7
+X-Message-ID-Hash: 3XEAQ5VNOWJ35YFNI3YC3ICGFBJXHNW7
 X-MailFrom: ryanbrue.dev@gmail.com
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation
-CC: Mika Westerberg <westeri@kernel.org>,
- Lyude Paul <lyude.paul@maintainer.cc>,
+CC: Priyank Rathod <rathodpriyank@google.com>,
+ Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+ Mika Westerberg <westeri@kernel.org>, Lyude Paul <lyude.paul@maintainer.cc>,
  "Derek J. Clark" <derekjohn.clark@gmail.com>,
  Mark Pearson <mpearson-lenovo@squebb.ca>, linux-pci@vger.kernel.org,
  linux-pm@vger.kernel.org, linux-acpi@vger.kernel.org,
  linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- nouveau@lists.freedesktop.org, stable@vger.kernel.org
+ nouveau@lists.freedesktop.org, stable@vger.kernel.org,
+ Ryan Brue <ryanbrue.dev@gmail.com>
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/TCWQXTVNAW7EMLT5YMROQH4BMQDW7SEZ/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/3XEAQ5VNOWJ35YFNI3YC3ICGFBJXHNW7/>
 Archived-At: 
- <https://lore.freedesktop.org/6e4fede9-c1a3-4159-83e7-9af130457e29@gmail.com/>
+ <https://lore.freedesktop.org/20261220-clear-root-pme-d3cold-v3-1-33c1e56f44af@gmail.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -145,26 +151,126 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-2.3 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_INVALID,DKIM_SIGNED,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Krishna,
+On some Lenovo Legion and LOQ laptops, powering up the Nvidia GPU's Root
+Port (AMD Phoenix GPP Bridge) from D3cold sets its PME Status, with the
+port itself as the requester, and sometimes another such PME pending
+behind it. No interrupt is raised, so nothing clears it. The next runtime
+suspend then triggers a wakeup right away, and the GPU never stays in
+D3cold again.
 
-On 12/20/26 9:29 PM, Krishna Chaitanya Chundru wrote:
-> what is stopping us to clear root status with the help of quirk
+Add a resume quirk that clears these PMEs, waiting for pending ones, up to
+a bound. PMEs from other devices are left to the PME driver.
 
+Link: https://github.com/NVIDIA/open-gpu-kernel-modules/issues/905
+Cc: stable@vger.kernel.org
+Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
+---
+This replaces the broken-GPE quirk I sent as v4 [1]. The GPE isn't really
+broken: it fires because the GPU's Root Port still has PME Status set from
+powering up. I don't know why the port does this.
 
-Nothing -- that's what the quirk does. It clears Root Status from a 
-DECLARE_PCI_FIXUP_RESUME for [1022:14ed]. pme_poll only came up because 
-it was asked whether pme_poll would already clear it, and it doesn't. 
-Since this only happens on this Root Port, I can send v3 as the quirk. 
-Thanks for bearing with me :)
+Tested on a Legion 16APH8 (RTX 4060 Mobile, Nvidia's open driver), on
+v7.4-rc7:
+- The GPU stays in D3cold after being woken, including across three
+  s2idle suspends.
+- Disabling the quirk brings the problem back.
+- Clearing PME Status only once isn't enough when another PME is pending.
+- HDMI hotplug wakes the GPU and it returns to D3cold (tested with v2).
 
-Best Regards,
-Ryan Brue
+The other models from v4 are untested and may use a different Root Port.
+If yours is affected, please send "lspci -nn".
+
+The quirk only clears PMEs the port signals for itself, and leaves others
+to the PME driver. It doesn't take the PME driver's lock; at worst, a real
+PME arriving during resume is delayed until the device resends it.
+
+The investigation and patch were done with the help of an LLM. Tested-bys
+from other Legion/LOQ owners are welcome.
+
+[1] https://patch.msgid.link/20261110-broken-gpe-legion-v4-1-3668ce0c2efd@gmail.com
+---
+Changes in v3:
+- Resume quirk for the AMD Phoenix Root Port instead of a PME driver
+  change (Krishna)
+- Clear only the port's own PMEs, waiting for pending ones, and leave the
+  rest to the PME driver (Priyank, Sashiko)
+- Link to v2: https://lore.kernel.org/r/20261217-clear-root-pme-d3cold-v2-1-0180141b1de2@gmail.com
+
+Changes in v2:
+- Clear PME Status directly instead of queueing the work item, which also
+  avoids the suspend and pme_poll issues found by Sashiko (Priyank)
+- Check conventional PCI devices below the port after clearing (Priyank)
+- Link to v1: https://patch.msgid.link/20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com
+---
+ drivers/pci/quirks.c | 40 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+
+diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+index 4a02fc80755d..909570597f74 100644
+--- a/drivers/pci/quirks.c
++++ b/drivers/pci/quirks.c
+@@ -6370,6 +6370,46 @@ static void pci_fixup_no_msi_no_pme(struct pci_dev *dev)
+ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_PERICOM, 0x400e, pci_fixup_no_msi_no_pme);
+ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_PERICOM, 0x400f, pci_fixup_no_msi_no_pme);
+ 
++/*
++ * Device [1022:14ed]
++ * When powered up from D3cold, the Root Port sets PME Status with its own
++ * Requester ID, sometimes with another such PME pending, and without an
++ * interrupt.  Nothing clears it, so the next runtime suspend wakes the port
++ * right away.  Clear those PMEs on resume, and leave others to the PME driver.
++ */
++#define STALE_ROOT_PME_TRIES	16
++
++static void pci_fixup_stale_root_pme(struct pci_dev *dev)
++{
++	u32 rtsta;
++	int i;
++
++	if (pci_pcie_type(dev) != PCI_EXP_TYPE_ROOT_PORT)
++		return;
++
++	for (i = 0; ; i++) {
++		pcie_capability_read_dword(dev, PCI_EXP_RTSTA, &rtsta);
++		if (PCI_POSSIBLE_ERROR(rtsta) ||
++		    !(rtsta & (PCI_EXP_RTSTA_PME | PCI_EXP_RTSTA_PENDING)))
++			return;
++
++		if ((rtsta & PCI_EXP_RTSTA_PME) &&
++		    FIELD_GET(PCI_EXP_RTSTA_PME_RQ_ID, rtsta) != pci_dev_id(dev))
++			return;
++
++		if (i == STALE_ROOT_PME_TRIES)
++			break;
++
++		if (rtsta & PCI_EXP_RTSTA_PME)
++			pcie_clear_root_pme_status(dev);
++		else
++			usleep_range(10, 20);
++	}
++
++	pci_dbg(dev, "Gave up clearing stale PMEs (%#010x)\n", rtsta);
++}
++DECLARE_PCI_FIXUP_RESUME(PCI_VENDOR_ID_AMD, 0x14ed, pci_fixup_stale_root_pme);
++
+ static void apex_pci_fixup_class(struct pci_dev *pdev)
+ {
+ 	pdev->class = (PCI_CLASS_SYSTEM_OTHER << 8) | pdev->class;
+
+---
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+change-id: 20261216-clear-root-pme-d3cold-cf89b0c5e563
+
+Best regards,
+-- 
+Ryan Brue <ryanbrue.dev@gmail.com>
 
