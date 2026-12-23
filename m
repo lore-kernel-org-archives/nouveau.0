@@ -2,113 +2,149 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBAD0606A31A
-	for <nouveau@archiver.kernel.org>; Wed, 23 Dec 2026 22:58:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4F53606A31A
+	for <nouveau@archiver.kernel.org>; Wed, 23 Dec 2026 23:38:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vgpu.io header.i=@vgpu.io header.a=rsa-sha256 header.s=protonmail2 header.b=AARdxOYD
+	dkim=pass (2048-bit key) header.d=darkrefraction-com.20260707.gappssmtp.com header.i=@darkrefraction-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=DL+oSnYY
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 9E83E10F245;
-	Wed, 23 Dec 2026 22:58:27 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id A001A10F256;
+	Wed, 23 Dec 2026 23:38:36 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 81F6F4067F;
-	Wed, 23 Dec 2026 22:58:22 +0000 (UTC)
-ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1798066702;
- b=BZ4MpecxuSwQ2u5uJQ4w4ENkywnFQ9SOM30LCYekYchxepoKGqC0UP2UglPnyLHaYbE4k
- hmzQz7zxbYSe/eEFVMEd/hxx2OhDcu/tEcfqqULIfZMjHtt5fKMIPYxm1Zup5Nu6Go9iw4j
- QRGRcXbXbjT15Z8jowNlAFzJ/pwQ1N3og7g9pIxh7IIzwF3gnOW3KFkoDq+YULiJfHCwbP3
- HHOx8ve1hcIm1Z2NEooguD4TmeqUX0uTf6wn7HQhn8SENk8SX8w1AySWTb7jErrktqXbmP0
- zjsognqr56qY2eAZfxlUSUw/ReVKPyjMPLtZ1t7pc44/U3qxbZBrAreJYiUw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1798066702; h=from : sender :
+	by kara.freedesktop.org (Postfix) with ESMTP id 81E114067F;
+	Wed, 23 Dec 2026 23:38:31 +0000 (UTC)
+ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
+ s=20240201; t=1798069111;
+ b=nbwn2i6P5r3QK3o5lliflzIddW0/KgI4VuLPr//Yed2zleCUrAqoLqBhWZYVIQ77kezG/
+ T86KnHAd9euh+Mifl3oywbqH6jHxVBnTJ0J5aD/zhSqeYdC0aFqVmcpC0A2aFXEuMCNaIeN
+ ugAakiPRihRiw2u6RXyS9Ot6/IUnfREfx75yQXv83cF1GL5FGHObVcNWAHcVJuVAN5Q4i/X
+ cPVK4n5Ny5SDQYWba6MuFw26ABVHI/vc9pKzMl3oMToEp7RJI24S8+wUZd2iuP4ra4XFv8N
+ xOop84IafWEJkZN905tnDH0o9nBtOVZMO4/Qa1Zo0+iLhxNWEnGFup4YMhRA==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+ d=lists.freedesktop.org; s=20240201; t=1798069111; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=Hr0S52kM1wbsk9NIi5zd8DbAG8DSLaahZmLybBl1fLE=;
- b=VrO0uYZtdeLbBzDVnXqph/6Grt4wC8oO+Hs+bZKFkag/iNycy9+9ez0i4fpdWkOG8i9kD
- aZRqA1jCE4/wDyy64WxQWSfqGRGseSVmK4IqXT/9wkycOGcWfukxNdzWuHMDtiXYSuz7ozu
- mF8j1bTYr4IoXORyrPaZXXFjq8+VHU/fONJlRlJstXdSaQkjGEqmnmI9mMrXcn7m8UVWCMz
- 62Emnlbzmml1AEvChZ4DwsJZe91ssaioBkEveBvemmJJc2t3Sw44OOThFC0yE/CWEWN8yzu
- lt4n9VwcqkBCIS9kPrZpBatdJXNAukGGOmJvYQvYX96w4eJHMlr9FDIGMXSA==
-ARC-Authentication-Results: i=1; mail.freedesktop.org;
- dkim=fail header.d=vgpu.io;
- arc=none;
- dmarc=fail header.from=vgpu.io policy.dmarc=none
-Authentication-Results: mail.freedesktop.org; dkim=fail header.d=vgpu.io;
- arc=none (Message is not ARC signed);
- dmarc=fail (Used From Domain Record) header.from=vgpu.io policy.dmarc=none
+ bh=Msfl8VLfbqnoObOsSccCf94UTk5LmONvDmBMSERADlU=;
+ b=ODrjnRtLM1v6uGq6xfAk0nBFQvvaABX/7beLLDY0gIM5hlMp2rF7aC2z0f4PpkS+Yj4c5
+ p5dxdeI3QNkzKbusZ0mOwiCXrCsjspXo+sjRbTbqHW5i1HbYEQNcyg6E+UChMLvCHXpDfHL
+ w5vMn1TzMPkUk2DhICv2hUE7pssRUIAgf073aHwyMKps9GyvIg12TyvpuiQTeh/LZTVMaE4
+ qwDkI8OBvr+78obM1GptaNWaW0zAh7zGUuWBbZ97cdU1J5Oza0C8Dfdj9z71x/794JVyuUm
+ lQgeNRxe3IXk1pBTUot9ZUJAjzQmBwK+AakobU4CHI1mn3aIeUY8QgEr/FXA==
+ARC-Authentication-Results: i=2; mail.freedesktop.org;
+ dkim=pass header.d=darkrefraction-com.20260707.gappssmtp.com;
+ arc=pass;
+ dmarc=none
+Authentication-Results: mail.freedesktop.org;
+ dkim=pass header.d=darkrefraction-com.20260707.gappssmtp.com; arc=pass;
+ dmarc=none
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id A736D403AC
-	for <nouveau@lists.freedesktop.org>; Wed, 23 Dec 2026 22:58:19 +0000 (UTC)
-Received: from mail-4321.protonmail.ch (mail-4321.protonmail.ch
- [185.70.43.21])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 7117010E7CB
-	for <nouveau@lists.freedesktop.org>; Wed, 23 Dec 2026 22:58:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vgpu.io;
-	s=protonmail2; t=1798066536; x=1798325736;
-	bh=Hr0S52kM1wbsk9NIi5zd8DbAG8DSLaahZmLybBl1fLE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=AARdxOYDAE+USq8u1zqEibNSbdWa5nZpJWd5ClpujHdP89ZLUadn/nps5DZzBHR5m
-	 VHSk/YzP3Qhia+JnXbSU0/yEwhFp8jUb/JKjpRmb4sUGZZS+WsML5wq8HAm2+jGx3b
-	 9+0xM92qlfTOzPPDGnUIeQ1L1fiPfkF8LYHmwsvlRYXcQQlR+Ph2aT24O0APegQ6H0
-	 F24qQqUH2a1mt3EZ9Ae4eM2RM050DJzNBKSgErzioHaGG0I8ad+FkIEqM1gg6/+RCS
-	 CsX25dLCPgMUXew7zIN1Og01bBEtGQ7b4GCalDSA0040cyDBnDgPHDymSgbx5FHDPf
-	 oAcuO1IufRvag==
-Date: Wed, 23 Dec 2026 22:55:31 +0000
-To: =?utf-8?Q?Silas_M=C3=BCller?= <github@silasmueller.de>
-From: Arthur Rasmusson <arthur@vgpu.io>
-Subject: Re: [RFC] vfio/vgsp: mediated vGPU driver for GSP-capable NVIDIA GPUs
-Message-ID: 
- <dJvMI4I5o5J2-6pnZQMOriQjOIDf7YnXqItGHJVC9rqrQ4UFUq6xu58W_-fWZItSWdRtI3R0F3ajAFnrXJOMM1Fj6iIanCX0ktjK7xIGpfM=@vgpu.io>
-In-Reply-To: <1725902202.211188.1798014227305@webmail.strato.de>
-References: 
- <ej_U2pF-aqS60dreyWnTAn4m_wJ8RtfHCNK1UkBJ3cdllQDH-qVlbT3psKJkHQ7aGzKEJsbo8W536CjEHUqqwb4H8WzhDsHDjen2NYAwcj8=@vgpu.io>
- <DNOPHV1U3AJ0.2XF7V3PC8J0UT@kernel.org>
- <wREQpYucUfOqJ8m_J8-lQrhQFNlpXLgtfJal3ORcqH3x_MnPOK4bGVO5RcOq57emhOhLjns5E16SsfDOOcx1b-6jaIQoQOEiKLcz2nW1-qA=@vgpu.io>
- <1725902202.211188.1798014227305@webmail.strato.de>
-Feedback-ID: 83849675:user:proton
-X-Pm-Message-ID: 45d857e476c1bcbf64815dff0a5983561d5b4bb1
+	by kara.freedesktop.org (Postfix) with ESMTPS id 7131C403AC
+	for <nouveau@lists.freedesktop.org>; Wed, 23 Dec 2026 23:38:28 +0000 (UTC)
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com
+ [209.85.218.52])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 5DC9B10E19D
+	for <nouveau@lists.freedesktop.org>; Wed, 23 Dec 2026 23:38:23 +0000 (UTC)
+Received: by mail-ej1-f52.google.com with SMTP id
+ a640c23a62f3a-c56c8410f28so459926166b.0
+        for <nouveau@lists.freedesktop.org>;
+ Wed, 23 Dec 2026 15:38:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798069102; cv=none;
+        d=google.com; s=arc-20260327;
+        b=UoAXmnzwILKeehGaPXMkGEU8qvQxitVp487vqYjPtG6vKBOVpW9cYtEZEbFgwAk8vj
+         +RwRoHYzyolurbj2yJBOIqyld67/Iw+OlcsaQ83eAVt4+IOwoVA/Alb0+o575NOqFaaU
+         pBH0U/TZEEd6hwXrP02UE+BbfEAOJ62SZQdggwv+1OAhRhCmmkweIXLGY8HxxWXVrMn4
+         np/+6SUjMe9h9enIq8l3CzDSPcd8KYZqUosYyucXsnpKGPPrfeWvtxkuFMhVGbKduBiT
+         Ip+Ma5xOS9SGuZYQKHAT/2Mlr9nrbImz8Dbui4sa592iNAGyn8W6WHhTGHx8JVqzGQDl
+         5LJA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Msfl8VLfbqnoObOsSccCf94UTk5LmONvDmBMSERADlU=;
+        fh=zdEldip431eFBpi/160xoYg0yM8M343duQJTSwcifCA=;
+        b=sLH/kv6iKLO3+kmdDy8I+fOJPaeBJLV+I2NsFd6EVfRcCI9NeDXwHU6MBXsYGJDlGn
+         2lJnkBBbvMIZQXTVlpsZn271nzTk3GvXSdscAtdExCBOcz7GUsSZ3t+fZvOgLoGnUuLo
+         5FBKuEzA+hOUSp8RY03aPF/8i4i+DsjCHJ7WncG4N99mEcp0rLK0LVAPGm4gh6pwNAWi
+         gACCFNJpzAT7WMU/GMKtz7odrHqQJeNlenhxErD7T4rrjW98A+KVO/VG8B3mo5h7zQD3
+         c6GypCrmeBQNr9S8EJzaT47nUHqI66Fj55ubkmfO0DrBqf1Qra2Nj/9DHLb1xYY+VvlY
+         5VSw==;
+        darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=darkrefraction-com.20260707.gappssmtp.com; s=20260707; t=1798069102;
+ x=1798673902; darn=lists.freedesktop.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Msfl8VLfbqnoObOsSccCf94UTk5LmONvDmBMSERADlU=;
+        b=DL+oSnYYUwYs8u8nq/ACIjb2bRzgZi0rmiUpHL0PEyymyB9NOFNFf2Nh3e14/4TK5K
+         7FzaVVeDAD7M1HZNnFkuPq5imJKWE3/nHlR1Ftl4FkK0kmXHHf6rLfpHKBMCAhzsdTbB
+         A825daKJRJOu/YUN1ILBPRwzhZPKzbNxq6YHtByHgUnPqa7uFSxWEMzHgbXwOJQn05Vo
+         fQxUFSSiAGsmpm+EcSzZWXAaxICbJr2jQXg0yg/Ea8dw/uEXkJrOQtUryBcQTK1eizkJ
+         dUQPJzYWVm4bc982CnBOYlfDxyWuKByZ6ql7lp139765AgwEwq9OqfUms/1ER6QcyAt8
+         PaMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798069102; x=1798673902;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Msfl8VLfbqnoObOsSccCf94UTk5LmONvDmBMSERADlU=;
+        b=QaevqV+CUrwG43aDVu8VMu7Bol7PdjgIBRfRuiDVcuStV2YTnFf9fRgRbf/+BUd1XU
+         mmZrBIsi5WhIcmLCw9oIZSJjK1lV5iWpfJNJQdCdj0OYaMf4LItp5g2Fw/lq5F1XUMr3
+         DnSxrpM2sUIKJs4vclqO81hBjS2qjlbG7PO66CIEN7I2wFhw7lKLtP7nk62btPqv/hrR
+         3dllEGL/NY/6ca0Zcr6vWN+x8XMAWIz70/CqXNaHBw3VpagyPcNORmYtZYSLq0ywAK0t
+         Fwct8OELv4cpNPDmOhuIZT9mmnLz5kCmeSKXSQGhit+Gdh9vVakLehRai09bQYY5N8vF
+         v96A==
+X-Gm-Message-State: AB4q+uEqQzGErj9Iz1nHeqckFMIhHVhO/1bBTCLyDAaDOdoOe0s+RvkD
+	H3HIyYGMq9rCkvCrPkYBvKBRJaooWyBTZ4uZTWFhWyEWnzLbng5mGU/sLTatcWbrSPCVtlnazSF
+	S0nIRPUv4RsSCGjDYRyAiNDgpQcNRRsOSLFxmFYxt0QQaUvYfeSXD324=
+X-Gm-Gg: AZFdTZfkvBl6B+cUrKNFCTtMPOmcpHTO/flG6abW1Wi2843TMNoOqiQkMgHoBGZrzFJ
+	8LFLi9z20EN8fNffKtIVP0n45MNjbSWpqzQZi2anjXTJtHOe+Eapaqo7sfW0MjE74HrRVYDMlSt
+	ACJCCmfQOdHdOq/hWkmAJxqZcdeD+ejPoJL8ptvwYQBE4hWFmPqpt21efkWexUr0bYX4d5P5/dx
+	pB+Q/RYw3mw4aknZXj5g63eE6rfGzgBhWu+kwSptTAN56F4ZHkmmaTn42+ZOdR7lnROFgfojErh
+	UQQpMuMYGZjmAnANP2h07JQvALyAF93rC6Zp/AzyhvD8Vfd6KDx1HjypJqqUrgF0L2GwnwZd8Jy
+	Ww3fQBdyR3KXigmfbA4n5Z64rDcDzfBmg0fSDk6KHxPsX/1CzXQDHjHldJM2Cz2eDmRw0cpGMPx
+	S3DdoFQEuz4XjW/KuECY+Ebj3yPZSUR76N1oKW
+X-Received: by 2002:a17:907:7d11:b0:c55:96c1:b1ec with SMTP id
+ a640c23a62f3a-c59e12c22b5mr556755666b.16.1798069101520; Wed, 23 Dec 2026
+ 15:38:21 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; protocol="application/pgp-signature";
- micalg=pgp-sha512;
- boundary="------9161364bffadefae01415b4916f6c970f5695181cd67b2e6c52888a4717d991f";
- charset=utf-8
-Message-ID-Hash: SKB44IG4JYVZIEJHEUQP6LUFMJFGQKGF
-X-Message-ID-Hash: SKB44IG4JYVZIEJHEUQP6LUFMJFGQKGF
-X-MailFrom: arthur@vgpu.io
-X-Mailman-Rule-Hits: nonmember-moderation
+References: 
+ <CAG_2M5_4iW0rsveq58qDRN0ZEhK-9fx33qrqVSCsi8XzzvPk1w@mail.gmail.com>
+ <CAG_2M58V4-poYfO6vxyXv7OMemj8_iRC3TurzjEnWpUPEm0HxQ@mail.gmail.com>
+In-Reply-To: 
+ <CAG_2M58V4-poYfO6vxyXv7OMemj8_iRC3TurzjEnWpUPEm0HxQ@mail.gmail.com>
+From: M Henning <mhenning@darkrefraction.com>
+Date: Wed, 23 Dec 2026 18:37:55 -0500
+X-Gm-Features: Aa3M54pipbsXbGtr7FCEf-IdDvujlX9mPkNMpjp1Ne4cs4ZF-pF2HrcDkmi5Bhc
+Message-ID: 
+ <CAAgWFh1SoOxUF0KLURqLT64p+d2w8TJUisFGVftx==NjPLvekg@mail.gmail.com>
+Subject: Re: [RFC PATCH 00/13] drm/nouveau: GK107 suspend/resume corruption on
+ MacBookPro10,1
+To: John Syne <john3909@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Message-ID-Hash: 6MD3KHTALXTUL6D5PJI2CXSWY2AKOMX5
+X-Message-ID-Hash: 6MD3KHTALXTUL6D5PJI2CXSWY2AKOMX5
+X-MailFrom: drawoc@darkrefraction.com
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
- banned-address; emergency; member-moderation
-CC: Danilo Krummrich <dakr@kernel.org>, "alex@shazbot.org" <alex@shazbot.org>,
- "jgg@nvidia.com" <jgg@nvidia.com>,
- "kevin.tian@intel.com" <kevin.tian@intel.com>,
- "kwankhede@nvidia.com" <kwankhede@nvidia.com>,
- "acourbot@nvidia.com" <acourbot@nvidia.com>,
- "airlied@redhat.com" <airlied@redhat.com>,
- "simona.vetter@ffwll.ch" <simona.vetter@ffwll.ch>,
- "aliceryhl@google.com" <aliceryhl@google.com>,
- "lyude.paul@maintainer.cc" <lyude.paul@maintainer.cc>,
- "bhelgaas@google.com" <bhelgaas@google.com>,
- "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
- "nova-gpu@lists.linux.dev" <nova-gpu@lists.linux.dev>,
- "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
- "nouveau@lists.freedesktop.org" <nouveau@lists.freedesktop.org>,
- "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "zhiw@nvidia.com" <zhiw@nvidia.com>
+ banned-address; emergency; member-moderation; nonmember-moderation;
+ administrivia; implicit-dest; max-recipients; max-size; news-moderation;
+ no-subject; digests; suspicious-header
+CC: nouveau@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ lyude.paul@maintainer.cc, dakr@kernel.org
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/SKB44IG4JYVZIEJHEUQP6LUFMJFGQKGF/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/6MD3KHTALXTUL6D5PJI2CXSWY2AKOMX5/>
 Archived-At: 
- <https://lore.freedesktop.org/dJvMI4I5o5J2-6pnZQMOriQjOIDf7YnXqItGHJVC9rqrQ4UFUq6xu58W_-fWZItSWdRtI3R0F3ajAFnrXJOMM1Fj6iIanCX0ktjK7xIGpfM=@vgpu.io/>
+ <https://lore.freedesktop.org/CAAgWFh1SoOxUF0KLURqLT64p+d2w8TJUisFGVftx==NjPLvekg@mail.gmail.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -116,156 +152,20 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------9161364bffadefae01415b4916f6c970f5695181cd67b2e6c52888a4717d991f
-Content-Type: multipart/mixed;boundary=---------------------efcd4e89542132451677f573907bf294
+On Wed, Dec 23, 2026 at 6:19=E2=80=AFAM John Syne <john3909@gmail.com> wrot=
+e:
+> I would appreciate guidance on the intended contract between VM_BIND
+> image kinds and TTM migration, especially for a BO containing ranges
+> mapped with different kinds. Should migration preserve a raw layout
+> regardless of image aliases, or should NVK ensure matching backing
+> kinds on this hardware? ...
 
------------------------efcd4e89542132451677f573907bf294
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;charset=utf-8
-
-On Wed, 23 Dec 2026 09:23:47 +0100, Silas Mueller wrote:
-> The approach to emulate the GSP for a full guest without driver
-> modification is also the right path in my opinion. But I am not sure if
-> such a thing should happen in kernelspace.
-
-Hi Silas, Danilo, and all,
-
-Thank you both for taking the time to review the RFC and give candid
-feedback. We want to be constructive long-term contributors here and
-align our work cleanly with nova-core, DRM, and VFIO from the start.
-
-First, on Danilo's feedback: we fully accept nova-core as the single
-upstream PCI and GSP owner, and we are not asking to merge our
-out-of-tree C driver as-is or duplicate PCI/GSP boot code in linux-next.
-One correction on our earlier nova-core auxbus prototype (PR #12): it
-passed raw GSP command-queue RPCs across the 2nd-level boundary, which
-conflicts with Documentation/gpu/nova/core/guidelines.rst (no firmware
-version leakage through the driver API). Any upstream vgsp driver should
-sit strictly behind typed, firmware-independent nova-core interfaces,
-built incrementally in Rust per Documentation/gpu/nova/guidelines.rst
-(using the planned nova-core C wrapper only where VFIO/mdev glue needs
-it) as the base primitives in Documentation/gpu/nova/core/todo.rst
-mature.
-
-To ground the architectural discussion, our project goals are published
-at [1]:
-
-  1) Unmodified guest compatibility: run stock Linux
-     (open-gpu-kernel-modules, and nova-drm once guest-ready), Windows
-     WHQL, and open-source drivers (nvdriver-windows) over PCIe/GSP-RM,
-     with no driver patches or license servers.
-  2) Real hardware execution: native GPU virtual addresses on physical
-     channels at near bare-metal performance, not API remoting.
-  3) Strict multi-tenant isolation: disjoint VRAM slices, validated GMMU
-     tables, teardown zero-scrub, and per-channel fault containment.
-  4) Broad hardware and version portability: consumer GeForce,
-     workstation, embedded, and datacenter GPUs across generations and
-     driver releases.
-  5) Predictable operations and durable user freedom: clean host PCI
-     rebind and a long-term GPLv2 in-kernel virtualization stack.
-
-Within those goals, we believe keeping mediated vGPU in-kernel under
-GPLv2 on top of nova-core is the best path for both users and long-term
-kernel maintainability, rather than splitting GSP-RM mediation into a
-userspace daemon. Here is the five-point framework we use to evaluate
-that tradeoff:
-
-  1) Security and isolation boundary: VRAM slice bounds, mandatory Copy
-     Engine teardown zero-scrub, PTE kind/comptag sanitization, VER2/
-     VER3 GMMU validation, BAR1 aperture translation, and per-channel
-     fault containment (TSG preempt + single-tenant reset) cannot be
-     trusted to userspace.
-  2) Avoiding a permanent custom uAPI burden: exposing raw GPU page
-     tables, channel/TSG lifecycles, and fault handling to a userspace
-     mediator forces the kernel to freeze a large custom uAPI before
-     nova-core and nova-drm have finalized their internal abstractions.
-     Keeping vgsp as an in-kernel 2nd-level nova-core auxiliary driver
-     exposes only standard VFIO/mdev to QEMU, while every GPU primitive
-     stays kernel-internal and freely refactorable alongside nova-drm.
-  3) Shared infrastructure and bounded churn: the low-level primitives
-     vgsp needs (VRAM buddy allocator, BAR2/instmem, GMMU/PT, FIFO/GR/
-     CE, VFN IRQ, and vGPU manager API) are already on nova-core's
-     todo.rst. On the guest-facing side, a single 570.144 physical GSP
-     release (in linux-firmware.git for tu102/ga102, plus matching
-     570.144 on Blackwell) already mediates unmodified guests from R570
-     through R621 (Linux 570.144..620.85.02, Windows WHQL 572.83..
-     621.47, and nvdriver-windows) across Turing, Ampere, Ada, and
-     Blackwell. Guest branch deltas have been narrow framing shims that
-     map well onto nova-core's planned versioned trait model.
-  4) Hot-path performance: physical channel submission, USERD/doorbells,
-     and non-stall IRQ delivery (eventfd/irqfd) belong directly on the
-     in-kernel path without userspace round-trips.
-  5) Durable GPLv2 user freedom (avoiding VGX/GRID lock-in): NVIDIA's
-     VGX/GRID stack placed vGPU mediation in userspace (nvidia-vgpud,
-     nvidia-vgpu-mgr, libnvidia-vgpu.so) over a thin kernel stub. That
-     split enabled license servers, SKU allowlists, and locking GeForce
-     and embedded GPUs out of hardware virtualization. On CPUs, keeping
-     core virtualization in the GPLv2 kernel (kvm.ko, Xen) gave users
-     durable hypervisor support across generations; repeating a
-     userspace split for GPUs risks bringing those same limits back.
-
-Just as with KVM and QEMU, we see userspace owning hypervisor policy and
-orchestration: VM lifecycle, PCI topology, sysfs mdev profile selection
-and sizing, and display frontends (SPICE, Looking Glass, etc.), while
-device access, isolation, hardware execution, and virtual GSP-RM
-mediation stay together in-kernel on nova-core (overview at [2]).
-
-We would love to start contributing usefully right away. We have live
-test hardware across Turing (TU104), Ampere (GA102), Ada (AD102), and
-Blackwell (GB202, GB10) running multi-VM VFIO workloads, and we are
-happy to help with review, hardware testing, and multi-VM VFIO test
-coverage (aligned with the CI pipeline task in todo.rst) as nova-core
-brings up VRAM allocation, MMU/PT, FIFO/GR/CE, VFN IRQ, and the vGPU
-manager API.
-
-To make sure our work aligns cleanly with your roadmap:
-
-1) As nova-core designs the base API and vGPU manager API in todo.rst,
-   what typed, firmware-independent traits should we align on so an
-   in-kernel 2nd-level mediated vGPU driver (for non-SR-IOV GeForce,
-   workstation, and embedded GPUs) and SR-IOV vfio/nova-vgpu share one
-   clean foundation?
-
-2) Internally within an in-kernel vgsp driver, what module boundary
-   between the nova-core-backed isolation/execution core and the
-   versioned guest GSP-RM mediation layer would make upstream review
-   and long-term maintenance cleanest for DRM and VFIO maintainers?
-
-3) Where can our testing, hardware validation, or incremental patches
-   add the most value to nova-core right now without adding review load
-   or slowing down nova-core and nova-drm?
-
-[1] https://open-iov.org/index.php/Project_Goals
-[2] https://open-iov.org/index.php/System_Overview
-
-Best regards,
-Arthur
-
------------------------efcd4e89542132451677f573907bf294--
-
---------9161364bffadefae01415b4916f6c970f5695181cd67b2e6c52888a4717d991f
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-wrsEARYKAG0FgmssUVQJEJZwgIvQZNQcRRQAAAAAABwAIHNhbHRAbm90YXRp
-b25zLm9wZW5wZ3Bqcy5vcmfnNml0tKmx6pI5Dmd7/7FXP8WjQBwlP7Fsh2j9
-XNGtVhYhBJ78HALm50On/E8sR5ZwgIvQZNQcAABAMwD/f4/7HsAOJFmbHUCR
-sqAGqWzxNoXdhpHb09Nm8O5XosUBAKCeIrKNZTtuTG9bx39DWkVcp1KiVkna
-2b1a1z1q/sYB
-=ctW4
------END PGP SIGNATURE-----
-
-
---------9161364bffadefae01415b4916f6c970f5695181cd67b2e6c52888a4717d991f--
-
+The kernel needs to preserve the contents of the buffer correctly
+regardless of aliases. In general, aliasing cannot be avoided in
+userspace because vulkan puts aliasing in control of the application.
