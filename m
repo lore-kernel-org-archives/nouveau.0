@@ -2,194 +2,139 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15BDA606A31A
-	for <nouveau@archiver.kernel.org>; Thu, 24 Dec 2026 19:58:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81241606A31A
+	for <nouveau@archiver.kernel.org>; Thu, 24 Dec 2026 23:46:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Rr3rV4yc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eG6PQ1TW
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 008B510FE69;
-	Thu, 24 Dec 2026 19:58:15 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 6901A10EC98;
+	Thu, 24 Dec 2026 23:46:19 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id D28F74067F;
-	Thu, 24 Dec 2026 19:58:10 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 51EC34067D;
+	Thu, 24 Dec 2026 23:46:14 +0000 (UTC)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1798142290;
- b=yOFHw8CSPgZOk6bbBcck8SLThpTXzs2k21vLkz5rQBH2d02Fs2sIFINY6ik7DKU62LYPk
- Q0ahNMBPgFIPoN8tzi2V3VS16+29LwiGRuMecvp+cXFIrIuiabGxmmZwRq9lsXpuaty2oF3
- 5VoUaRDveH8BonyXuPRGoHL8t1gA3HbgsxEh84aAVQcLMfrHLWrc3aKII8MNmBWrrqt3dt3
- mPiceW0RTKROHniKpgp7dn9sfrBioUN7YYj9JBAUvNZKJQn4IDhkAtYMxAbcICq3KgL0EuF
- OGtCfz+ByxC7wXWo2fG1tA5Tq1zJyS224T9/4m1XyVOwlCTQ09/T1SHqpdbw==
+ s=20240201; t=1798155974;
+ b=FET0kwmNVYXce4u2bIaTDsoFNW56eTkfwVcHR4+lstXztKbnfyqJMIoDsCZWQadu6AKfj
+ rfQPxcJ1hMnFyedyavIEgfjj/+jSrfHHwAuqc1zlWjpG99Zfks3KgmLHRvxiLN3kjK+lqLF
+ 2lHOz29De9kSxgEEe4dp0CAjRbzHhVekQwYS+c8fgCgDiEzGJMXnElFuNMpkoAQwC5bRWZm
+ Dnus/5UUSfk+VBdZr9kx+sVQal1j/U+h1vcjwBabEH7LnIsHf+N5P57WSAIWIlSYXsTvrFW
+ jOW4G7RPblXV93vRuMlERWTRLBtg4SEEH46xr2VnG1dRApcWZVUfBYffnmZA==
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1798142290; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1798155974; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=4dr+H8671DFGO7Wq0WbLzPCLO6p+KiuuTj13MR+Cuwg=;
- b=GqZZmAWQ0re0nQ2l+pYTMs9f46s7WleeJGBx7wMmH5HrXUpt6zmiL6dRbVZNpCUoyElUR
- zX6xO4JmbsLyh6WocQgHWFKjQw3sO/xSvNbj092zKj+GCwKFhouY6AGoTtOi4P8zQa1DsXJ
- 2CQBwO9mdOlMBmtKV8adlvJM4N2LgMv8sfFMBPyUNm0vC24tdWf6tPgK2Zu0zbmMl3i+DkK
- FGflC4m9tbnyleWSA43G1QgXVBGRBKfBlceOjKedZ3AiaTGH3zkrGaH7t0sJnP+WI0nUVAB
- Pt14lVe2cSIFvqgRhfZ83T+dalf/0XqOmC6F3InU7SA4mYX3RUz0+WUKSMlw==
+ bh=yV9CMXbjwMsHdvMHXNe8K2stqeYd/4v9JImvAhySXlw=;
+ b=phwNR0cIpMNTzk/0IWpXMu8jnxLsMAwREfH5J/SVR6NhV9tkmuNtgl7zTeThmNwW3Tmp5
+ SNJrEsaBlv/KexVMc4X46Nk5qKQ6BZkSU6PZAPt3ErnhIFN9/a9jtDFxZLF9p8sh95IKmzE
+ 94PUUvkOJ703AFWAUCtV60MIX6Yw2Pysxb5zvftnn75sf80dpD8Zd95jI2T1lLcqjkPMikp
+ PlHn6XbllStMlUvnXUjw6pQ9442OzrD3KKb7nffcaShES7NioWbVArYPycl8JF/9EItNnSG
+ nZ6PCw7+tnnh4mlVWnvbrq/7/jDuqnqQk7iLFlH3DE0OMRy1shLfP361f0ow==
 ARC-Authentication-Results: i=2; mail.freedesktop.org;
- dkim=pass header.d=Nvidia.com;
+ dkim=pass header.d=kernel.org;
  arc=pass;
- dmarc=pass header.from=nvidia.com policy.dmarc=reject
-Authentication-Results: mail.freedesktop.org; dkim=pass header.d=Nvidia.com;
+ dmarc=pass header.from=kernel.org policy.dmarc=quarantine
+Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
  arc=pass;
- dmarc=pass (Used From Domain Record) header.from=nvidia.com policy.dmarc=reject
+ dmarc=pass (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 1262E4001C
-	for <nouveau@lists.freedesktop.org>; Thu, 24 Dec 2026 19:58:06 +0000 (UTC)
-Received: from PH0PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11011071.outbound.protection.outlook.com [40.107.208.71])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id E172710E879;
-	Thu, 24 Dec 2026 19:58:00 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Ez1DAJvxUd6Wv/RmiIxLHQcFsGFE/PkT2CBLrRNwDYqpxhDcqLBIj7hypPeEZcg9QjMQ1hfB7hhcS5/amCVbbwYB5EaWMpgJHogQrUp4hnr6wDns4yqTgbTmAF/IgH166j1WI4FBVT0s0zSIFbsDW8Gv6mWs6iWaKg3Jkbfx5Ne3wSQ2bwLn2yeZt70u/o39ZEYcNSXOrETfUFMWPuvlpmEJ3tseqw4jkUAaPnr2tWYovBriuoNbkr+mXMu7FEIrVKchS9/F9XEPVqvaWB+Qau17j/PhsgIa95F4Z/qKzbXhlUS+BiVMdIVOrcBIm5oxjnnZJmfUmmv+CwQlQgmQcA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4dr+H8671DFGO7Wq0WbLzPCLO6p+KiuuTj13MR+Cuwg=;
- b=STOxkkh9ASs7n3TEZmFvJW/CoRMVEuhtDRzGlPyqQS46mTf6Z1AOk+zgKGZYgmNMQ8ZSIDrJUdafrbTUWURm6CnZbjO7C+rcfgruHch3XnWmOvRcUTrJJlT+HgfWEG98z4HPeIrfXSXkegD2qTV75o0v/bE900E5VK9tw1u1K1GdrkhLM9hs3b4B6lG8weh7LljToKQwj+RpNdFo+uAI5pUIPgJ/JckXX0jBt4Wne39/3CTGMfsMCfy9t4mfa6kRoS/gOgCZKnpwTT/eYX5H1Fo0jm2GLoOvDcFE2LLVvx+DsuxDT4uuo0i0sNd72SKHEN388Nzk6McPvwHCtruB7w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4dr+H8671DFGO7Wq0WbLzPCLO6p+KiuuTj13MR+Cuwg=;
- b=Rr3rV4ycVJUC2L8/lCYsizv6DeSJh9a8CON69Fra6zk+Sjv9o+tue6oqoEpOqyBfOZU2G6Q+xvTtTFR5yeEXcFNaSItrjXJEXc3IyupWJ8TZsjlgN4ohwTIj1CFFqDSrefDg1LpVR6qQSjhrpv+lVk8rpMhidebroEwt2lwkMdzlrQ/TUuHLhmKOlvD3nUSyfOwkhigVbdrb48V1kkiG0BX/xdQIs1l27PTtE+SVnuUE7kaz5xte40BJI5p6qE/rIx97ql0D13Mii4AALEo3llKW6rGHSNRfOJC2PyuALt3bcCBDY2yctzeqcx2MoBKOpcJBQZFYCbRAKWXH4UvVGQ==
-Received: from SA1PR12MB5614.namprd12.prod.outlook.com (2603:10b6:806:228::7)
- by SA1PR12MB6749.namprd12.prod.outlook.com (2603:10b6:806:255::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Thu, 24 Dec
- 2026 19:57:55 +0000
-Received: from SA1PR12MB5614.namprd12.prod.outlook.com
- ([fe80::1a0c:e9e8:f3a5:d9d6]) by SA1PR12MB5614.namprd12.prod.outlook.com
- ([fe80::1a0c:e9e8:f3a5:d9d6%6]) with mapi id 15.21.0731.011; Thu, 24 Dec 2026
- 19:57:55 +0000
-Message-ID: <1c8f3bb7-d04e-429c-8f46-6588f7d75ee6@nvidia.com>
-Date: Thu, 24 Dec 2026 11:57:52 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC] vfio/vgsp: mediated vGPU driver for GSP-capable NVIDIA GPUs
-To: Arthur Rasmusson <arthur@vgpu.io>, Alexandre Courbot <acourbot@nvidia.com>
-References: 
- <ej_U2pF-aqS60dreyWnTAn4m_wJ8RtfHCNK1UkBJ3cdllQDH-qVlbT3psKJkHQ7aGzKEJsbo8W536CjEHUqqwb4H8WzhDsHDjen2NYAwcj8=@vgpu.io>
- <DNOPHV1U3AJ0.2XF7V3PC8J0UT@kernel.org>
- <wREQpYucUfOqJ8m_J8-lQrhQFNlpXLgtfJal3ORcqH3x_MnPOK4bGVO5RcOq57emhOhLjns5E16SsfDOOcx1b-6jaIQoQOEiKLcz2nW1-qA=@vgpu.io>
- <1725902202.211188.1798014227305@webmail.strato.de>
- <dJvMI4I5o5J2-6pnZQMOriQjOIDf7YnXqItGHJVC9rqrQ4UFUq6xu58W_-fWZItSWdRtI3R0F3ajAFnrXJOMM1Fj6iIanCX0ktjK7xIGpfM=@vgpu.io>
- <DNSK6003BFIG.FBZX2NJH6V8L@nvidia.com>
- <FF7qWc06EUKtNuXR4Zg5oDfwS4JpH2HAEkxBUZKeaDXawI-32JyjfK9BGzysZ_B8UDV0SwnhY71FiQqRIdDwRxo_lJrwgf9zNmIRlb24ORs=@vgpu.io>
-Content-Language: en-US
-From: John Hubbard <jhubbard@nvidia.com>
-In-Reply-To: 
- <FF7qWc06EUKtNuXR4Zg5oDfwS4JpH2HAEkxBUZKeaDXawI-32JyjfK9BGzysZ_B8UDV0SwnhY71FiQqRIdDwRxo_lJrwgf9zNmIRlb24ORs=@vgpu.io>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SJ0PR03CA0185.namprd03.prod.outlook.com
- (2603:10b6:a03:2ef::10) To SA1PR12MB5614.namprd12.prod.outlook.com
- (2603:10b6:806:228::7)
+	by kara.freedesktop.org (Postfix) with ESMTPS id D7D364001C
+	for <nouveau@lists.freedesktop.org>; Thu, 24 Dec 2026 23:46:11 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id AD3A110EC73;
+	Thu, 24 Dec 2026 23:46:06 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 1A05460CB4;
+	Thu, 24 Dec 2026 23:46:06 +0000 (UTC)
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798155965;
+	b=jZEqvCiGx7hMVP6FN8efI5fzozbBbxYXvQyAuHqPqw7JXQUZFDedjg3dL4+T7BXzl70z
+	 I8vFooXXQ3HT+V8McMjDz5bUsrHtsyhcwSFBVQR18TtiPJJ1qbpFbAvfzhGR8FWFcjKnF
+	 Vn24hZyFvt9W09UJzTwTq7c7hvcAggVMifaENydpx/TVMPz57tBKr+7m3XCfS8g9KxN3Z
+	 KOw2oDOel/qji9uoqrg5UBxW909bQg/e6/VlnNlbvkuNZVsP01EzshCTEZez+91YSACuM
+	 Puq5zXsRocQlvLtV2uDRD5l1DQzPCwZ2A+bKNsleq4ip3NkB1bj8mAHMmybtU7ybr6g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798155965;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=yV9CMXbjwMsHdvMHXNe8K2stqeYd/4v9JImvAhySXlw=;
+	b=hhEBmmwJCwE/kcpGqnO16pmwXqRsXDMjLPIGbNjoGVi0/TZl4yjRVLi9HUuajKuG4vRl
+	 zTKFJzpHPShuIEazZsCZx3fEDbjJJfOfR28wLR55BHEDa0zLWSpG6ButA5c55o3SDjMN1
+	 +jsiEsEiUT7slHqjN4DkQnx27Ucdh0+FhURmfdRtnGuAv2mZJYlwyJSOHWLREQFIDgHVT
+	 OfiTTxnNydraSx3Z8/+BCHL8UmMFFDbegJ/33q+P/0lpRvn/MNxMsHveOPl5Zclokqw9w
+	 jYdGoKxvkIRBYwNPwuXs0CdMJgam1s9gRuldTAshtSExW/IM4iMH8ilMGPIKzPL+VaQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org;
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
+ SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 299F01F000D9;
+	Thu, 24 Dec 2026 23:46:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798155965;
+	bh=yV9CMXbjwMsHdvMHXNe8K2stqeYd/4v9JImvAhySXlw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=eG6PQ1TWML/0NrGpabZa9UDV3sbcLc0yB4XCukwHK/OyfrheWl5sBL+c1J0hc4Hox
+	 z1pOdrq4jEwaBFBbfi655NTd2METJBeaJBgwexaI50wN4EzsEDotN37xYmn7/wqlt6
+	 1uIdotZ+BzoT+WY7mynURMpu+YztO8w1mh2qSOC72ssvlqG5uQhS65ooByyZ+3rfPl
+	 0TVGq2PgC0P9npSbfz2kONS+VWpEFfw/O7KriH9Ao8VtxjAmyym2j5Caw3WIsoM94j
+	 S2zUBCKfQChzqSR3c1g/4kYyIRPMycdMuTG4Emze9/Us62EVJpIdiJxc1OrAtwa0j0
+	 etWXYMCogCVZA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A957557716;
+	Thu, 24 Dec 2026 23:46:04 +0000 (UTC)
+From: Danila Dergachev via B4 Relay <devnull+dderg.protonmail.com@kernel.org>
+Date: Fri, 25 Dec 2026 00:45:41 +0100
+Subject: [PATCH] drm/nouveau/dp: Skip zero-sized AUX transfers on all
+ GSP-RM boards
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB5614:EE_|SA1PR12MB6749:EE_
-X-MS-Office365-Filtering-Correlation-Id: bc59aac6-8001-4de9-27dc-08df61f83354
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: 
- BCL:0;ARA:13230040|7416014|1800799024|376014|261223233116899003|23010399003|366016|261021130227099003|22082099003|18002099003|261022115727099003|10067099003|261026130827099003|261021121427099003|261021123027099003|261009223027099003|261022105027099003|261026140227099003|261021135927099003|261022113327099003|261102123227099003|261022075727099003|261028144727099003|261026121527099003|6133799003|11063799006|56012099006|4143699003;
-X-Microsoft-Antispam-Message-Info: 
- S1oF4O6Wk02m1sK5hagBGAa9lEQT/xsWlb91DzBpzohTOm2vLjcYy5St2Jf8AIcsW72z0+lFNyCgCH9dAvihPjMOYXUeBWuTyrZHBoDQQyaS4EofADSgRYaGTOzLGTGF4c+lEXeb5NOA4dB2aY21YVPFCqAqJc+zb8PhcjwiPwAA1ubPFnkWBMPI8XrsH9nifDhlYnJ0vlbV104IkiMaOLDsdcN2I4lPmWGlIwkj4HYE6c1tG3S0/oB8u65bTtLIyP/vtfqINyup9a/aAm7ypr0egn+W7lrOjIYkaVRVP06U5WjDxtnfX0QLOQrlH0TBC2mf5Zg1PQ5SSqwBrrbgY3D1VUkT8jhH/Nj0CSBrpyQ2Sp1FRL6MgScuJp4iC8cvJrytNy+nOr3zIUh9p0UPwdchYOPPUzFEPkeovuWyrv2kbtkOwFYt+DvEMTGFH3Ebb6HDgAg3VbAPAp3xCy+DkU+c1oXJlL4NC+m2aAorser4r0M6ZtMozeR/zxHAuvr+G2o3jWrWK2hgh5KVSMlQG5Cb81lDc8+6lWe3Qw1QmTe7iQk0s45XCAdhXFVwxPICpdMNCZQCdlAast4UiVGAFLM1kU8Z4cDXTLnCzJSNgVCVc7tBHDZ9UvFWbpAG2c25ufB7F6fxIOdyKo1th+1/WdX4IFvUB4ZRq8J8+hL30NA=
-X-Forefront-Antispam-Report: 
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB5614.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(376014)(261223233116899003)(23010399003)(366016)(261021130227099003)(22082099003)(18002099003)(261022115727099003)(10067099003)(261026130827099003)(261021121427099003)(261021123027099003)(261009223027099003)(261022105027099003)(261026140227099003)(261021135927099003)(261022113327099003)(261102123227099003)(261022075727099003)(261028144727099003)(261026121527099003)(6133799003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 
- =?utf-8?B?WnEwUjEvZTJOUlpnbFk1c29MR2xvQlNmWlNhc0JBQlJPUFJONlVBVXNoa2pD?=
- =?utf-8?B?SGw4Mk1nNmhjblJiQVdxUnlpQ2RweVNrbDlLRnNBVGg5Ukp4Qy9xckxNMmJV?=
- =?utf-8?B?djRKNllOWC9wRGFWbjJKNDF2MFg4UENGQ2RNY1REaGJKVXF6dlJPMWh1Y2t1?=
- =?utf-8?B?dnNtMm5WcUJSUDBscXNhS0pNY2I2bG9HdUJkWWFYQUgrT0hybG1Id0Q0NHVx?=
- =?utf-8?B?bkxMSXIrbENuYnU2UWdEUlRNY0FMWHlnMUdkY0lxZEcwS0EraCtmcmxvUmJa?=
- =?utf-8?B?Y0pxSWF3Yk5SY1JmZkhYZkM4blYyNGJQMHlJVmc5amF4MElOMjE1RWNCNzMw?=
- =?utf-8?B?L0FFS3dWeEpvRHBnOTVMallJcHdXOEtJbHhvSVlWS01tWVdVMGpZSy9leklD?=
- =?utf-8?B?SXpQU2JYQktBdFludzNiU1ZXZ3l5b3NGN3ZMcXFkRXc4ZktXSmZESnN0THpl?=
- =?utf-8?B?ejkxdmpER2UxbkFQWWRaM3RTUkdMc2JnUmFFVW5FTjd1Ni9kSE1ZTnZOcEJ5?=
- =?utf-8?B?L1ZuOEYyOUdhUUM2bzR5K0hWME9XdFVDRVNqRVRtZE9mam83NUlxTWtXNDIr?=
- =?utf-8?B?eXJlYVFxdnluTzZCNWhnTmJ2K0Q5TU5hYWY2TEx4NThBR1lFcjFvVS8xWlB2?=
- =?utf-8?B?bCtlalhWMytzTGdENEJTclkrYjRJVnRNV2hUQmc5T3NSd1gvaHhLVlNGRG1Z?=
- =?utf-8?B?SXVqbDZJWlFjTnVBeWhrOEFzUTJ3cDdGWC93dXl0ZjY2RE5BcEoyRlZiVDZL?=
- =?utf-8?B?OHVEejBSd3pyRnRqdFkyL3dQaGc1VDhjRDN6QStiYSs5a3QrbSt5VDU4dDh5?=
- =?utf-8?B?cDlYNEo3LytuK1RFVGlTSFVTWWFpTGpMUWJIWnZmZUVkTzdrOTVRbFlEbjNs?=
- =?utf-8?B?bTNGSjZSRXpzdk5YQWdHT3QxQXBGZDdCQ2ZvbTRKZVBuV3Q1R1VBbDRZY0dF?=
- =?utf-8?B?eTVVdXFKays3U2FKZ3d1QVhRanAreWhJdzlvK3R3MkkzUHBmYzV6cVFwVVZH?=
- =?utf-8?B?Nk9ob0FhVzVHbkVvU0tOcnExeXZnOXU3ZzdNT2ZxaWdoc3pjdHlKTUg3bXhJ?=
- =?utf-8?B?Nk9PYitQYVBONFlXRVlheC9CYjl2N0FlVHAyNS9EeHpyZ2JDKytuQnAyMmxh?=
- =?utf-8?B?VkJYdWlXdm1yN0MxdXAzeVlIb3dnWUQvWmFHQnJEZGgxeXowSDFYSkVxVzV3?=
- =?utf-8?B?WlNjcDVFa0RpQXRER29jaFZHd2JmYS9vQWtMQlIvVG9QRjdvYnhQTlVjZlZi?=
- =?utf-8?B?V212b1BTM3g1Wi9UbFlYUm5UeCtWckhMVmU2Zis1SkluSzUyWTBucHRya0lV?=
- =?utf-8?B?MHFiTWJRVExCWW1jVDJ5RDRyZlBjUE13L3hwemJNeFZtSDlwbHYxWWNVVUR6?=
- =?utf-8?B?N3lJK2d4d2Q0V3lsVkNlSnlKNldEa1JrbjVKbEIxQWloS0FnSDRZMUxtbHlT?=
- =?utf-8?B?L0xmSXNNcGhvaVA2SXExV2krRVpYem1ySlMvVUoxSVRseHVxSy9Pb0c1VFZN?=
- =?utf-8?B?VGhOU0NJODdPYzM3MXhSc0YxQlI3cTMwblJiV25DeDBWSHUyampFTENNc2Q1?=
- =?utf-8?B?VVVaeHZHbDZwem52MWVHYmlTbFRBVUFRZThveDRSYUN6Y01CUkZBU3dWQkMv?=
- =?utf-8?B?SDNkYXdpSFEwRVZqSy9iMy92S2RSWU01RGVEYVR0aDBDUHFBVWdmb2FFa0hW?=
- =?utf-8?B?U2JFN09oQ1VWdFpmWm5IQUhna3hDNHNQL0tHVUF2ZkZqSTlyZVRBSFZja0Nw?=
- =?utf-8?B?K3B4SWhwYnRHblhHbVFENWlLNFQxMWwzT0t6ekljYlhna2VsdHh3bVdqcEpX?=
- =?utf-8?B?bHJnMjNUblBzUG1vQXFiZnF6cWFrNlFkWUFqdEVvZEkwaGd3NVpNVmovRzFZ?=
- =?utf-8?B?T1JjRHlORmFhVVRCNHJzWU5jbjFPaFpndkdCOThNQ1lHd1JyelFKMFhGeVQ0?=
- =?utf-8?B?OGh2M3VuTlAvZjNNTkFIbUFqYmh0UFdpMVplN0sxSkVPUEtXeVNzOURBbml2?=
- =?utf-8?B?OE4zejNrQUtkV0hGQ01Vc1h0c2s3Y3BabUZPSHFGYzNNWkt4d3VDTXRTUDdt?=
- =?utf-8?B?RklCM3dqY3hOWGk1S1VUMDFEQlJRWlJKUmhHdWgzUkI2ZGd5UHQ5VUpzeWJW?=
- =?utf-8?B?V3Vmd0I2dzJ5UVhkdXRCczF0R1crbGoyNHprR0d5eGZUdjNjaGNodTNOZSs2?=
- =?utf-8?B?ZEE4YldkK1pidDhnTlRsMSs2UlMvTnN2VjZQMDl0VlA1N0dUd0MzZmxRT2t4?=
- =?utf-8?B?YzB4QUo5SlVEbnAvcHpYYlZMMzFDcnljMFZQNXIvelJWSmpSM2pMM2xITTk2?=
- =?utf-8?B?ZTVMRy80Y3hQUTRhWTUwUGhWL0svUlJ0NG1zZG9PRW9hZ2xncUR3Zz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 
- bc59aac6-8001-4de9-27dc-08df61f83354
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB5614.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 19:57:55.2458
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 
- xL4EBmmL4j5dHCs6a/uqulzgw9ogzDLQYYrm/ASKt91tIpQ06TTBz7d9gRouTJF83vz3Y+VG9PPpPCf9J8F3cw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB6749
-Message-ID-Hash: EUE6PSYLMVEPHKJI6NMFXOTUQXGG34ZS
-X-Message-ID-Hash: EUE6PSYLMVEPHKJI6NMFXOTUQXGG34ZS
-X-MailFrom: jhubbard@nvidia.com
-X-Mailman-Rule-Hits: member-moderation
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261225-nouveau-edid-segment-v1-1-9101fb741293@protonmail.com>
+X-B4-Tracking: v=1; b=H4sIAKSuLWsC/yXMQQqDQAxG4atI1g1osC68SulCza+N4Fgmjgji3
+ Tttl9/ivZMc0eDUFidF7Oa2hozqVtDw6sIENs0mKaWpRO4c1rSjSww1Zce0IGwsCkU9okbZU07
+ fEaMdv+3j+benfsawfV90XR+YaqgKeAAAAA==
+X-Change-ID: 20261225-nouveau-edid-segment-2dede4fe4e0b
+To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798155964; l=3500;
+ i=dderg@protonmail.com; s=20261224; h=from:subject:message-id;
+ bh=y+pKHLiqm0yVQJgJqjimI+y2WM4YMdQZPbGbbyqeMBk=;
+ b=p5jhSV0JsLNlUZ/+6Bws5JsBZEptL0YSEvg4PzoULIqEN+Zj8BJB0BFDBncO5TaZFBd6XUIM8
+ HUBiaexaeefBAeLoBLJoArz45MewVX3BqP9N4YaAZN7vO6J7uW1cos+
+X-Developer-Key: i=dderg@protonmail.com; a=ed25519;
+ pk=h+8z5TnHTwRNEhiyJa3w1aPSP921hfFLUwUKWlQQlhM=
+X-Endpoint-Received: by B4 Relay for dderg@protonmail.com/20261224 with
+ auth_id=1992
+X-Original-From: Danila Dergachev <dderg@protonmail.com>
+Content-Transfer-Encoding: 7bit
+Message-ID-Hash: OHTDYUJVJIAFTV6YVNM7ILYC3OCSAOXB
+X-Message-ID-Hash: OHTDYUJVJIAFTV6YVNM7ILYC3OCSAOXB
+X-MailFrom: devnull+dderg.protonmail.com@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
- banned-address; emergency
-CC: =?UTF-8?Q?Silas_M=C3=BCller?= <github@silasmueller.de>,
- Danilo Krummrich <dakr@kernel.org>, "alex@shazbot.org" <alex@shazbot.org>,
- "jgg@nvidia.com" <jgg@nvidia.com>,
- "kevin.tian@intel.com" <kevin.tian@intel.com>,
- "kwankhede@nvidia.com" <kwankhede@nvidia.com>,
- "airlied@redhat.com" <airlied@redhat.com>,
- "simona.vetter@ffwll.ch" <simona.vetter@ffwll.ch>,
- "aliceryhl@google.com" <aliceryhl@google.com>,
- "lyude.paul@maintainer.cc" <lyude.paul@maintainer.cc>,
- "bhelgaas@google.com" <bhelgaas@google.com>,
- "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
- "nova-gpu@lists.linux.dev" <nova-gpu@lists.linux.dev>,
- "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
- "nouveau@lists.freedesktop.org" <nouveau@lists.freedesktop.org>,
- "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "zhiw@nvidia.com" <zhiw@nvidia.com>
+ banned-address; emergency; member-moderation; nonmember-moderation;
+ administrivia; implicit-dest; max-recipients; max-size; news-moderation;
+ no-subject; digests; suspicious-header
+CC: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Danila Dergachev <dderg@protonmail.com>
 X-Mailman-Version: 3.3.10
 Precedence: list
+Reply-To: dderg@protonmail.com
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/EUE6PSYLMVEPHKJI6NMFXOTUQXGG34ZS/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/OHTDYUJVJIAFTV6YVNM7ILYC3OCSAOXB/>
 Archived-At: 
- <https://lore.freedesktop.org/1c8f3bb7-d04e-429c-8f46-6588f7d75ee6@nvidia.com/>
+ <https://lore.freedesktop.org/20261225-nouveau-edid-segment-v1-1-9101fb741293@protonmail.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -197,121 +142,97 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/23/26 10:09 PM, Arthur Rasmusson wrote:
-> On Thu, 24 Dec 2026 10:06:05 +0900, Alexandre Courbot wrote:
->> No thanks. I won't entertain any more of that nonsensical LLM word
->> salad.
->>
->> And to be completely clear: firm and final NACK. We won't support an
->> in-kernel GSP emulator that targets moving and undocumented firmware
->> ABIs for a forever-growing list of proprietary guest drivers. If someone
->> wants to do that, that belongs in user-space, as Silas has clearly
->> demonstrated is doable.
->>
->> Please stop wasting maintainer bandwidth with this.
-> 
-> Hi Alexandre, Danilo, and all,
-> 
-> Let's keep this civil and focused on technical merit
-> (Documentation/process/code-of-conduct.rst).
+From: Danila Dergachev <dderg@protonmail.com>
 
-The maintainer responses have been perfectly civil. Your response here,
-however, is already heading toward aggression. You have received 2 NACKs
-already and yet you persist--this time adding threats about Code of Conduct
-and "conflicts of interest".
+EDID blocks 2 and up cannot be read over DisplayPort when GSP-RM drives
+the AUX channel. They come back as copies of blocks 0 and 1, so every
+mode a monitor describes only in those blocks is missing.
 
-It's time for you to stop harassing this project.
+A Samsung Odyssey G93SC has three EDID blocks. On an RTX 4090 (AD102,
+RM 570.144) its third block, a DisplayID extension, reads back as the
+base block, which edid-decode reports as
 
-You are free to continue with your AI-powered hobby, but the Nova project
-is under no obligation to merge the resulting dumpster fire into the
-Linux kernel.
+  Block 2, Unknown EDID Extension Block 0x00
 
+and none of the monitor's 5120x1440 modes are listed. The kernel log
+also shows GSP rejecting AUX transactions, 16 times during boot on
+this machine:
 
-thanks,
--- 
-John Hubbard
+  gsp: cli:0xc1d00001 obj:0x00730000 ctrl cmd:0x00731341 failed: 0x0000ffff
+  [drm] *ERROR* DP-2: invalid native reply 0x03
 
-> 
-> This is not LLM-generated noise. Open-IOV's effort to liberate GPU
-> virtualization goes back to 2021 (from OpenMdev / LibVF.IO to vgsp.ko
-> today, with public monthly community calls [1]) and runs live across
-> Turing, Ampere, Ada, and Blackwell silicon.
-> 
-> I do take responsibility for packing dense GPU shorthand into my last
-> note without definitions, at a time when maintainers are rightly tired
-> of low-effort AI traffic. Every term comes directly from NVIDIA's
-> public open-gpu-kernel-modules headers [2] and standard kernel APIs
-> (plain-English definitions are on our Glossary [3]):
-> 
-> - PTE kind / comptag sanitization: stripping guest compression bits
->    when no host CBC backing exists to prevent cross-tenant corruption.
-> - Teardown zero-scrub: Copy Engine (CE) wipe of a tenant's VRAM slice
->    before reuse (zero residual leakage).
-> - TSG preempt / fault containment: preempting and resetting only a
->    faulting tenant's Time-Slice Group so peer VMs stay up.
-> - BAR1 translation & VFN IRQ: confining guest BAR1 access to its own
->    VRAM slice and delivering non-stall completion IRQs via irqfd.
-> 
-> On the technical points in your NACK:
-> 
-> 1) The interface is neither "undocumented" nor "proprietary-only".
->     GSP-RM RPC structs, RM classes, and GMMU VER2/VER3 PTE formats are
->     published by NVIDIA under dual MIT/GPLv2 [2] and already used
->     in-tree by Nouveau and nova-core (firmware in linux-firmware.git).
->     Our guests include open-source Linux drivers (open-gpu-kernel-
->     modules, Nouveau, and nova-drm once guest-ready) and open-source
->     Windows drivers (nvdriver-windows). Empirically, one 570.144
->     physical GSP image mediates R570-R621 guests via small framing
->     shims.
-> 
-> 2) Userspace mediation is neither simpler for the kernel nor neutral
->     for users. As Silas noted, a userspace mediator still requires a
->     new, permanent kernel uAPI for GPU page-table validation, VRAM and
->     time-slice quotas, per-channel faults, and direct VM interrupts
->     (Documentation/process/stable-api-nonsense.rst,
->     Documentation/gpu/drm-uapi.rst). An in-kernel 2nd-level nova-core
->     driver exposes only standard VFIO/mdev while keeping GPU internals
->     refactorable alongside nova-drm. Historically, the userspace split
->     (nvidia-vgpud / nvidia-vgpu-mgr) is also the exact tool used to
->     enforce license servers and lock GeForce, workstation, and embedded
->     GPUs out of hardware virtualization.
-> 
-> Candidly, this also raises a structural conflict of interest.
-> vfio/nova-vgpu serves enterprise SR-IOV SKUs, while mediated vGPU
-> unlocks hardware virtualization on consumer and embedded GPUs that
-> NVIDIA restricts commercially via paid vGPU licensing. Kernel
-> governance calls for judging architecture on technical merit and
-> community benefit (Documentation/process/code-of-conduct.rst,
-> Documentation/process/3.Early-stage.rst), not vendor SKU boundaries.
-> A blanket refusal from an employee of the vendor enforcing that
-> restriction warrants open technical review by the broader DRM, VFIO,
-> and Nova maintainership.
-> 
-> Nor is this wasted effort: personal Linux users want isolated desktop
-> and gaming VMs on RTX cards they already own, and industry/research
-> teams need hardware-isolated microVM AI agents and multi-tenant
-> workloads on workstations and embedded SoCs (such as DGX Spark).
-> 
-> Like any long-term Unix/Linux community project, we are here for the
-> multi-year haul: pro-open, pro-Linux, and committed to earning trust
-> through working code, clear documentation, and 5-GPU hardware testing.
-> I welcome constructive technical discussion with Danilo, Dave, Simona,
-> Alex, Kevin, Silas, and the broader list - and my door remains open to
-> you as well, Alexandre.
-> 
-> [1] https://open-iov.org/index.php/Community_and_Events
->      (recordings: https://youtube.com/@open-iov-dn9db)
-> [2] https://github.com/NVIDIA/open-gpu-kernel-modules
-> [3] https://open-iov.org/index.php/Glossary
-> 
-> Best regards,
-> Arthur
+drm_dp_i2c_xfer() starts every I2C message with a zero-sized,
+address-only transaction that has MOT set. r535_dp_aux_xfer() sends
+every address-only transaction as a write with MOT cleared, which ends
+the I2C transaction instead of starting one. For blocks 2 and up that
+stop comes between the write to the E-DDC segment pointer and the read
+that follows. A sink resets the segment pointer on a stop, so the read
+returns segment 0 again.
+
+Commit f0ddbb1eed18 ("drm/dp: add option to disable zero sized address
+only transactions.") lets a driver leave those transactions out, and
+nouveau asks for that on GB202 and newer. Ask for it whenever GSP-RM is
+in use instead: r535_dp_aux_xfer() is shared by every GSP-RM board.
+
+With this patch, block 2 reads as a DisplayID extension, the 5120x1440
+modes that fit the link without DSC are listed, and the errors above
+are gone. Tested on the hardware above only: no other GPU generation,
+RM version or sink was tried.
+
+This bug was found and this patch, including its changelog, was written
+with an AI coding assistant (Claude Code). It was built and tested on
+real hardware as described.
+
+Fixes: 9e9944449023 ("drm/nouveau/disp/r535: initial support")
+Signed-off-by: Danila Dergachev <dderg@protonmail.com>
+---
+I have the hardware described in the patch at hand (RTX 4090 with a
+monitor whose EDID has three blocks) and can test other approaches or
+a narrower condition on it.
+---
+ drivers/gpu/drm/nouveau/nouveau_connector.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/nouveau/nouveau_connector.c b/drivers/gpu/drm/nouveau/nouveau_connector.c
+index ebaa29fcd..0bf762746 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_connector.c
++++ b/drivers/gpu/drm/nouveau/nouveau_connector.c
+@@ -49,6 +49,8 @@
+ #include <nvif/class.h>
+ #include <nvif/if0011.h>
+ 
++#include <subdev/gsp.h>
++
+ struct drm_display_mode *
+ nouveau_conn_native_mode(struct drm_connector *connector)
+ {
+@@ -1534,7 +1536,11 @@ nouveau_connector_create(struct drm_device *dev, int index)
+ 		nv_connector->aux.drm_dev = dev;
+ 		nv_connector->aux.transfer = nouveau_connector_aux_xfer;
+ 		nv_connector->aux.name = connector->name;
+-		if (disp->disp.object.oclass >= GB202_DISP)
++		/* r535_dp_aux_xfer() turns every address-only transaction into
++		 * an I2C stop, which resets the E-DDC segment pointer before
++		 * EDID blocks 2 and up are read.
++		 */
++		if (nvkm_gsp_rm(nvxx_device(drm)->gsp))
+ 			nv_connector->aux.no_zero_sized = true;
+ 		drm_dp_aux_init(&nv_connector->aux);
+ 		break;
+
+---
+base-commit: 5eb3613c6c87bfb44d8c5758d021aee28320622b
+change-id: 20261225-nouveau-edid-segment-2dede4fe4e0b
+
+Best regards,
+--  
+Danila Dergachev <dderg@protonmail.com>
+
 
