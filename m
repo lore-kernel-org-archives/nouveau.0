@@ -2,139 +2,92 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81241606A31A
-	for <nouveau@archiver.kernel.org>; Thu, 24 Dec 2026 23:46:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80FFF606A31A
+	for <nouveau@archiver.kernel.org>; Fri, 25 Dec 2026 16:32:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eG6PQ1TW
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=hosting.lv header.i=@hosting.lv header.a=rsa-sha256 header.s=mail header.b=waFG/gfG
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 6901A10EC98;
-	Thu, 24 Dec 2026 23:46:19 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 2B7A310E7C6;
+	Fri, 25 Dec 2026 16:32:40 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 51EC34067D;
-	Thu, 24 Dec 2026 23:46:14 +0000 (UTC)
-ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1798155974;
- b=FET0kwmNVYXce4u2bIaTDsoFNW56eTkfwVcHR4+lstXztKbnfyqJMIoDsCZWQadu6AKfj
- rfQPxcJ1hMnFyedyavIEgfjj/+jSrfHHwAuqc1zlWjpG99Zfks3KgmLHRvxiLN3kjK+lqLF
- 2lHOz29De9kSxgEEe4dp0CAjRbzHhVekQwYS+c8fgCgDiEzGJMXnElFuNMpkoAQwC5bRWZm
- Dnus/5UUSfk+VBdZr9kx+sVQal1j/U+h1vcjwBabEH7LnIsHf+N5P57WSAIWIlSYXsTvrFW
- jOW4G7RPblXV93vRuMlERWTRLBtg4SEEH46xr2VnG1dRApcWZVUfBYffnmZA==
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1798155974; h=from : sender :
+	by kara.freedesktop.org (Postfix) with ESMTP id 036F44067F;
+	Fri, 25 Dec 2026 16:32:35 +0000 (UTC)
+ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
+ s=20240201; t=1798216354;
+ b=O8+3H6BBr1bOonj6YCsF4mSNPxdmStpU99uGVtrScP9vP1DXMYHfMAm/OZ2EnzLn4L2e+
+ u7HKKvc2clUhBa1TGXsWo7fuw0WtrK5FQo3CtLLMCi9xm9gV8zJudmPUt9dloD1jhvZYHF5
+ i5OkG65A9A+P/czFcP6LXDkOHXta4edsOnn6Xm6kcAUNyKC7sP4x4vqWAgCBLUmINS9jf/y
+ 4dYmAYRDzkcW835BMtv3kcIEPCfI+89QeBQ4a0AqhnmVEJ2XVOYWz27rDlNxj82WRQYEAeE
+ 4CsDdJkh5sLzXaD7XRcRq8FN2pmaubRtMgoJ+OPpqLUEDREICeg1YdjiXAhw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=lists.freedesktop.org; s=20240201; t=1798216354; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=yV9CMXbjwMsHdvMHXNe8K2stqeYd/4v9JImvAhySXlw=;
- b=phwNR0cIpMNTzk/0IWpXMu8jnxLsMAwREfH5J/SVR6NhV9tkmuNtgl7zTeThmNwW3Tmp5
- SNJrEsaBlv/KexVMc4X46Nk5qKQ6BZkSU6PZAPt3ErnhIFN9/a9jtDFxZLF9p8sh95IKmzE
- 94PUUvkOJ703AFWAUCtV60MIX6Yw2Pysxb5zvftnn75sf80dpD8Zd95jI2T1lLcqjkPMikp
- PlHn6XbllStMlUvnXUjw6pQ9442OzrD3KKb7nffcaShES7NioWbVArYPycl8JF/9EItNnSG
- nZ6PCw7+tnnh4mlVWnvbrq/7/jDuqnqQk7iLFlH3DE0OMRy1shLfP361f0ow==
-ARC-Authentication-Results: i=2; mail.freedesktop.org;
- dkim=pass header.d=kernel.org;
- arc=pass;
- dmarc=pass header.from=kernel.org policy.dmarc=quarantine
-Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
- arc=pass;
- dmarc=pass (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
+ bh=0TgMw9ZV89UBGztFoYcG3fGr8hLsIw1xNBNFh/V/10Y=;
+ b=Vhk+CGYj5XJZ6IRrQfwJv1i3ZNSX/8zQ2moHZ0l6VXR3KNzOsygzqY7nPgFz/4Rp/mjP5
+ RdjGcxxd8TC9sBYdlVDmjy0FcUE1OyLiI2o1SLQiUkoArpdd18kroTLzWFHnlIzZlbr2Y2L
+ N9IJmD+xaBP8G4F4R3irYYm8uSvjta9/R8d8GwN1g02rn7/o0sJNggeUP3IUBvQTmRw1JBq
+ U0LcipHZWjQm3VChi/bkkyoymXo7MAThuISiyMMznf0DnWyLUSsvdwqH9Cry2CcEHdJC8u0
+ qi+jUJw0lq2NwEfDmIFG8ICTVKHKFi4PoIsXgSLX0EDyxcs1x42fCJbQAbQg==
+ARC-Authentication-Results: i=1; mail.freedesktop.org;
+ dkim=pass header.d=hosting.lv;
+ arc=none;
+ dmarc=pass header.from=hosting.lv policy.dmarc=reject
+Authentication-Results: mail.freedesktop.org; dkim=pass header.d=hosting.lv;
+ arc=none (Message is not ARC signed);
+ dmarc=pass (Used From Domain Record) header.from=hosting.lv
+ policy.dmarc=reject
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id D7D364001C
-	for <nouveau@lists.freedesktop.org>; Thu, 24 Dec 2026 23:46:11 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id AD3A110EC73;
-	Thu, 24 Dec 2026 23:46:06 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1A05460CB4;
-	Thu, 24 Dec 2026 23:46:06 +0000 (UTC)
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798155965;
-	b=jZEqvCiGx7hMVP6FN8efI5fzozbBbxYXvQyAuHqPqw7JXQUZFDedjg3dL4+T7BXzl70z
-	 I8vFooXXQ3HT+V8McMjDz5bUsrHtsyhcwSFBVQR18TtiPJJ1qbpFbAvfzhGR8FWFcjKnF
-	 Vn24hZyFvt9W09UJzTwTq7c7hvcAggVMifaENydpx/TVMPz57tBKr+7m3XCfS8g9KxN3Z
-	 KOw2oDOel/qji9uoqrg5UBxW909bQg/e6/VlnNlbvkuNZVsP01EzshCTEZez+91YSACuM
-	 Puq5zXsRocQlvLtV2uDRD5l1DQzPCwZ2A+bKNsleq4ip3NkB1bj8mAHMmybtU7ybr6g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798155965;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yV9CMXbjwMsHdvMHXNe8K2stqeYd/4v9JImvAhySXlw=;
-	b=hhEBmmwJCwE/kcpGqnO16pmwXqRsXDMjLPIGbNjoGVi0/TZl4yjRVLi9HUuajKuG4vRl
-	 zTKFJzpHPShuIEazZsCZx3fEDbjJJfOfR28wLR55BHEDa0zLWSpG6ButA5c55o3SDjMN1
-	 +jsiEsEiUT7slHqjN4DkQnx27Ucdh0+FhURmfdRtnGuAv2mZJYlwyJSOHWLREQFIDgHVT
-	 OfiTTxnNydraSx3Z8/+BCHL8UmMFFDbegJ/33q+P/0lpRvn/MNxMsHveOPl5Zclokqw9w
-	 jYdGoKxvkIRBYwNPwuXs0CdMJgam1s9gRuldTAshtSExW/IM4iMH8ilMGPIKzPL+VaQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org;
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
- SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 299F01F000D9;
-	Thu, 24 Dec 2026 23:46:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798155965;
-	bh=yV9CMXbjwMsHdvMHXNe8K2stqeYd/4v9JImvAhySXlw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=eG6PQ1TWML/0NrGpabZa9UDV3sbcLc0yB4XCukwHK/OyfrheWl5sBL+c1J0hc4Hox
-	 z1pOdrq4jEwaBFBbfi655NTd2METJBeaJBgwexaI50wN4EzsEDotN37xYmn7/wqlt6
-	 1uIdotZ+BzoT+WY7mynURMpu+YztO8w1mh2qSOC72ssvlqG5uQhS65ooByyZ+3rfPl
-	 0TVGq2PgC0P9npSbfz2kONS+VWpEFfw/O7KriH9Ao8VtxjAmyym2j5Caw3WIsoM94j
-	 S2zUBCKfQChzqSR3c1g/4kYyIRPMycdMuTG4Emze9/Us62EVJpIdiJxc1OrAtwa0j0
-	 etWXYMCogCVZA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A957557716;
-	Thu, 24 Dec 2026 23:46:04 +0000 (UTC)
-From: Danila Dergachev via B4 Relay <devnull+dderg.protonmail.com@kernel.org>
-Date: Fri, 25 Dec 2026 00:45:41 +0100
-Subject: [PATCH] drm/nouveau/dp: Skip zero-sized AUX transfers on all
- GSP-RM boards
+	by kara.freedesktop.org (Postfix) with ESMTPS id C04AE4005D
+	for <nouveau@lists.freedesktop.org>; Fri, 25 Dec 2026 12:48:39 +0000 (UTC)
+X-Greylist: delayed 658 seconds by postgrey-1.36 at gabe;
+ Fri, 25 Dec 2026 12:48:34 UTC
+Received: from smtp.hosting.lv (smtp.hosting.lv [213.21.217.86])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id AC96A10E110;
+	Fri, 25 Dec 2026 12:48:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=hosting.lv;
+	 s=mail; h=Sender:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:
+	Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=0TgMw9ZV89UBGztFoYcG3fGr8hLsIw1xNBNFh/V/10Y=; b=waFG/gfGmmDdDrc2yn3Q8JoL8n
+	VJwtGeki9PqBCuC44ru/oOIi1EyniXVm5IgiVlxuL1gDqZJtRadzSfrhm9Vx9Bb6ddaNIpzdYVDT0
+	8OC7bjoWJXI1mZA+MdiYTnkkleTiAZDAhlIcBnk3USJBSq98RIKIlYiTTJ91Pm/xdykg=;
+Received: from arkadi by mail.hosting.lv with local id 1xh4Y1-000N6M-Tl;
+ Fri, 25 Dec 2026 14:37:25 +0200
+From: Arkadi Shishlov <arkadi@hosting.lv>
+To: lyude.paul@maintainer.cc,
+	dakr@kernel.org
+Subject: [PATCH] drm/nouveau/fence: repeat the semaphore acquire on NV34
+Date: Fri, 25 Dec 2026 14:37:26 +0200
+Message-ID: <20261225123726.1005476-1-arkadi@hosting.lv>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-nouveau-edid-segment-v1-1-9101fb741293@protonmail.com>
-X-B4-Tracking: v=1; b=H4sIAKSuLWsC/yXMQQqDQAxG4atI1g1osC68SulCza+N4Fgmjgji3
- Tttl9/ivZMc0eDUFidF7Oa2hozqVtDw6sIENs0mKaWpRO4c1rSjSww1Zce0IGwsCkU9okbZU07
- fEaMdv+3j+benfsawfV90XR+YaqgKeAAAAA==
-X-Change-ID: 20261225-nouveau-edid-segment-2dede4fe4e0b
-To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798155964; l=3500;
- i=dderg@protonmail.com; s=20261224; h=from:subject:message-id;
- bh=y+pKHLiqm0yVQJgJqjimI+y2WM4YMdQZPbGbbyqeMBk=;
- b=p5jhSV0JsLNlUZ/+6Bws5JsBZEptL0YSEvg4PzoULIqEN+Zj8BJB0BFDBncO5TaZFBd6XUIM8
- HUBiaexaeefBAeLoBLJoArz45MewVX3BqP9N4YaAZN7vO6J7uW1cos+
-X-Developer-Key: i=dderg@protonmail.com; a=ed25519;
- pk=h+8z5TnHTwRNEhiyJa3w1aPSP921hfFLUwUKWlQQlhM=
-X-Endpoint-Received: by B4 Relay for dderg@protonmail.com/20261224 with
- auth_id=1992
-X-Original-From: Danila Dergachev <dderg@protonmail.com>
-Content-Transfer-Encoding: 7bit
-Message-ID-Hash: OHTDYUJVJIAFTV6YVNM7ILYC3OCSAOXB
-X-Message-ID-Hash: OHTDYUJVJIAFTV6YVNM7ILYC3OCSAOXB
-X-MailFrom: devnull+dderg.protonmail.com@kernel.org
+Content-Transfer-Encoding: 8bit
+Sender: User Arkadi <arkadi@mail.hosting.lv>
+X-MailFrom: arkadi@mail.hosting.lv
+X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
- banned-address; emergency; member-moderation; nonmember-moderation;
- administrivia; implicit-dest; max-recipients; max-size; news-moderation;
- no-subject; digests; suspicious-header
+ banned-address; emergency; member-moderation
+Message-ID-Hash: AHCCKSMEDDCUPPCMAAYO34PKLX3JXGR4
+X-Message-ID-Hash: AHCCKSMEDDCUPPCMAAYO34PKLX3JXGR4
+X-Mailman-Approved-At: Fri, 25 Dec 2026 16:32:31 +0000
 CC: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Danila Dergachev <dderg@protonmail.com>
+ linux-kernel@vger.kernel.org, filip@gawin.net,
+ Arkadi Shishlov <arkadi.shishlov@gmail.com>
 X-Mailman-Version: 3.3.10
 Precedence: list
-Reply-To: dderg@protonmail.com
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/OHTDYUJVJIAFTV6YVNM7ILYC3OCSAOXB/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/AHCCKSMEDDCUPPCMAAYO34PKLX3JXGR4/>
 Archived-At: 
- <https://lore.freedesktop.org/20261225-nouveau-edid-segment-v1-1-9101fb741293@protonmail.com/>
+ <https://lore.freedesktop.org/20261225123726.1005476-1-arkadi@hosting.lv/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -142,97 +95,125 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Danila Dergachev <dderg@protonmail.com>
+From: Arkadi Shishlov <arkadi.shishlov@gmail.com>
 
-EDID blocks 2 and up cannot be read over DisplayPort when GSP-RM drives
-the AUX channel. They come back as copies of blocks 0 and 1, so every
-mode a monitor describes only in those blocks is missing.
+On an AGP GeForce FX 5200 (NV34, 10de:0322) the GPU hangs within the first
+few page flips when a Mesa client is the first user of the card after boot.
+Both the client channel and the kernel channel end up waiting on the fence
+semaphore, and "failed to idle channel" is logged.
 
-A Samsung Odyssey G93SC has three EDID blocks. On an RTX 4090 (AD102,
-RM 570.144) its third block, a DisplayID extension, reads back as the
-base block, which edid-decode reports as
+Reading the semaphore while this happens shows that the kernel channel gets
+past its SEMAPHORE_ACQUIRE and performs its RELEASE of 2 while the
+semaphore is still 0.  The client's RELEASE of 1 lands afterwards, so the
+value moves backwards and neither later ACQUIRE can ever be satisfied.
 
-  Block 2, Unknown EDID Extension Block 0x00
+Emitting the ACQUIRE twice on NV34 avoids the hang.  Writing the RELEASE
+twice does not, nor does adding an unrelated method in front of the
+ACQUIRE, a non-zero acquire timeout, or a satisfied ACQUIRE at channel
+creation.  Why the hardware behaves this way is not known.
 
-and none of the monitor's 5120x1440 modes are listed. The kernel log
-also shows GSP rejecting AUX transactions, 16 times during boot on
-this machine:
+Tested on 6.18.71 and on drm-misc-fixes (7.4-rc1, 1c6eef694f83): 3000
+page-flipped frames at 1024x512 and at 1024x768 after a fresh boot, where
+an unpatched kernel stops at frame 2.
+The hang and the fix are the same with AGP disabled and the push buffers
+in VRAM.
 
-  gsp: cli:0xc1d00001 obj:0x00730000 ctrl cmd:0x00731341 failed: 0x0000ffff
-  [drm] *ERROR* DP-2: invalid native reply 0x03
+The issue was diagnosed and fixed with Claude.
 
-drm_dp_i2c_xfer() starts every I2C message with a zero-sized,
-address-only transaction that has MOT set. r535_dp_aux_xfer() sends
-every address-only transaction as a write with MOT cleared, which ends
-the I2C transaction instead of starting one. For blocks 2 and up that
-stop comes between the write to the E-DDC segment pointer and the read
-that follows. A sink resets the segment pointer on a stop, so the read
-returns segment 0 again.
-
-Commit f0ddbb1eed18 ("drm/dp: add option to disable zero sized address
-only transactions.") lets a driver leave those transactions out, and
-nouveau asks for that on GB202 and newer. Ask for it whenever GSP-RM is
-in use instead: r535_dp_aux_xfer() is shared by every GSP-RM board.
-
-With this patch, block 2 reads as a DisplayID extension, the 5120x1440
-modes that fit the link without DSC are listed, and the errors above
-are gone. Tested on the hardware above only: no other GPU generation,
-RM version or sink was tried.
-
-This bug was found and this patch, including its changelog, was written
-with an AI coding assistant (Claude Code). It was built and tested on
-real hardware as described.
-
-Fixes: 9e9944449023 ("drm/nouveau/disp/r535: initial support")
-Signed-off-by: Danila Dergachev <dderg@protonmail.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Arkadi Shishlov <arkadi.shishlov@gmail.com>
 ---
-I have the hardware described in the patch at hand (RTX 4090 with a
-monitor whose EDID has three blocks) and can test other approaches or
-a narrower condition on it.
----
- drivers/gpu/drm/nouveau/nouveau_connector.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+The hang was seen on two GeForce FX 5200 (NV34) cards, which behaved
+identically; the fix was tested on one of them. No other chip was tested,
+hence the check for NV34.
+The plan is to test a GeForce FX 5900XT next, if the card turns out to
+work, and to crowd-source testing on other chips.
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_connector.c b/drivers/gpu/drm/nouveau/nouveau_connector.c
-index ebaa29fcd..0bf762746 100644
---- a/drivers/gpu/drm/nouveau/nouveau_connector.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_connector.c
-@@ -49,6 +49,8 @@
- #include <nvif/class.h>
- #include <nvif/if0011.h>
+The patch also changes the code path for other chips, as RELEASE now has
+its own method header. This is harmless: the methods and values sent are
+the same.
+
+Possibly related, not verified to be the same problem (NV34 AGP,
+"failed to idle channel", reported on 3.10/3.11):
+  https://gitlab.freedesktop.org/mesa/mesa/-/work_items/1056
+
+--- a/drivers/gpu/drm/nouveau/nv17_fence.c	2026-12-25 05:38:33.392966143 +0000
++++ b/drivers/gpu/drm/nouveau/nv17_fence.c	2026-12-25 05:38:33.420965959 +0000
+@@ -32,6 +32,34 @@
  
-+#include <subdev/gsp.h>
+ #include <nvhw/class/cl176e.h>
+ 
++/*
++ * NV34 can let a channel past a semaphore ACQUIRE before the awaited value
++ * has been written.  The late write then moves the semaphore backwards and
++ * both channels deadlock.  Repeating the ACQUIRE avoids this; the underlying
++ * hardware behaviour is not understood.
++ */
++static int
++nv17_fence_acquire_release(struct nouveau_channel *chan, u32 handle, u32 value)
++{
++	struct nvif_push *push = &chan->chan.push;
++	int ret;
 +
- struct drm_display_mode *
- nouveau_conn_native_mode(struct drm_connector *connector)
- {
-@@ -1534,7 +1536,11 @@ nouveau_connector_create(struct drm_device *dev, int index)
- 		nv_connector->aux.drm_dev = dev;
- 		nv_connector->aux.transfer = nouveau_connector_aux_xfer;
- 		nv_connector->aux.name = connector->name;
--		if (disp->disp.object.oclass >= GB202_DISP)
-+		/* r535_dp_aux_xfer() turns every address-only transaction into
-+		 * an I2C stop, which resets the E-DDC segment pointer before
-+		 * EDID blocks 2 and up are read.
-+		 */
-+		if (nvkm_gsp_rm(nvxx_device(drm)->gsp))
- 			nv_connector->aux.no_zero_sized = true;
- 		drm_dp_aux_init(&nv_connector->aux);
- 		break;
-
----
-base-commit: 5eb3613c6c87bfb44d8c5758d021aee28320622b
-change-id: 20261225-nouveau-edid-segment-2dede4fe4e0b
-
-Best regards,
---  
-Danila Dergachev <dderg@protonmail.com>
-
-
++	ret = PUSH_WAIT(push, 8);
++	if (ret)
++		return ret;
++
++	PUSH_MTHD(push, NV176E, SET_CONTEXT_DMA_SEMAPHORE, handle,
++				SEMAPHORE_OFFSET, 0,
++				SEMAPHORE_ACQUIRE, value);
++
++	if (chan->cli->drm->client.device.info.chipset == 0x34)
++		PUSH_MTHD(push, NV176E, SEMAPHORE_ACQUIRE, value);
++
++	PUSH_MTHD(push, NV176E, SEMAPHORE_RELEASE, value + 1);
++	PUSH_KICK(push);
++	return 0;
++}
++
+ int
+ nv17_fence_sync(struct nouveau_fence *fence,
+ 		struct nouveau_channel *prev, struct nouveau_channel *chan)
+@@ -39,8 +67,6 @@
+ 	struct nouveau_cli *cli = prev->cli;
+ 	struct nv10_fence_priv *priv = cli->drm->fence;
+ 	struct nv10_fence_chan *fctx = chan->fence;
+-	struct nvif_push *ppush = &prev->chan.push;
+-	struct nvif_push *npush = &chan->chan.push;
+ 	u32 value;
+ 	int ret;
+ 
+@@ -52,22 +78,10 @@
+ 	priv->sequence += 2;
+ 	spin_unlock(&priv->lock);
+ 
+-	ret = PUSH_WAIT(ppush, 5);
+-	if (!ret) {
+-		PUSH_MTHD(ppush, NV176E, SET_CONTEXT_DMA_SEMAPHORE, fctx->sema.handle,
+-					 SEMAPHORE_OFFSET, 0,
+-					 SEMAPHORE_ACQUIRE, value + 0,
+-					 SEMAPHORE_RELEASE, value + 1);
+-		PUSH_KICK(ppush);
+-	}
+-
+-	if (!ret && !(ret = PUSH_WAIT(npush, 5))) {
+-		PUSH_MTHD(npush, NV176E, SET_CONTEXT_DMA_SEMAPHORE, fctx->sema.handle,
+-					 SEMAPHORE_OFFSET, 0,
+-					 SEMAPHORE_ACQUIRE, value + 1,
+-					 SEMAPHORE_RELEASE, value + 2);
+-		PUSH_KICK(npush);
+-	}
++	ret = nv17_fence_acquire_release(prev, fctx->sema.handle, value);
++	if (!ret)
++		ret = nv17_fence_acquire_release(chan, fctx->sema.handle,
++						 value + 1);
+ 
+ 	mutex_unlock(&cli->mutex);
+ 	return 0;
