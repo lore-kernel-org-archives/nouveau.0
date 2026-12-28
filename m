@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5EB4606A31F
-	for <nouveau@archiver.kernel.org>; Mon, 28 Dec 2026 17:17:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EFEA606A31F
+	for <nouveau@archiver.kernel.org>; Mon, 28 Dec 2026 17:17:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FWYPo4vh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QhGzHPeh
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 98E7210F082;
-	Mon, 28 Dec 2026 17:16:55 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 758F910F030;
+	Mon, 28 Dec 2026 17:17:00 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 48D344106A;
-	Mon, 28 Dec 2026 17:16:33 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 9FAA841142;
+	Mon, 28 Dec 2026 17:16:34 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1798478193;
- b=Ax3kcwu5WcC389VlC3NF7acLlj/Ag3kUCay9yTFEq7m9AtAflETDHVpob55pFbqhEyQNU
- 3EQOO7HPAMsLzMEWK/KG+rkXePfLTKRBm2mUQuQqD4FK+4Vag+2l8ah59TdjJ7RYqnw/Tyr
- bUs0ikCTengs+pKHeQL7HGfDybuIQTSdHfvb+Wzt9GPaPqu/3YDGCfyg2vE3bkxrCBBzVZY
- oubVX2zrO0/wADrcZ5q7VlP5rPWX4DsbZGe//mUysdhwlSq3iGFtakNoCwjgn99M77Zafsz
- HVf4yI08y7RarDX3WkgyIOETRvSpJpaXNBAZtzvvpciMgAkGX4XUovXF/gNQ==
+ s=20240201; t=1798478194;
+ b=VmOzUHqZOLcfMAcTOWIYYGLz+0om/Bp/JmgWsjwWugPzJMG8C4+U5SLpX4djF2VpYhInL
+ ecZm4alagC2XPzPpD67FE+M0r5oEBoe5zfosFjhX37qK73o1L/Ru1LUfV1C9H5AYUryc7vV
+ VDcie57+RHA5lqUOg7mWRiIpahUdDGvQ4fYV9TesugvjqhsHJf3Fe5mecNLuRQmQQRukRPQ
+ HSN6zZUSj0BxJokS940/kgTcvr0HAtMeStYR/cByoyppENtANNebWmkU+kNEGc9UCi4Xt/y
+ Ux8uPGg/VzDGnp/s20+oJE1xeWVP+8gUqH0a2303wg9ei2WZltTxrJDfez9g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1798478193; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1798478194; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=eq+BXN8y8FHBTaQIBXcLFF96LKwVTIyvwKCEibKsjkA=;
- b=uFv3ZJ1KK+hFrA4CI6qJf7jOT1BaVHTZZWN6rS1CB9nsEewHPBVCpM0lLvkcvg2dZQuwV
- 53LhmROom8dXvo467hfyw1XXURMLPM52sIMT8SWOcha9IQ5qBnP4DL8znv0uyGeMJOsiT4/
- H+zfMU3jcg9Fr55hcAPjpVuWb1dUHJMTPXpLb+xBxABh9V1KoaNS4O2qmIYsR2rw1FLPkkv
- rlWETy7q4/HUZAJTRUHsxOfA3ZzaXlCQRUR5AxaePGsztnT0XH2WC6IgTs/+zZWvaHYKNlM
- MTvPiOFVr1OpRRqpHCkPHXMmpSps8uZvoe6WbfMwBqT4yRXY6FQyqkWTpEDw==
+ bh=BQpd/HTgTpEVrluQhTnaz977XWkDUxZKy1X0JXMwq2w=;
+ b=uWaoHUVVJTYHQ3wOzMJv91OvsrTobEI56JyjTZldqfxPC8IEKRGlZ1hjUXRivNOTeBgfQ
+ VAiyyrDtC3tZi86j5T8iIVo2VJFYvL+Aw/ly7FKs5wYkr2phYET2HGCMtaEEy6Uw+5XEKCo
+ XW8DrrC18tYWouIt8SJx4BwD5BiKk61J+6rmbG1n7A6UAkvBcGYpBuv/wbQdtUuaZI62a4u
+ 9SdJCPJFwmW5+fpdsOnwbQixqAZJuz/QjwqHMC7Osa8IoGTCZKvjeTvtTXpfE2b3c7tssuf
+ q2XYoIedCLo+ZidfP1xskPWt9sxkU1pcFGiaTegxFp0U2imEyUCNwViRcCxw==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
  dkim=pass header.d=kernel.org;
  arc=none;
@@ -42,35 +42,35 @@ Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
  dmarc=pass (Used From Domain Record) header.from=kernel.org
  policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id ABE3440EE2
-	for <nouveau@lists.freedesktop.org>; Mon, 28 Dec 2026 17:16:30 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTPS id 3D5BD40F4F
+	for <nouveau@lists.freedesktop.org>; Mon, 28 Dec 2026 17:16:32 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 4756C10F037;
-	Mon, 28 Dec 2026 17:16:25 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 0C00610F03F;
+	Mon, 28 Dec 2026 17:16:27 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B676C61375;
+	by tor.source.kernel.org (Postfix) with ESMTP id 7E28461385;
+	Mon, 28 Dec 2026 17:16:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A847F1F00AE7;
 	Mon, 28 Dec 2026 17:16:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E07FE1F000DD;
-	Mon, 28 Dec 2026 17:16:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798478184;
-	bh=eq+BXN8y8FHBTaQIBXcLFF96LKwVTIyvwKCEibKsjkA=;
+	s=k20260515; t=1798478186;
+	bh=BQpd/HTgTpEVrluQhTnaz977XWkDUxZKy1X0JXMwq2w=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=FWYPo4vhJWzNbacKqrnqOjOq3OzYX/oCKM0ya6UlGcDyKYGL/fSQ7zC3eAXFJEAy+
-	 Xz04+Uxg+3zW5EGOCWOpc9wuLTSwomdyuxIMbht0CKtHRc4WA7UerfU9rqWiB7gzFz
-	 lkO3s7ijKGbIk1DVNyernN2mPs/UnSCeNTsRon45wcuC5p43JjBcJWuD+hTSDNIwUX
-	 KogJeweHIddYugstcDn6Of1LBqrqReOS1B96WvUpj5Wp26NJDifBcVMN6vSNHUGZfK
-	 sExlJzCpDyA+/oI2TxDGa64d2/xc1dqRabsahup9lwhvQNmi+GcbJPd3Rxr3Cx6TuV
-	 YqXHTdKlx8PXA==
+	b=QhGzHPehzIOaNJvDQyiy9QOCrJDiBus2q9f7J6baYWms6Of4gsT4cQz9z2pV1Aubq
+	 wgsmKQrg6hVk9n5fIZMVuwTCSmcfxkXBBHVZ/+14pqakwkg9bQkDLkPI7ogM9e19NZ
+	 ygwZUBApwdkq7m5CrJpy5dlWoSvyB6rBGKdhOlcGY6Ua5F2kamhEB/lYhGMbaAQCJW
+	 9mdhfdIAtsFT2rKrRRPItgDys7a8oih5eZ9WNwO+ErPBe/XWyev82l76WRz9lPLJ2q
+	 +R1yY75obw5W3J2PWTdJ29tqJbNUKGJd/dKSOweLA9Uww3qhI6GK3h8ZL9I/mqgvHZ
+	 rt4AGhWgxWipw==
 From: "Mario Limonciello (AMD)" <superm1@kernel.org>
-Date: Mon, 28 Dec 2026 11:16:03 -0600
-Subject: [PATCH v13 08/13] drm/panel: add connector luminance forwarding
+Date: Mon, 28 Dec 2026 11:16:04 -0600
+Subject: [PATCH v13 09/13] drm/bridge_connector: add luminance support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 Message-Id: 
- <20261228-superm1-backlight-property-v13-8-ad85c77ae277@kernel.org>
+ <20261228-superm1-backlight-property-v13-9-ad85c77ae277@kernel.org>
 References: 
  <20261228-superm1-backlight-property-v13-0-ad85c77ae277@kernel.org>
 In-Reply-To: 
@@ -84,8 +84,8 @@ To: Maxime Ripard <mripard@kernel.org>,
  Simona Vetter <simona@ffwll.ch>, Harry Wentland <harry.wentland@amd.com>,
  Leo Li <sunpeng.li@amd.com>, Rodrigo Siqueira <siqueira@igalia.com>
 X-Mailer: b4 0.16.0
-Message-ID-Hash: JN22BD4XR66HUQQXHNRLYAGKW4XNTEO6
-X-Message-ID-Hash: JN22BD4XR66HUQQXHNRLYAGKW4XNTEO6
+Message-ID-Hash: FOG2OH5TFISOO5CH6IE3OCP5GYDG2O37
+X-Message-ID-Hash: FOG2OH5TFISOO5CH6IE3OCP5GYDG2O37
 X-MailFrom: superm1@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
@@ -100,9 +100,9 @@ X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/JN22BD4XR66HUQQXHNRLYAGKW4XNTEO6/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/FOG2OH5TFISOO5CH6IE3OCP5GYDG2O37/>
 Archived-At: 
- <https://lore.freedesktop.org/20261228-superm1-backlight-property-v13-8-ad85c77ae277@kernel.org/>
+ <https://lore.freedesktop.org/20261228-superm1-backlight-property-v13-9-ad85c77ae277@kernel.org/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -119,205 +119,116 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Mario Limonciello <mario.limonciello@amd.com>
 
-Add helpers that expose a panel backlight through the connector
-LUMINANCE property and forward connector updates to the backlight
-backend.
+Discover the last bridge in a chain that owns brightness control, attach
+its relative luminance range to the connector, and forward atomic
+luminance updates to it.
 
-Hook the helpers into panel bridges that create their own connector.
-Panels consumed directly, or by a panel bridge attached with
-DRM_BRIDGE_ATTACH_NO_CONNECTOR, remain unchanged. Turning the backlight
-on and off is left to drm_panel_enable() and drm_panel_disable(), which
-already honour self refresh.
-
-The panel backlight remains the hardware backend and keeps its
-/sys/class/backlight device, which is owned by the backlight driver.
+Do not infer panel luminance support from a terminal panel bridge. Panels
+still have direct consumers, so their connector integration must remain
+explicit.
 
 Acked-by: Javier Martinez Canillas <javierm@redhat.com>
 Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
 
 ---
-v13:
- * Suppress generic compat backlight registration since drm_panel already
-   exposes its hardware driver's backlight class device
 v12:
- * Only store the brightness while the panel is disabled, leaving the
-   hardware update to backlight_enable() in drm_panel_enable(), and skip
-   the update when the brightness is unchanged (Sashiko)
- * Clamp the initial brightness to the maximum before attaching the
-   property
  * Add tag
 v11:
- * Don't remove drm_panel.h stubs (rebase artifact, Sashiko)
- * Use drm_connector_to_panel() rather than an invalid panel_bridge
-   container_of() (Sashiko)
- * Clean up the connector if attaching the property fails (Sashiko)
- * Drop .disable_luminance and program the committed level before
-   drm_panel_enable() (Sashiko)
- * Don't attach the property when the panel bridge is attached after the
-   device is registered, which would WARN
- * Update brightness under the backlight ops_lock
+ * Drop .disable_luminance, it clobbered the bridge's saved level; the
+   bridge disable path already turns the panel off
+ * Fix checkpatch line length
 v10:
- * Split panel support out of the combined panel and bridge patch
- * Limit integration to panel bridges that own their connector
+ * Split bridge connector integration into a separate patch
+ * Do not special-case panels in the generic bridge connector
 ---
- drivers/gpu/drm/drm_panel.c | 104 ++++++++++++++++++++++++++++++++++++++++++++
- include/drm/drm_panel.h     |   4 ++
- 2 files changed, 108 insertions(+)
+ drivers/gpu/drm/display/drm_bridge_connector.c | 39 ++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
 
-diff --git a/drivers/gpu/drm/drm_panel.c b/drivers/gpu/drm/drm_panel.c
-index 26d9378563f5c..2f0079e9080e5 100644
---- a/drivers/gpu/drm/drm_panel.c
-+++ b/drivers/gpu/drm/drm_panel.c
-@@ -57,9 +57,18 @@ static int panel_bridge_connector_get_modes(struct drm_connector *connector)
- 	return drm_panel_get_modes(panel, connector);
+diff --git a/drivers/gpu/drm/display/drm_bridge_connector.c b/drivers/gpu/drm/display/drm_bridge_connector.c
+index 2202e60444449..18927fed83732 100644
+--- a/drivers/gpu/drm/display/drm_bridge_connector.c
++++ b/drivers/gpu/drm/display/drm_bridge_connector.c
+@@ -125,6 +125,13 @@ struct drm_bridge_connector {
+ 	 */
+ 	struct drm_bridge *bridge_hdmi_cec;
+ 
++	/**
++	 * @bridge_luminance:
++	 *
++	 * The last bridge in the chain that controls panel luminance.
++	 */
++	struct drm_bridge *bridge_luminance;
++
+ 	/**
+ 	 * @hdmi_funcs:
+ 	 *
+@@ -421,6 +428,17 @@ static int drm_bridge_connector_atomic_check(struct drm_connector *connector,
+ 	return 0;
  }
  
 +static void
-+panel_bridge_connector_set_luminance(const struct drm_connector_state *conn_state)
++drm_bridge_connector_set_luminance(const struct drm_connector_state *conn_state)
 +{
-+	struct drm_panel *panel = drm_connector_to_panel(conn_state->connector);
++	struct drm_bridge_connector *bridge_connector =
++		to_drm_bridge_connector(conn_state->connector);
++	struct drm_bridge *bridge = bridge_connector->bridge_luminance;
 +
-+	drm_panel_set_luminance(panel, conn_state->luminance);
++	if (bridge)
++		bridge->funcs->set_luminance(bridge, conn_state->luminance);
 +}
 +
- static const struct drm_connector_helper_funcs
- panel_bridge_connector_helper_funcs = {
- 	.get_modes = panel_bridge_connector_get_modes,
-+	.set_luminance = panel_bridge_connector_set_luminance,
+ static const struct drm_connector_helper_funcs drm_bridge_connector_helper_funcs = {
+ 	.get_modes = drm_bridge_connector_get_modes,
+ 	.detect_ctx = drm_bridge_connector_detect_ctx,
+@@ -429,6 +447,7 @@ static const struct drm_connector_helper_funcs drm_bridge_connector_helper_funcs
+ 	.enable_hpd = drm_bridge_connector_enable_hpd,
+ 	.disable_hpd = drm_bridge_connector_disable_hpd,
+ 	.atomic_check = drm_bridge_connector_atomic_check,
++	.set_luminance = drm_bridge_connector_set_luminance,
  };
  
- static const struct drm_connector_funcs panel_bridge_connector_funcs = {
-@@ -94,6 +103,12 @@ static int panel_bridge_attach(struct drm_bridge *bridge,
- 
- 	drm_panel_bridge_set_orientation(connector, bridge);
- 
-+	ret = drm_panel_attach_luminance_property(panel, connector);
-+	if (ret) {
-+		drm_connector_cleanup(connector);
-+		return ret;
-+	}
-+
- 	drm_connector_attach_encoder(connector, encoder);
- 
- 	if (bridge->dev->registered) {
-@@ -160,6 +175,19 @@ static void panel_bridge_atomic_enable(struct drm_bridge *bridge,
- 	if (old_crtc_state && old_crtc_state->self_refresh_active)
- 		return;
- 
-+	/*
-+	 * Store the committed luminance before drm_panel_enable() turns the
-+	 * backlight on, so the panel does not light up at a stale level.
-+	 */
-+	if (panel->connector.luminance_property) {
-+		const struct drm_connector_state *conn_state =
-+			drm_atomic_get_new_connector_state(atomic_state,
-+							   &panel->connector);
-+
-+		if (conn_state)
-+			drm_panel_set_luminance(panel, conn_state->luminance);
-+	}
-+
- 	drm_panel_enable(panel);
+ static enum drm_mode_status
+@@ -835,6 +854,7 @@ static void drm_bridge_connector_put_bridges(struct drm_device *dev, void *data)
+ 	drm_bridge_put(bridge_connector->bridge_hdmi_audio);
+ 	drm_bridge_put(bridge_connector->bridge_dp_audio);
+ 	drm_bridge_put(bridge_connector->bridge_hdmi_cec);
++	drm_bridge_put(bridge_connector->bridge_luminance);
  }
  
-@@ -776,6 +804,82 @@ void drm_panel_disable(struct drm_panel *panel)
- }
- EXPORT_SYMBOL(drm_panel_disable);
- 
-+/**
-+ * drm_panel_attach_luminance_property - expose a panel backlight through DRM
-+ * @panel: panel whose backlight is controlled
-+ * @connector: connector on which to expose the property
-+ *
-+ * The backlight class device remains the internal hardware backend. When the
-+ * luminance UAPI is enabled, userspace controls that backend through the DRM
-+ * connector property instead.
-+ *
-+ * Return: 0 on success or a negative error code
-+ */
-+int drm_panel_attach_luminance_property(struct drm_panel *panel,
-+					struct drm_connector *connector)
-+{
-+	struct backlight_device *backlight;
-+
-+	int ret;
-+
-+	if (!IS_ENABLED(CONFIG_DRM_LUMINANCE) || !panel)
-+		return 0;
-+
-+	backlight = panel->backlight;
-+	if (!backlight)
-+		return 0;
-+
-+	/* Properties can't be created once the device is visible to userspace */
-+	if (connector->dev->registered) {
-+		drm_dbg_kms(connector->dev,
-+			    "[CONNECTOR:%d:%s] registered, not exposing luminance\n",
-+			    connector->base.id, connector->name);
-+		return 0;
-+	}
-+
-+	/* The backlight core doesn't clamp a driver seeded brightness */
-+	ret = drm_connector_attach_luminance_property(connector, 0,
-+					backlight->props.max_brightness,
-+					min(backlight->props.brightness,
-+					    backlight->props.max_brightness));
-+	if (!ret)
-+		connector->luminance_backlight.suppress = true;
-+
-+	return ret;
-+}
-+EXPORT_SYMBOL(drm_panel_attach_luminance_property);
-+
-+/**
-+ * drm_panel_set_luminance - set a panel backlight's relative luminance
-+ * @panel: panel whose backlight is controlled
-+ * @luminance: relative luminance level
-+ *
-+ * Updates the backlight brightness without changing its power state, under
-+ * the same lock as brightness changes made through sysfs. Turning
-+ * the backlight on and off is left to drm_panel_enable() and
-+ * drm_panel_disable(). While the panel is disabled only the brightness is
-+ * stored, so the hardware is not touched before the panel's enable sequence
-+ * has completed, and the level is applied when the panel is enabled again.
-+ */
-+void drm_panel_set_luminance(struct drm_panel *panel, unsigned int luminance)
-+{
-+	struct backlight_device *backlight;
-+
-+	if (!panel || !panel->backlight)
-+		return;
-+
-+	backlight = panel->backlight;
-+	guard(mutex)(&backlight->ops_lock);
-+	if (!backlight->ops || luminance > backlight->props.max_brightness ||
-+	    backlight->props.brightness == luminance)
-+		return;
-+
-+	backlight->props.brightness = luminance;
-+	if (panel->enabled)
-+		backlight_update_status(backlight);
-+}
-+EXPORT_SYMBOL(drm_panel_set_luminance);
-+
  /**
-  * drm_panel_get_modes - probe the available display modes of a panel
-  * @panel: DRM panel
-diff --git a/include/drm/drm_panel.h b/include/drm/drm_panel.h
-index d9059a9606fcf..fbb7ff4c4f4d1 100644
---- a/include/drm/drm_panel.h
-+++ b/include/drm/drm_panel.h
-@@ -321,6 +321,10 @@ void drm_panel_unprepare(struct drm_panel *panel);
- void drm_panel_enable(struct drm_panel *panel);
- void drm_panel_disable(struct drm_panel *panel);
- 
-+int drm_panel_attach_luminance_property(struct drm_panel *panel,
-+					struct drm_connector *connector);
-+void drm_panel_set_luminance(struct drm_panel *panel, unsigned int luminance);
+@@ -918,6 +938,13 @@ struct drm_connector *drm_bridge_connector_init(struct drm_device *drm,
+ 			drm_bridge_put(bridge_connector->bridge_detect);
+ 			bridge_connector->bridge_detect = drm_bridge_get(bridge);
+ 		}
++		if (bridge->ops & DRM_BRIDGE_OP_LUMINANCE) {
++			if (!bridge->funcs->set_luminance)
++				return ERR_PTR(-EINVAL);
 +
- int drm_panel_get_modes(struct drm_panel *panel, struct drm_connector *connector);
++			drm_bridge_put(bridge_connector->bridge_luminance);
++			bridge_connector->bridge_luminance = drm_bridge_get(bridge);
++		}
+ 		if (bridge->ops & DRM_BRIDGE_OP_HDMI) {
+ 			if (bridge_connector->bridge_hdmi)
+ 				return ERR_PTR(-EBUSY);
+@@ -1144,6 +1171,18 @@ struct drm_connector *drm_bridge_connector_init(struct drm_device *drm,
+ 	if (panel_bridge)
+ 		drm_panel_bridge_set_orientation(connector, panel_bridge);
  
- #if defined(CONFIG_OF) && IS_ENABLED(CONFIG_DRM_PANEL)
++	if (IS_ENABLED(CONFIG_DRM_LUMINANCE) &&
++	    bridge_connector->bridge_luminance &&
++	    !connector->luminance_property) {
++		struct drm_bridge *bridge = bridge_connector->bridge_luminance;
++
++		ret = drm_connector_attach_luminance_property(connector, 0,
++							      bridge->luminance_max,
++							      bridge->luminance);
++		if (ret)
++			return ERR_PTR(ret);
++	}
++
+ 	if (support_hdcp && IS_REACHABLE(CONFIG_DRM_DISPLAY_HELPER) &&
+ 	    IS_ENABLED(CONFIG_DRM_DISPLAY_HDCP_HELPER))
+ 		drm_connector_attach_content_protection_property(connector, true);
 
 -- 
 2.53.0
