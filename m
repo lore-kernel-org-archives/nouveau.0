@@ -2,133 +2,94 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCC28606A31F
-	for <nouveau@archiver.kernel.org>; Fri,  1 Jan 2027 15:58:34 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z4mt+qQB
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DBB8606A31F
+	for <nouveau@archiver.kernel.org>; Fri,  1 Jan 2027 16:00:22 +0000 (UTC)
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id B32C210E881;
-	Fri,  1 Jan 2027 15:58:29 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 218EF10E89E;
+	Fri,  1 Jan 2027 16:00:17 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 9D4F840740;
-	Fri, 01 Jan 2027 15:58:24 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 06D2F40751;
+	Fri, 01 Jan 2027 16:00:12 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1798819104;
- b=ZqNQTfNagn3FJEDixYSmUgbtdnOddaOPJEUQYADOUE6qONCnmUiMKtJFh16VbK3GZ35Up
- /Wr2dxVW4lvWWK1GdCJHrn61SqR3Tx8FFrl8ApDVBxzHpw+txhhRho8scxmwxZGONiO0Dmn
- dP99hWvIoEryTT8ASLcoMZ5EkDMw5LL5TKA3lmepG9TMJyFdXpClEaF/ziZmm4n+wPME2Ze
- RcraENHfLzcfqSXSD2tdyYXfoTU96coZt1lPuqUfJSn3LchUPUIrmJHVeeR6vrfBgmp0cb4
- 7aSjMoQF8luv3dZNB70OddSgh2wvBU2DiyF0fwqmYL0SQKCNrTbmHgTUPyTQ==
+ s=20240201; t=1798819211;
+ b=PD9Y3tzw0sMZBCZxjuJXMHTT0CiCwc86Mezn5iNxZxy9i09DBSc1yxvyN86TUsHZMW0mT
+ po7xMgwMmqIjwCm0w+JB0P0CEr0DLKkHIwMCD4A4Gr9Xym7PxzisMP4d1Z6y386msLbc4/E
+ PiyPBXSizKUN/IIRt8H9bPGb3cMoepZejZpqXnpwVIKFmdrSqZCMfCoMmRpFXArt2Q61yFi
+ fgYyMrD4BhpNSVqGvwnj2rKtnZTcADNmpX+rrP2WFbj5mFNh5qG9VlydTt2GHjLDQHba+MT
+ VdVk0/WwlL/J1bhD0dyZP0zuVnz7L7JMv5RjXF1Vobo7vxV7QVyg7/4ERazw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1798819104; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1798819211; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=90HQJU3AqStGWvRXNvgJ4UIXTDjtXXEE1G2N25PvBFA=;
- b=o4OLKjNBUxUVglQvQht69cuMQ86mljVsZbKsSTwAQBi1pWaeoIxdzIwBI/OevdEqQLdcW
- VSogGt3LVL5DFQt/bT4UJu0yTW26pz7kiLH4GmP+6JgTVW5+uy8KWyKMuUWkpsW9WY40OQf
- WcpupVB2p9awX+AkmiN3m1j6xxOcfizXt/axeoOtnP+7s9jSjiFxhVHkneEahYwHSVSAgTo
- CvJT4vsPhGl14wGlNRiEmShJPfX1RR4rTJEzTFhTbVJEolxt89OKs0BbmbrcnTMLCF5c5kB
- ug3OXaAH85k8cB3uwFK/0aEQiRvR/upNv4wz8c5sdnJmC6BXTuxAA4F0STmg==
+ bh=P5XZbbJpp6sgv71yJ8PJIS8TBCCLL5rcSsb5sfIdDuk=;
+ b=qT5kkX2N8ZFn+vZQE3Fs32f3bSeE4OtNsefmK32911iLEtvFTBOPonkq2nJQqBq3y9bly
+ h5KRoKvW06/pwjjEAMlPpzl9COvfAH+x8T+EcpthHnbDyZjhdSrRR3OCTdoYaVtWOCkSLvU
+ Y867M/6uPLBgP7F8ZsGq5L+X4th/f3c4GYNBJ6HfStH+N32ZRPKR05q2wzaJKDuT50v0xZV
+ Oj6m7eIXyzE1herbrvq97H/dXyhhkMi2H5H0RvMKMJxkeKnwUvnCgo+dl1YVquLmbfZ5uDD
+ S1xToNAsVbCL9Aw1jIFOjIWiKmffBkRQ//8EfXblyg3YGXk9TyfyhxogDOLA==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
- dkim=pass header.d=gmail.com;
+ dkim=pass header.d=benjamin.gaillard.name;
  arc=none;
- dmarc=pass header.from=gmail.com policy.dmarc=quarantine
-Authentication-Results: mail.freedesktop.org; dkim=pass header.d=gmail.com;
+ dmarc=pass header.from=benjamin.gaillard.name policy.dmarc=reject
+Authentication-Results: mail.freedesktop.org;
+ dkim=pass header.d=benjamin.gaillard.name;
  arc=none (Message is not ARC signed);
- dmarc=pass (Used From Domain Record) header.from=gmail.com
- policy.dmarc=quarantine
+ dmarc=pass (Used From Domain Record) header.from=benjamin.gaillard.name
+ policy.dmarc=reject
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 31FB34001C
-	for <nouveau@lists.freedesktop.org>; Wed, 30 Dec 2026 16:06:31 +0000 (UTC)
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com
- [74.125.82.173])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 1E3D410E617
-	for <nouveau@lists.freedesktop.org>; Wed, 30 Dec 2026 16:06:26 +0000 (UTC)
-Received: by mail-dy1-f173.google.com with SMTP id
- 5a478bee46e88-33bf40b0c8bso13244788eec.0
-        for <nouveau@lists.freedesktop.org>;
- Wed, 30 Dec 2026 08:06:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798646785; x=1799251585;
- darn=lists.freedesktop.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=90HQJU3AqStGWvRXNvgJ4UIXTDjtXXEE1G2N25PvBFA=;
-        b=Z4mt+qQBAQIgFzelgTqfbvSMOxGVXB3Mc5+1HP03K+Orp+SgjT1CVYuG7QjFZyCMgm
-         gHxbR78rlRY66v0K+yuwQ7fMmOh0dNpNFOuA0HMWeYV04EbekJBDrcXL2NpTd/qIcz6w
-         O6Hb04wzbsEuUD18LgysSljGr/c9XwAUAooEjTuZZ+CcJpugMKh295jBzo25ak02eSZk
-         B0DADGjAR3lMi9DuxLjodQxamOBMo1AzT9/ZTKLcvaFB0UNBLUIb1vYoF9MFwv0R0vW3
-         KNTqV5XGloIS3iq1j3qOhZ34a8KhwYGqqoJHZ2O5wlkMahesk7GTCyH8vM+BOegCNjjt
-         o4fg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798646785; x=1799251585;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=90HQJU3AqStGWvRXNvgJ4UIXTDjtXXEE1G2N25PvBFA=;
-        b=EAtyOwGnCCVxPgWE5qoJV6oHYZSeMOLGvOI/Hg9eLqgC+zqxP/yhP892SoC4IegkXT
-         dN9cFknftJYAS9UjM9+hrMTRdctFh0aTjKCl3Ef0M4uZISQUw5k3dXrcMTSuQRNtLjAb
-         Ma0LWJH4oxUToSItweWMHUiIH57YlO3W4eGynkZ0dts5LrzQ0fe5+R99YTlDWCt9IDye
-         QkZwQTIqC564nMNfO5fPJd0M+LaAUxLxJqJvtkE/3yw40ZQddCxbbnLCvWQO2CPppATw
-         JAVLlGFzEvBAKzqdAMqpilouvBQ0kFxySf/Z8gzuNPZVUUstJzIy0/d08Vk2zc+HEPYE
-         YLvQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErGTwOAJvX71PKdB0IWhkMLvmrMTPi6eXDcyE8nVM7FZvudLOVypF4pRwu4bj9WN7RsAHB2thZDj@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uF18G5QgRqDmUUkY6f20Ff3JGNpsbj55BQ4bG0YfBsvjvCaruIF
-	6w9laGxNNpKhzsQi5PYfVCu+D5Xu672dZ8S1zVyEo8AQIs51upQj/Q1DLHhILuI5
-X-Gm-Gg: AZFdTZd2Rzfj7Hirqk1gmjpQAV6gxa5ZF4/UbKWhYZ9lgmFB2+EkxdNPGnT4ob6QBu3
-	aLiI4CMzSaDW4FXIkQFXflmtKvW4NTCIr4U5ZJVHM/n5Sy40hpIs/iPX+w1mtL7PjSuh6EgtPaZ
-	DgCgBYbRk3nHMFYO29uGeHxF3N8hL7t2Z44OdMRE7ll1pmKfYK2YTX3EM+G9pgKg/TfJ6w6MUoS
-	pcCLI3z/tGQJEFeyZRLCnRVhlT/2Wqvl1yPdsbSl2IOXzbj/UiCmu5EPPL1cZqbUbqzbbnfq5Sv
-	Zd6va4dJnc+bualh9SCk0xWgp2hBuhCju1mAduOQaPWKVql9roK3OSfvd1FOZ7VbNIIYHVArwMd
-	q73OJIjCKB1bEWxURAMkMyNSBQMpKCmym2+tlhaGAXEmTzpbEadSVHb6ZGGnxkfHjnCK3d1FuMZ
-	y6XgFHmyeaYl1IC9BRvDcpj5ReLSDPHOXw+aYlPyAX7Z6iOH1qUmfkjGNSS213K6kjANpI0Ebvo
-	+XVOBPCFaBJEQv4egK+91SCbZyTOMr5dX66IFH0JMePb11igU1kMxRycIjJk8CKI1WbmYYaSaS4
-	z3XS2mL0yihSgubxxF3n/UVFmQzmMgyhTFlYMH7UBqbsbfr7vHDogtKiSQdG8+0eBgfM5gTaUn6
-	dvyA+dwGSVQEkexR5L+YCPld0coi4EOphAcCYqofG
-X-Received: by 2002:a05:693c:41dc:10b0:38c:6400:f717 with SMTP id
- 5a478bee46e88-38c6400f907mr25783689eec.6.1798646785306;
-        Wed, 30 Dec 2026 08:06:25 -0800 (PST)
-Received: from JoaoMessiasEdge.venturus.local ([2804:6b00:319:df00::4a6])
-        by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38d38c24cecsm45078748eec.10.2026.12.30.08.06.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 08:06:24 -0800 (PST)
-From: =?UTF-8?q?Jo=C3=A3o=20Messias=20Lima=20Pereira?=
- <jmessiaslp856@gmail.com>
-To: Lyude Paul <lyude@redhat.com>,
-	Danilo Krummrich <dakr@kernel.org>
-Subject: [PATCH] drm/nouveau/disp: honour the display fuse on GB20x
-Date: Wed, 30 Dec 2026 13:06:06 -0300
-Message-ID: <20261230160606.27636-1-jmessiaslp856@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	by kara.freedesktop.org (Postfix) with ESMTPS id 96F6640401
+	for <nouveau@lists.freedesktop.org>; Mon, 28 Dec 2026 13:34:45 +0000 (UTC)
+Received: from avoton.xop.fr (avoton.xop.fr [51.159.23.171])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 6CC5210E5BE;
+	Mon, 28 Dec 2026 13:34:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=benjamin.gaillard.name; s=2017-08-15; t=1798464389;
+	bh=lGizUCYtiSLI3sLWWgHg21wgAckIlohLV3yTmxKIoxA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=bBwPRp/IFZD4q3W1nOwuoceOtXVyJ7a6TiXCGMMuHol3NgvZyjjfdUaQ7QElrKBiY
+	 +M++5lGciZRBbZOEW2pnE4n/uyj523hIUu4HeSSYCmgd6NV+V095rVfuaz9d4IghDA
+	 998HOlZqxxSrGuBEuQ9i0bge8LV4A4ccTss4iBFNbBmxc0NH90JfcaQ3FYdiJpegCl
+	 trv7d0qmEiEpIhtQuTmZAIGbPKaHhAFD9bcjWmxPT+4zfh2c1klY4Ez2wzBvpNfvI/
+	 qvRqXGugO8qfQsWqgP8HcTP/q7N9Gp1al/A0Thy6dwflbpfVqPwOZfdf8XqADjTAQ+
+	 k0B+Hn9fw5V6g==
+Received: by avoton.xop.fr (Postfix) id B97178D84A;
+	Mon, 28 Dec 2026 14:26:29 +0100 (CET)
+From: Benjamin Gaillard <git@benjamin.gaillard.name>
+To: lyude.paul@maintainer.cc,
+	dakr@kernel.org
+Subject: [PATCH v2 1/2] drm/nouveau/nvkm: pick an AUX-capable output for DP
+ IRQ events
+Date: Mon, 28 Dec 2026 14:25:41 +0100
+Message-ID: <20261228132542.13871-2-git@benjamin.gaillard.name>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261228132542.13871-1-git@benjamin.gaillard.name>
+References: <20261228132542.13871-1-git@benjamin.gaillard.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-MailFrom: jmessiaslp856@gmail.com
+X-Virus-Scanned: clamav-milter 1.4.6 at avoton
+X-Virus-Status: Clean
+X-MailFrom: git@benjamin.gaillard.name
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation
-Message-ID-Hash: 6T42U23CI4MQ6EZWZKMZQ4WRM546Z3PT
-X-Message-ID-Hash: 6T42U23CI4MQ6EZWZKMZQ4WRM546Z3PT
-X-Mailman-Approved-At: Fri, 01 Jan 2027 15:58:22 +0000
-CC: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, jmessiaslp856@gmail.com
+Message-ID-Hash: 3FGT7E6JZM3KYPYCQ6NSGWRSHI6LGKEL
+X-Message-ID-Hash: 3FGT7E6JZM3KYPYCQ6NSGWRSHI6LGKEL
+X-Mailman-Approved-At: Fri, 01 Jan 2027 16:00:09 +0000
+CC: dparravicini@gmail.com, nouveau@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, stable@vger.kernel.org,
+ Benjamin Gaillard <git@benjamin.gaillard.name>
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/6T42U23CI4MQ6EZWZKMZQ4WRM546Z3PT/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/3FGT7E6JZM3KYPYCQ6NSGWRSHI6LGKEL/>
 Archived-At: 
- <https://lore.freedesktop.org/20261230160606.27636-1-jmessiaslp856@gmail.com/>
+ <https://lore.freedesktop.org/20261228132542.13871-2-git@benjamin.gaillard.name/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -136,90 +97,95 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.7 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_INVALID,DKIM_SIGNED,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Before GH100, the devinit subdev reads NV_FUSE_STATUS_OPT_DISPLAY and
-disables the display engine when display is fused off. GB20x has no
-devinit subdev, so nothing checks the fuse and the display engine is
-always created.
+From: Daniele Parravicini <dparravicini@gmail.com>
 
-On a GB207 laptop GPU without display outputs (10de:2db8, PCI class
-0302), GSP-RM halts during r535_disp_oneinit(). Every later RPC times
-out and probe fails:
+nvkm_uconn_uevent() decides how to service an event request from the first
+output whose connector index matches.
 
-  nouveau 0000:01:00.0: NVIDIA GB207 (1b7000a1)
-  nouveau 0000:01:00.0: gsp: RM version: 570.144
-  nouveau 0000:01:00.0: gsp: intr 00000010
-  nouveau 0000:01:00.0: disp: one-time init failed, -110
-  nouveau 0000:01:00.0: probe with driver nouveau failed with error -110
+Dual-mode DisplayPort connectors have both a TMDS and a DP output with the
+same connector index. The VBIOS can list the TMDS one first, eg. on the
+Apple MacBook5,1 (GeForce 9400M, NVAC):
 
-The same GPU probes with nouveau.modeset=2, which never initialises the
-display engine.
+  disp: outp 01:0002:0242: type 02 loc 0 or 2 link 1 con 1 ...
+  disp: outp 02:0006:0242: type 06 loc 0 or 2 link 1 con 1 ...
 
-OpenRM reads this fuse on GB202, GB203, GB205, GB206 and GB207
-(gpuFuseSupportsDisplay_GB100()), and does not initialise display when
-bit 0 is set. Do the same in gb202_disp_new() and return -ENODEV, which
-nvkm_device_ctor() treats as an absent engine. nouveau_display_create()
-already handles a GPU without one. If the register cannot be read, keep
-display enabled as before.
+The TMDS output has no AUX channel, so a request for NVIF_CONN_EVENT_V0_IRQ
+ends up in the GPIO path, where it is refused with -EINVAL.
+nouveau_connector_create() treats that as fatal and destroys the connector,
+so the external output silently disappears, and only LVDS-1 is left in
+/sys/class/drm.
 
-On the affected GPU the fuse reads 0x00000001. With this check, plus a
-line to print the fuse value, nouveau probes with the default modeset
-setting, and the GSP halt and RPC timeouts are gone. Suspend/resume and
-GB20x GPUs with display enabled have not been tested.
+Before commit 2b5d1c29f6c4 ("drm/nouveau/disp: PIOR DP uses GPIO for HPD,
+not PMGR AUX interrupts"), outputs without an AUX channel were skipped by
+the lookup. Do that again when IRQ events are requested, and fall back to
+the first matching output when there is no AUX channel at all. Other events
+keep using the first matching output.
 
-An AI assistant, Claude (Anthropic), was used to analyse the failure,
-compare nouveau with OpenRM, and write this patch and changelog.
+DP-capable DMS-59 connectors also get their IRQ events from AUX with this,
+if they have a DP output with an AUX channel. That is untested.
 
-Fixes: 284ad706ad2f ("drm/nouveau: add support for GB20x")
-Link: https://gitlab.freedesktop.org/drm/nouveau/-/work_items/538
-Signed-off-by: João Messias Lima Pereira <jmessiaslp856@gmail.com>
+Fixes: 2b5d1c29f6c4 ("drm/nouveau/disp: PIOR DP uses GPIO for HPD, not PMGR AUX interrupts")
+Cc: stable@vger.kernel.org
+Link: https://lore.freedesktop.org/CA+eWHqcvKvBoW=piGbbRLOMQi99Hsd_Qo3Ge+BGAMQ1ucOg03w@mail.gmail.com/
+Signed-off-by: Daniele Parravicini <dparravicini@gmail.com>
+[Benjamin Gaillard: rework the lookup, reword comment and commit message]
+Signed-off-by: Benjamin Gaillard <git@benjamin.gaillard.name>
 ---
- .../gpu/drm/nouveau/nvkm/engine/disp/gb202.c  | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ .../gpu/drm/nouveau/nvkm/engine/disp/uconn.c  | 23 +++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/gb202.c b/drivers/gpu/drm/nouveau/nvkm/engine/disp/gb202.c
-index d036061..3b104f8 100644
---- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/gb202.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/gb202.c
-@@ -183,9 +183,30 @@ gb202_gsp_disp = {
- 	.gsp.hdmi_infoframe_vsi = gb202_sor_hdmi_infoframe_vsi,
- };
+diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/uconn.c b/drivers/gpu/drm/nouveau/nvkm/engine/disp/uconn.c
+index 23d1e5c..84a6c75 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/uconn.c
++++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/uconn.c
+@@ -97,7 +97,7 @@ nvkm_uconn_uevent(struct nvkm_object *object, void *argv, u32 argc, struct nvkm_
+ 	struct nvkm_conn *conn = nvkm_uconn(object);
+ 	struct nvkm_disp *disp = conn->disp;
+ 	struct nvkm_device *device = disp->engine.subdev.device;
+-	struct nvkm_outp *outp;
++	struct nvkm_outp *outp = NULL, *outt;
+ 	union nvif_conn_event_args *args = argv;
+ 	u64 bits = 0;
  
-+/* NV_FUSE_STATUS_OPT_DISPLAY: bit 0 is set when display is fused off. */
-+#define GB202_FUSE_STATUS_OPT_DISPLAY 0x820c04
+@@ -110,12 +110,27 @@ nvkm_uconn_uevent(struct nvkm_object *object, void *argv, u32 argc, struct nvkm_
+ 	if (argc != sizeof(args->v0) || args->v0.version != 0)
+ 		return -ENOSYS;
+ 
+-	list_for_each_entry(outp, &conn->disp->outps, head) {
+-		if (outp->info.connector == conn->index)
++	/* Dual-mode DP connectors have both a TMDS and a DP output path, in
++	 * whichever order the VBIOS lists them.  DP IRQs need the one with an
++	 * AUX channel, anything else can use the first match.
++	 */
++	list_for_each_entry(outt, &conn->disp->outps, head) {
++		if (outt->info.connector != conn->index)
++			continue;
 +
-+static bool
-+gb202_disp_fused_off(struct nvkm_device *device)
-+{
-+	u32 fuse = nvkm_rd32(device, GB202_FUSE_STATUS_OPT_DISPLAY);
++		if (!outp)
++			outp = outt;
 +
-+	/* A failed read says nothing about the fuse, so keep display. */
-+	if (fuse == 0xffffffff || (fuse & 0xfff00000) == 0xbad00000)
-+		return false;
++		if (!(args->v0.types & NVIF_CONN_EVENT_V0_IRQ))
+ 			break;
 +
-+	return fuse & 0x00000001;
-+}
-+
- int
- gb202_disp_new(struct nvkm_device *device, enum nvkm_subdev_type type, int inst,
- 	       struct nvkm_disp **pdisp)
- {
-+	/* GB20x has no devinit subdev to disable a fused-off display engine. */
-+	if (gb202_disp_fused_off(device)) {
-+		nvdev_debug(device, "display is fused off\n");
-+		return -ENODEV;
-+	}
-+
- 	return r535_disp_new(&gb202_gsp_disp, device, type, inst, pdisp);
- }
++		if (outt->info.type == DCB_OUTPUT_DP && outt->dp.aux) {
++			outp = outt;
++			break;
++		}
+ 	}
+ 
+-	if (&outp->head == &conn->disp->outps)
++	if (!outp)
+ 		return -EINVAL;
+ 
+ 	if (disp->rm.client.gsp) {
 -- 
-2.98.0
+2.47.3
 
