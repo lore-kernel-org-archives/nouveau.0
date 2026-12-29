@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C22B2606A692
-	for <nouveau@archiver.kernel.org>; Tue, 29 Dec 2026 20:21:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D976606A682
+	for <nouveau@archiver.kernel.org>; Tue, 29 Dec 2026 20:36:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DIS7RVUY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OIa4GNkj
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id A9E1B10F8CA;
-	Tue, 29 Dec 2026 20:21:44 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id A8AAA10F8EB;
+	Tue, 29 Dec 2026 20:36:43 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id A832F40F2B;
-	Tue, 29 Dec 2026 20:21:17 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 9CFD4406A7;
+	Tue, 29 Dec 2026 20:36:38 +0000 (UTC)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1798575677;
- b=ayQTeu5bljOlNNEP/azOWWXIAMxUeJY2xHDLQ9CAwh8BnkVXGdmYK4htOcMLBYV1tkCF+
- 9V/wCcinBzbErqjx3kt2UtOJQrBquSSJ98hRQnYeF5gVFdESXBbhATBKzqTtR6Uq5JLMF10
- LyNj7/bl7a1V9vlMFdB0mG04r73Ta8mr3j89o2GRuSGTQ+EkxPLF6W9/zy4nbaW28OkqJzA
- b2iXXmE8iRVX8wUQqOyRaxq+jeifF29mX7VLZ/yHO4PH32f0rESO+2nsmFZzjUud/HHq4c4
- wHUPSxYqMD75qeYFAX2dwmDjKwu/+Vzitq/3f7P0RmPhcdk3GwjTGtTGmLjQ==
+ s=20240201; t=1798576598;
+ b=ru3qV7PWRQtm2e7SP1P/8kAkA8+PNNBrEgoKT3dnkZ0dAql/pT8L+n3nTrU+uVWLb3S/X
+ ewAV48vaqTDhOaLPB/GRITr4YixGvZf9SwALqgh3TopGNqYyqpjLc9i8DDe4YGrVFJiamrC
+ GJNNV4dgLFgrxXxJlTWjF+2o8xhBAmXDRywwBBucnBU+ahXbVjYOcm4fr1INz9E4F53ynAs
+ pTp5yEVri6Jpj8dYUC98O/xbX5/c0XkKSumZJQriA6u4Bs5m62RNMOlyDzRws0sWIzdumGC
+ smDI/O9i1/3zjG4IV8UxN6y8ZWoemHaxanHw39uPoXqZjxTOtDsiLbpdhTzQ==
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1798575677; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1798576598; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=JG2JcoPEV3ea+PLKRAqn3MIJ++SGvU/vqK8RO0hB4E4=;
- b=j7weE2rTU9BMdL0pO0YRdhlFGhgYuFfYylL8BTf5zWirMOYX83Nm5wbaeqIdEUPVzeBB8
- tW1By0d5TpojsBub6YUMPxnA4wQMoqp1gwyw5e6RT6L+i76Uzpl5S+E16ckQKCKm7arTokZ
- ls2b+m0DZFmqSgTPgS9BsyDWDACcU0keZVPskDKETW1dn9oP32/BVI/A12Z8GR2ZhCbDrtl
- SOdArj02DFnSyhrdZvbfLi3a8WUwJPzejmwT1SoEADwa2cHoVKR88scfQmB1Pt/4SPVjDv3
- eiK1JGkuKd2bVr1zEdG4CrGHOV2JbupTXxP9LHqA+BVGzXfk2ITzJ4CzLsWQ==
+ bh=6mWSrDcGAhNEY3+bx0EvVFFZpYLFgNQVixcB37k1vaE=;
+ b=obnh+YtEwJsvcUur7ijziImGMEFIsm2Piu1oGTbI6p+uVbB+XSjHtzj5Y51PIpE7L8li9
+ B0/69WVfO+d1hdlI9QhSMZ6dtcV5eDMZNnXlBgXS7H5tiuQqBPCnURyJ1OUI2nylcpxsEmd
+ vdUlrWna4LcsYWKsoUxMWAhy+Su/K8OAoM/qwdXUi9GBPConfb/4kJDwdyoJia65R15Uq3S
+ wXeNLoqtbDJnfVPHNOT9bApX0KLjaU5weALWw89x4E6XG4OJlq0zGfiMHOqHEEmoxki4Sji
+ K9dS41UO9o5xPt3G5sc7a9fWuclcY6UBCZjz6DbatXopRtZchuoFGsTJ/v5g==
 ARC-Authentication-Results: i=2; mail.freedesktop.org;
  dkim=pass header.d=kernel.org;
  arc=pass;
@@ -41,33 +41,33 @@ Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
  arc=pass;
  dmarc=pass (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id A31854045E
-	for <nouveau@lists.freedesktop.org>; Tue, 29 Dec 2026 20:21:12 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 8264710F8AF;
-	Tue, 29 Dec 2026 20:21:07 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTPS id AA4E04045E
+	for <nouveau@lists.freedesktop.org>; Tue, 29 Dec 2026 20:36:35 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 9598910F8CC;
+	Tue, 29 Dec 2026 20:36:30 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 011DE6189C;
-	Tue, 29 Dec 2026 20:21:07 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5E2E34041D;
+	Tue, 29 Dec 2026 20:36:30 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798575666;
-	b=cx6Dqfl1evn8cLAg4Tq/uciTLRktx2D3H/k40VYZEQrXR/oSohvzBSNSrvLiBXdxF5UK
-	 5ELyXyNC6ekz/e1HIp0GDOjH1JYlNGbXb5Fz7tKVYyMzHVCaymXZ9o8dCTM4f3uiHxuYC
-	 JsULrDOOy54awPD8WLwqmm3bXm4NpXhudEB/MBgT/+Cug8fC/NaHthFfwPLFvXx86+Fyp
-	 d+MW3ZOJ9gtBJmUuOf/CFeHN1R9hQfeeGan//p5pafXbhFwS/n1IJtvi8Soz11xCOtVi1
-	 s9O1RGPNbp7wcjpd//FxQ1V0g4QT4Tosn9xWBxXNJxmxL0L7n3qOq0dLDpfBMohCe1g==
+	t=1798576590;
+	b=jnLAb4txDsZmjpyZXnBJSbkHUBUvxbg60Jc1Vcdgv5IHnWx3QMMTgMRkSXr86gWzBYJ7
+	 rHh2urMpu3pOb+58PkMlxNSWq9pt2LwH2NBl//ObzudlziJV0H3XhMXUf9SiGidzaSMPu
+	 KvegCFDLbRco4VgJ5kyh2I1lJH4baS4zAiEWWWrye2TrcCJ13y4jMzFRWxa1TsMtGAyI6
+	 0ZS2bzoK5e5JyTNjgVV4icFtH7O7afY6/Pz4/AY/2pQTmVFbXqh5+KDHyUzaSDPfb4Btx
+	 ZTLcxEpc/yYkTfIhxgS9SbbH6+AMZsXv05SyT2H21WazRE/truO6phRanyWqvyThm/w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798575666;
+	c=relaxed/relaxed; t=1798576590;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JG2JcoPEV3ea+PLKRAqn3MIJ++SGvU/vqK8RO0hB4E4=;
-	b=vmeMiD6/RfS1fHaqBXIeB+ejE1/1tiPxJpGMWO5F/3Pe6RqfBrI0evYolq7VmDW6Xpjn
-	 S1hK65rUw/RdP6rH3iPNcQNB70hikwcnwfV+58aY6KZZtoqyuTiecQzPLQUUfymDGsfL0
-	 4IKV2kpe+Avenfq42U0HLAN98CnfMyTlMRabJK7BtQ5MQiomue4yXG0WaJS23Uk878iq4
-	 FLBQsX9MOFUpg7AfC7XS7Faj2lJZ4r+7yPvR49/e2SCDSg2gKtkkpoguTrHoJObir1DeR
-	 CuRbdX00IR6FfpqdDRN5YK+MBFtcSTNV7S0ocg5jrK+2TyKYAydpFNSgSWkBp41vKQQ==
+	bh=6mWSrDcGAhNEY3+bx0EvVFFZpYLFgNQVixcB37k1vaE=;
+	b=Fza7rHl4WTsEwJrvmh+rGyD1XDI9yd1KKN80aDwEk1LCLrlVwdenPgt8RzlW8uGjZEA1
+	 gyVElVOIxtB3R5vlryliXSWVdRcGUnkCQWeWrA+wjX+gbIFmY0Bbv87Zeu+334a3AhHev
+	 t5r/Xzmn+kIrHZy/rqYGwEtMVAF0M4/ukjIyUizWgW/Ao34Z8I2j3zWi1bqMnxg1aQ6Pd
+	 Flhqh9luM4p8fcyKo626KxwMuRWOTZhw2DDJ42IvMjq3ySoV02sw3x7vZ+vU6Y5GNF85P
+	 W1cwqQoDA6+mVyVvbMuaIuE31SVzMmLOg23sJilMV9pce00TmzpAO0F4AUg0h9mM4tw==
 ARC-Authentication-Results: i=1; smtp.kernel.org;
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
@@ -75,68 +75,69 @@ Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
  SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F3D761F000DB;
-	Tue, 29 Dec 2026 20:21:05 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id AD6C21F000DB;
+	Tue, 29 Dec 2026 20:36:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798575666;
-	bh=JG2JcoPEV3ea+PLKRAqn3MIJ++SGvU/vqK8RO0hB4E4=;
+	s=k20260515; t=1798576590;
+	bh=6mWSrDcGAhNEY3+bx0EvVFFZpYLFgNQVixcB37k1vaE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=DIS7RVUYxunBF1hsf45Kr3TG8n3DdKozo6bb0K4/H6fngBzgrXvSZJTN7SO2Vn1U/
-	 /esU5huRbeYmKXgtzt9UZ58r68OR9UDT7f8RD00rUXH88AlabQq0pn/r/sZGCT3T9c
-	 gq72aQZ0EhfqYZvTyO9vFOFqQGe0B57aw1kVGqr+2dJC6FcLGXRnm9JFv6RlqIP6uF
-	 ULWjFE0a6pmUY+6g4U4S25qg9+5wSscrEPpdUg0ED9r8lnqm4iETlh2itSXFPZhtFd
-	 KCIQr/5NByfzEBzJ/XZkE1Qlmx7bPUg6hHCm+8PJ5NSUqnfUC0zP4OJGBZL19ZWzlF
-	 bL3p/CLVR0juQ==
+	b=OIa4GNkjrMkxXOIzSQDCXE/CAcfPg3vgKYXOJT5R8ZaidLHQr0EcC080YiWDLaw1J
+	 scb9Db8vCB4fofToBV3hng2cWX+zqqM78eoahbGeB9OaedG60/wMWeXz1K6JYyYGmg
+	 cb+wZhB8bAnUVZBOj/DkrMqZIy3AsfU/Loj0g12vAonPAHns5GISZLQXJLK4mMgg1Q
+	 FSlDMlsUZLVkl5RdYN2slTPviyk+T4Eeb6bw6KZAFGW9o/S7O/zj+P36SB8fdvek/8
+	 JGE6dTC0fZ+uZvMqkvhJ+wYvzF3rGACiJCa3Hvc5SbCoaJey1fOUP+eVRIAmP47RzG
+	 2kk/pxV3ZsCLg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7EE7D588A4;
-	Tue, 29 Dec 2026 20:21:05 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 39445588AD;
+	Tue, 29 Dec 2026 20:36:29 +0000 (UTC)
 From: "David R. Hedges via B4 Relay"
  <devnull+linuxdev844.thelittleman.net@kernel.org>
-Date: Tue, 29 Dec 2026 14:20:14 -0600
-Subject: [PATCH v2 5/6] drm/nouveau: don't drop HPD events while the HPD
- worker is pending
+Date: Tue, 29 Dec 2026 14:36:26 -0600
+Subject: [PATCH v2 1/6] drm/nouveau: cancel the DP IRQ work when the
+ display is shut down
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-nouveau-dp-fixes-v2-5-bd8c7074ad9e@thelittleman.net>
-References: <20261229-nouveau-dp-fixes-v2-0-bd8c7074ad9e@thelittleman.net>
-In-Reply-To: <20261229-nouveau-dp-fixes-v2-0-bd8c7074ad9e@thelittleman.net>
+Message-Id: <20261229-nouveau-dp-relink-v2-1-7dd29fe01bb8@thelittleman.net>
+References: <20261229-nouveau-dp-relink-v2-0-7dd29fe01bb8@thelittleman.net>
+In-Reply-To: <20261229-nouveau-dp-relink-v2-0-7dd29fe01bb8@thelittleman.net>
 To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Dave Airlie <airlied@redhat.com>, Ben Skeggs <bskeggs@nvidia.com>,
- Lyude Paul <lyude.paul@maintainer.cc>
+ Jani Nikula <jani.nikula@intel.com>, Ben Skeggs <bskeggs@nvidia.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798575663; l=1692;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798576588; l=1965;
  i=linuxdev844@thelittleman.net; s=20261103; h=from:subject:message-id;
- bh=IbjwM1NEfaXr0l6ak5XMHy+GFWUsUZIpkLMHOILnvgw=;
- b=asV28tNAUHhOykqsjqaYjntyygg4zYI4EBLttnvu4PZoPTFYrXRDPc6F11Sb+4zBcItf87BHB
- 7SteQdQtHCeCDzx0SMG5VI6KjFDdBuLXzx769JUpw9m/GlrtPQ2Ch8A
+ bh=mqQptOMjJx3yyoaixnTLYCj3bRE2Krtt2OFB3oG4nkA=;
+ b=gOxAhkeZ90mOibYwXh/FY3hmSQoDCA3inNmHltUIiGnFeieXHeDveHJUmDNPRWIk9Wqlqphds
+ v3F8OgJpbBRCcNpFja8B46bfv8siyqu18u1fI+Q7HZz46LM5BNf0ssS
 X-Developer-Key: i=linuxdev844@thelittleman.net; a=ed25519;
  pk=Cynzuei/w0GLdh3LuNJdvH7aaszLrHSxY5UyujS7l+g=
 X-Endpoint-Received: by B4 Relay for linuxdev844@thelittleman.net/20261103
  with auth_id=1397
 X-Original-From: "David R. Hedges" <linuxdev844@thelittleman.net>
 Content-Transfer-Encoding: 7bit
-Message-ID-Hash: 6JIGUS4IOIIL5QRJ334ZHSQ6CDG5ZSXD
-X-Message-ID-Hash: 6JIGUS4IOIIL5QRJ334ZHSQ6CDG5ZSXD
+Message-ID-Hash: EMIOGPFXD2LDB3ZP6LBLMDQ6TZJLANOY
+X-Message-ID-Hash: EMIOGPFXD2LDB3ZP6LBLMDQ6TZJLANOY
 X-MailFrom: devnull+linuxdev844.thelittleman.net@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
  administrivia; implicit-dest; max-recipients; max-size; news-moderation;
  no-subject; digests; suspicious-header
 CC: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, sashiko-bot <sashiko-bot@kernel.org>,
+ linux-kernel@vger.kernel.org,
+ =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?= <frederic.mahe@cirad.fr>,
+ stable@vger.kernel.org, sashiko-bot <sashiko-bot@kernel.org>,
  "David R. Hedges" <linuxdev844@thelittleman.net>
 X-Mailman-Version: 3.3.10
 Precedence: list
 Reply-To: linuxdev844@thelittleman.net
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/6JIGUS4IOIIL5QRJ334ZHSQ6CDG5ZSXD/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/EMIOGPFXD2LDB3ZP6LBLMDQ6TZJLANOY/>
 Archived-At: 
- <https://lore.freedesktop.org/20261229-nouveau-dp-fixes-v2-5-bd8c7074ad9e@thelittleman.net/>
+ <https://lore.freedesktop.org/20261229-nouveau-dp-relink-v2-1-7dd29fe01bb8@thelittleman.net/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -153,47 +154,47 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: "David R. Hedges" <linuxdev844@thelittleman.net>
 
-nouveau_connector_hpd() only records an event in the connector's
-hpd_pending bits if the connector isn't already marked in
-drm->hpd_pending:
+nouveau_display_fini() blocks each connector's IRQ event and, unless
+it's runtime suspending, cancels the HPD worker, but leaves alone the
+IRQ work that an earlier event may have queued.  nouveau_dp_irq() can
+then still run once nouveau_display_fini() has returned.  On system
+suspend it goes on talking to the sink over AUX and schedules the HPD
+worker again after it has been cancelled.  On driver unload it can run
+after drm_mode_config_cleanup() has freed the encoders, which it looks
+the DP encoder up among: nouveau_connector_destroy() has cancelled the
+work since commit f60849975a88 ("drm/nouveau: cancel the DP IRQ work
+before freeing the connector"), but connectors are destroyed after
+encoders.
 
-	if (!(drm->hpd_pending & mask)) {
-		nv_connector->hpd_pending |= bits;
-		drm->hpd_pending |= mask;
-		schedule_work(&drm->hpd_work);
-	}
+Cancel the IRQ work once its event has been blocked, before the HPD
+worker it can schedule is cancelled.  nouveau_dp_irq() doesn't wait for
+runtime PM, so this is safe on runtime suspend as well.
 
-nouveau_display_hpd_work() clears drm->hpd_pending only once
-pm_runtime_get_sync() has returned, so every further event for the
-connector until then is dropped.  If an unplug follows an IRQ_HPD in
-that window, the worker sees the IRQ bit alone, takes the link check
-shortcut, and never detects the unplug.
-
-The mask only decides whether the worker still has to be scheduled.
-Record the event bits whatever its value.
-
-Fixes: 016dacb60e6d ("drm/nouveau/kms: pass event mask to hpd handler")
+Fixes: 773eb04d14a1 ("drm/nouveau/disp: expose conn event class")
+Cc: stable@vger.kernel.org
 Reported-by: sashiko-bot <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/r/sashiko-outbox-195933@kernel.org
+Closes: https://lore.kernel.org/r/sashiko-outbox-195994@kernel.org
 Signed-off-by: David R. Hedges <linuxdev844@thelittleman.net>
 ---
- drivers/gpu/drm/nouveau/nouveau_connector.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/nouveau/nouveau_display.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_connector.c b/drivers/gpu/drm/nouveau/nouveau_connector.c
-index cc3caf8de64b..78cbe7982bf9 100644
---- a/drivers/gpu/drm/nouveau/nouveau_connector.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_connector.c
-@@ -1269,8 +1269,8 @@ nouveau_connector_hpd(struct nouveau_connector *nv_connector, u64 bits)
- 	unsigned long flags;
- 
- 	spin_lock_irqsave(&drm->hpd_lock, flags);
-+	nv_connector->hpd_pending |= bits;
- 	if (!(drm->hpd_pending & mask)) {
--		nv_connector->hpd_pending |= bits;
- 		drm->hpd_pending |= mask;
- 		schedule_work(&drm->hpd_work);
+diff --git a/drivers/gpu/drm/nouveau/nouveau_display.c b/drivers/gpu/drm/nouveau/nouveau_display.c
+index 38693432a0aa..c1e36a004a8c 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_display.c
++++ b/drivers/gpu/drm/nouveau/nouveau_display.c
+@@ -598,6 +598,11 @@ nouveau_display_fini(struct drm_device *dev, bool suspend, bool runtime)
+ 		struct nouveau_connector *conn = nouveau_connector(connector);
+ 		nvif_event_block(&conn->irq);
+ 		nvif_event_block(&conn->hpd);
++
++		/* nouveau_dp_irq() can schedule hpd_work, and doesn't wait for
++		 * runtime PM.
++		 */
++		cancel_work_sync(&conn->irq_work);
  	}
+ 	drm_connector_list_iter_end(&conn_iter);
+ 
 
 -- 
 2.55.0
