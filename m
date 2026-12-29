@@ -2,186 +2,145 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCC7C606A31F
-	for <nouveau@archiver.kernel.org>; Tue, 29 Dec 2026 20:20:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F1A606A6AE
+	for <nouveau@archiver.kernel.org>; Tue, 29 Dec 2026 20:21:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=A7NbTfI4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h4joEylF
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id C52F310F8B0;
-	Tue, 29 Dec 2026 20:20:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 4F57B10F8B3;
+	Tue, 29 Dec 2026 20:21:19 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id BF2D2406A7;
-	Tue, 29 Dec 2026 20:20:26 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 5BEFF406A7;
+	Tue, 29 Dec 2026 20:21:14 +0000 (UTC)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1798575626;
- b=NckjYSRC3cy9+lHoXt2UD10P0fuBl6/g3ZeuWnVFxHo28GCdElDei3Y9xMKR8h9aaMk9i
- 2Rx2KjVGNK2gThBPqwpS0jPF5/HMDovC0MqgCJSKF4V0DHd+U7JK7jFCHodE4h4/SvRW6ZU
- Fb3kbACKT/jHH+lMBOg8Q7S1lWS6UunuewXB0yNCGa++cADNImLkJff8gBGsqO1Xp738oZ9
- ffFxtr5bq5j1JXlyi45vS1pantxTJ9Xtmc0IqMUXszEY9wtNk0fYO6TF0HN2J9+dbZbCf10
- MES6wHtVsfDtI9I27IFD7evuObcbCS8q7qFJS0yYHnTtAfAroB7SwEeD61Og==
+ s=20240201; t=1798575674;
+ b=qO33q99w2tcI0CiGzmDgrQ51VPrh7u6bjfhWnuGPAJNMPa20GVSHGgUCG/Xm61Kh8qPjp
+ Je0Jn1HrYUnyBemoOvsJQvNFyWngCSbA5+tBe7e+/NbdflrFN8Zd0mA8We2ECf4rs2SKSds
+ W8M7akp0fSnDZ6ZKNJ2VeUBzjoP8ST7/0iQx72MZ7LcIbogVrgdeW4/ahPeTX7LLe5VMyjc
+ qX+vJeSUZKOZzJEvPjXTpg+Pwdp8pQ9hMeo9NIjnTrSxbLiHIApXTU7BtE+cR7eBqwR8E0G
+ iZZ7oWSdWI2PelZbh852gq7rT5TGa15ATwIx1fBcFOF9FADaOEHQ+aFgs4LQ==
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1798575626; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1798575674; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=4MIuTd80/jTvta0Xuk8C1R1QTVbExweooTM881o+ktM=;
- b=dxZUJ8lvzgvavgxUX41Z0vmrV43v+G7P0FNzn0UMpFd/6wUVX5/WXlRzzT+hVswmaJfmE
- atjx267QRJqya8xXqS2PK4a63Li866m4OzgiJRsLyMvL9ZcjnjrL+QmPVTHaZDcaIdErVcF
- E8fAD0N3f5J3hpKDme1oOIJsNWJ4tRv7t/RuduNS2+csmdHUCLTGCJko/ir3gp8Gpz0mL/t
- nVg7E251cVYoZjGM4gbmE+GYa0VbwZLcAilWcZrlj/E9VI0XoLVlY25Tb1rFXA3571FeVA9
- F2KFFbaVg1L5vv//C9FfgYXysSlwoPv3srFtXU2tO1Lft2ClnCeZpIF/3O4Q==
+ bh=PAJgkJfbOUmBmnHztVIhVW+19CpAM1O2/TPzy4s9GmQ=;
+ b=Vv9PuA7tWlqyUTX2DzaVuSx5FnShkEehiBexrIAREXZ5jUj80b95y8QPtLtdu2BeaJdqe
+ dDTcB+2XaVcksmBE3qtfe6HGC1qfefkhLmH6RFwEDb5wdwGDTP3sHNUysIq3HwN3zJ+Ql7h
+ ztjAh0CiUpHdfpS9270jtXcZa/Ii9TwyvHbQLN7nXcF8mOXhaoOznimgFHlzOyg93oUpz4d
+ qFQMsv0hJvbsq3Px/gQFqBQawCsGEzMG4AmdMas2a78mRoNuo/CQmvtkQsP7d5+VxlWEi/p
+ hMgkG2r87jsoGGJvEtIB/7XVQr5mqY39+rlzOUj6eRFe6k9X6XZiqOfRhBFw==
 ARC-Authentication-Results: i=2; mail.freedesktop.org;
- dkim=pass header.d=Nvidia.com;
+ dkim=pass header.d=kernel.org;
  arc=pass;
- dmarc=pass header.from=nvidia.com policy.dmarc=reject
-Authentication-Results: mail.freedesktop.org; dkim=pass header.d=Nvidia.com;
+ dmarc=pass header.from=kernel.org policy.dmarc=quarantine
+Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
  arc=pass;
- dmarc=pass (Used From Domain Record) header.from=nvidia.com policy.dmarc=reject
+ dmarc=pass (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 8CFE04045E
-	for <nouveau@lists.freedesktop.org>; Tue, 29 Dec 2026 20:20:22 +0000 (UTC)
-Received: from DM5PR21CU001.outbound.protection.outlook.com
- (mail-centralusazon11011024.outbound.protection.outlook.com [52.101.62.24])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 5EB6D10E7B9;
-	Tue, 29 Dec 2026 20:20:17 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=miR7gQqMiB8AtM4aXP8NWycxUwIiFPPuIpDtbcWtNKH2P9npzS5njb0r8j8BLwdAORRm3BAqqS2gByrOdeRt82sg8Q0Whj6QHKHcqAJgtOE11KG3QbfoG174wbMCb6eGQtXB1fWCqZZ/c3ifxOzedUsoceKBprChEM73aUAG71BgbLLT/F9b/LuP3GP1cbx94VzsVbnp3EeAVpq+0KSgoW6mR/trUotwFgYqaryp8ARhsY7OiqUDv/tlwkrbJba/wCBD1bjI/pGlzin7ggE/QcACVfU+zUn2O4AY4ONfcfPBx74Bs5+nL/x8h8GpP8sAHQlov2rIBmbrUWR8iwW3pw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4MIuTd80/jTvta0Xuk8C1R1QTVbExweooTM881o+ktM=;
- b=VhZioXKCYcMI+1cd4dcbNeHMxjYCNUJU4Nu+THesypo7/WLQ5O/6WfKJuS6I/VxyriVMNwng1ZWAQcyy/GDDaa5OkWIIysISGWUqbOLmjV3IbyF1Dm0ZQpkBrH1UdHxY1r+bkQIat/iy6Q8wMSaMfzV6WWJRfzTkJ+qvvTXxWPAqIUL5ylf9QCveI/xw4tfl86tafBavBWaiYOOgDWEcTZ7kompUzdCI6ICp9XpHc021sjuK1yqxE5UGbUqy5tpbw/0WUiMERx/2hNu5Ym6xNuDhG1V+p9SZ10wvLLrdsWUNlH+XF+ehsg9WhFLxLm+g8AQAp4I0xvfVa11wCznPSg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4MIuTd80/jTvta0Xuk8C1R1QTVbExweooTM881o+ktM=;
- b=A7NbTfI4HKA5SY7fe2448JGXHOqzSXu5YjFn7QLM/M7ThlTsoOMoql6sXXvb0Fj5JwmjmaxAi6zdUCP1BmTnA/Zwp/CeT/sJFQzJL+kweosbi7AkT58A1njb+MPse7SjwZZZ89Jfj2KJX8w+39pWEH7ELW34bJmdraKVRcX0f7yH3QNgd6OqXP4lMjhrOLvHTt2LDC7qkneZ/5I7VWazoSclAs1ObwXknkpubdL7TK36yW0h512oz67c6fOc3rIzIhwmV4bbWXOLrRwNz3dJMqvy97wmxW0L84ZPVS5L8JFNB8q3f2uc3Sqqh1XrHnYDEufqx0I24E3lIgezQu/y7Q==
-Received: from DS7PR12MB8371.namprd12.prod.outlook.com (2603:10b6:8:e9::18) by
- SN7PR12MB8060.namprd12.prod.outlook.com (2603:10b6:806:343::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 29 Dec
- 2026 20:19:40 +0000
-Received: from DS7PR12MB8371.namprd12.prod.outlook.com
- ([fe80::23d7:9e07:1de8:d80a]) by DS7PR12MB8371.namprd12.prod.outlook.com
- ([fe80::23d7:9e07:1de8:d80a%3]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
- 20:19:39 +0000
-From: Zi Yan <ziy@nvidia.com>
-To: Usama Arif <usama.arif@linux.dev>
-Subject: Re: [PATCH for 7.6 23/26] docs/mm: document procfs and pagemap
- behavior for non-rmappable pages
-Date: Tue, 29 Dec 2026 15:19:35 -0500
-X-Mailer: MailMate (3.0r7038)
-Message-ID: <ABA1C00D-405B-4225-BC12-8470001A219A@nvidia.com>
-In-Reply-To: <20261229183546.2500940-1-usama.arif@linux.dev>
-References: <20261229183546.2500940-1-usama.arif@linux.dev>
-Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
-X-MS-Reactions: disallow
-X-ClientProxiedBy: BL8PEPF00000085.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:20f:fc04::6cb) To DS7PR12MB8371.namprd12.prod.outlook.com
- (2603:10b6:8:e9::18)
+	by kara.freedesktop.org (Postfix) with ESMTPS id C7BC94045E
+	for <nouveau@lists.freedesktop.org>; Tue, 29 Dec 2026 20:21:10 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id BDC4A10E7C0;
+	Tue, 29 Dec 2026 20:21:05 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 6072F43F02;
+	Tue, 29 Dec 2026 20:21:05 +0000 (UTC)
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798575665;
+	b=QsisbiIejH+cEAiIdMMiasi7NkZ64NEngGWvHaF79nlLjL6ii90i9cfA5irOAOme2XUT
+	 VFtUx6VMPLjPkZ0D3X7Cpq+enSVqEUc/6gV61LSBxsgLRx3bMxBFzjQDKVga1bi0btS8h
+	 b6GKE3/pSraVpmPj9NBhQW5+asTIGJuZ+B74wLZmMzSvH6r9hntGbz9tvwy5QLjXAgiK+
+	 cG5hg2NxSgaQKjns5FdcTbBEM7r+bqHReXvPnuWN3nCWWeR0Bys0wQ/6qkm4F9EqNEZwi
+	 /gHsJpwl2n0tzYAFbz6Flcs4uyrzDs4e8BMueM+4OULB6FfwVV1JKFDIMYcUg0ZdIBQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798575665;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=PAJgkJfbOUmBmnHztVIhVW+19CpAM1O2/TPzy4s9GmQ=;
+	b=dhX3i9wz/kYAhCZR56sNEpoDYTgCWjQG7xCdJ7IFtiqvEZDJzzzh8HSGO7noO0YGWjEi
+	 xkqVXOHg5y4StNiYOrUb6YVzQ6iJGSBVDRrOJlCtChsoIoeY9g0Q6HFT9qvn6qcy+OJsW
+	 EIJbSO41hIK/UgHxgfExRXuhxepcp8hgNtrIp8UiEcwJrK0NvK423QUgJTqHnQk2QwAWA
+	 PAd/Bfiq8TQ2sEj3kWkrCKmpwCx63Jr/L9SqhuEamI7O87i3+5WgnJ7gBSF3sTIKdGL35
+	 kT02AqJCHcSgUfJFc3MXN5uJm1/Xi0VC383VxuIkPFYVz1JA+T6EH/BTrA1otTcqQiw==
+ARC-Authentication-Results: i=1; smtp.kernel.org;
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
+ SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8C9AC1F000D9;
+	Tue, 29 Dec 2026 20:21:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798575665;
+	bh=PAJgkJfbOUmBmnHztVIhVW+19CpAM1O2/TPzy4s9GmQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=h4joEylFBdiOVEaGoHjBa0lpGzfd2QceFGptWL3fjXj3gc8yTiK1oiC0bdcAWSk7B
+	 ntXrj815gQcja6XsHxlHnB6ZKUntsKLVpKrNvQf4zI1twmn7uRLcjwlsBxX1dXOzot
+	 gabOeijhYGvcuOX2cecvgui0Ii/sOJiWtK3KzDrukJrJFxuRqiZf2IGTYkbhWLWkGi
+	 ybWUJSkrMjBljVnv+T940az0DbP7810vOcAm1PXSgpY9FINYeehfiEv1s+oszEDbZD
+	 ZITw3IUj3bO72deEumc8s3MPDQo7XUESLWcA8BkE6d3t7c9sG6ALxD7wmV7Z+Qq93g
+	 L3coecznaQHhA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DDF1358894;
+	Tue, 29 Dec 2026 20:21:03 +0000 (UTC)
+From: "David R. Hedges via B4 Relay"
+ <devnull+linuxdev844.thelittleman.net@kernel.org>
+Subject: [PATCH v2 0/6] drm/nouveau: GSP DP control call fixes and three
+ KMS fixes
+Date: Tue, 29 Dec 2026 14:20:09 -0600
+Message-Id: <20261229-nouveau-dp-fixes-v2-0-bd8c7074ad9e@thelittleman.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS7PR12MB8371:EE_|SN7PR12MB8060:EE_
-X-MS-Office365-Filtering-Correlation-Id: 06934a70-37ca-452d-2d65-08df65e910cd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: 
- BCL:0;ARA:13230040|261223233116899003|23010399003|1800799024|7416014|376014|366016|261028144727099003|261026121527099003|261022075727099003|261022105027099003|261021123027099003|261026140227099003|261021121427099003|261102123227099003|11063799006|56012099006|10067099003|22082099003|6133799003|18002099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info: 
- 1kb/sVr9fIAIx3PzZJHoexxz+Ed/jVfxZffRSawFc5IKAPEx5XDCG4yglm1CQ9J4xQJz69e6ewZsn703+N5FCPYLqSvbPx0hIg37QpgAnmWG2sLsbF2wuDmgppjXGu7tHxhzPIWXbMhiWLIqXjzViithjmykWM19/dO5GWMSpQrYR1GT4l05L+3HJCxwvQfhfbExAmZYfyIbIPRppTVQyFiJ5JiT/SFY2ghT0AH8c0ifaGZuaLU2ERi5cFJbCi9+TB9ZnNuslhg3nIKGHzsCAjUcaM+ZGz4503NPfYbdXfe2zyHDOkhhzoEpbva0iocAQyRDiYeWveFIomHa4EJ0qVQWDMeDWOIW8U7Cl8fpJXlK7D9HTtK3t0H/9HjKmDXqZPVC4hvx95xhA2DCORzbtf3A1MEZok9Mpz+u5IGP64mPlFEdmSDeNkZyVXIfuaqjO5//YyCSwjGTIVed8COU40TOBwSoMBp2L8uz9CGxn26E2VX1A5Ebx3sf+4+mBHW3x4YKi/4IquRoA3p2nd5r8MGA4TocOLmGosHoX25MXiYD3+no1la4tkd4JqFNP9KsZK/dGYXd/ArcRDdVgTx9ebzfojPBJjTOl5XlfhzGad1/Mu6vNBtvFXUebrG8v3d5ATdqpnrFWfRxU2B/OzRpbmWCFGFvt0gePiHRjZJvVoY=
-X-Forefront-Antispam-Report: 
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS7PR12MB8371.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(23010399003)(1800799024)(7416014)(376014)(366016)(261028144727099003)(261026121527099003)(261022075727099003)(261022105027099003)(261021123027099003)(261026140227099003)(261021121427099003)(261102123227099003)(11063799006)(56012099006)(10067099003)(22082099003)(6133799003)(18002099003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 
- =?us-ascii?Q?537dG9elOjjRRoD4AWjF/U+AZrn9km7VSuOzfQZUNTlqEeOaeDU8bzXabbJ7?=
- =?us-ascii?Q?tfseyatEKKOw0Mq3FBNMWfd5wfWpMgW9CMvJ6pssJzp7K6TPCvPVwz7aYC0W?=
- =?us-ascii?Q?xRl+OMU3+yPu24W0J446XzVkq0Rhxp8bJS0HTHEV7VJiZI8ttCOBhL6U8vO1?=
- =?us-ascii?Q?DDB3TiPEgIv20GSDQ+9sR3kL7Kl6mcTE7qiZIghvYwPFYZ+lMxJu3QVC1HaQ?=
- =?us-ascii?Q?1IsbO67qW8H/2MhF4Qx+Tj3IJxriMK4GrXWSLDAcUcXgjBjsPWsB0QbOHrot?=
- =?us-ascii?Q?cYE3xTf88RB/f553fOlORYfX4FjwJfXRDsB6m1qHakHJ/LnPKtFGJSmnQaQW?=
- =?us-ascii?Q?MGXaKU31hH3jS+Q2VIo+jt3gPlcIUEhU6QVQEqnIbEkOeWlX3n7iF8CKiieO?=
- =?us-ascii?Q?f8pG30Cciux9FdOps+NxYf4I+zRcQuukaU8Knty+t6Gisn1FAEUeyZ+aG8xn?=
- =?us-ascii?Q?Zy7qCsmq8G/O5VN5pRfRAgiKs/9k26x6/Oud1/TjjYPuKI3Vkbyyd6yYl7j1?=
- =?us-ascii?Q?sg1MXZxlZtFV1eOJhl6oPo8dsSJhI0c/tE6g79pN3/j5KbDpBKsAe3Nhm5cP?=
- =?us-ascii?Q?kbHeHiQNnG0CohTVBFgcY0wDepHn/Pq/Xco1tat/v//5oM7i1N85EUp9zx4w?=
- =?us-ascii?Q?+qez5iEKpwgxu/x6W9kLy1khbXIHLkX97jmvndciR2lUJRKG0osisYHT26j+?=
- =?us-ascii?Q?gfTmmF+H1BgQ/hOSzCOH/qkOlyqTYbeoSLUc/KNAakqi9VehSdgVCceEpD0T?=
- =?us-ascii?Q?QP21HCuTbY+AJB363h6d720hN6qzl3I7oQ6s37z+pYuZkK9n1G/v1vKdajbK?=
- =?us-ascii?Q?sC8d/mJHxs+i58ZsXhhciabUtJeHFTZsYFTvGvQIE88XOuCHiJvW7FTVDlFa?=
- =?us-ascii?Q?ubok3fbhYU8PAP/3UcLaqjBkUpz8IvWlyrlbvqhB/eRMk9eChcetIfJLgNMJ?=
- =?us-ascii?Q?gvXOb0IjbliPYL20730Mg8nzJx7+Msp0keVE0r21Xst2ymyehFyYba1O20kF?=
- =?us-ascii?Q?yqscwrcVyqRgDF5xj1QqfadGec0jG8AUQ+H/vE+VL6aoZw6S9/aFoypLuz1K?=
- =?us-ascii?Q?InP8u/7KTb8Jllbi2ngzCmMdTUMod0NQqTVDP0X4ZntmNqZ1DQF/37cyubkb?=
- =?us-ascii?Q?oiR1d/nqaV52kigGtPmo6xts/mz4itH8S1ZIgHqs57u2HK8AXXuJHVTZk9MO?=
- =?us-ascii?Q?AccQNcUPzfQNqIQQCMeIAQ0JomdwP7dgGnOX96qfGgsPMSLv2CKkYS85oyff?=
- =?us-ascii?Q?8Jf/DAenVtN1t+45EPj8fkSPAlv9hkIi7PPyCon2/kzru4RTVkvTZh+vafH3?=
- =?us-ascii?Q?X9tnMr8PCGTzO7MapmDGPNECuJ/bc1Qn++5Szq54SWW2rBINeBgi0+4N9U7Z?=
- =?us-ascii?Q?BD9wxYoa3/GGF/42YCNErZabJimk5OVulg5WUyqvusSnJuQzmJdNZOYbRZZT?=
- =?us-ascii?Q?0jsJiwCYUhZrqoGDHwm8V1K+XaSxTWSYLdMFe8PuhmJXKhmn8KLzLyIHO6Yk?=
- =?us-ascii?Q?v4o8/VNr4TXlqPZP5gfkLJ2icXdx9G+N35XIJ8+c02nJDOIbTgb8hknNQ2/1?=
- =?us-ascii?Q?bH+f/1FWVP+AvPL3+5ZA3THbkaIGCOYwPzC+GEG0+O3WKq6BVINM0XcyV269?=
- =?us-ascii?Q?qYhd0nHiFGU2pXCTRoSkrNr3kXcJUCGLJfLqLkk3KN1zwJJWsQngJ3yGTNd2?=
- =?us-ascii?Q?m1snxWdL8dEp/mXfaGo7lgdBpgO1a6wFgJycm5faB2BSQu1J?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 
- 06934a70-37ca-452d-2d65-08df65e910cd
-X-MS-Exchange-CrossTenant-AuthSource: DS7PR12MB8371.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 20:19:39.8902
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 
- 6liHLxjx78DlzMpzG4c5YrBmKL1WtoptYR2V4X3Ky4VJLSuW62khGL/K5VBWUNSA
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB8060
-Message-ID-Hash: AURR4JPSGEJ4C2PSFQ3TZ24QGEUSCG6E
-X-Message-ID-Hash: AURR4JPSGEJ4C2PSFQ3TZ24QGEUSCG6E
-X-MailFrom: ziy@nvidia.com
-X-Mailman-Rule-Hits: nonmember-moderation
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NzQ6CMBCEX4Xs2TW0/Ikn38NwALrIGmxJWxoN4
+ d0tePf4ZeabWcGRZXJwTVawFNix0RHkKYF+bPWDkFVkkKkshUgz1GYJ1C6oZhz4TQ5zKvJKllU
+ 9iAyiNls6gmjdmx+7pXtS7/edvTGy88Z+js8g9t6f+SAwxUsth7xTWVH16uZHmtj7iV6tPmvy0
+ Gzb9gWKZI2ByQAAAA==
+X-Change-ID: 20261103-nouveau-dp-fixes-4e5472679f13
+To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Dave Airlie <airlied@redhat.com>, Ben Skeggs <bskeggs@nvidia.com>,
+ Lyude Paul <lyude.paul@maintainer.cc>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798575663; l=5488;
+ i=linuxdev844@thelittleman.net; s=20261103; h=from:subject:message-id;
+ bh=ETY3hDopAEqSQQCsTa9Pl1xeEcuYHN8mjOQDiVXzYnw=;
+ b=Sh8Y+q1FtXXSCubkyUrdcyvsJSSOR9+cl9YA2W6Se9IZS/8XK9gB5pDzPsVgy0S8m58M5nELe
+ QB8M/4aiZG2B8cOyaLAOCtemZQgxaMDsskNU+A2n+mdPh0dGMSoLyv+
+X-Developer-Key: i=linuxdev844@thelittleman.net; a=ed25519;
+ pk=Cynzuei/w0GLdh3LuNJdvH7aaszLrHSxY5UyujS7l+g=
+X-Endpoint-Received: by B4 Relay for linuxdev844@thelittleman.net/20261103
+ with auth_id=1397
+X-Original-From: "David R. Hedges" <linuxdev844@thelittleman.net>
+Message-ID-Hash: LAB7AMTUMOLD33EPU4P22XNNLQ5QULHV
+X-Message-ID-Hash: LAB7AMTUMOLD33EPU4P22XNNLQ5QULHV
+X-MailFrom: devnull+linuxdev844.thelittleman.net@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
- banned-address; emergency; member-moderation
-CC: Andrew Morton <akpm@linux-foundation.org>,
- Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Johannes Weiner <hannes@cmpxchg.org>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>,
- Hugh Dickins <hughd@google.com>, Muchun Song <muchun.song@linux.dev>,
- Oscar Salvador <osalvador@suse.de>, Alistair Popple <apopple@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
- Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
- Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
- Ying Huang <ying.huang@linux.alibaba.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
- linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- nvdimm@lists.linux.dev, linux-mips@vger.kernel.org, linux-sh@vger.kernel.org,
- linux-doc@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>
+ banned-address; emergency; member-moderation; nonmember-moderation;
+ administrivia; implicit-dest; max-recipients; max-size; news-moderation;
+ no-subject; digests; suspicious-header
+CC: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org,
+ "David R. Hedges" <linuxdev844@thelittleman.net>, stable@vger.kernel.org,
+ sashiko-bot <sashiko-bot@kernel.org>
 X-Mailman-Version: 3.3.10
 Precedence: list
+Reply-To: linuxdev844@thelittleman.net
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/AURR4JPSGEJ4C2PSFQ3TZ24QGEUSCG6E/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/LAB7AMTUMOLD33EPU4P22XNNLQ5QULHV/>
 Archived-At: 
- <https://lore.freedesktop.org/ABA1C00D-405B-4225-BC12-8470001A219A@nvidia.com/>
+ <https://lore.freedesktop.org/20261229-nouveau-dp-fixes-v2-0-bd8c7074ad9e@thelittleman.net/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -189,194 +148,123 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 29 Dec 2026, at 13:35, Usama Arif wrote:
+These turned up while debugging a DP monitor on a GA102 (GSP-RM
+570.144) that stays dark after DPMS off [1].  The fix for that is a
+separate series for drm-misc-next, based on this one.  These six
+don't depend on it, or on each other:
 
-> On Wed, 16 Dec 2026 15:03:14 -0500 Zi Yan <ziy@nvidia.com> wrote:
->
->> Pages that are not tracked by reverse mapping (PG_folio clear, e.g., v=
-DSO
->> or driver-allocated pages mapped into userspace) no longer maintain a
->> mapcount or contribute to NR_FILE_MAPPED.
->>
->> Signed-off-by: Zi Yan <ziy@nvidia.com>
->> To: Andrew Morton <akpm@linux-foundation.org>
->> To: David Hildenbrand <david@kernel.org>
->> To: Jonathan Corbet <corbet@lwn.net>
->> Cc: "Liam R. Howlett" <liam@infradead.org>
->> Cc: Vlastimil Babka <vbabka@kernel.org>
->> Cc: Mike Rapoport <rppt@kernel.org>
->> Cc: Suren Baghdasaryan <surenb@google.com>
->> Cc: Michal Hocko <mhocko@suse.com>
->> Cc: Shuah Khan <skhan@linuxfoundation.org>
->> Cc: Randy Dunlap <rdunlap@infradead.org>
->> Cc: linux-mm@kvack.org
->> Cc: linux-doc@vger.kernel.org
->> Cc: linux-kernel@vger.kernel.org
->> Cc: linux-fsdevel@vger.kernel.org
->> ---
->>  Documentation/admin-guide/mm/pagemap.rst | 12 +++++++++---
->>  Documentation/filesystems/proc.rst       | 13 +++++++++++--
->>  2 files changed, 20 insertions(+), 5 deletions(-)
->>
->> diff --git a/Documentation/admin-guide/mm/pagemap.rst b/Documentation/=
-admin-guide/mm/pagemap.rst
->> index f000296e5ab37..b48960de5d272 100644
->> --- a/Documentation/admin-guide/mm/pagemap.rst
->> +++ b/Documentation/admin-guide/mm/pagemap.rst
->> @@ -50,7 +50,9 @@ There are four components to pagemap:
->>     process. Bit 56 is clear when any page page of the larger allocati=
-on
->>     is *maybe* mapped in a different process. In some cases, a large a=
-llocation
->>     might be treated as "maybe mapped by multiple processes" even thou=
-gh this
->> -   is no longer the case.
->> +   is no longer the case. For pages that are not tracked by reverse m=
-apping
->> +   (e.g., vDSO or certain driver-allocated pages mapped into userspac=
-e), bit 56
->> +   is always clear.
->>
->>     Efficient users of this interface will use ``/proc/pid/maps`` to
->>     determine which areas of memory are actually mapped and llseek to
->> @@ -62,7 +64,9 @@ There are four components to pagemap:
->>     (e.g., THP) is mapped. In these configurations, the average number=
- of
->>     mappings per page in this larger allocation is returned instead. H=
-owever,
->>     if any page of the large allocation is mapped, the returned value =
-will
->> -   be at least 1.
->> +   be at least 1. Pages that are not tracked by reverse mapping (e.g.=
-, vDSO or
->> +   certain driver-allocated pages mapped into userspace) report 0 eve=
-n when
->> +   mapped.
->>
->>  The page-types tool in the tools/mm directory can be used to query th=
-e
->>  number of times a page is mapped.
->> @@ -183,7 +187,9 @@ LRU related page flags
->>  9 - RECLAIM
->>     The page will be reclaimed soon after its pageout IO completed.
->>  11 - MMAP
->> -   A memory mapped page.
->> +   A memory mapped page. Not set for pages that are not tracked by re=
-verse
->> +   mapping (e.g., vDSO or certain driver-allocated pages mapped into
->> +   userspace).
->>  12 - ANON
->>     A memory mapped page that is not part of a file.
->>  13 - SWAPCACHE
->> diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesy=
-stems/proc.rst
->> index 8696359b06498..5c7c4c3337fd0 100644
->> --- a/Documentation/filesystems/proc.rst
->> +++ b/Documentation/filesystems/proc.rst
->> @@ -525,6 +525,11 @@ average number of mappings per page in this large=
-r allocation might be used
->>  as an approximation for the number of mappings of a page. The PSS cal=
-culation
->>  will be imprecise in this case.
->>
->> +Pages that are not tracked by reverse mapping (e.g., vDSO or certain
->> +driver-allocated pages mapped into userspace) do not maintain a mapco=
-unt.
->> +Such pages are accounted as "private" and contribute their full size =
-to PSS
->> +even when mapped multiple times.
->> +
->
-> This makes the vDSO show up as Private_Clean in every process, so it lo=
-oks
-> like memory that only that process uses. Could we account these pages a=
-s
-> shared instead, like smaps_account() already does for non-present entri=
-es
-> ("maybe shared, but not sure how often")? That would also match pagemap=
-,
-> which never reports them as exclusively mapped.
+ - 1: r535_gsp_rpc_rm_ctrl_push() reports success with a NULL reply
+   when the reply it was waiting for goes missing.  That only happens
+   after a WARN in r535_gsp_msgq_recv(); found by reading the code.
+ - 2: r535_dp_aux_xfer() has, since v6.12, passed RM's reply fields up
+   as a completed AUX transaction even when RM failed the call.  With
+   Ubuntu's 7.3 kernel this machine logs bursts of 40-50 such failures
+   each time the monitor fails to come back from DPMS off.
+ - 3: r535_dp_train_target() dereferences a NULL reply after a GSP RPC
+   timeout.  Seen once, turning a display engine hang into an oops.
+ - 4: a modeset after a probe that left display_info.bpc at 0 drives
+   the output at 0 bpc, which on DP trips the WARN in
+   nv50_sor_dp_watermark_sst().  Seen with Ubuntu's 7.3 kernel.
+ - 5: since v6.2, an HPD event that arrives while the HPD worker is
+   already pending for the connector is dropped, so an unplug that
+   follows an IRQ_HPD can go unnoticed.  Reported by Sashiko in its
+   review of v1.
+ - 6: since v6.2, a plug or unplug event pending together with an
+   IRQ_HPD, including the sink count changes nouveau_dp_irq() reports
+   that way, skips connector detection.  Found by reading the code; I
+   have nothing that changes its sink count to test it with.
 
-OK.
+Testing, on the GA102 above with Ubuntu's 7.3.0-9-generic kernel and
+nouveau built from v7.3 plus v1 of this series and the drm-misc-next
+one:
 
-The code after the change is:
+ - the DPMS, cable replug, S3 suspend/resume and power button tests
+   described in the other series, with drm.debug=0x106, and five days
+   of normal use: no WARNs, oopses or display engine hangs.  The only
+   GSP errors were AUXCH_CTRL failures (0x65) while the monitor was
+   switched off, and those now reach the DP helpers as errors ("Too
+   many retries, giving up. First error: -22") rather than as
+   completed transfers.
+ - 1, 3, 5 and 6 deal with conditions I can't reproduce on demand, and
+   the 0-bpc race 4 fixes didn't recur.  Nothing here has an eDP or
+   LVDS panel, so 4's 6 bpc fallback for those is untested.
 
-        if (!present || !folio_test_rmappable(folio)) {
-                smaps_page_accumulate(mss, folio, size, size << PSS_SHIFT=
-,
-                                      dirty, locked, /*private=3D*/ false=
-);
-                return;
-        }
-        if (folio_ref_count(folio) =3D=3D 1) {
-                smaps_page_accumulate(mss, folio, size, size << PSS_SHIFT=
-,
-                                      dirty, locked, /*private=3D*/ true)=
-;
-                return;
-        }
+v2, built the same way on 7.3.0-11-generic with v2 of both series,
+ran for twelve days of normal use with drm.debug=0x106, through 22
+DPMS wakes and three S3 suspend/resume cycles, and then through the
+other series' power button, cable replug, S3 and mode change tests
+again: no WARNs, oopses or display engine hangs.  The only GSP errors
+were again AUXCH_CTRL failures while the monitor was switched off,
+and one failed DP_CTRL (0x25), training the link after a resume with
+the monitor still off.
 
-It should match pagemap.
+Both series build with W=1 on drm-misc-fixes (this one) and on
+drm-misc-next (both), at every commit, with no new W=1 or sparse
+warnings.  checkpatch --strict only points out RM's camel-case
+replyType field.
 
->
->>  "Referenced" indicates the amount of memory currently marked as refer=
-enced or
->>  accessed.
->>
->> @@ -722,7 +727,9 @@ size, in KB, that is backing the mapping up.
->>  Note that some kernel configurations do not track the precise number =
-of times
->>  a page part of a larger allocation (e.g., THP) is mapped. In these
->>  configurations, "mapmax" might correspond to the average number of ma=
-ppings
->> -per page in such a larger allocation instead.
->> +per page in such a larger allocation instead. Pages that are not trac=
-ked by
->> +reverse mapping (e.g., vDSO or certain driver-allocated pages mapped =
-into
->> +userspace) do not maintain a mapcount and are not reflected in "mapma=
-x".
->>
->>  1.2 Kernel data
->>  ---------------
->> @@ -1191,7 +1198,9 @@ Mapped
->>                files which have been mmapped, such as libraries. Note =
-that some
->>                kernel configurations might consider all pages part of =
-a larger
->>                allocation (e.g., THP) as "mapped", as soon as a single=
- page is
->> -              mapped.
->> +              mapped. Pages that are not tracked by reverse mapping (=
-e.g.,
->> +              vDSO or certain driver-allocated pages mapped into user=
-space)
->> +              are not included.
->
-> Does Mlocked need the same note? mlock_pte_range() now skips these page=
-s,
-> so an mlocked KVM vCPU mapping, for example, still counts in VmLck but =
-no
-> longer in Mlocked.
->
+This series was developed with the help of Claude Code (Claude Opus
+5.5).  It analysed the kernel logs, read the nouveau, DRM and NVIDIA
+open-gpu-kernel-modules sources, drafted the patches and changelogs,
+and ran the build and checkpatch checks.  Sashiko reviewed v1.  I
+provided evidence and direction, reviewed changes, and ran the
+hardware tests.
 
-Yes. Will add the text below:
+[1] https://gitlab.freedesktop.org/drm/nouveau/-/work_items/515
 
-    Mlocked
-                  Memory locked with mlock(). Pages that are not tracked =
-by
-                  reverse mapping (e.g., certain driver-allocated pages m=
-apped
-                  into userspace) are not included.
+---
+Changes in v2:
+- 4: fall back to 6 bpc on eDP and LVDS, as
+  nouveau_connector_detect_depth() would, instead of 8 bpc everywhere
+  (Sashiko).
+- New patch 5: don't drop HPD events while the HPD worker is pending
+  (reported by Sashiko).
+- Drop the Assisted-by: trailers, which kernel process no longer uses;
+  the tool use is described above.
+- Rebased onto drm-misc-fixes as of v7.4-rc1.
+- Link to v1: https://patch.msgid.link/20261103-nouveau-dp-fixes-v1-0-892f4bd357cd@thelittleman.net
 
-Thank you for the review.
+To: Lyude Paul <lyude.paul@maintainer.cc>
+To: Danilo Krummrich <dakr@kernel.org>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Dave Airlie <airlied@redhat.com>
+Cc: dri-devel@lists.freedesktop.org
+Cc: nouveau@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Cc: Lyude Paul <lyude@redhat.com>
 
-Best Regards,
-Yan, Zi
+---
+David R. Hedges (6):
+      drm/nouveau/gsp: fail control calls whose reply went missing
+      drm/nouveau/gsp: don't report failed DP AUX transfers as completed
+      drm/nouveau/gsp: don't dereference a failed DP_CTRL reply
+      drm/nouveau/kms/nv50-: don't drive outputs at 0 bpc
+      drm/nouveau: don't drop HPD events while the HPD worker is pending
+      drm/nouveau: don't let an IRQ_HPD hide a plug or unplug event
+
+ drivers/gpu/drm/nouveau/dispnv50/disp.c            | 25 ++++++++++++++++++++--
+ drivers/gpu/drm/nouveau/nouveau_connector.c        |  2 +-
+ drivers/gpu/drm/nouveau/nouveau_display.c          |  7 +++++-
+ .../gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/ctrl.c |  3 +++
+ .../gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/disp.c | 11 ++++++----
+ 5 files changed, 40 insertions(+), 8 deletions(-)
+---
+base-commit: 02f79240cc07b436ce79e352ccbfdf80eb0396c3
+change-id: 20261103-nouveau-dp-fixes-4e5472679f13
+
+Best regards,
+--  
+David R. Hedges <linuxdev844@thelittleman.net>
+
+
