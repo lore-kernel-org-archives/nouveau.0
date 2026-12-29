@@ -2,142 +2,116 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 132AB606A31F
-	for <nouveau@archiver.kernel.org>; Tue, 29 Dec 2026 12:56:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 999B3606A31F
+	for <nouveau@archiver.kernel.org>; Tue, 29 Dec 2026 18:07:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1J08+HB
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=obVlz2Hc
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id F099510F5C1;
-	Tue, 29 Dec 2026 12:56:12 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 8291310F847;
+	Tue, 29 Dec 2026 18:07:35 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id DDE3B406A7;
-	Tue, 29 Dec 2026 12:56:07 +0000 (UTC)
-ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1798548967;
- b=UrHuhjEx8/LX2Je2fyZpDn0dGoR0LyFvYWEB92wouPu4wFKzipiadMKENtkItqwPjpXWV
- qjFoLG7MQX8m06WSz5YX4/Aw0M+rRgOM4BDtc6Hy7sWFOGFwqD7LNNVbD11Lw15SUwDM6Ne
- LNkVJMvCzz2YXKpXmLmpbueDb9LEAskuklKAUjlMIjt4txnvdLFuyFKtkJ/LScRbeW8EorW
- 3Ymu2G31gXgON/CUJgZfGIeY3F0Td+ZBGEhsDpPtbHMY/4k3T64MXDsYKxTqfZjUiTCpN0f
- Dtc2Thfwe4cHpE+WaEPHcUdFoLQhrNVvqWMabiYIonRjBtO0rBIvPRLHWg/A==
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1798548967; h=from : sender :
+	by kara.freedesktop.org (Postfix) with ESMTP id 5E5C4406A7;
+	Tue, 29 Dec 2026 18:07:30 +0000 (UTC)
+ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
+ s=20240201; t=1798567650;
+ b=QH7wPZkOBo8mSJ2/+i/t+kd452PZ3WdZqBIG+rdJUcXVI060tcjGFNbzAR8eg3iXqJXzm
+ XOYP8ES40oPdDiUfcKAv3Ixa26gmLDlAMhBSOrdHUvvq3tzq8DMidB0QXyFBuwdhIUmy7Vk
+ 4YeODHrW/aQkhdSTIE7lSq3Wk3iu5kRpupwjIPCfIfXcMZXWRawApQS0Dzh96quzVxle8Ul
+ H4qWhWxyohh2GqE0Yfm5L8kBQZxgeWONorEd3lCSxnm4B8a/IvWPVl5Woc+zbUGQffPxKAW
+ TfgODghrN7UkaUQvOrHCAkj/0o7Sr0hEkVkh9rH7/GTim8K+0nd9tKSz4p8A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=lists.freedesktop.org; s=20240201; t=1798567650; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=ah5UHwZ99Yw4/D67BsFw1L8Ih5P+6NPKRLMzaQa7BMw=;
- b=dLThjpq0aJ/l4htsdQYUiAW6hEVEjfZX/5y62kdFkiIzwaJvBcqriJxlvf38JPM5DqX85
- Dkd97dio/jZD92zwVLOcySDETJEDtTastQ4mefYSL+t2mv366f8UwYgoprJlr4hkTn/mg/v
- QeYXUxZt4QeSAFhWB/TmLT9tuk+aibOQ+mhcAq/VjZtnIQPXz8kgUncZwZO6oJSOEFaYmt1
- i/PZJO84ZjHPRUysjTUFFXT1f77gmeJ3F07KW0UOjUsFh7+vgjodvcHpfDnno16th0vn2oX
- sG+fUo3Ik+nDgNyBfbHxfOoCy1wVOLdFY5w871lu1MZygdLtcrBE0KuXnrnQ==
-ARC-Authentication-Results: i=2; mail.freedesktop.org;
- dkim=fail header.d=kernel.org;
- arc=pass;
- dmarc=fail header.from=kernel.org policy.dmarc=quarantine
-Authentication-Results: mail.freedesktop.org; dkim=fail header.d=kernel.org;
- arc=pass;
- dmarc=fail (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
+ bh=eIZFvLK458PpW+EWTQxQJhsrlGWnUJwe5rd+3H29ptg=;
+ b=EplVz28rdVNeD5ZIMX1YRnoSyLqrnOSu2SmTMGa4M9mnELuChPY1ZLsZqp5d5zRvC39Uv
+ 2YBvIV0UYn7dosS8YsNwTigCmpjbYDvr3f0tl1wyekvDQK66HD1b76D0gZpQWn03SWbWLo7
+ dDcXmlBFTyLN6mxPfNRkRX3P5/lhDY3Gd/zcmIQPLug2G6kte62qyRll5Y/VI72XXHoPeIV
+ cQ7o3ZG8QHpYJ3HvnMdkshYXdKaKF2/5ANDj8dwjjNDNbd5IMn37Cl/MBNX1L/EpERD+lsl
+ 3IUDRpndzBaNkTf6Zv2ZHtuURu+rVdjvNC94EhSugAIW0B49E1V3JmJCFxeQ==
+ARC-Authentication-Results: i=1; mail.freedesktop.org;
+ dkim=fail header.d=linux.dev;
+ arc=none;
+ dmarc=fail header.from=linux.dev policy.dmarc=none
+Authentication-Results: mail.freedesktop.org; dkim=fail header.d=linux.dev;
+ arc=none (Message is not ARC signed);
+ dmarc=fail (Used From Domain Record) header.from=linux.dev policy.dmarc=none
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id AA9ED4045E
-	for <nouveau@lists.freedesktop.org>; Tue, 29 Dec 2026 12:56:04 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 95E3110F4EB;
-	Tue, 29 Dec 2026 12:55:59 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7F064437DE;
-	Tue, 29 Dec 2026 12:55:59 +0000 (UTC)
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798548959;
-	b=umcV2kW8CPTqPE7EgVJ4m5d6GpwCyrvf+lh0bsH8EjMrv2h+Ott0lUYmXttnCs/aIE06
-	 zbGT5lMjYd4bFYHzcMSq9BAjkxjVwlwf5X0bKhMbVFuiKLXAcfrfuMQcElDkP6H1SGcY2
-	 FfV5eokjyB0MOm3XvMM/BzmuHUNr/uUnK/qfYao9/CzwoWCa/RX9wpDt7KfMnhua+S/WW
-	 Y4VdIBTIpgtyzVIAIFwQs5MQ5QeKWBXwrfZxCXyESmi9HlnfRVV6Bc0BesrAuInHHqcVq
-	 JJsL3UUiKvORr6Zs5fFy4FsRv/69GJgURP5EHH8QSUn5xnRTAr6IXzRyma3gE7yzDtA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798548959;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ah5UHwZ99Yw4/D67BsFw1L8Ih5P+6NPKRLMzaQa7BMw=;
-	b=1NMEa+XnhKG6A0r62ixpsSB05wEL48EGNS2w1oxJQ9BSX1izzc8cPfL/9PSYAHkfCvPz
-	 0jmqNYFA64rtyr/SHO/ROFMQ3j37EKnS6v4Ft1IJe83SHJUWlizfc3NFyCb7THg4ZcPDY
-	 gPTYTs16bAa8pVf66f7D0gCE8plyRTEd3WIlU/jWlubf1WrP5V3mFJJmZtPWEcGGCpcaw
-	 gpFnMtOeM5DXTG3p0Ini8P9WpwYGC82eLmqT5nWt7/drqABWnRfq96UW7+izEgYf0NcIC
-	 rElnb07GJev2VYLFy44w/fJVFc4Ah2cWKFRFWbfAHgosITrWSnGo6kB9IH0L0/rqPIQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org;
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
- SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E943E1F000DA;
-	Tue, 29 Dec 2026 12:55:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798548959;
-	bh=ah5UHwZ99Yw4/D67BsFw1L8Ih5P+6NPKRLMzaQa7BMw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=R1J08+HBoOIyi4RbzVUe2sq2InJPthJyUjeXEs+A/A9GC/PUkz3fzngA1IjnX7g0Z
-	 SgJ4G86pzOpuQRyUh0Ljn96Cp6WZF4GTPoGemVcqfvZwzu1tRTGBykMPZoj7F3a1kM
-	 k4pa+iraUrolqQbhu22eLS9CjEXodvsaX9reQeW+7FsiVtmQRsclReRvB3/lyb5hoe
-	 6miidW6rtTVCp7hBr6XqKUCtAr82WpbfoybaWgF49SRF1hoUbu6vO1g08Ajlwg24Sd
-	 7B2X2x44hI3s8LRJVKyhfl1vFNYRvNQ543X4IO9+RcjLbA/q4aluBHVwuKYAhKERl1
-	 tX+5wAFmkcFpw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 790515865C;
-	Tue, 29 Dec 2026 12:55:58 +0000 (UTC)
-From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
-Date: Tue, 29 Dec 2026 14:55:58 +0200
-Subject: [PATCH] drm/nouveau: check push buffer range before writing the
- return jump
+	by kara.freedesktop.org (Postfix) with ESMTPS id DA6354045E
+	for <nouveau@lists.freedesktop.org>; Tue, 29 Dec 2026 18:07:26 +0000 (UTC)
+X-Greylist: delayed 302 seconds by postgrey-1.36 at gabe;
+ Tue, 29 Dec 2026 18:07:21 UTC
+Received: from out-82.mta0.migadu.com (out-82.mta0.migadu.com [91.218.175.82])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 8252510EBC7
+	for <nouveau@lists.freedesktop.org>; Tue, 29 Dec 2026 18:07:21 +0000 (UTC)
+X-Envelope-To: nouveau@lists.freedesktop.org
+DKIM-Signature: a=rsa-sha256; bh=4E17x7O6XqKPZKGUcGI5fHOxncDlk5vrqsKTxVyjkLo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798567639; v=1; x=1799172439;
+ b=obVlz2Hc/gfScU4kiMqO1FlggVvblTmF4EItMa+EHQvAXn/+NLWZluyuQYDGUh65ZWF9QwG6
+ uWOgM0oQtv+fIySNPiGsK62QbO811PGKgwbfmSAYEOva+I0Xq1xjqw804tn/cQfZ2vQbhjtNY0m
+ s/mjIhblebd7R/xMP2E/cF+c=
+X-Envelope-To: nouveau@lists.freedesktop.org
+Received: by mta11.migadu.com with ESMTPS id 7caa1a5e61bea27a;
+	Tue, 29 Dec 2026 18:01:14 +0000
+X-Mizu-Trace-ID: 7caa1a5e61bea27a
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Zi Yan <ziy@nvidia.com>
+Subject: Re: [PATCH for 7.6 13/26] mm: add PG_folio for rmappable folios
+ except hugetlb
+Date: Tue, 29 Dec 2026 10:01:06 -0800
+Message-ID: <20261229180107.906818-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261216-add_pg_folio-v1-13-ee31b3b253a3@nvidia.com>
+References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-p-16-v1-1-b2867d778b6c@akamai.com>
-X-B4-Tracking: v=1; b=H4sIAN2tM2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIyML3QJdQzNdw2STVONEE1MDUwtjJaDSgqLUtMwKsDHRsRB+cWlSVmp
- yCUivUm0tAGFu9vRoAAAA
-X-Change-ID: 20261228-p-16-1c4e3a450583
-To: Lyude Paul <lyude.paul@maintainer.cc>,
- Danilo Krummrich <dakr@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Ben Skeggs <bskeggs@redhat.com>, Francisco Jerez <currojerez@riseup.net>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798548957; l=2377;
- i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
- bh=jwJ2C3XXNGGZqcj95pDXn05EJmXV8/7VQgobx3PYQtk=;
- b=mhGNfkK6xO9EZXJyiQJDV34YO1HjUfBCWZEq8Rg5q5gAbqGrh8Eb5+9PT6Jr85ZEv50Aq3ctG
- Rdn1k60F2ndB154jMcaCGV1JklawSU5mau0WpjaEuy4z1LhSAECKnz4
-X-Developer-Key: i=smorag@akamai.com; a=ed25519;
- pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
-X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
- auth_id=2027
-X-Original-From: Shahak Morag <smorag@akamai.com>
-Content-Transfer-Encoding: 7bit
-Message-ID-Hash: BTJDOQT2ZVEUCW4YHROO77UEQFZTOEYJ
-X-Message-ID-Hash: BTJDOQT2ZVEUCW4YHROO77UEQFZTOEYJ
-X-MailFrom: devnull+smorag.akamai.com@kernel.org
+Content-Transfer-Encoding: 8bit
+Message-ID-Hash: D4LUNWBA5XOFE4R54IYU5FNSM57BINMB
+X-Message-ID-Hash: D4LUNWBA5XOFE4R54IYU5FNSM57BINMB
+X-MailFrom: usama.arif@linux.dev
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
  administrivia; implicit-dest; max-recipients; max-size; news-moderation;
  no-subject; digests; suspicious-header
-CC: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- Arad Cohen <arcohen@akamai.com>, stable@vger.kernel.org,
- Shahak Morag <smorag@akamai.com>
+CC: Usama Arif <usama.arif@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>,
+ Hugh Dickins <hughd@google.com>, Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@suse.de>, Alistair Popple <apopple@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
+ Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
+ Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
+ linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ nvdimm@lists.linux.dev, linux-mips@vger.kernel.org, linux-sh@vger.kernel.org,
+ linux-doc@vger.kernel.org
 X-Mailman-Version: 3.3.10
 Precedence: list
-Reply-To: smorag@akamai.com
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/BTJDOQT2ZVEUCW4YHROO77UEQFZTOEYJ/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/D4LUNWBA5XOFE4R54IYU5FNSM57BINMB/>
 Archived-At: 
- <https://lore.freedesktop.org/20261229-p-16-v1-1-b2867d778b6c@akamai.com/>
+ <https://lore.freedesktop.org/20261229180107.906818-1-usama.arif@linux.dev/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -145,76 +119,141 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Shahak Morag <smorag@akamai.com>
+On Wed, 16 Dec 2026 15:03:04 -0500 Zi Yan <ziy@nvidia.com> wrote:
 
-On chipsets below 0x25 without a GPFIFO channel,
-nouveau_gem_ioctl_pushbuf() writes the return jump into the user's push
-buffer with nouveau_bo_wr32() at (push[i].offset + push[i].length - 8) / 4.
-Offset and length are u64 values from userspace and are never checked
-against the size of the buffer object, and nouveau_bo_wr32() does no
-bounds check, so the write can land outside the kernel mapping of the
-buffer object.
+> PG_folio is used to mark every page of a rmappable folio, except hugetlb
+> folios. hugetlb folios have their own rmap handling code, so PG_folio is
+> not set to keep the code separate from normal rmap code.
+> 
+> For PG_folio accessors, only PageFolio() and __SetPageFolio() are added,
+> since PG_folio is only set at folio allocation/initialization time and
+> cleared via ->flags.f directly when the folio is freed to buddy. For folio,
+> folio_test_rmappable() is added instead of folio_test_folio() to avoid
+> confusion.
+> 
+> Signed-off-by: Zi Yan <ziy@nvidia.com>
+> To: David Hildenbrand <david@kernel.org>
+> To: Zi Yan <ziy@nvidia.com>
+> To: Andrew Morton <akpm@linux-foundation.org>
+> Cc: "Liam R. Howlett" <liam@infradead.org>
+> Cc: Vlastimil Babka <vbabka@kernel.org>
+> Cc: Mike Rapoport <rppt@kernel.org>
+> Cc: Suren Baghdasaryan <surenb@google.com>
+> Cc: Michal Hocko <mhocko@suse.com>
+> Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+> Cc: Nico Pache <nico.pache@linux.dev>
+> Cc: Ryan Roberts <ryan.roberts@arm.com>
+> Cc: Dev Jain <dev.jain@arm.com>
+> Cc: Barry Song <baohua@kernel.org>
+> Cc: Lance Yang <lance.yang@linux.dev>
+> Cc: Usama Arif <usama.arif@linux.dev>
+> Cc: Kiryl Shutsemau <kas@kernel.org>
+> Cc: linux-mm@kvack.org
+> Cc: linux-kernel@vger.kernel.org
+> ---
+>  include/linux/page-flags.h | 22 +++++++++++++++++++++-
+>  mm/huge_memory.c           |  1 +
+>  mm/internal.h              | 11 +++++++++--
+>  3 files changed, 31 insertions(+), 3 deletions(-)
+> 
+> diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
+> index 0da1f1ec2e230..0abc933fdb45b 100644
+> --- a/include/linux/page-flags.h
+> +++ b/include/linux/page-flags.h
+> @@ -101,7 +101,7 @@ enum pageflags {
+>  	PG_owner_2,		/* Owner use. If pagecache, fs may use */
+>  	PG_arch_1,
+>  	PG_reserved,
+> -	PG_folio,		/* Do not use: reserved for folio identification */
+> +	PG_folio,		/* Page belongs to an rmappable folio */
+>  	PG_private_2,		/* If pagecache, has fs aux data */
+>  	PG_reclaim,		/* To be reclaimed asap */
+>  	PG_swapbacked,		/* Page is backed by RAM/swap */
+> @@ -571,6 +571,26 @@ FOLIO_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+>  	__FOLIO_CLEAR_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+>  	__FOLIO_SET_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+>  
+> +/*
+> + * PG_folio is set on every page of a non-hugetlb rmappable folio at folio
+> + * allocation/initialization and cleared when freed to buddy allocator.
+> + * hugetlb folios and zero folios (order-0 or huge) do not have it.
+> + */
+> +static __always_inline bool PageFolio(const struct page *page)
+> +{
+> +	return test_bit(PG_folio, &PF_ANY(page, 0)->flags.f);
+> +}
+> +
+> +static __always_inline void __SetPageFolio(struct page *page)
+> +{
+> +	__set_bit(PG_folio, &PF_ANY(page, 1)->flags.f);
+> +}
+> +
+> +static __always_inline bool folio_test_rmappable(const struct folio *folio)
+> +{
+> +	return test_bit(PG_folio, const_folio_flags(folio, FOLIO_HEAD_PAGE));
+> +}
+> +
+>  /*
+>   * Private page markings that may be used by the filesystem that owns the page
+>   * for its own purposes.
+> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+> index 9bb4b7bb37ef8..dfa0ad8f524be 100644
+> --- a/mm/huge_memory.c
+> +++ b/mm/huge_memory.c
+> @@ -3861,6 +3861,7 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
+>  		 */
+>  		new_flags.f |= data_race(folio->flags.f) &
+>  				((1L << PG_referenced) |
+> +				 (1L << PG_folio) |
+>  				 (1L << PG_swapbacked) |
+>  				 (1L << PG_swapcache) |
+>  				 (1L << PG_mlocked) |
+> diff --git a/mm/internal.h b/mm/internal.h
+> index 23c6b6d19b6af..eba5cff203763 100644
+> --- a/mm/internal.h
+> +++ b/mm/internal.h
+> @@ -822,8 +822,15 @@ static inline struct folio *page_rmappable_folio(struct page *page)
+>  {
+>  	struct folio *folio = (struct folio *)page;
+>  
+> -	if (folio && folio_test_large(folio))
+> -		folio_set_large_rmappable(folio);
+> +	if (folio) {
+> +		int i;
+> +
+> +		for (i = 0; i < folio_nr_pages(folio); i++)
+> +			__SetPageFolio(folio_page(folio, i));
 
-Commit 2fc87d37be1b ("drm/nouveau: fix u32 overflow in pushbuf reloc
-bounds check") fixed the bounds check of the relocations in the same
-ioctl, but the push entries are not checked at all.
+Hello Zi!
 
-Before emitting anything on this path, reject push entries whose
-offset + length overflows, is below 8 or is beyond the end of the
-buffer object.
+Do we need this on tail pages already? As far as I can see, the functional
+checks all use folio_test_rmappable(), which only looks at the head page.
+Only the DEBUG_VM checks in patch 24 and dax_folio_init() itself test tail
+pages. Could marking just the head avoid the +47% on unzeroed order-9
+alloc+put, and the second set of vmemmap templates in patch 16?
+The DEBUG_VM checks would then have to test only the head instead of the
+first and last mapped page, and fsdax could mark all pages at memmap init,
+as you already plan.
 
-Found with an AI-assisted code review (Claude Code).
-Compile-tested only; not tested on pre-NV25 hardware.
+Thanks,
+Usama
 
-Fixes: a1606a9596e5 ("drm/nouveau: new gem pushbuf interface, bump to 0.0.16")
-Cc: stable@vger.kernel.org
-Co-developed-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Shahak Morag <smorag@akamai.com>
----
- drivers/gpu/drm/nouveau/nouveau_gem.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
-
-diff --git a/drivers/gpu/drm/nouveau/nouveau_gem.c b/drivers/gpu/drm/nouveau/nouveau_gem.c
-index 51188be57221..5648da5c3c55 100644
---- a/drivers/gpu/drm/nouveau/nouveau_gem.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_gem.c
-@@ -895,6 +895,21 @@ nouveau_gem_ioctl_pushbuf(struct drm_device *dev, void *data,
- 			PUSH_DATA(&chan->chan.push, 0);
- 		}
- 	} else {
-+		/* The return jump is written at the end of each push buffer. */
-+		for (i = 0; i < req->nr_push; i++) {
-+			struct nouveau_bo *nvbo = (void *)(unsigned long)
-+				bo[push[i].bo_index].user_priv;
-+			u64 end;
-+
-+			if (unlikely(check_add_overflow(push[i].offset,
-+							push[i].length, &end) ||
-+				     end < 8 || end > nvbo->bo.base.size)) {
-+				NV_PRINTK(err, cli, "push %d outside of bo\n", i);
-+				ret = -EINVAL;
-+				goto out;
-+			}
-+		}
-+
- 		ret = PUSH_WAIT(&chan->chan.push, req->nr_push * (2 + NOUVEAU_DMA_SKIPS));
- 		if (ret) {
- 			NV_PRINTK(err, cli, "jmp_space: %d\n", ret);
-
----
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-change-id: 20261228-p-16-1c4e3a450583
-
-Best regards,
---  
-Shahak Morag <smorag@akamai.com>
-
-
+> +
+> +		if (folio_test_large(folio))
+> +			folio_set_large_rmappable(folio);
+> +	}
+>  	return folio;
+>  }
+>  
+> 
+> -- 
+> 2.53.0
+> 
+> 
