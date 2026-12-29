@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC30F606A31F
-	for <nouveau@archiver.kernel.org>; Tue, 29 Dec 2026 20:36:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F75F606A335
+	for <nouveau@archiver.kernel.org>; Tue, 29 Dec 2026 20:36:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fOuBixAz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOoPBkuN
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id CB87C10F908;
-	Tue, 29 Dec 2026 20:36:53 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 353AB10F8E8;
+	Tue, 29 Dec 2026 20:36:54 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 6BAB7408D6;
-	Tue, 29 Dec 2026 20:36:40 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 3CAB540A5A;
+	Tue, 29 Dec 2026 20:36:42 +0000 (UTC)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1798576600;
- b=bbYLidbEM4QiencqhjbKO2aFX4HdShFYIRPx72bolZzyPqZO24or7763aLZbV4BA5mUP2
- tfIDoYezig94cNXvmGYgOEWbOrT5XiX4zMMXqL4PHiBkh/SmOZ9t5CXzX1EIfpG5RUP/ra0
- Deq0ZSZAL5MBwPsQ1RsZdtOBAmFjRf9uuEhZ4s8B8NswQSC6MpKYNJy98pheCpo6Nv/14iR
- ooPadDnuV9HqNt66BWme7yHE+2QfvBzLKIgx0Bg5Pz+rAeQHm4gIUnibg8vGHb21jrRaRoa
- vw/FCzfuPsa07muxEpDWXAkmTC0XuD1QaBdrln8AzL5Kqwo+EpqJSPBUWItQ==
+ s=20240201; t=1798576601;
+ b=kPw+bAzqT0qE6bNqZFhws/jzH4qdmfCqzPvEFLly4Ut4q4K3kCBh1jp3MDhuqc6pyYgoB
+ sIU4s6qWB0+KIEqp3HTd5Cpfa7Pjd23+86C7GAivAgUevpYAqDIYAIg2GZWWtYPsn/dgVW2
+ fMU7sSM/tSKFOxd+icipfilB/WRtfsGTHZ2Hd+EU8eWmotTyAUH72Q9G57O0zWgi67Rih27
+ lpP91UWUJZbL63rwnUxWABXkEKYtAVmRBWXQSkqmegNfqL5QrYnpWP9JmYi+Fbdzm9hO/cX
+ U6X5LsPR2UPLPej9dXMvdL3sg7B8PIOYVKkZfOdrL8/8YpuN4sTTS6ic+tyQ==
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1798576600; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1798576601; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=nFOtiZA65Q9HXFo0nCbOXrH6OuDLVQuLKDyWDEPvwaI=;
- b=jLY9HqfwofI/B5BXQ+PCJkunrUIkhkDH4kVsCb8FebAo1jQqv6Lyeh+U/vzhWKh02qPsV
- WeWpE7a062aY3geKC0Kz5vQVpD2VIGpIwsNyIQcU6kmKI0nMCjrNtHGhuGbKRnt67cYPKTF
- TPFFxKuc31iQX8dr6jKKSJyyESSpxxHQ5FyHcwYxoodH/zYdkpBdvLPUS+MhSz1uraXmQye
- KyQWJD2PD/NY9thvR35oqvoBIJuWY5Y/fulcdtRnFq6rgSex0Qd1Lm+txtcNOKgU72UsEYz
- usOcy66qwH9xmXMk0/SlHPSOQBEOPVqokvaNfQod5WYwVGCa7iqmWeP5mbdw==
+ bh=QtVi+cDbqlIu40KtoAwWOE5BsItMYxNyCkdZIv16IUo=;
+ b=DdwO5KC6pL80kcOPxcrux55969BQoCHBB/dSAPHWmyBmP1H+TvQoucHJpXQlLg3oxXQJv
+ sEZyPE1Hijk74D+ax+fZTfN2o6iNleiWoQTqBu9WBsULOe9rQij53WOUbFaYIEEjBsp/XQR
+ v923zy7UwwggIJHyX/92YNW7oag/hOOd6+5+NdAMPkVivo9wMpRXMeWiecXXadhJfnaTg5g
+ MD+i5X+TWMEVcCRnqJZloN7lceabkkJWIyF5bzpj6USURQzRBhLL0Uq4quGwENfeWmRBTcN
+ WmP+XaT3OVwGLxsDrOkjOXl+slJ5jwX55dji2wWqlc4iOuMRg95ZMXkcmU8Q==
 ARC-Authentication-Results: i=2; mail.freedesktop.org;
  dkim=pass header.d=kernel.org;
  arc=pass;
@@ -41,33 +41,33 @@ Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
  arc=pass;
  dmarc=pass (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 5D7074045E
+	by kara.freedesktop.org (Postfix) with ESMTPS id ABC334045E
 	for <nouveau@lists.freedesktop.org>; Tue, 29 Dec 2026 20:36:37 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 3DCC810F8D5;
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id A32B010F8D6;
 	Tue, 29 Dec 2026 20:36:32 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 5E9AC60CF6;
-	Tue, 29 Dec 2026 20:36:31 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 85DE34446B;
+	Tue, 29 Dec 2026 20:36:32 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798576591;
-	b=G9lbYaaZo3HNpiKtTL93St3hbBMxYUEbPKOX9hZQGP8YeFovRwD+knfkbPWzLyLm25pa
-	 ij2KWsMJeNeUiBJnLhp+OztLFmULxd6dVGpRCmU+XEGi1udEpEW4EW/72PUAI8fWDvMe+
-	 NYFi7jE6Zn0oWGiT78Ds12qpFRtzdrCyyRobN0eGONKUi5rp+6KkaIU2CRYifr/9RPgXf
-	 TEU7IQaS3Yj20efn3MBn53DhxLYCis5jioxWl683WPfXdqVULfgEnNEqDCJZebGS3lVkr
-	 rVlnYFTY3+5AoYjcqGwg0ylU0RCsNt5mZ7IuWS3lMZS1xssMBrJmsy9LPSlu/65+8Ow==
+	t=1798576592;
+	b=XiC2TXYN7ep3sIE4MJcNkFMEhsq8a5OfdMUZHImYrI6cSov4w4pK5VZNgRRDubCEhWEe
+	 OXCNIMUdC90ssCUB6INtaqGTWq4xTcDaOkeBj5MBtysFBf8wge7Wh/M1B0CCR9RC/I+N6
+	 bQ5sadMKYS0FkWi86d7hKkAFhi0Hq6aqYJOPwJlqhjMgDkmFshrKj/0SPgrGemkg00YIv
+	 0L6sKoFG/Ux8LnlXQp4j8lb9G9burxJ5RV2iIXmUSvEMEzB2DI8WvlA3Y+VyrRtN6hbjq
+	 avTcEUDCHcv5L0Wl0vFM0hs9ylEJUYPDqDfdvFCu0rFITCCwOLkGrftMfHMysHGKgMw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798576591;
+	c=relaxed/relaxed; t=1798576592;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nFOtiZA65Q9HXFo0nCbOXrH6OuDLVQuLKDyWDEPvwaI=;
-	b=aexP5EViBP9ugSJ0lib2knRfQlAgMHuIhd+Ov2xHWQV59NcAfzbNjOC6NK+IXt26X+Ci
-	 uFV0gxCyADNvD4wuUtFXQayfuIwtDUTfomiOpXs+RWUxKq4CoFGwVRfbDkbIS310G8I7r
-	 V2yacUiIqsaoQLCmm799bv1HbqReaZMERsRoezok7D0VahavEHxAUmVkx4nLzDnKOTRwX
-	 VekgYZVZaG8wWvgy9eBNozLTHFhhsNeOEjzLrmaS0dqGdjuhhU4Zl1X19kCzjE+uyBkRR
-	 R9maUyraHaOEFW0fVTos7mZWlyKx28YRpLLfiJd8atj4HBBm8XPXlPFTPC3s5sVaqdw==
+	bh=QtVi+cDbqlIu40KtoAwWOE5BsItMYxNyCkdZIv16IUo=;
+	b=g6j3nEuz5GmoYhg+oBDXoGGSa37wJBjgOpHY4rcFZUlmwIUbAS8+Wd8dUgGVzPiQLlxu
+	 EqBviKUYTOnxop5Vf3tij7xzGYNruDsENE7HzcBg7qGX2dW4W2lH6W1iRuE1+K+TZFfKa
+	 VzlGD1lP0v87iJOUyhbmzvZbCqMiFYZe7qkc7J7zRgJrNSZ4vKLE/a2DYZtz9EwekewTW
+	 ojQB8hFiMFmNEsPKZF3FNP5IytY80bveWxJJ5zSAH3keJgPxKx6zHoBqC4c7bMj/DUFXL
+	 9aVKzYk7RnHKDpxdv82ZYpS9k9s9k2VBUBd74tidtc6QFD8zBGDlQhb7AtTejDmyYng==
 ARC-Authentication-Results: i=1; smtp.kernel.org;
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
@@ -75,30 +75,30 @@ Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
  SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 012F01F000DC;
-	Tue, 29 Dec 2026 20:36:29 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 48F8D1F000DD;
+	Tue, 29 Dec 2026 20:36:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798576591;
-	bh=nFOtiZA65Q9HXFo0nCbOXrH6OuDLVQuLKDyWDEPvwaI=;
+	s=k20260515; t=1798576592;
+	bh=QtVi+cDbqlIu40KtoAwWOE5BsItMYxNyCkdZIv16IUo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fOuBixAzszeYHw2cAzIglQtzbeFC6XjGIMCwiptlQTkkaXB4RwEFZAFMVWvsNIIFQ
-	 UapGGI0/JLx2FBfJO/UlshUJN1PenW5aH7w5+vOyy9bVmICimjlKwvQJyNS1SYKBf7
-	 Zeuj88wu66hDHb2Xj9xBWDwmY50a1AmFjMAO6GNPRqCxq6zkjK2o7TGt/KLi+eSFwp
-	 /ANq7yayTaQhRZTqzDQCASnnYlUpEh1uO5c+ZqWQsrEDcVccYM6VzTi9qYNgnSzHwA
-	 zHcgqXJ6npBVTxjw6dBMBfoEHwy+wupjVBauLzhMxiMpsB5RaKBtLPTU5p1iQy6l7b
-	 R02cE1ZxTB7kQ==
+	b=cOoPBkuN+xNhLsTbQ1H9XQXBmck4LGll9nioaEXQCATD/O1WVtQYk7BkzDcKTrVlc
+	 dDYkbROj2NE3kQ7nZxRmL9Z41C+JIxQwyVCeX6udOb3G/2kvl8uUcTIGefdo11vPV8
+	 x5+aK2TdKCgysW8978OVWQhUb/BPYmrHdTtPDc9EO51sL16W8UjT/7AhsKXzoeodYr
+	 DMaTi1lQzdeVcr6rV44JOkZjifeKbBoJsXbThFqGC5CSVH7lpCo1wdnes53xlqOXPn
+	 +AApryHl1OmBK5qMrzJHqotnU/pVbuG6fMb4QZzpSEM9qD9zWTsVbzIQHfq9LXEDLH
+	 4IPRFT2bP1ajA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7D972588B6;
+	by lkml.kernel.org (Postfix) with ESMTP id C60C3588BA;
 	Tue, 29 Dec 2026 20:36:29 +0000 (UTC)
 From: "David R. Hedges via B4 Relay"
  <devnull+linuxdev844.thelittleman.net@kernel.org>
-Date: Tue, 29 Dec 2026 14:36:27 -0600
-Subject: [PATCH v2 2/6] drm/nouveau/kms/nv50-: reject DP modesets the link
- can't carry
+Date: Tue, 29 Dec 2026 14:36:28 -0600
+Subject: [PATCH v2 3/6] drm/nouveau/kms/nv50-: don't enable a DP output
+ with no trained link
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-nouveau-dp-relink-v2-2-7dd29fe01bb8@thelittleman.net>
+Message-Id: <20261229-nouveau-dp-relink-v2-3-7dd29fe01bb8@thelittleman.net>
 References: <20261229-nouveau-dp-relink-v2-0-7dd29fe01bb8@thelittleman.net>
 In-Reply-To: <20261229-nouveau-dp-relink-v2-0-7dd29fe01bb8@thelittleman.net>
 To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
@@ -107,19 +107,19 @@ To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
  Jani Nikula <jani.nikula@intel.com>, Ben Skeggs <bskeggs@nvidia.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798576588; l=4285;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798576588; l=9340;
  i=linuxdev844@thelittleman.net; s=20261103; h=from:subject:message-id;
- bh=QdWL5vlLNiuvApeJZyoJG6XxpHaXwGiFdgFpgf0K9lM=;
- b=VtiQvln3k0dBPG7gBat8c7TXOU7VqE5Hh8mRzDxP189mP/XOjFyFSCmkfDgydXsNNlqh8S4t/
- fhf/8WdYgicB41FlE4SpAa3qiJzZLtZTvDh5HefuNuxpni9kxpnA0f9
+ bh=dGKO5tJ9/y+SxSoaugZMZrtxX8ykcSBEvG+8DSlYVho=;
+ b=QYVxriOn+IB1hP1Az+I4TLBG4dWpU8jaWijgMVQz6EJxkkrsYQy74S1yN6qrTsUgYkHR4BTXh
+ STguzW3TtINDxlb52Untq479PvFQjSjonbRXhvboSrx+OYwL0ErWcgY
 X-Developer-Key: i=linuxdev844@thelittleman.net; a=ed25519;
  pk=Cynzuei/w0GLdh3LuNJdvH7aaszLrHSxY5UyujS7l+g=
 X-Endpoint-Received: by B4 Relay for linuxdev844@thelittleman.net/20261103
  with auth_id=1397
 X-Original-From: "David R. Hedges" <linuxdev844@thelittleman.net>
-Content-Transfer-Encoding: 8bit
-Message-ID-Hash: N6KRQLBELXIFKGDYXZ35P6U7VFGIOJ4I
-X-Message-ID-Hash: N6KRQLBELXIFKGDYXZ35P6U7VFGIOJ4I
+Content-Transfer-Encoding: 7bit
+Message-ID-Hash: E4XSGMTYPXM23PFUFVGJ5RYEFLMOFACH
+X-Message-ID-Hash: E4XSGMTYPXM23PFUFVGJ5RYEFLMOFACH
 X-MailFrom: devnull+linuxdev844.thelittleman.net@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
@@ -134,9 +134,9 @@ Precedence: list
 Reply-To: linuxdev844@thelittleman.net
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/N6KRQLBELXIFKGDYXZ35P6U7VFGIOJ4I/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/E4XSGMTYPXM23PFUFVGJ5RYEFLMOFACH/>
 Archived-At: 
- <https://lore.freedesktop.org/20261229-nouveau-dp-relink-v2-2-7dd29fe01bb8@thelittleman.net/>
+ <https://lore.freedesktop.org/20261229-nouveau-dp-relink-v2-3-7dd29fe01bb8@thelittleman.net/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -153,104 +153,220 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: "David R. Hedges" <linuxdev844@thelittleman.net>
 
-nv50_outp_atomic_fix_depth() lowers the bpc of a DP mode until it fits
-the link's capabilities, but carries on at 6 bpc if it still doesn't.
-nouveau_dp_train() then finds no lane count and link rate fast enough,
-trains nothing, and the output is enabled anyway.
+A commit that only turns a CRTC back on mustn't fail atomic check, so
+it still reaches nv50_sor_atomic_enable() when the sink's link
+capabilities have dropped below what the mode needs, or are unknown
+because the sink stopped answering AUX.  nouveau_dp_train() then has
+nothing to train, and the SOR is attached to the head regardless.  On
+a GA102 with GSP-RM 570.144, mutter turning the screen back on while
+the monitor was switched off (HPD still asserted, AUX not answering)
+did exactly that, and the display engine hung: "core notifier
+timeout", after which GSP stopped answering RPCs.
 
-Modes are checked against the link when they're probed, so this takes
-a sink whose capabilities have dropped since, or that couldn't be
-probed at all.  An IGM L28TN4K on a GA102 (GSP-RM 570.144) manages
-both: for a moment after being switched on with its power button it
-advertises DPCD 1.1 and HBR rather than DPCD 1.2 and HBR2, and the
-3840x2160@60 mode it had been running needs 1336500 kB/s even at
-6 bpc, against 1080000 kB/s for 4 x HBR; and while it's switched off
-it keeps HPD asserted but doesn't answer AUX, which leaves its link
-capabilities at zero.  Enabling the output in either state ended in
-"core notifier timeout", after which GSP stopped answering RPCs.
+Have nouveau_dp_train() say why it failed.  When no lane count and
+link rate can carry the mode, leave the SOR detached, set the
+connector's link-status to BAD and send a hotplug event, as the
+link-status property's documentation describes.  Userspace that
+handles link-status can pick a new mode; userspace that doesn't still
+gets the hotplug event and reprobes.  When training is attempted and
+fails, the output is enabled as before; only the case where there was
+nothing to train changes.
 
-Userspace can also set a mode of its own that was never checked
-against the link.  On a GF108 without GSP-RM, Frédéric Mahé found
-that such a mode, and a mode set on a forced-on connector whose sink
-didn't answer AUX, crash the kernel with a divide error in
-nv50_disp_super_2_2_dp().
+The commit path can't take the connection mutex that setting
+link-status needs, so that's done from a work item.  A later enable
+that trains the link cancels it if it hasn't run yet, and
+nouveau_display_fini() cancels it on suspend and unload.
+nouveau_dp_train() now clears dp.lt.nr before it starts, so that a
+detached output has no trained link, and nv50_audio_enable() doesn't
+enable audio on such an output.
 
-Fail the modeset in that case, so that userspace can pick a mode that
-fits.  A commit that only turns the CRTC back on mustn't fail (see
-struct drm_crtc_state), and neither must drm_atomic_helper_resume()
-restoring the state saved on suspend, which is a modeset because
-drm_mode_config_reset() has reset the CRTC state first.  Failing it
-would leave every output dark after resume.  Both are left to the
-commit path, which the next patch deals with.
+The head produces no vblanks while the SOR is detached, so until the
+sink is back and a modeset restarts the link, each commit to it waits
+out the window channel's 2s timeout ("wndw-0: timeout").  On the
+GA102 above that was the only side effect, with and without GSP-RM.
 
 Link: https://gitlab.freedesktop.org/drm/nouveau/-/work_items/515
-Link: https://lore.kernel.org/all/20261123163407.637423-1-frederic.mahe@cirad.fr/
-Tested-by: Frédéric Mahé <frederic.mahe@cirad.fr> # Quadro 600 (GF108, no GSP-RM)
 Signed-off-by: David R. Hedges <linuxdev844@thelittleman.net>
 ---
- drivers/gpu/drm/nouveau/dispnv50/disp.c | 25 +++++++++++++++++++++----
- 1 file changed, 21 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/nouveau/dispnv50/disp.c     | 18 +++++++++++++++++-
+ drivers/gpu/drm/nouveau/nouveau_connector.c | 18 ++++++++++++++++++
+ drivers/gpu/drm/nouveau/nouveau_connector.h |  1 +
+ drivers/gpu/drm/nouveau/nouveau_display.c   |  6 ++++++
+ drivers/gpu/drm/nouveau/nouveau_dp.c        | 14 ++++++++++----
+ drivers/gpu/drm/nouveau/nouveau_encoder.h   |  2 +-
+ 6 files changed, 53 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-index 74a7f01bcc6b..cfccb80bc2e5 100644
+index cfccb80bc2e5..1983cc922fb1 100644
 --- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
 +++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-@@ -373,7 +373,8 @@ nv50_outp_atomic_check_view(struct drm_encoder *encoder,
- 	return 0;
- }
+@@ -797,6 +797,12 @@ nv50_audio_enable(struct drm_encoder *encoder, struct nouveau_crtc *nv_crtc,
+ 	if (!nv50_audio_supported(encoder) || !nv_connector->base.display_info.has_audio)
+ 		return;
  
--static void
-+/* Returns false if the link can't carry the mode even at the lowest bpc. */
-+static bool
- nv50_outp_atomic_fix_depth(struct drm_encoder *encoder, struct drm_crtc_state *crtc_state)
- {
- 	struct nv50_head_atom *asyh = nv50_head_atom(crtc_state);
-@@ -389,17 +390,26 @@ nv50_outp_atomic_fix_depth(struct drm_encoder *encoder, struct drm_crtc_state *c
- 		asyh->or.bpc = min_t(u8, asyh->or.bpc, 10);
- 
- 		/* reduce the bpc until it works out */
--		while (asyh->or.bpc > 6) {
-+		for (;;) {
- 			mode_rate = DIV_ROUND_UP(mode->clock * asyh->or.bpc * 3, 8);
- 			if (mode_rate <= max_rate)
- 				break;
- 
-+			if (asyh->or.bpc <= 6) {
-+				drm_dbg_kms(encoder->dev,
-+					    "[ENCODER:%d:%s] mode needs %u kB/s, link carries %u kB/s\n",
-+					    encoder->base.id, encoder->name, mode_rate, max_rate);
-+				return false;
-+			}
-+
- 			asyh->or.bpc -= 2;
- 		}
- 		break;
- 	default:
- 		break;
- 	}
-+
-+	return true;
- }
- 
- /* ->detect() replaces the EDID on every probe, which leaves display_info.bpc
-@@ -441,8 +451,15 @@ nv50_outp_atomic_check(struct drm_encoder *encoder,
- 	if (crtc_state->mode_changed || crtc_state->connectors_changed)
- 		asyh->or.bpc = nv50_outp_bpc(connector);
- 
--	/* We might have to reduce the bpc */
--	nv50_outp_atomic_fix_depth(encoder, crtc_state);
-+	/* We might have to reduce the bpc.  If the link can't carry the mode
-+	 * at all, fail a modeset, but neither a plain DPMS on, which userspace
-+	 * expects to always succeed, nor the restore of a duplicated state on
-+	 * resume, which is a modeset from the reset state.
++	/* nv50_sor_atomic_enable() leaves a DP output detached if there was
++	 * no link to train.
 +	 */
-+	if (!nv50_outp_atomic_fix_depth(encoder, crtc_state) &&
-+	    (crtc_state->mode_changed || crtc_state->connectors_changed) &&
-+	    !crtc_state->state->duplicated)
-+		return -EINVAL;
++	if (nv_encoder->dcb->type == DCB_OUTPUT_DP && !nv_encoder->dp.lt.nr)
++		return;
++
+ 	mutex_lock(&drm->audio.lock);
  
- 	return 0;
+ 	nvif_outp_hda_eld(&nv_encoder->outp, nv_crtc->index, nv_connector->base.eld,
+@@ -1874,7 +1880,17 @@ nv50_sor_atomic_enable(struct drm_encoder *encoder, struct drm_atomic_commit *st
+ 		nvif_outp_lvds(&nv_encoder->outp, lvds_dual, lvds_8bpc);
+ 		break;
+ 	case DCB_OUTPUT_DP:
+-		nouveau_dp_train(nv_encoder, false, mode->clock, asyh->or.bpc);
++		/* Attaching the SOR to a link that hasn't been trained can hang
++		 * the display engine.  If the link can't carry the mode at all,
++		 * which atomic check doesn't rule out for a DPMS on or a resume,
++		 * leave the output detached and tell userspace the link is bad.
++		 */
++		if (nouveau_dp_train(nv_encoder, false, mode->clock, asyh->or.bpc) == -EINVAL) {
++			schedule_work(&nv_connector->link_bad_work);
++			return;
++		}
++		/* Don't mark a link bad that has since been trained. */
++		cancel_work(&nv_connector->link_bad_work);
+ 		nv50_sor_dp_watermark_sst(nv_encoder, head, asyh);
+ 		depth = nv50_dp_bpc_to_depth(asyh->or.bpc);
+ 
+diff --git a/drivers/gpu/drm/nouveau/nouveau_connector.c b/drivers/gpu/drm/nouveau/nouveau_connector.c
+index 1b3a9935d2ef..86122d9c7930 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_connector.c
++++ b/drivers/gpu/drm/nouveau/nouveau_connector.c
+@@ -398,6 +398,7 @@ nouveau_connector_destroy(struct drm_connector *connector)
+ 	nvif_event_dtor(&nv_connector->irq);
+ 	nvif_event_dtor(&nv_connector->hpd);
+ 	cancel_work_sync(&nv_connector->irq_work);
++	cancel_work_sync(&nv_connector->link_bad_work);
+ 	drm_edid_free(nv_connector->drm_edid);
+ 	drm_connector_unregister(connector);
+ 	drm_connector_cleanup(connector);
+@@ -1302,6 +1303,22 @@ nouveau_connector_funcs_lvds_legacy = {
+ 	.early_unregister = nouveau_connector_early_unregister,
+ };
+ 
++/* The sink isn't getting a picture with the current mode, and userspace may
++ * need to pick another one to get it back.
++ */
++static void
++nouveau_connector_link_bad(struct work_struct *work)
++{
++	struct nouveau_connector *nv_connector =
++		container_of(work, typeof(*nv_connector), link_bad_work);
++	struct drm_connector *connector = &nv_connector->base;
++
++	drm_dbg_kms(connector->dev, "[CONNECTOR:%d:%s] link-status bad\n",
++		    connector->base.id, connector->name);
++	drm_connector_set_link_status_property(connector, DRM_MODE_LINK_STATUS_BAD);
++	drm_kms_helper_connector_hotplug_event(connector);
++}
++
+ void
+ nouveau_connector_hpd(struct nouveau_connector *nv_connector, u64 bits)
+ {
+@@ -1426,6 +1443,7 @@ nouveau_connector_create(struct drm_device *dev, int index)
+ 	connector = &nv_connector->base;
+ 	nv_connector->index = index;
+ 	INIT_WORK(&nv_connector->irq_work, nouveau_dp_irq);
++	INIT_WORK(&nv_connector->link_bad_work, nouveau_connector_link_bad);
+ 
+ 	if (disp->disp.conn_mask & BIT(nv_connector->index)) {
+ 		ret = nvif_conn_ctor(&disp->disp, nv_connector->base.name, nv_connector->index,
+diff --git a/drivers/gpu/drm/nouveau/nouveau_connector.h b/drivers/gpu/drm/nouveau/nouveau_connector.h
+index 02f843648eb8..74ed76a40555 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_connector.h
++++ b/drivers/gpu/drm/nouveau/nouveau_connector.h
+@@ -134,6 +134,7 @@ struct nouveau_connector {
+ 	struct nvif_event hpd;
+ 	struct nvif_event irq;
+ 	struct work_struct irq_work;
++	struct work_struct link_bad_work;
+ 
+ 	struct drm_dp_aux aux;
+ 
+diff --git a/drivers/gpu/drm/nouveau/nouveau_display.c b/drivers/gpu/drm/nouveau/nouveau_display.c
+index c1e36a004a8c..bcafecbe4e3c 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_display.c
++++ b/drivers/gpu/drm/nouveau/nouveau_display.c
+@@ -603,6 +603,12 @@ nouveau_display_fini(struct drm_device *dev, bool suspend, bool runtime)
+ 		 * runtime PM.
+ 		 */
+ 		cancel_work_sync(&conn->irq_work);
++
++		/* nouveau_connector_link_bad()'s hotplug event can probe the
++		 * connector, which waits for runtime PM, like hpd_work.
++		 */
++		if (!runtime)
++			cancel_work_sync(&conn->link_bad_work);
+ 	}
+ 	drm_connector_list_iter_end(&conn_iter);
+ 
+diff --git a/drivers/gpu/drm/nouveau/nouveau_dp.c b/drivers/gpu/drm/nouveau/nouveau_dp.c
+index 019af307c669..96a3ef5c82b5 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_dp.c
++++ b/drivers/gpu/drm/nouveau/nouveau_dp.c
+@@ -401,14 +401,17 @@ nouveau_dp_train_link(struct nouveau_encoder *outp, bool retrain)
+ 	return ret == 0;
  }
+ 
+-bool
++/* Returns -EINVAL if no lane count and link rate can carry the mode, in which
++ * case nothing has been trained and dp.lt.nr is 0, or -EIO if training failed.
++ */
++int
+ nouveau_dp_train(struct nouveau_encoder *outp, bool mst, u32 khz, u8 bpc)
+ {
+ 	struct nouveau_drm *drm = nouveau_drm(outp->base.base.dev);
+ 	struct drm_dp_aux *aux = &outp->conn->aux;
+ 	u32 min_rate;
+ 	u8 pwr;
+-	bool ret = true;
++	int ret = -EINVAL;
+ 
+ 	if (mst)
+ 		min_rate = outp->dp.link_nr * outp->dp.rate[0].rate;
+@@ -419,6 +422,7 @@ nouveau_dp_train(struct nouveau_encoder *outp, bool mst, u32 khz, u8 bpc)
+ 		 outp->base.base.name, mst, min_rate);
+ 
+ 	mutex_lock(&outp->dp.hpd_irq_lock);
++	outp->dp.lt.nr = 0;
+ 
+ 	if (drm_dp_dpcd_readb(aux, DP_SET_POWER, &pwr) == 1) {
+ 		if ((pwr & DP_SET_POWER_MASK) != DP_SET_POWER_D0) {
+@@ -434,13 +438,15 @@ nouveau_dp_train(struct nouveau_encoder *outp, bool mst, u32 khz, u8 bpc)
+ 				outp->dp.lt.nr = nr;
+ 				outp->dp.lt.bw = outp->dp.rate[rate].rate;
+ 				outp->dp.lt.mst = mst;
+-				if (nouveau_dp_train_link(outp, false))
++				if (nouveau_dp_train_link(outp, false)) {
++					ret = 0;
+ 					goto done;
++				}
++				ret = -EIO;
+ 			}
+ 		}
+ 	}
+ 
+-	ret = false;
+ done:
+ 	mutex_unlock(&outp->dp.hpd_irq_lock);
+ 	return ret;
+diff --git a/drivers/gpu/drm/nouveau/nouveau_encoder.h b/drivers/gpu/drm/nouveau/nouveau_encoder.h
+index 4422c6185d49..9366678e7d05 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_encoder.h
++++ b/drivers/gpu/drm/nouveau/nouveau_encoder.h
+@@ -156,7 +156,7 @@ enum nouveau_dp_status {
+ };
+ 
+ int nouveau_dp_detect(struct nouveau_connector *, struct nouveau_encoder *);
+-bool nouveau_dp_train(struct nouveau_encoder *, bool mst, u32 khz, u8 bpc);
++int nouveau_dp_train(struct nouveau_encoder *outp, bool mst, u32 khz, u8 bpc);
+ void nouveau_dp_power_down(struct nouveau_encoder *);
+ bool nouveau_dp_link_check(struct nouveau_connector *);
+ void nouveau_dp_irq(struct work_struct *);
 
 -- 
 2.55.0
