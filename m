@@ -2,90 +2,158 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C125C606A31F
-	for <nouveau@archiver.kernel.org>; Tue, 29 Dec 2026 18:36:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCC7C606A31F
+	for <nouveau@archiver.kernel.org>; Tue, 29 Dec 2026 20:20:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DQkHh7cG
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=A7NbTfI4
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 3336510F7DC;
-	Tue, 29 Dec 2026 18:36:08 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id C52F310F8B0;
+	Tue, 29 Dec 2026 20:20:31 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 013A8406A7;
-	Tue, 29 Dec 2026 18:36:03 +0000 (UTC)
-ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1798569362;
- b=decK6u9TAQbK/CdXBYzOe2zO7TWczIILWwMEYFIS37qsJgPShDITXaE2FpSFcYMkKW7T3
- 5yBjOeRhdAJoE+mh7Vaqn/n2ppu+hn6K1c8OgIVt2rXLzKwsSCNAZzK16fD6dzEhioKp1B8
- U/CuNPYt9CndwcKpPPiHCpige/8Vl/IgTA3dX145pNjiJ9r8SDHCiDf0yKEur18vW3NnjgX
- 617fllX7e7WEFyubaysp09gfJ3OCU51jIfEP4gjO4rYkkN6IzrhteU2ufMIMfJLDtCKz8Mu
- KIzwDiMyYJXU9v1UVwbKEXbvUvh/2ZcPadtkQhU3G2WWbOeAf99jWT8fS/aQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1798569362; h=from : sender :
+	by kara.freedesktop.org (Postfix) with ESMTP id BF2D2406A7;
+	Tue, 29 Dec 2026 20:20:26 +0000 (UTC)
+ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
+ s=20240201; t=1798575626;
+ b=NckjYSRC3cy9+lHoXt2UD10P0fuBl6/g3ZeuWnVFxHo28GCdElDei3Y9xMKR8h9aaMk9i
+ 2Rx2KjVGNK2gThBPqwpS0jPF5/HMDovC0MqgCJSKF4V0DHd+U7JK7jFCHodE4h4/SvRW6ZU
+ Fb3kbACKT/jHH+lMBOg8Q7S1lWS6UunuewXB0yNCGa++cADNImLkJff8gBGsqO1Xp738oZ9
+ ffFxtr5bq5j1JXlyi45vS1pantxTJ9Xtmc0IqMUXszEY9wtNk0fYO6TF0HN2J9+dbZbCf10
+ MES6wHtVsfDtI9I27IFD7evuObcbCS8q7qFJS0yYHnTtAfAroB7SwEeD61Og==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+ d=lists.freedesktop.org; s=20240201; t=1798575626; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=NxGQjpAP49qnGQjVonsK01+XfDdIU3H11+ezGNr54Ns=;
- b=NlMN0HmILsgrMRfyrgkw6+mlEZqtx/AEPcb+iOg1su1CJDt9D6pl1tTZ3CGOcHV9vfgk5
- gEm1xCM/4ymF5bJRtliN6Beaj2GIHSxuH9RqKntLCmzomrY/uz0xE+Td31Y7ysX1e5xr837
- mbrBDN9o1C0ZzzwWJgu4ZwWfNtnIRes4hWo7LpPaU4mh5b3e/jqph8fFCpnoDUenC71JWtg
- SE3b+tULqInhMqYjXNUI0Tu5T1bJPe/EDnNelNV1hWe7f74b/SlWi0AS3QwSScy6s7VPd0s
- tYnNg6ZvQqnATCpGmKSIBLZ90MdfC9W3Rwv2lU31w7ZZZa5bEKYLzEOychaw==
-ARC-Authentication-Results: i=1; mail.freedesktop.org;
- dkim=fail header.d=linux.dev;
- arc=none;
- dmarc=fail header.from=linux.dev policy.dmarc=none
-Authentication-Results: mail.freedesktop.org; dkim=fail header.d=linux.dev;
- arc=none (Message is not ARC signed);
- dmarc=fail (Used From Domain Record) header.from=linux.dev policy.dmarc=none
+ bh=4MIuTd80/jTvta0Xuk8C1R1QTVbExweooTM881o+ktM=;
+ b=dxZUJ8lvzgvavgxUX41Z0vmrV43v+G7P0FNzn0UMpFd/6wUVX5/WXlRzzT+hVswmaJfmE
+ atjx267QRJqya8xXqS2PK4a63Li866m4OzgiJRsLyMvL9ZcjnjrL+QmPVTHaZDcaIdErVcF
+ E8fAD0N3f5J3hpKDme1oOIJsNWJ4tRv7t/RuduNS2+csmdHUCLTGCJko/ir3gp8Gpz0mL/t
+ nVg7E251cVYoZjGM4gbmE+GYa0VbwZLcAilWcZrlj/E9VI0XoLVlY25Tb1rFXA3571FeVA9
+ F2KFFbaVg1L5vv//C9FfgYXysSlwoPv3srFtXU2tO1Lft2ClnCeZpIF/3O4Q==
+ARC-Authentication-Results: i=2; mail.freedesktop.org;
+ dkim=pass header.d=Nvidia.com;
+ arc=pass;
+ dmarc=pass header.from=nvidia.com policy.dmarc=reject
+Authentication-Results: mail.freedesktop.org; dkim=pass header.d=Nvidia.com;
+ arc=pass;
+ dmarc=pass (Used From Domain Record) header.from=nvidia.com policy.dmarc=reject
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 359594045E
-	for <nouveau@lists.freedesktop.org>; Tue, 29 Dec 2026 18:36:01 +0000 (UTC)
-X-Greylist: delayed 2078 seconds by postgrey-1.36 at gabe;
- Tue, 29 Dec 2026 18:35:55 UTC
-Received: from out-135.mta1.migadu.com (out-135.mta1.migadu.com
- [95.215.58.135])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id D05FB10F351
-	for <nouveau@lists.freedesktop.org>; Tue, 29 Dec 2026 18:35:55 +0000 (UTC)
-X-Envelope-To: nouveau@lists.freedesktop.org
-DKIM-Signature: a=rsa-sha256; bh=cMC2fPpSou3cyK4iCNhiNzr9gvZRffBr/Yj5ssAqwyg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798569353; v=1; x=1799174153;
- b=DQkHh7cGNa8f4L2rqocXymX081Zm+H8alAqPLM6ZcslFLJFNSFLqJ3LvV+LhpD79Txjo+HdB
- nFLhIYJXWy5eAw16CD3go/sp9eoLZkKXifgmKW7A1PIMrQM4y5ZamzaDUW+6mXsI1pky2MQV1uq
- +MBJe+XSSuBrEGXzHdmCliSQ=
-X-Envelope-To: nouveau@lists.freedesktop.org
-Received: by mta10.migadu.com with ESMTPS id 626fb8cbd591fee9;
-	Tue, 29 Dec 2026 18:35:53 +0000
-X-Mizu-Trace-ID: 626fb8cbd591fee9
-X-Migadu-Flow: FLOW_OUT
-From: Usama Arif <usama.arif@linux.dev>
-To: Zi Yan <ziy@nvidia.com>
+	by kara.freedesktop.org (Postfix) with ESMTPS id 8CFE04045E
+	for <nouveau@lists.freedesktop.org>; Tue, 29 Dec 2026 20:20:22 +0000 (UTC)
+Received: from DM5PR21CU001.outbound.protection.outlook.com
+ (mail-centralusazon11011024.outbound.protection.outlook.com [52.101.62.24])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 5EB6D10E7B9;
+	Tue, 29 Dec 2026 20:20:17 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=miR7gQqMiB8AtM4aXP8NWycxUwIiFPPuIpDtbcWtNKH2P9npzS5njb0r8j8BLwdAORRm3BAqqS2gByrOdeRt82sg8Q0Whj6QHKHcqAJgtOE11KG3QbfoG174wbMCb6eGQtXB1fWCqZZ/c3ifxOzedUsoceKBprChEM73aUAG71BgbLLT/F9b/LuP3GP1cbx94VzsVbnp3EeAVpq+0KSgoW6mR/trUotwFgYqaryp8ARhsY7OiqUDv/tlwkrbJba/wCBD1bjI/pGlzin7ggE/QcACVfU+zUn2O4AY4ONfcfPBx74Bs5+nL/x8h8GpP8sAHQlov2rIBmbrUWR8iwW3pw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4MIuTd80/jTvta0Xuk8C1R1QTVbExweooTM881o+ktM=;
+ b=VhZioXKCYcMI+1cd4dcbNeHMxjYCNUJU4Nu+THesypo7/WLQ5O/6WfKJuS6I/VxyriVMNwng1ZWAQcyy/GDDaa5OkWIIysISGWUqbOLmjV3IbyF1Dm0ZQpkBrH1UdHxY1r+bkQIat/iy6Q8wMSaMfzV6WWJRfzTkJ+qvvTXxWPAqIUL5ylf9QCveI/xw4tfl86tafBavBWaiYOOgDWEcTZ7kompUzdCI6ICp9XpHc021sjuK1yqxE5UGbUqy5tpbw/0WUiMERx/2hNu5Ym6xNuDhG1V+p9SZ10wvLLrdsWUNlH+XF+ehsg9WhFLxLm+g8AQAp4I0xvfVa11wCznPSg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4MIuTd80/jTvta0Xuk8C1R1QTVbExweooTM881o+ktM=;
+ b=A7NbTfI4HKA5SY7fe2448JGXHOqzSXu5YjFn7QLM/M7ThlTsoOMoql6sXXvb0Fj5JwmjmaxAi6zdUCP1BmTnA/Zwp/CeT/sJFQzJL+kweosbi7AkT58A1njb+MPse7SjwZZZ89Jfj2KJX8w+39pWEH7ELW34bJmdraKVRcX0f7yH3QNgd6OqXP4lMjhrOLvHTt2LDC7qkneZ/5I7VWazoSclAs1ObwXknkpubdL7TK36yW0h512oz67c6fOc3rIzIhwmV4bbWXOLrRwNz3dJMqvy97wmxW0L84ZPVS5L8JFNB8q3f2uc3Sqqh1XrHnYDEufqx0I24E3lIgezQu/y7Q==
+Received: from DS7PR12MB8371.namprd12.prod.outlook.com (2603:10b6:8:e9::18) by
+ SN7PR12MB8060.namprd12.prod.outlook.com (2603:10b6:806:343::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 29 Dec
+ 2026 20:19:40 +0000
+Received: from DS7PR12MB8371.namprd12.prod.outlook.com
+ ([fe80::23d7:9e07:1de8:d80a]) by DS7PR12MB8371.namprd12.prod.outlook.com
+ ([fe80::23d7:9e07:1de8:d80a%3]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
+ 20:19:39 +0000
+From: Zi Yan <ziy@nvidia.com>
+To: Usama Arif <usama.arif@linux.dev>
 Subject: Re: [PATCH for 7.6 23/26] docs/mm: document procfs and pagemap
  behavior for non-rmappable pages
-Date: Tue, 29 Dec 2026 10:35:45 -0800
-Message-ID: <20261229183546.2500940-1-usama.arif@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261216-add_pg_folio-v1-23-ee31b3b253a3@nvidia.com>
-References: 
+Date: Tue, 29 Dec 2026 15:19:35 -0500
+X-Mailer: MailMate (3.0r7038)
+Message-ID: <ABA1C00D-405B-4225-BC12-8470001A219A@nvidia.com>
+In-Reply-To: <20261229183546.2500940-1-usama.arif@linux.dev>
+References: <20261229183546.2500940-1-usama.arif@linux.dev>
+Content-Type: text/plain
+Content-Transfer-Encoding: quoted-printable
+X-MS-Reactions: disallow
+X-ClientProxiedBy: BL8PEPF00000085.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:20f:fc04::6cb) To DS7PR12MB8371.namprd12.prod.outlook.com
+ (2603:10b6:8:e9::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Message-ID-Hash: COO7TCIXLNXEDF7MNQFT4BVUCWE5NBCT
-X-Message-ID-Hash: COO7TCIXLNXEDF7MNQFT4BVUCWE5NBCT
-X-MailFrom: usama.arif@linux.dev
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS7PR12MB8371:EE_|SN7PR12MB8060:EE_
+X-MS-Office365-Filtering-Correlation-Id: 06934a70-37ca-452d-2d65-08df65e910cd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: 
+ BCL:0;ARA:13230040|261223233116899003|23010399003|1800799024|7416014|376014|366016|261028144727099003|261026121527099003|261022075727099003|261022105027099003|261021123027099003|261026140227099003|261021121427099003|261102123227099003|11063799006|56012099006|10067099003|22082099003|6133799003|18002099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info: 
+ 1kb/sVr9fIAIx3PzZJHoexxz+Ed/jVfxZffRSawFc5IKAPEx5XDCG4yglm1CQ9J4xQJz69e6ewZsn703+N5FCPYLqSvbPx0hIg37QpgAnmWG2sLsbF2wuDmgppjXGu7tHxhzPIWXbMhiWLIqXjzViithjmykWM19/dO5GWMSpQrYR1GT4l05L+3HJCxwvQfhfbExAmZYfyIbIPRppTVQyFiJ5JiT/SFY2ghT0AH8c0ifaGZuaLU2ERi5cFJbCi9+TB9ZnNuslhg3nIKGHzsCAjUcaM+ZGz4503NPfYbdXfe2zyHDOkhhzoEpbva0iocAQyRDiYeWveFIomHa4EJ0qVQWDMeDWOIW8U7Cl8fpJXlK7D9HTtK3t0H/9HjKmDXqZPVC4hvx95xhA2DCORzbtf3A1MEZok9Mpz+u5IGP64mPlFEdmSDeNkZyVXIfuaqjO5//YyCSwjGTIVed8COU40TOBwSoMBp2L8uz9CGxn26E2VX1A5Ebx3sf+4+mBHW3x4YKi/4IquRoA3p2nd5r8MGA4TocOLmGosHoX25MXiYD3+no1la4tkd4JqFNP9KsZK/dGYXd/ArcRDdVgTx9ebzfojPBJjTOl5XlfhzGad1/Mu6vNBtvFXUebrG8v3d5ATdqpnrFWfRxU2B/OzRpbmWCFGFvt0gePiHRjZJvVoY=
+X-Forefront-Antispam-Report: 
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS7PR12MB8371.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(23010399003)(1800799024)(7416014)(376014)(366016)(261028144727099003)(261026121527099003)(261022075727099003)(261022105027099003)(261021123027099003)(261026140227099003)(261021121427099003)(261102123227099003)(11063799006)(56012099006)(10067099003)(22082099003)(6133799003)(18002099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: 
+ =?us-ascii?Q?537dG9elOjjRRoD4AWjF/U+AZrn9km7VSuOzfQZUNTlqEeOaeDU8bzXabbJ7?=
+ =?us-ascii?Q?tfseyatEKKOw0Mq3FBNMWfd5wfWpMgW9CMvJ6pssJzp7K6TPCvPVwz7aYC0W?=
+ =?us-ascii?Q?xRl+OMU3+yPu24W0J446XzVkq0Rhxp8bJS0HTHEV7VJiZI8ttCOBhL6U8vO1?=
+ =?us-ascii?Q?DDB3TiPEgIv20GSDQ+9sR3kL7Kl6mcTE7qiZIghvYwPFYZ+lMxJu3QVC1HaQ?=
+ =?us-ascii?Q?1IsbO67qW8H/2MhF4Qx+Tj3IJxriMK4GrXWSLDAcUcXgjBjsPWsB0QbOHrot?=
+ =?us-ascii?Q?cYE3xTf88RB/f553fOlORYfX4FjwJfXRDsB6m1qHakHJ/LnPKtFGJSmnQaQW?=
+ =?us-ascii?Q?MGXaKU31hH3jS+Q2VIo+jt3gPlcIUEhU6QVQEqnIbEkOeWlX3n7iF8CKiieO?=
+ =?us-ascii?Q?f8pG30Cciux9FdOps+NxYf4I+zRcQuukaU8Knty+t6Gisn1FAEUeyZ+aG8xn?=
+ =?us-ascii?Q?Zy7qCsmq8G/O5VN5pRfRAgiKs/9k26x6/Oud1/TjjYPuKI3Vkbyyd6yYl7j1?=
+ =?us-ascii?Q?sg1MXZxlZtFV1eOJhl6oPo8dsSJhI0c/tE6g79pN3/j5KbDpBKsAe3Nhm5cP?=
+ =?us-ascii?Q?kbHeHiQNnG0CohTVBFgcY0wDepHn/Pq/Xco1tat/v//5oM7i1N85EUp9zx4w?=
+ =?us-ascii?Q?+qez5iEKpwgxu/x6W9kLy1khbXIHLkX97jmvndciR2lUJRKG0osisYHT26j+?=
+ =?us-ascii?Q?gfTmmF+H1BgQ/hOSzCOH/qkOlyqTYbeoSLUc/KNAakqi9VehSdgVCceEpD0T?=
+ =?us-ascii?Q?QP21HCuTbY+AJB363h6d720hN6qzl3I7oQ6s37z+pYuZkK9n1G/v1vKdajbK?=
+ =?us-ascii?Q?sC8d/mJHxs+i58ZsXhhciabUtJeHFTZsYFTvGvQIE88XOuCHiJvW7FTVDlFa?=
+ =?us-ascii?Q?ubok3fbhYU8PAP/3UcLaqjBkUpz8IvWlyrlbvqhB/eRMk9eChcetIfJLgNMJ?=
+ =?us-ascii?Q?gvXOb0IjbliPYL20730Mg8nzJx7+Msp0keVE0r21Xst2ymyehFyYba1O20kF?=
+ =?us-ascii?Q?yqscwrcVyqRgDF5xj1QqfadGec0jG8AUQ+H/vE+VL6aoZw6S9/aFoypLuz1K?=
+ =?us-ascii?Q?InP8u/7KTb8Jllbi2ngzCmMdTUMod0NQqTVDP0X4ZntmNqZ1DQF/37cyubkb?=
+ =?us-ascii?Q?oiR1d/nqaV52kigGtPmo6xts/mz4itH8S1ZIgHqs57u2HK8AXXuJHVTZk9MO?=
+ =?us-ascii?Q?AccQNcUPzfQNqIQQCMeIAQ0JomdwP7dgGnOX96qfGgsPMSLv2CKkYS85oyff?=
+ =?us-ascii?Q?8Jf/DAenVtN1t+45EPj8fkSPAlv9hkIi7PPyCon2/kzru4RTVkvTZh+vafH3?=
+ =?us-ascii?Q?X9tnMr8PCGTzO7MapmDGPNECuJ/bc1Qn++5Szq54SWW2rBINeBgi0+4N9U7Z?=
+ =?us-ascii?Q?BD9wxYoa3/GGF/42YCNErZabJimk5OVulg5WUyqvusSnJuQzmJdNZOYbRZZT?=
+ =?us-ascii?Q?0jsJiwCYUhZrqoGDHwm8V1K+XaSxTWSYLdMFe8PuhmJXKhmn8KLzLyIHO6Yk?=
+ =?us-ascii?Q?v4o8/VNr4TXlqPZP5gfkLJ2icXdx9G+N35XIJ8+c02nJDOIbTgb8hknNQ2/1?=
+ =?us-ascii?Q?bH+f/1FWVP+AvPL3+5ZA3THbkaIGCOYwPzC+GEG0+O3WKq6BVINM0XcyV269?=
+ =?us-ascii?Q?qYhd0nHiFGU2pXCTRoSkrNr3kXcJUCGLJfLqLkk3KN1zwJJWsQngJ3yGTNd2?=
+ =?us-ascii?Q?m1snxWdL8dEp/mXfaGo7lgdBpgO1a6wFgJycm5faB2BSQu1J?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 
+ 06934a70-37ca-452d-2d65-08df65e910cd
+X-MS-Exchange-CrossTenant-AuthSource: DS7PR12MB8371.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 20:19:39.8902
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 
+ 6liHLxjx78DlzMpzG4c5YrBmKL1WtoptYR2V4X3Ky4VJLSuW62khGL/K5VBWUNSA
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB8060
+Message-ID-Hash: AURR4JPSGEJ4C2PSFQ3TZ24QGEUSCG6E
+X-Message-ID-Hash: AURR4JPSGEJ4C2PSFQ3TZ24QGEUSCG6E
+X-MailFrom: ziy@nvidia.com
+X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
- banned-address; emergency; member-moderation; nonmember-moderation;
- administrivia; implicit-dest; max-recipients; max-size; news-moderation;
- no-subject; digests; suspicious-header
-CC: Usama Arif <usama.arif@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ banned-address; emergency; member-moderation
+CC: Andrew Morton <akpm@linux-foundation.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Johannes Weiner <hannes@cmpxchg.org>,
  "Matthew Wilcox (Oracle)" <willy@infradead.org>,
  Hugh Dickins <hughd@google.com>, Muchun Song <muchun.song@linux.dev>,
  Oscar Salvador <osalvador@suse.de>, Alistair Popple <apopple@nvidia.com>,
@@ -111,9 +179,9 @@ X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/COO7TCIXLNXEDF7MNQFT4BVUCWE5NBCT/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/AURR4JPSGEJ4C2PSFQ3TZ24QGEUSCG6E/>
 Archived-At: 
- <https://lore.freedesktop.org/20261229183546.2500940-1-usama.arif@linux.dev/>
+ <https://lore.freedesktop.org/ABA1C00D-405B-4225-BC12-8470001A219A@nvidia.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -121,128 +189,194 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 16 Dec 2026 15:03:14 -0500 Zi Yan <ziy@nvidia.com> wrote:
+On 29 Dec 2026, at 13:35, Usama Arif wrote:
 
-> Pages that are not tracked by reverse mapping (PG_folio clear, e.g., vDSO
-> or driver-allocated pages mapped into userspace) no longer maintain a
-> mapcount or contribute to NR_FILE_MAPPED.
-> 
-> Signed-off-by: Zi Yan <ziy@nvidia.com>
-> To: Andrew Morton <akpm@linux-foundation.org>
-> To: David Hildenbrand <david@kernel.org>
-> To: Jonathan Corbet <corbet@lwn.net>
-> Cc: "Liam R. Howlett" <liam@infradead.org>
-> Cc: Vlastimil Babka <vbabka@kernel.org>
-> Cc: Mike Rapoport <rppt@kernel.org>
-> Cc: Suren Baghdasaryan <surenb@google.com>
-> Cc: Michal Hocko <mhocko@suse.com>
-> Cc: Shuah Khan <skhan@linuxfoundation.org>
-> Cc: Randy Dunlap <rdunlap@infradead.org>
-> Cc: linux-mm@kvack.org
-> Cc: linux-doc@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
-> Cc: linux-fsdevel@vger.kernel.org
-> ---
->  Documentation/admin-guide/mm/pagemap.rst | 12 +++++++++---
->  Documentation/filesystems/proc.rst       | 13 +++++++++++--
->  2 files changed, 20 insertions(+), 5 deletions(-)
-> 
-> diff --git a/Documentation/admin-guide/mm/pagemap.rst b/Documentation/admin-guide/mm/pagemap.rst
-> index f000296e5ab37..b48960de5d272 100644
-> --- a/Documentation/admin-guide/mm/pagemap.rst
-> +++ b/Documentation/admin-guide/mm/pagemap.rst
-> @@ -50,7 +50,9 @@ There are four components to pagemap:
->     process. Bit 56 is clear when any page page of the larger allocation
->     is *maybe* mapped in a different process. In some cases, a large allocation
->     might be treated as "maybe mapped by multiple processes" even though this
-> -   is no longer the case.
-> +   is no longer the case. For pages that are not tracked by reverse mapping
-> +   (e.g., vDSO or certain driver-allocated pages mapped into userspace), bit 56
-> +   is always clear.
->  
->     Efficient users of this interface will use ``/proc/pid/maps`` to
->     determine which areas of memory are actually mapped and llseek to
-> @@ -62,7 +64,9 @@ There are four components to pagemap:
->     (e.g., THP) is mapped. In these configurations, the average number of
->     mappings per page in this larger allocation is returned instead. However,
->     if any page of the large allocation is mapped, the returned value will
-> -   be at least 1.
-> +   be at least 1. Pages that are not tracked by reverse mapping (e.g., vDSO or
-> +   certain driver-allocated pages mapped into userspace) report 0 even when
-> +   mapped.
->  
->  The page-types tool in the tools/mm directory can be used to query the
->  number of times a page is mapped.
-> @@ -183,7 +187,9 @@ LRU related page flags
->  9 - RECLAIM
->     The page will be reclaimed soon after its pageout IO completed.
->  11 - MMAP
-> -   A memory mapped page.
-> +   A memory mapped page. Not set for pages that are not tracked by reverse
-> +   mapping (e.g., vDSO or certain driver-allocated pages mapped into
-> +   userspace).
->  12 - ANON
->     A memory mapped page that is not part of a file.
->  13 - SWAPCACHE
-> diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
-> index 8696359b06498..5c7c4c3337fd0 100644
-> --- a/Documentation/filesystems/proc.rst
-> +++ b/Documentation/filesystems/proc.rst
-> @@ -525,6 +525,11 @@ average number of mappings per page in this larger allocation might be used
->  as an approximation for the number of mappings of a page. The PSS calculation
->  will be imprecise in this case.
->  
-> +Pages that are not tracked by reverse mapping (e.g., vDSO or certain
-> +driver-allocated pages mapped into userspace) do not maintain a mapcount.
-> +Such pages are accounted as "private" and contribute their full size to PSS
-> +even when mapped multiple times.
-> +
+> On Wed, 16 Dec 2026 15:03:14 -0500 Zi Yan <ziy@nvidia.com> wrote:
+>
+>> Pages that are not tracked by reverse mapping (PG_folio clear, e.g., v=
+DSO
+>> or driver-allocated pages mapped into userspace) no longer maintain a
+>> mapcount or contribute to NR_FILE_MAPPED.
+>>
+>> Signed-off-by: Zi Yan <ziy@nvidia.com>
+>> To: Andrew Morton <akpm@linux-foundation.org>
+>> To: David Hildenbrand <david@kernel.org>
+>> To: Jonathan Corbet <corbet@lwn.net>
+>> Cc: "Liam R. Howlett" <liam@infradead.org>
+>> Cc: Vlastimil Babka <vbabka@kernel.org>
+>> Cc: Mike Rapoport <rppt@kernel.org>
+>> Cc: Suren Baghdasaryan <surenb@google.com>
+>> Cc: Michal Hocko <mhocko@suse.com>
+>> Cc: Shuah Khan <skhan@linuxfoundation.org>
+>> Cc: Randy Dunlap <rdunlap@infradead.org>
+>> Cc: linux-mm@kvack.org
+>> Cc: linux-doc@vger.kernel.org
+>> Cc: linux-kernel@vger.kernel.org
+>> Cc: linux-fsdevel@vger.kernel.org
+>> ---
+>>  Documentation/admin-guide/mm/pagemap.rst | 12 +++++++++---
+>>  Documentation/filesystems/proc.rst       | 13 +++++++++++--
+>>  2 files changed, 20 insertions(+), 5 deletions(-)
+>>
+>> diff --git a/Documentation/admin-guide/mm/pagemap.rst b/Documentation/=
+admin-guide/mm/pagemap.rst
+>> index f000296e5ab37..b48960de5d272 100644
+>> --- a/Documentation/admin-guide/mm/pagemap.rst
+>> +++ b/Documentation/admin-guide/mm/pagemap.rst
+>> @@ -50,7 +50,9 @@ There are four components to pagemap:
+>>     process. Bit 56 is clear when any page page of the larger allocati=
+on
+>>     is *maybe* mapped in a different process. In some cases, a large a=
+llocation
+>>     might be treated as "maybe mapped by multiple processes" even thou=
+gh this
+>> -   is no longer the case.
+>> +   is no longer the case. For pages that are not tracked by reverse m=
+apping
+>> +   (e.g., vDSO or certain driver-allocated pages mapped into userspac=
+e), bit 56
+>> +   is always clear.
+>>
+>>     Efficient users of this interface will use ``/proc/pid/maps`` to
+>>     determine which areas of memory are actually mapped and llseek to
+>> @@ -62,7 +64,9 @@ There are four components to pagemap:
+>>     (e.g., THP) is mapped. In these configurations, the average number=
+ of
+>>     mappings per page in this larger allocation is returned instead. H=
+owever,
+>>     if any page of the large allocation is mapped, the returned value =
+will
+>> -   be at least 1.
+>> +   be at least 1. Pages that are not tracked by reverse mapping (e.g.=
+, vDSO or
+>> +   certain driver-allocated pages mapped into userspace) report 0 eve=
+n when
+>> +   mapped.
+>>
+>>  The page-types tool in the tools/mm directory can be used to query th=
+e
+>>  number of times a page is mapped.
+>> @@ -183,7 +187,9 @@ LRU related page flags
+>>  9 - RECLAIM
+>>     The page will be reclaimed soon after its pageout IO completed.
+>>  11 - MMAP
+>> -   A memory mapped page.
+>> +   A memory mapped page. Not set for pages that are not tracked by re=
+verse
+>> +   mapping (e.g., vDSO or certain driver-allocated pages mapped into
+>> +   userspace).
+>>  12 - ANON
+>>     A memory mapped page that is not part of a file.
+>>  13 - SWAPCACHE
+>> diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesy=
+stems/proc.rst
+>> index 8696359b06498..5c7c4c3337fd0 100644
+>> --- a/Documentation/filesystems/proc.rst
+>> +++ b/Documentation/filesystems/proc.rst
+>> @@ -525,6 +525,11 @@ average number of mappings per page in this large=
+r allocation might be used
+>>  as an approximation for the number of mappings of a page. The PSS cal=
+culation
+>>  will be imprecise in this case.
+>>
+>> +Pages that are not tracked by reverse mapping (e.g., vDSO or certain
+>> +driver-allocated pages mapped into userspace) do not maintain a mapco=
+unt.
+>> +Such pages are accounted as "private" and contribute their full size =
+to PSS
+>> +even when mapped multiple times.
+>> +
+>
+> This makes the vDSO show up as Private_Clean in every process, so it lo=
+oks
+> like memory that only that process uses. Could we account these pages a=
+s
+> shared instead, like smaps_account() already does for non-present entri=
+es
+> ("maybe shared, but not sure how often")? That would also match pagemap=
+,
+> which never reports them as exclusively mapped.
 
-This makes the vDSO show up as Private_Clean in every process, so it looks
-like memory that only that process uses. Could we account these pages as
-shared instead, like smaps_account() already does for non-present entries
-("maybe shared, but not sure how often")? That would also match pagemap,
-which never reports them as exclusively mapped.
+OK.
 
->  "Referenced" indicates the amount of memory currently marked as referenced or
->  accessed.
->  
-> @@ -722,7 +727,9 @@ size, in KB, that is backing the mapping up.
->  Note that some kernel configurations do not track the precise number of times
->  a page part of a larger allocation (e.g., THP) is mapped. In these
->  configurations, "mapmax" might correspond to the average number of mappings
-> -per page in such a larger allocation instead.
-> +per page in such a larger allocation instead. Pages that are not tracked by
-> +reverse mapping (e.g., vDSO or certain driver-allocated pages mapped into
-> +userspace) do not maintain a mapcount and are not reflected in "mapmax".
->  
->  1.2 Kernel data
->  ---------------
-> @@ -1191,7 +1198,9 @@ Mapped
->                files which have been mmapped, such as libraries. Note that some
->                kernel configurations might consider all pages part of a larger
->                allocation (e.g., THP) as "mapped", as soon as a single page is
-> -              mapped.
-> +              mapped. Pages that are not tracked by reverse mapping (e.g.,
-> +              vDSO or certain driver-allocated pages mapped into userspace)
-> +              are not included.
+The code after the change is:
 
-Does Mlocked need the same note? mlock_pte_range() now skips these pages,
-so an mlocked KVM vCPU mapping, for example, still counts in VmLck but no
-longer in Mlocked.
+        if (!present || !folio_test_rmappable(folio)) {
+                smaps_page_accumulate(mss, folio, size, size << PSS_SHIFT=
+,
+                                      dirty, locked, /*private=3D*/ false=
+);
+                return;
+        }
+        if (folio_ref_count(folio) =3D=3D 1) {
+                smaps_page_accumulate(mss, folio, size, size << PSS_SHIFT=
+,
+                                      dirty, locked, /*private=3D*/ true)=
+;
+                return;
+        }
 
->  Shmem
->                Total memory used by shared memory (shmem) and tmpfs
->  KReclaimable
-> 
-> -- 
-> 2.53.0
-> 
-> 
+It should match pagemap.
+
+>
+>>  "Referenced" indicates the amount of memory currently marked as refer=
+enced or
+>>  accessed.
+>>
+>> @@ -722,7 +727,9 @@ size, in KB, that is backing the mapping up.
+>>  Note that some kernel configurations do not track the precise number =
+of times
+>>  a page part of a larger allocation (e.g., THP) is mapped. In these
+>>  configurations, "mapmax" might correspond to the average number of ma=
+ppings
+>> -per page in such a larger allocation instead.
+>> +per page in such a larger allocation instead. Pages that are not trac=
+ked by
+>> +reverse mapping (e.g., vDSO or certain driver-allocated pages mapped =
+into
+>> +userspace) do not maintain a mapcount and are not reflected in "mapma=
+x".
+>>
+>>  1.2 Kernel data
+>>  ---------------
+>> @@ -1191,7 +1198,9 @@ Mapped
+>>                files which have been mmapped, such as libraries. Note =
+that some
+>>                kernel configurations might consider all pages part of =
+a larger
+>>                allocation (e.g., THP) as "mapped", as soon as a single=
+ page is
+>> -              mapped.
+>> +              mapped. Pages that are not tracked by reverse mapping (=
+e.g.,
+>> +              vDSO or certain driver-allocated pages mapped into user=
+space)
+>> +              are not included.
+>
+> Does Mlocked need the same note? mlock_pte_range() now skips these page=
+s,
+> so an mlocked KVM vCPU mapping, for example, still counts in VmLck but =
+no
+> longer in Mlocked.
+>
+
+Yes. Will add the text below:
+
+    Mlocked
+                  Memory locked with mlock(). Pages that are not tracked =
+by
+                  reverse mapping (e.g., certain driver-allocated pages m=
+apped
+                  into userspace) are not included.
+
+Thank you for the review.
+
+Best Regards,
+Yan, Zi
