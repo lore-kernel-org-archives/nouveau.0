@@ -2,235 +2,117 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4E31606A31F
-	for <nouveau@archiver.kernel.org>; Mon, 28 Dec 2026 17:57:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 702F8606A31F
+	for <nouveau@archiver.kernel.org>; Tue, 29 Dec 2026 02:37:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Amw0VGum
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=vgpu.io header.i=@vgpu.io header.a=rsa-sha256 header.s=protonmail2 header.b=oKDzg/Y6
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id AC73B10F118;
-	Mon, 28 Dec 2026 17:57:30 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 508BA10F25B;
+	Tue, 29 Dec 2026 02:37:34 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id A5A3D40682;
-	Mon, 28 Dec 2026 17:57:25 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 8E0C540695;
+	Tue, 29 Dec 2026 02:37:26 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1798480645;
- b=fZixf4AFQQByGWpskGqL8mjIYg5d1508z6+PEfQUDOKSYjdCe2xxLIu6g7kT3a246fUvd
- CQ6NRNm2I9K2eAwYLqHYtwMcDaxJBZa8dFjNC5RYGu5HFvXSKkzrpiVKiM3jzWXXgkkjTAh
- 0cFzlkfAkthsGjD8J0HWOuGwrvD4segjaWp5uZprdyt4nTaIUetr6ZuOlMEdjLxt4UBnfcD
- M1ytiqikSbs1ZEWlCdAGNRqty3tHAC9NeOFwnfdCKD+2oIY2IIX2uiRLiwqVUspzdaOiHGF
- ihIpsyXI/ljWq/I/xZfo8eejjtU33Vd+tAb4Z2VTO1GgbNjutNvJ/f7meX3w==
+ s=20240201; t=1798511846;
+ b=Ej5vEx6hX+wC3G4+pDIy2E/qoqOupaOu4Trl+bdKtl6eIc/BL2RSQ4x1NMS9xVTJa+OEE
+ Nt95atsCBTqw71IQUwkYBs7+6gZL9Veap9AIT67eXO7MM8MzIE96lfigZ/CSav6766iMYtd
+ Nnn5me/AI/DjQygRuI8eyaJWpAC0uhW6C5wc6hmXNhEiAOKb1sFfxzwyvke6Wwywfgqw9eq
+ xNYYU7AiS8/nK5dq1WqN73BreWsmLUBgYs8EXPG6NyoOlwBUOkJQ6cyKDu6CMi3UNdK4BOx
+ dvpC9XU23FN4/3IjZpPn0Hne8q3Z94hByG1WY1DZaqA1/+niCKtoFXOGMOJQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1798480645; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1798511846; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=GRUTrhlLeoW5dkoDgziEkLq6E7n58bLZJWq2TRbITBQ=;
- b=TIgb+4YnUyGkApJjiKLXoD3hq0Ju0gxdxPEIxp7CF1EL46r4iUIScsgDFQcHBC89wX/mt
- HM2XkrosC6fgcMaPQmS5XEZivV54JGndbzSHBs9HRIAuNqXZTF8mADCVdj/Hpa/oeTs+NvO
- cWQuAY/iixaapNvGiAGtZrK/XVB6EjmrysXSqygV7LAAYmyWNia3REP8b+JsIx4COZHD8lC
- r8ZcSFfD/iqzX/F8os/075sDeDYkHuNe+kkz+JFT/84L2jaNFzCon+L6HTVxDJmLccZoLgL
- uJARLWjKIplaO52USHxc8eD9YyzW5OKEDEz2+ftMvpjie1Qiq06TAYWdKFhA==
+ bh=2m9GThvaM2tLBQmrNdD9QXVy35Uosxz/eUoMAdkEDhk=;
+ b=csl+YSRCIcGJqjf5wpx2tPrG+i2NXePbqWk/6q7EH4L/syCJdF2tbLoc9rnidssmQBhwt
+ esTrD4lHPEf0RuBpwUvRgbHINtdNTLYcsQBLl4N2jM/o3NtnJP2t1XH+YsUmmpfn086r5vS
+ 4qtec6W1A8HH8sJ/yQztWWDTCyTGYMDqxpsVESllCMKILJRF4T2t5X4GuFYciSERtUPPd8o
+ ciwONcJds07zdHwIQd3osoeInD6jPWNr0AC1wt4CC6C5rLBkW3dSnxHYt48sZ1i76NZE0xe
+ l4hLaZe61iNiQydj80vMbeXCHBGxiPIKBEOPTvJyRBRuF0mzVVJZGAoLb7/A==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
- dkim=fail header.d=web.de header.i=markus.elfring@web.de;
+ dkim=fail header.d=vgpu.io;
  arc=none;
- dmarc=fail header.from=web.de policy.dmarc=quarantine
-Authentication-Results: mail.freedesktop.org;
- dkim=fail header.d=web.de header.i=markus.elfring@web.de;
+ dmarc=fail header.from=vgpu.io policy.dmarc=none
+Authentication-Results: mail.freedesktop.org; dkim=fail header.d=vgpu.io;
  arc=none (Message is not ARC signed);
- dmarc=fail (Used From Domain Record) header.from=web.de
- policy.dmarc=quarantine
+ dmarc=fail (Used From Domain Record) header.from=vgpu.io policy.dmarc=none
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id BEEFA40401
-	for <nouveau@lists.freedesktop.org>; Mon, 28 Dec 2026 17:57:22 +0000 (UTC)
-X-Greylist: delayed 384 seconds by postgrey-1.36 at gabe;
- Mon, 28 Dec 2026 17:57:17 UTC
-Received: from mout.web.de (mout.web.de [212.227.15.4])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 3C3C110E034
-	for <nouveau@lists.freedesktop.org>; Mon, 28 Dec 2026 17:57:17 +0000 (UTC)
-DKIM2-Signature: i=1; m=1; t=1798480635;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PG5vdXZlYXVAbGlzdHMuZnJlZWRlc2t0b3Aub3JnPg==;
- d=web.de;
- s=s29768273:rsa-sha256:AlYnFSmdtn0p18WwLRdPfWkp9Evb
-   LsKOTsXHcWWUY6MjP35nrzsoeSEgWIVxiqCwNEcCVFEct0pYYRf0EhGFFL9119/xq9KtAPBO8aD
-   4FpGe5qjbQh8W16UyJhP6UG2m5mkoIzh5zkIokWO0R98ybrAtFTKkAgNuKqscIFLo+jwzzkv13Q
-   mGkm0sh2mCEZT3yl3oqTkrHGjT1eaSLx8bG5HglqJubaj2G6u76g4tXU97a2uRcca9+UtoWStD1
-   2p03IdFOK9xTIFx6yAvwNxeXq1odzFfOmM26Atugc4ADvqRm/hoxBBWwIdi1jjQVT8328ICVmd8
-   9GBb9OT1UYNFEg==;
-Message-Instance: m=1;
- h=sha256:
-   O5aci6hn02QM926snKtMjsPdkFdXiNVKOmhQ/y0ZYNo=:
-   CogV55F6rz3cPVw25L/r6E13ffg4EwDqIkQGc+eRLv4=,
-  sha512:
-   TDpsy85WSIqd9JUML0l5c/qveu4j2hIz4ePwcFcMLh8DE6MxDn8GXM0Qkes6XaM9n8KMLp896wTgqueEinr6wg==:
-   xc4uLWSpfmvoInUnD4DiVEAu4fUSyvTBP4JDxnXe+TkbTL0W/P7k6XORITvIrQ1CqZ0HTETpkiuDmYSgaqLBFg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1798480621; x=1799085421; i=markus.elfring@web.de;
-	bh=GRUTrhlLeoW5dkoDgziEkLq6E7n58bLZJWq2TRbITBQ=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
-	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=Amw0VGum3Q2fB2useurmqs640LmyqPaVU1zKcoUmCJgt5gqN+pZjo3o0yzovMiAu
-	 qtCq2vFNO+1lgP/Mk2c/xlPO1lT8l0gDCoKfQzAI3tlfqEiAkS3NjCbS1XEuQA5fu
-	 Y9SrLCV7St59c1xtDV2Qawz2Fv2tKTvJAos5A6QhPWLtAKr4zOAowMO/kFvxYZRmr
-	 r24M0sx7P02bTRyAJikVNymDuH2jZ4jrgBdKCeX2OY+DPDqiyfCy8q5xTwA8+vxrw
-	 y0uhD1epHjoHVRWrzBM3ujw0ta3lhP5J06LeDmM0WsNDuEwPdoQovfpgJ0APYczSs
-	 pUD/JPnAq/WxS80pzw==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb005
- [213.165.67.108]) with ESMTPSA (Nemesis) id 1MYLig-1xm8rd1Pnu-00U0Ww; Mon, 28
- Dec 2026 18:50:23 +0100
-Message-ID: <35082691-a322-4469-8bab-1ec43ada691b@web.de>
-Date: Mon, 28 Dec 2026 18:50:09 +0100
+	by kara.freedesktop.org (Postfix) with ESMTPS id 4D9A940292
+	for <nouveau@lists.freedesktop.org>; Tue, 29 Dec 2026 02:37:23 +0000 (UTC)
+Received: from mail-4327.protonmail.ch (mail-4327.protonmail.ch
+ [185.70.43.27])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 0F48B10E1B7
+	for <nouveau@lists.freedesktop.org>; Tue, 29 Dec 2026 02:37:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vgpu.io;
+	s=protonmail2; t=1798511830; x=1798771030;
+	bh=+XrOEa9y1A9ev0AWAC/xkqG+JSxXfl0dMolHvuCVsDo=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=oKDzg/Y6qZTRqQfK6mmgn4QM7RZcuqCLK/fBmv/18RPY/JWmCROmWg3fx72um8mQM
+	 6YMsuEtfrV7W+RTBSXHaJEljYeUpX+Z/Yki3Ok5gq+zN7pMWxR2oHtRIF1gxrKXHFi
+	 ICVzTGxWHGNMT6FZWxOJPGN3Ifg9b4X89dyH7e6TOHfK6GbBgDOP0a10MLw37hgO1p
+	 UBnyJLko19BIVdKwbJEwhvVclvoYNEhUWcHbv8DKGTMxT65s/WlChMG+TKcGQZUGUM
+	 ddujsCnN7BpiG9N+Qy4ol8k5By40/JNXpnUpGV2RqE/+xkww6BNNI6HOr1VVkzzlzk
+	 24NkVv6nzSOgw==
+Date: Tue, 29 Dec 2026 02:37:07 +0000
+To: Danilo Krummrich <dakr@kernel.org>
+From: Arthur Rasmusson <arthur@vgpu.io>
+Subject: Re: [RFC] vfio/vgsp: mediated vGPU driver for GSP-capable NVIDIA GPUs
+Message-ID: 
+ <rIdgOA9xiccUwJS3gl14U8jH8BtSOUvzElQWLlMYDaLcbV5wfvHNbibdzdB1PTEkZvMxssR3XKloHa-4LA4x4EKRSx680U-aXokj-j7ejCg=@vgpu.io>
+In-Reply-To: <DNVV8HI4CQ1P.1W0P51QHXOF91@kernel.org>
+References: 
+ <ej_U2pF-aqS60dreyWnTAn4m_wJ8RtfHCNK1UkBJ3cdllQDH-qVlbT3psKJkHQ7aGzKEJsbo8W536CjEHUqqwb4H8WzhDsHDjen2NYAwcj8=@vgpu.io>
+ <DNOPHV1U3AJ0.2XF7V3PC8J0UT@kernel.org>
+ <wREQpYucUfOqJ8m_J8-lQrhQFNlpXLgtfJal3ORcqH3x_MnPOK4bGVO5RcOq57emhOhLjns5E16SsfDOOcx1b-6jaIQoQOEiKLcz2nW1-qA=@vgpu.io>
+ <1725902202.211188.1798014227305@webmail.strato.de>
+ <dJvMI4I5o5J2-6pnZQMOriQjOIDf7YnXqItGHJVC9rqrQ4UFUq6xu58W_-fWZItSWdRtI3R0F3ajAFnrXJOMM1Fj6iIanCX0ktjK7xIGpfM=@vgpu.io>
+ <DNSK6003BFIG.FBZX2NJH6V8L@nvidia.com>
+ <FF7qWc06EUKtNuXR4Zg5oDfwS4JpH2HAEkxBUZKeaDXawI-32JyjfK9BGzysZ_B8UDV0SwnhY71FiQqRIdDwRxo_lJrwgf9zNmIRlb24ORs=@vgpu.io>
+ <DNVV8HI4CQ1P.1W0P51QHXOF91@kernel.org>
+Feedback-ID: 83849675:user:proton
+X-Pm-Message-ID: 6edb66b16287c24244b20cb8d89cb08082afa559
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Mario Limonciello <mario.limonciello@amd.com>,
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- nouveau@lists.freedesktop.org, Alex Deucher <alexander.deucher@amd.com>,
- David Airlie <airlied@gmail.com>, Harry Wentland <harry.wentland@amd.com>,
- Jani Nikula <jani.nikula@linux.intel.com>,
- Javier Martinez Canillas <javierm@redhat.com>, Leo Li <sunpeng.li@amd.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Rodrigo Siqueira <siqueira@igalia.com>,
- Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann <tzimmermann@suse.de>
-References: 
- <20261228-superm1-backlight-property-v13-11-ad85c77ae277@kernel.org>
-Subject: Re: [PATCH v13 11/13] drm/gud: add connector luminance support
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: 
- <20261228-superm1-backlight-property-v13-11-ad85c77ae277@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:GJcCI6CsOKjY1AyYtnmtSUgdKzCvFkHXwMaj4IVViykQbtXRiEv
- yqcndBd+5rwGd0D+2im0RiwcCY1d4QJ2OEROc4rywj/f1g5gjggVaVQ43PXTaXqlsjSQ7cM
- 9xPkw9J2UVf+ptlPrNGRWDWfXtN9cu67VFRVAQjWin00uaFR91+pPaZY6nZXZAMcVGKANZc
- qkRBcZuiSLDWbTA/1nIrg==
-UI-OutboundReport: notjunk:1;M01:P0:CfACBOTMW1c=;KF2VV7FScjdidSDucjkKCz/4tCS
- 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
- NGI=
-Message-ID-Hash: D6XSRCMSQZ3GNQWBAIOXYOSXDJNLR4F7
-X-Message-ID-Hash: D6XSRCMSQZ3GNQWBAIOXYOSXDJNLR4F7
-X-MailFrom: Markus.Elfring@web.de
+Content-Type: multipart/signed; protocol="application/pgp-signature";
+ micalg=pgp-sha256;
+ boundary="------6382195f32b7d882f311b93f2f9e91f74f3ac2394ba857229fe78d510d0b9e38";
+ charset=utf-8
+Message-ID-Hash: F6FLC377J7SOUK3RSHCCMPC23QBUJ57Q
+X-Message-ID-Hash: F6FLC377J7SOUK3RSHCCMPC23QBUJ57Q
+X-MailFrom: arthur@vgpu.io
+X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
- banned-address; emergency; member-moderation; nonmember-moderation;
- administrivia; implicit-dest; max-recipients; max-size; news-moderation;
- no-subject; digests; suspicious-header
-CC: Mario Limonciello <superm1@kernel.org>, Xaver Hugl <xaver.hugl@gmail.com>,
- LKML <linux-kernel@vger.kernel.org>
+ banned-address; emergency; member-moderation
+CC: Alexandre Courbot <acourbot@nvidia.com>,
+ =?utf-8?Q?Silas_M=C3=BCller?= <github@silasmueller.de>,
+ "alex@shazbot.org" <alex@shazbot.org>, "jgg@nvidia.com" <jgg@nvidia.com>,
+ "kevin.tian@intel.com" <kevin.tian@intel.com>,
+ "kwankhede@nvidia.com" <kwankhede@nvidia.com>,
+ "airlied@redhat.com" <airlied@redhat.com>,
+ "simona.vetter@ffwll.ch" <simona.vetter@ffwll.ch>,
+ "aliceryhl@google.com" <aliceryhl@google.com>,
+ "lyude.paul@maintainer.cc" <lyude.paul@maintainer.cc>,
+ "bhelgaas@google.com" <bhelgaas@google.com>,
+ "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+ "nova-gpu@lists.linux.dev" <nova-gpu@lists.linux.dev>,
+ "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+ "nouveau@lists.freedesktop.org" <nouveau@lists.freedesktop.org>,
+ "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "zhiw@nvidia.com" <zhiw@nvidia.com>
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/D6XSRCMSQZ3GNQWBAIOXYOSXDJNLR4F7/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/F6FLC377J7SOUK3RSHCCMPC23QBUJ57Q/>
 Archived-At: 
- <https://lore.freedesktop.org/35082691-a322-4469-8bab-1ec43ada691b@web.de/>
+ <https://lore.freedesktop.org/rIdgOA9xiccUwJS3gl14U8jH8BtSOUvzElQWLlMYDaLcbV5wfvHNbibdzdB1PTEkZvMxssR3XKloHa-4LA4x4EKRSx680U-aXokj-j7ejCg=@vgpu.io/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -238,33 +120,290 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-4.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-0.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-=E2=80=A6
-> +++ b/drivers/gpu/drm/gud/gud_pipe.c
-=E2=80=A6
->  void gud_crtc_atomic_enable(struct drm_crtc *crtc,
->  			    struct drm_atomic_commit *state)
->  {
-=E2=80=A6
-> +	} else {
-> +		mutex_lock(&gdrm->state_lock);
-> +		gud_usb_set(gdrm, GUD_REQ_SET_STATE_COMMIT, 0, NULL, 0);
-> +		mutex_unlock(&gdrm->state_lock);
-> +	}
->  	gud_usb_set_u8(gdrm, GUD_REQ_SET_DISPLAY_ENABLE, 1);
-=E2=80=A6
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------6382195f32b7d882f311b93f2f9e91f74f3ac2394ba857229fe78d510d0b9e38
+Content-Type: multipart/mixed;boundary=758e825570c34d7ab05860efd34e1f89c1aee99d
 
-Would you become interested to apply a statement like =E2=80=9Cguard(mutex=
-)(&gdrm->state_lock);=E2=80=9D?
-https://elixir.bootlin.com/linux/v7.4/source/include/linux/mutex.h#L253
+--758e825570c34d7ab05860efd34e1f89c1aee99d
+Content-Type: multipart/alternative;boundary=565c5363901ae7393a5394c3ec8e6afe2323e9d9
 
-Regards,
-Markus
+--565c5363901ae7393a5394c3ec8e6afe2323e9d9
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;charset=utf-8
+
+Danilo, no desire to cause friction. I have spent an enormous amount of tim=
+e and energy working on this project which has spanned more than half a dec=
+ade. I would be happy to contribute in whatever way is aligned to the prese=
+nt goals of the Nova project, in parts that are presently planned.
+Arthur
+  =
+
+On Sun, Dec 27, 2026 at 5:24 PM, Danilo Krummrich &lt;dakr@kernel.org&gt; w=
+rote:  On Thu Dec 24, 2026 at 7:09 AM CET, Arthur Rasmusson wrote:
+
+&gt; Kernel governance calls for judging architecture on technical merit an=
+d
+
+&gt; community benefit (Documentation/process/code-of-conduct.rst,
+
+&gt; Documentation/process/3.Early-stage.rst), not vendor SKU boundaries. A=
+
+
+&gt; blanket refusal from an employee of the vendor enforcing that restrict=
+ion
+
+&gt; warrants open technical review by the broader DRM, VFIO, and Nova
+
+&gt; maintainership.
+
+
+
+I do not plan to engage with this any further. For the reasons below, I don=
+'t
+
+think this is a good use of time.
+
+
+
+However, since this is going in a questionable direction, I want to say a f=
+ew
+
+words from a broader kernel maintainer perspective that also goes beyond th=
+e
+
+Nova project.
+
+
+
+There seems to be an expectation that maintainers, reviewers, contributors =
+and
+
+the broader community (have to) engage with, technically evaluate or even
+
+eventually accept proposals or code.
+
+
+
+Maintainers have to consider many aspects beyond pure technical evaluation.=
+ For
+
+instance, it is important to consider whether a contribution fits the statu=
+s of
+
+a project, and whether the maintainers and core contributors find a contrib=
+ution
+
+valuable enough, have the capacity to guide it, and are willing to take
+
+responsibility for its integration and long-term maintenance.
+
+
+
+Especially when a contribution reaches a certain size and complexity, trust=
+
+
+becomes increasingly important, as maintainers might not even have the capa=
+city
+
+to maintain the proposed code themselves.
+
+
+
+The obligation to convince maintainers, contributors and the community that=
+
+
+something is worth spending their time on is on the contributor.
+
+
+
+It is their responsibility to prove that they can produce something that is=
+
+
+considered valuable for the project and that they are capable and willing t=
+o do
+
+the necessary work to earn the trust of the maintainers and the community.
+
+
+
+In this case, we are talking about a proposal to consider inclusion of a pr=
+oject
+
+which is neither aligned with the Nova project nor _anywhere close_ to the
+
+standards the kernel and the Nova project expect. It is presented in what r=
+eads
+
+like an LLM-generated mail from an author who, AFAICT, has not previously
+
+participated in the kernel community.
+
+
+
+Considering the above, none of this is convincing in any way. And immediate=
+ly
+
+following up by questioning the integrity of maintainers and contributors -=
+ who
+
+have spent many years growing and improving the driver, the ecosystem and t=
+he
+
+kernel in general - after receiving pushback is a good way to burn trust fo=
+r
+
+good.
+
+
+
+One of the reasons I asked Alexandre to step up as co-maintainer back then =
+was
+
+that I trust him to help steer the project towards becoming a gold-standard=
+
+
+upstream driver, with the upstream community's interests in mind. His NAK i=
+s
+
+entirely consistent with those goals.
+
+
+
+Thanks,
+
+Danilo
+
+--565c5363901ae7393a5394c3ec8e6afe2323e9d9
+Content-Type: multipart/related;boundary=3dfff14d6c60a36f9e2d8debf4f9d193815b0fb7
+
+--3dfff14d6c60a36f9e2d8debf4f9d193815b0fb7
+Content-Type: text/html;charset=utf-8
+Content-Transfer-Encoding: base64
+
+PGh0bWw+PGhlYWQ+PC9oZWFkPjxib2R5PiAgIDxkaXYgZGlyPSJhdXRvIj5EYW5p
+bG8sIG5vIGRlc2lyZSB0byBjYXVzZSBmcmljdGlvbi4gSSBoYXZlIHNwZW50IGFu
+IGVub3Jtb3VzIGFtb3VudCBvZiB0aW1lIGFuZCBlbmVyZ3kgd29ya2luZyBvbiB0
+aGlzIHByb2plY3Qgd2hpY2ggaGFzIHNwYW5uZWQgbW9yZSB0aGFuIGhhbGYgYSBk
+ZWNhZGUuIEkgd291bGQgYmUgaGFwcHkgdG8gY29udHJpYnV0ZSBpbiB3aGF0ZXZl
+ciB3YXkgaXMgYWxpZ25lZCB0byB0aGUgcHJlc2VudCBnb2FscyBvZiB0aGUgTm92
+YSBwcm9qZWN0LCBpbiBwYXJ0cyB0aGF0IGFyZSBwcmVzZW50bHkgcGxhbm5lZC48
+L2Rpdj48ZGl2IGRpcj0iYXV0byI+PGJyPjwvZGl2PjxkaXYgZGlyPSJhdXRvIj5B
+cnRodXI8L2Rpdj48ZGl2Pjxicj48L2Rpdj4gIDxkaXY+PGJyPjwvZGl2PjxkaXY+
+PGJyPjwvZGl2Pk9uIFN1biwgRGVjIDI3LCAyMDI2IGF0IDU6MjQgUE0sIERhbmls
+byBLcnVtbXJpY2ggJmx0OzxhIGNsYXNzPSIiIGhyZWY9Im1haWx0bzpPbiBTdW4s
+IERlYyAyNywgMjAyNiBhdCA1OjI0IFBNLCBEYW5pbG8gS3J1bW1yaWNoIDw8YSBo
+cmVmPSI+ZGFrckBrZXJuZWwub3JnPC9hPiZndDsgd3JvdGU6PGJsb2NrcXVvdGUg
+dHlwZT0iY2l0ZSIgY2xhc3M9InByb3Rvbm1haWxfcXVvdGUiPiAgT24gVGh1IERl
+YyAyNCwgMjAyNiBhdCA3OjA5IEFNIENFVCwgQXJ0aHVyIFJhc211c3NvbiB3cm90
+ZToKPGJyPiZndDsgS2VybmVsIGdvdmVybmFuY2UgY2FsbHMgZm9yIGp1ZGdpbmcg
+YXJjaGl0ZWN0dXJlIG9uIHRlY2huaWNhbCBtZXJpdCBhbmQKPGJyPiZndDsgY29t
+bXVuaXR5IGJlbmVmaXQgKERvY3VtZW50YXRpb24vcHJvY2Vzcy9jb2RlLW9mLWNv
+bmR1Y3QucnN0LAo8YnI+Jmd0OyBEb2N1bWVudGF0aW9uL3Byb2Nlc3MvMy5FYXJs
+eS1zdGFnZS5yc3QpLCBub3QgdmVuZG9yIFNLVSBib3VuZGFyaWVzLiBBCjxicj4m
+Z3Q7IGJsYW5rZXQgcmVmdXNhbCBmcm9tIGFuIGVtcGxveWVlIG9mIHRoZSB2ZW5k
+b3IgZW5mb3JjaW5nIHRoYXQgcmVzdHJpY3Rpb24KPGJyPiZndDsgd2FycmFudHMg
+b3BlbiB0ZWNobmljYWwgcmV2aWV3IGJ5IHRoZSBicm9hZGVyIERSTSwgVkZJTywg
+YW5kIE5vdmEKPGJyPiZndDsgbWFpbnRhaW5lcnNoaXAuCjxicj4KPGJyPkkgZG8g
+bm90IHBsYW4gdG8gZW5nYWdlIHdpdGggdGhpcyBhbnkgZnVydGhlci4gRm9yIHRo
+ZSByZWFzb25zIGJlbG93LCBJIGRvbid0Cjxicj50aGluayB0aGlzIGlzIGEgZ29v
+ZCB1c2Ugb2YgdGltZS4KPGJyPgo8YnI+SG93ZXZlciwgc2luY2UgdGhpcyBpcyBn
+b2luZyBpbiBhIHF1ZXN0aW9uYWJsZSBkaXJlY3Rpb24sIEkgd2FudCB0byBzYXkg
+YSBmZXcKPGJyPndvcmRzIGZyb20gYSBicm9hZGVyIGtlcm5lbCBtYWludGFpbmVy
+IHBlcnNwZWN0aXZlIHRoYXQgYWxzbyBnb2VzIGJleW9uZCB0aGUKPGJyPk5vdmEg
+cHJvamVjdC4KPGJyPgo8YnI+VGhlcmUgc2VlbXMgdG8gYmUgYW4gZXhwZWN0YXRp
+b24gdGhhdCBtYWludGFpbmVycywgcmV2aWV3ZXJzLCBjb250cmlidXRvcnMgYW5k
+Cjxicj50aGUgYnJvYWRlciBjb21tdW5pdHkgKGhhdmUgdG8pIGVuZ2FnZSB3aXRo
+LCB0ZWNobmljYWxseSBldmFsdWF0ZSBvciBldmVuCjxicj5ldmVudHVhbGx5IGFj
+Y2VwdCBwcm9wb3NhbHMgb3IgY29kZS4KPGJyPgo8YnI+TWFpbnRhaW5lcnMgaGF2
+ZSB0byBjb25zaWRlciBtYW55IGFzcGVjdHMgYmV5b25kIHB1cmUgdGVjaG5pY2Fs
+IGV2YWx1YXRpb24uIEZvcgo8YnI+aW5zdGFuY2UsIGl0IGlzIGltcG9ydGFudCB0
+byBjb25zaWRlciB3aGV0aGVyIGEgY29udHJpYnV0aW9uIGZpdHMgdGhlIHN0YXR1
+cyBvZgo8YnI+YSBwcm9qZWN0LCBhbmQgd2hldGhlciB0aGUgbWFpbnRhaW5lcnMg
+YW5kIGNvcmUgY29udHJpYnV0b3JzIGZpbmQgYSBjb250cmlidXRpb24KPGJyPnZh
+bHVhYmxlIGVub3VnaCwgaGF2ZSB0aGUgY2FwYWNpdHkgdG8gZ3VpZGUgaXQsIGFu
+ZCBhcmUgd2lsbGluZyB0byB0YWtlCjxicj5yZXNwb25zaWJpbGl0eSBmb3IgaXRz
+IGludGVncmF0aW9uIGFuZCBsb25nLXRlcm0gbWFpbnRlbmFuY2UuCjxicj4KPGJy
+PkVzcGVjaWFsbHkgd2hlbiBhIGNvbnRyaWJ1dGlvbiByZWFjaGVzIGEgY2VydGFp
+biBzaXplIGFuZCBjb21wbGV4aXR5LCB0cnVzdAo8YnI+YmVjb21lcyBpbmNyZWFz
+aW5nbHkgaW1wb3J0YW50LCBhcyBtYWludGFpbmVycyBtaWdodCBub3QgZXZlbiBo
+YXZlIHRoZSBjYXBhY2l0eQo8YnI+dG8gbWFpbnRhaW4gdGhlIHByb3Bvc2VkIGNv
+ZGUgdGhlbXNlbHZlcy4KPGJyPgo8YnI+VGhlIG9ibGlnYXRpb24gdG8gY29udmlu
+Y2UgbWFpbnRhaW5lcnMsIGNvbnRyaWJ1dG9ycyBhbmQgdGhlIGNvbW11bml0eSB0
+aGF0Cjxicj5zb21ldGhpbmcgaXMgd29ydGggc3BlbmRpbmcgdGhlaXIgdGltZSBv
+biBpcyBvbiB0aGUgY29udHJpYnV0b3IuCjxicj4KPGJyPkl0IGlzIHRoZWlyIHJl
+c3BvbnNpYmlsaXR5IHRvIHByb3ZlIHRoYXQgdGhleSBjYW4gcHJvZHVjZSBzb21l
+dGhpbmcgdGhhdCBpcwo8YnI+Y29uc2lkZXJlZCB2YWx1YWJsZSBmb3IgdGhlIHBy
+b2plY3QgYW5kIHRoYXQgdGhleSBhcmUgY2FwYWJsZSBhbmQgd2lsbGluZyB0byBk
+bwo8YnI+dGhlIG5lY2Vzc2FyeSB3b3JrIHRvIGVhcm4gdGhlIHRydXN0IG9mIHRo
+ZSBtYWludGFpbmVycyBhbmQgdGhlIGNvbW11bml0eS4KPGJyPgo8YnI+SW4gdGhp
+cyBjYXNlLCB3ZSBhcmUgdGFsa2luZyBhYm91dCBhIHByb3Bvc2FsIHRvIGNvbnNp
+ZGVyIGluY2x1c2lvbiBvZiBhIHByb2plY3QKPGJyPndoaWNoIGlzIG5laXRoZXIg
+YWxpZ25lZCB3aXRoIHRoZSBOb3ZhIHByb2plY3Qgbm9yIF9hbnl3aGVyZSBjbG9z
+ZV8gdG8gdGhlCjxicj5zdGFuZGFyZHMgdGhlIGtlcm5lbCBhbmQgdGhlIE5vdmEg
+cHJvamVjdCBleHBlY3QuIEl0IGlzIHByZXNlbnRlZCBpbiB3aGF0IHJlYWRzCjxi
+cj5saWtlIGFuIExMTS1nZW5lcmF0ZWQgbWFpbCBmcm9tIGFuIGF1dGhvciB3aG8s
+IEFGQUlDVCwgaGFzIG5vdCBwcmV2aW91c2x5Cjxicj5wYXJ0aWNpcGF0ZWQgaW4g
+dGhlIGtlcm5lbCBjb21tdW5pdHkuCjxicj4KPGJyPkNvbnNpZGVyaW5nIHRoZSBh
+Ym92ZSwgbm9uZSBvZiB0aGlzIGlzIGNvbnZpbmNpbmcgaW4gYW55IHdheS4gQW5k
+IGltbWVkaWF0ZWx5Cjxicj5mb2xsb3dpbmcgdXAgYnkgcXVlc3Rpb25pbmcgdGhl
+IGludGVncml0eSBvZiBtYWludGFpbmVycyBhbmQgY29udHJpYnV0b3JzIC0gd2hv
+Cjxicj5oYXZlIHNwZW50IG1hbnkgeWVhcnMgZ3Jvd2luZyBhbmQgaW1wcm92aW5n
+IHRoZSBkcml2ZXIsIHRoZSBlY29zeXN0ZW0gYW5kIHRoZQo8YnI+a2VybmVsIGlu
+IGdlbmVyYWwgLSBhZnRlciByZWNlaXZpbmcgcHVzaGJhY2sgaXMgYSBnb29kIHdh
+eSB0byBidXJuIHRydXN0IGZvcgo8YnI+Z29vZC4KPGJyPgo8YnI+T25lIG9mIHRo
+ZSByZWFzb25zIEkgYXNrZWQgQWxleGFuZHJlIHRvIHN0ZXAgdXAgYXMgY28tbWFp
+bnRhaW5lciBiYWNrIHRoZW4gd2FzCjxicj50aGF0IEkgdHJ1c3QgaGltIHRvIGhl
+bHAgc3RlZXIgdGhlIHByb2plY3QgdG93YXJkcyBiZWNvbWluZyBhIGdvbGQtc3Rh
+bmRhcmQKPGJyPnVwc3RyZWFtIGRyaXZlciwgd2l0aCB0aGUgdXBzdHJlYW0gY29t
+bXVuaXR5J3MgaW50ZXJlc3RzIGluIG1pbmQuIEhpcyBOQUsgaXMKPGJyPmVudGly
+ZWx5IGNvbnNpc3RlbnQgd2l0aCB0aG9zZSBnb2Fscy4KPGJyPgo8YnI+VGhhbmtz
+LAo8YnI+RGFuaWxvCjxicj48L2Jsb2NrcXVvdGU+PC9ib2R5PjwvaHRtbD4=
+--3dfff14d6c60a36f9e2d8debf4f9d193815b0fb7
+Content-Type: application/pgp-keys; filename="=?utf-8?B?cHVibGljS2V5IC0gYXJ0aHVyQHZncHUuaW8gLSAweDlFRkMxQzAyLmFzYw==?="; name="=?utf-8?B?cHVibGljS2V5IC0gYXJ0aHVyQHZncHUuaW8gLSAweDlFRkMxQzAyLmFzYw==?="
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="=?utf-8?B?cHVibGljS2V5IC0gYXJ0aHVyQHZncHUuaW8gLSAweDlFRkMxQzAyLmFzYw==?="
+
+LS0tLS1CRUdJTiBQR1AgUFVCTElDIEtFWSBCTE9DSy0tLS0tCkNvbW1lbnQ6IGh0
+dHBzOi8vZ29wZW5wZ3Aub3JnClZlcnNpb246IEdvcGVuUEdQIDIuOC4wCgp4ak1F
+Wk56UmRoWUpLd1lCQkFIYVJ3OEJBUWRBbTByeU5lL05KRzVKTnFGQ0h6aHE0K2Nw
+aXZoM3Uvb0xwTElUCkFhL3Y2Z3JOSDJGeWRHaDFja0IyWjNCMUxtbHZJRHhoY25S
+b2RYSkFkbWR3ZFM1cGJ6N0NqQVFRRmdvQVBnV0MKWk56UmRnUUxDUWNJQ1pDV2NJ
+Q0wwR1RVSEFNVkNBb0VGZ0FDQVFJWkFRS2JBd0llQVJZaEJKNzhIQUxtNTBPbgov
+RThzUjVad2dJdlFaTlFjQUFCZUZnRUF6c0NWOFVubG5NUTBPd1oreDlPVFBsZFhw
+ZWZGcGd4MG5TVnphQ3JkCmtoVUEvamFYNnhrZ1pFVmFTN2h2cXlUcXg5bkNmaFZE
+dWlkVUk3VnBQTW1UM0hFTnpqZ0VaTnpSZGhJS0t3WUIKQkFHWFZRRUZBUUVIUU0z
+b3M3K2RxRk5qRFgwS0tTK3BhZ0NpK0JRVkRWY21MSnhSZnJQYzY5bzBBd0VJQjhK
+NApCQmdXQ0FBcUJZSmszTkYyQ1pDV2NJQ0wwR1RVSEFLYkRCWWhCSjc4SEFMbTUw
+T24vRThzUjVad2dJdlFaTlFjCkFBQzc0QUVBK2VIU0F1S2FhWHF5V2pIWGFkVFVH
+cmFHdjk4RFBqT0U5WEJjdDdsbzNZOEJBSk1qV2RQQXFRNFAKKzJxdHR1UVhNdnox
+enoyVVY5SDhqbFhqc2JreCtnZ0kKPUoyR0kKLS0tLS1FTkQgUEdQIFBVQkxJQyBL
+RVkgQkxPQ0stLS0tLQ==
+--3dfff14d6c60a36f9e2d8debf4f9d193815b0fb7--
+
+--565c5363901ae7393a5394c3ec8e6afe2323e9d9--
+
+--758e825570c34d7ab05860efd34e1f89c1aee99d--
+
+--------6382195f32b7d882f311b93f2f9e91f74f3ac2394ba857229fe78d510d0b9e38
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+wnUEARYIACcFAmszHMQJEJZwgIvQZNQcFiEEnvwcAubnQ6f8TyxHlnCAi9Bk
+1BwAABssAQDAMKB3vaZRJxuqzGcBWYOC6V1chqZvFvLjj3TUh5u6FgD7BArR
+Irb7pZLtvsVo64ej0C4zbGuQ7TK1yoLGuVOQEQo=
+=otM5
+-----END PGP SIGNATURE-----
+
+
+--------6382195f32b7d882f311b93f2f9e91f74f3ac2394ba857229fe78d510d0b9e38--
 
