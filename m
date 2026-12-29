@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31358606A31F
-	for <nouveau@archiver.kernel.org>; Tue, 29 Dec 2026 20:37:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 374C4606A31F
+	for <nouveau@archiver.kernel.org>; Tue, 29 Dec 2026 20:37:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+8yCa6G
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FCHezQL+
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 14D4210F91D;
-	Tue, 29 Dec 2026 20:36:59 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 141AD10F90F;
+	Tue, 29 Dec 2026 20:37:04 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 0E33040AE8;
+	by kara.freedesktop.org (Postfix) with ESMTP id 7AE94404F3;
 	Tue, 29 Dec 2026 20:36:43 +0000 (UTC)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1798576602;
- b=ekxaABIMJpvIUFEFEXfGrfFOQKGKCG0xd2WmE68rB8jL1r8w3C5yVKW43nxbU+tgBKPRF
- EegPhBltRXb33+M3kuU8sFT758Q5345ip8P0AbQ/FLbUwKsBDJINuHOJ0N2R/1gjWKyGygG
- o9+dpVuNa/mZ0uTxTkYYB2JZKcjX34Xc+xT1VoROvrsxFO2ZcY3tvo4DLqZclueL4OmIsbD
- BBwkv4CaUQOH3I5ombT+gEnUM6t4nJ1y0NVINuH+YMTCCU9gWVjlBfsKXtigRu9RvjxtvU3
- gi5tNN2GiRjlOYZ5SRxwQSVC1/oZcEdUkD2Vkix9TVtQaZ/EGXc0xR8DTG9Q==
+ s=20240201; t=1798576603;
+ b=pEsEyczHbxC5m0sY9lWHR3OWPN/X2fNvBVU6xIV6fyEGqJab7TRlzhdA3netmgwZpYGzM
+ AWYi0treKKaTHOWZILRibg14JqQwpBy7sq2vJw9bY6IZ/M6y9ilIkImQXR8CHvjyxl865pb
+ NOyMbZB/0LsWJRvaiUMpYe/IJYoqDN6YPI3JRu1eFcZAWa+aVe+GKDFsrFwfJDzs7mxCbyQ
+ 0zoLzTVRfDCHxQxPL0JNkPw+dO5phdKTBS4MoLCXNrw9WYUyA7UU/SDa8C96Cpodc4PqD6q
+ Q2+dNaOmYTqyvMBNtbxdcvmimIKqaSd6ZULWUAN02QoBkVd5eBPTompM21iw==
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1798576602; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1798576603; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=N+DDkFSNqunWNYPMc/t172bULQkRnjUnGe4K07PeFas=;
- b=rkyRVXAO6V9nkE25wtPxV/fkEHv9zW4ZvcnwNnyuugaBt4E1iYyg3gFmEfEbAYYSlNW8H
- o/aYzccOsDqD1kZyD35CC3RB6nNjXhedGDtGpMx2OaKJZSaUK3I1G1cR9nbuVG6T8ZycbuH
- FBZpCTooxA3bpq+AMJP1aLIjFabsdmJqrs6zvZfEa2d/qDY482/oFgaQXsEIzg661MiMOwh
- CvA1B+6xKolHfRzn4mZX8EzwJderf/P2OgOGGiLHIWmbXYbthP8fpVozNQo2YGzr2pG7tez
- 1m9y0+5xDtx68VMbEjHT+AHSwLy9guEz5oTnNpvIuCMOuzaylQ/TvDmDhM4A==
+ bh=6p8J5c6UkKoa8RvJSrk75IF/WiFH75UxY3TCNKM8ECA=;
+ b=XX+zQ9ZRtLbac8TobAF9tmrzhvqbF1Xa+UKAmRFlRoAgwDzHLaDW56AErqRlt7kbUOBfH
+ KJP6ToJxv3rmS4aEKrz/Yqx7qjSeeLkbJEUs/39cabPovh+zj/FL53zy+86XIYb6oUxxr1e
+ doPndgwapjVKidQfDQGUBNUUN94aXJ1R9mgTKXEzZZ0owqbGWlA7DZGjvG/azRYXt8tEwiu
+ CRPfqsBq8p04c8kXJYOXcinAVEj9Ki9J95rl8nWVcBKUFSDNkhZ6EGGVVF2jz/FfyeKz5W4
+ +6sZ6fbUR1DYpmqFfYTMTaAUsC8ngh4ZGE9bPPN/fLo2lWNeBgmKpqYV9Zcg==
 ARC-Authentication-Results: i=2; mail.freedesktop.org;
  dkim=pass header.d=kernel.org;
  arc=pass;
@@ -41,33 +41,33 @@ Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
  arc=pass;
  dmarc=pass (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id C931E4045E
-	for <nouveau@lists.freedesktop.org>; Tue, 29 Dec 2026 20:36:37 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id C08D510F8D7;
+	by kara.freedesktop.org (Postfix) with ESMTPS id 192E64045E
+	for <nouveau@lists.freedesktop.org>; Tue, 29 Dec 2026 20:36:38 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id ED90110F8D9;
 	Tue, 29 Dec 2026 20:36:32 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8F1F944627;
+	by tor.source.kernel.org (Postfix) with ESMTP id 5F950618A3;
 	Tue, 29 Dec 2026 20:36:32 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798576592;
-	b=GiAEcQDgnqoc/oeymxmFLOBRxRZq0Qx76ybWGUdtqEpY8aJw81Afp9qvoN4hnJRHAppk
-	 bTfw1RsI5VvqVaC3AYRLHpXZg7dYUiJqxQaqXA9c8IqjVKs7ng1XgUmUv9ngWA7U/ZlmU
-	 OHho0bBC3uhjpgqTQIJ9BrD7y1+fE6i/RJtVbHXqCqqNrSIG00U2lzxVSrlYU5bAbcxRR
-	 oqcvPhNV8p1AXPZ3J/ycWzmTf0QHbrxVU5AqGum08UBx2kzmAZGWKHqD9SvkmsrXVS31y
-	 LIez2o0gTE+mVQaHwvUpbsnc4HiobxUu/mIDFKsBR7LUxNNLzbXOfuGsjgQrw09zbVA==
+	b=LtlM7uIkEVIXwKENi8c5TkaRjyZ//inGLvL8AxWzZw2bSq8yxB1ZZR2dF6eKAUsADycI
+	 hyI+kZDFpUENm+7e/KL4iniixZtiemaF7RDYDsFOnCQPtFLXB1jL8GvlQL10ox0+Ay2OD
+	 v+uU8tJSa9+Md5RH6gEDmUB53eX0PrpxKlSX/lhn5WeYxrhgVsJUqjc3/4USqjLklopkS
+	 l/3VZ9VVPLk1xdGPn2q9reAU8xjoR1EzrZO16cbMzuRJ0kVHKVC+gTBKWsPy675Fhp+Ig
+	 32RXdRnbj8zbbt0J6T77f3sqtSINJO24QOYIeTtV0cJejdokUZYxGWCQdJ354nQmBDw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798576592;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=N+DDkFSNqunWNYPMc/t172bULQkRnjUnGe4K07PeFas=;
-	b=NniVyRPZHxQ0dKR5vNGRWdxeuChVZyHbQP4LjEvgzKIcl5ZNdhgUnz6kPn3fqA3QeHvs
-	 yosfaCDuLk+tACs1AszZKGD69pXqLHrvLS65EvWsOTy7F7AeM4jxlEwOWgXuxA5WyWnnC
-	 vE3nJaU2t8ywTnoAZiBTOMH+0Lt0r8FyGX9cvZu+rbjgSdYXfQ8X6xVVSVWNFvMViG68D
-	 EQIBwMFv3SUnAewRjU0Ju7oUlPDPajG0oUfVEsjyPCYLJvMjGHUqE4KaGm3w+EdBOQ2Kz
-	 xS5jXnAnUcKpACtwglafWqYUXCXHAizCvTU/J0UtWaAj1xKLrVLXPDG518OWEJ352xA==
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=6p8J5c6UkKoa8RvJSrk75IF/WiFH75UxY3TCNKM8ECA=;
+	b=Y0VLi1Fht81pbSRs1kOIuGat3TInWwvFHbdomOcGsY+sWdAPEnjkdi8vqSbcjdQEym9x
+	 dN4vdvE6y0xq9ImpBUfpIMx+YH6iE74tilxLI74RGWUUPsm2JaDnaWmEr+aXFMKXwHan6
+	 iIwtV/sNCU0hGLHD8380WUoOjppcMf+23wj6qeirgwZkJqKsatAArh/fU/wrpmb4Y1Dvg
+	 /l/I4pwbxz3cS3ZeMNJf9yNoqgIfcEPP/VOjwtMQ9uAxZXM7SAJApoQ5auW9mPB18oAhg
+	 AXRlwC58NnaHjQPUF4ovDuzgB9UDYd38wUmgbkZBy9HePWm/Qzi+zwOejEcTX35RkAQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org;
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
@@ -75,51 +75,55 @@ Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
  SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1A3F71F000E4;
-	Tue, 29 Dec 2026 20:36:31 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 70F5D1F000D9;
+	Tue, 29 Dec 2026 20:36:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798576592;
-	bh=N+DDkFSNqunWNYPMc/t172bULQkRnjUnGe4K07PeFas=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=e+8yCa6GQmTc2bQFBEbMIAJ2p+WIIDFC69QBfynOvaEHl11FkNRScFHQ2AIRhJFFy
-	 BnXUIVoZ9ZYd+8wRgMzCIvrCuSxiNAavIx3pcKMEaFkmrVBfoxKnrkMmj1VcheEjJw
-	 AZgnEGrL7WgBStuER6Jvs3FFwTCKR8SM96CeqJaD5yy70d7G05y7tKfhBD5AvOiXpO
-	 +1Py9CVmSjpQEXedGyBZM66tjnvYpRG1XT0QQKGi+57VKhdQOoL+bY0kFw8B6k15v0
-	 l92qgFwE1t2D0HnYVPk5MffAn/QxyjHV2XudXHJh/pCZKHlhnvQ8VhbDegoHt8Z4AK
-	 wKUaiFAZfskCA==
+	bh=6p8J5c6UkKoa8RvJSrk75IF/WiFH75UxY3TCNKM8ECA=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=FCHezQL+R7gsJ3NHDgFjRHosOM/HCHU80BIW36syLiqVuX/GwBxlX+u7ZDRhy48ms
+	 wCZ2je/Pq7gAQpHosIA0xbNh8Ot/HtEi0b7AN/u/yIxU4zvy2Kr3LOHy0nLAjxYSVV
+	 d6EAnrkmg0on51v0vYjJ4ovZrZn9tieZEydvXB1BXu0S0U70oOAWpf2DDjQxi7Zeuv
+	 rd1ymn15QQGyYiXT2u4KaWvZGJ5RSP2o7sYt97MwhB7XwOQO7gwjnL5ezvwYadcwX8
+	 +9+08wrElqay9l4ApcmU/YI589pET2D16g+pxVzI2mjYldbQlHE6RXJtZRuxSsXMZA
+	 9AVTJadMCP8Nw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 95776588C6;
-	Tue, 29 Dec 2026 20:36:30 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E1FF1588B2;
+	Tue, 29 Dec 2026 20:36:28 +0000 (UTC)
 From: "David R. Hedges via B4 Relay"
  <devnull+linuxdev844.thelittleman.net@kernel.org>
-Date: Tue, 29 Dec 2026 14:36:31 -0600
-Subject: [PATCH v2 6/6] drm/nouveau/dp: restart an active link when the
- sink reasserts HPD
+Subject: [PATCH v2 0/6] drm/nouveau: recover DP links the sink drops after
+ waking
+Date: Tue, 29 Dec 2026 14:36:25 -0600
+Message-Id: <20261229-nouveau-dp-relink-v2-0-7dd29fe01bb8@thelittleman.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-nouveau-dp-relink-v2-6-7dd29fe01bb8@thelittleman.net>
-References: <20261229-nouveau-dp-relink-v2-0-7dd29fe01bb8@thelittleman.net>
-In-Reply-To: <20261229-nouveau-dp-relink-v2-0-7dd29fe01bb8@thelittleman.net>
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32Q20rEMBCGX6Xk2kgyTdu0iPgeshc5TG3cbboma
+ VGWvrtp1gtB8PKH//DN3EjE4DCSobqRgJuLbvFZwENFzKT8G1JnsybAoOWc1dQv64ZqpfZKA16
+ cP1PZG2nl2AqhOMm5a8DRfZbO19Ndx1W/o0lH0Y8j4Meax9LdRmaMUZWxoXoqWwD9763SSDegj
+ GorTcc6oWyPL2nKECldcFb+0WN6Pvq1ikjNMs8uDVWDum55bVojOz1qIXK86RppGXCFCLIG1gJ
+ ocrBOLqYlfJV3bLyg/XP5xjNOhygz0MhRqj845LTv+zdM6y/sZQEAAA==
+X-Change-ID: 20261103-nouveau-dp-relink-89c8d8f644a1
 To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
  Jani Nikula <jani.nikula@intel.com>, Ben Skeggs <bskeggs@nvidia.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798576588; l=8816;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798576588; l=12213;
  i=linuxdev844@thelittleman.net; s=20261103; h=from:subject:message-id;
- bh=Se6ay7nPspO316WjIn+AtGlwkHTS+M4fNwSqIvDDjH0=;
- b=c0ZC7x4VYtAxKdBWwBloRR2Wp+Iwg0q//pI6Z9+5H6GaDbSqHSoL6X9HzbHngHOYRoYUutxrw
- e6rbeStJVC1AXLJfs4quOd0W4Zzf+t1rPnEKmj4c28FiHA/I1YTWHic
+ bh=PWe0X96E6OKfTF+LIsaNDVQcGoW6GTo346KXK5YY/X4=;
+ b=HZwOpI3yll5Kz+tp2M6dfk44xGGVQM10MI6WbeBp+Tg+B1NxowPA+zPPNBiK0JEvfBuwKgGRU
+ b7Ll/EKXsrRCWD2iWZ4gid3zuRTiAGT4w+UwnbEFNVsidzAWhwROwae
 X-Developer-Key: i=linuxdev844@thelittleman.net; a=ed25519;
  pk=Cynzuei/w0GLdh3LuNJdvH7aaszLrHSxY5UyujS7l+g=
 X-Endpoint-Received: by B4 Relay for linuxdev844@thelittleman.net/20261103
  with auth_id=1397
 X-Original-From: "David R. Hedges" <linuxdev844@thelittleman.net>
-Content-Transfer-Encoding: 7bit
-Message-ID-Hash: 7IPIX4O353BOUU6FNQKSIB6ARR4AK7V5
-X-Message-ID-Hash: 7IPIX4O353BOUU6FNQKSIB6ARR4AK7V5
+Message-ID-Hash: QL6YGVAJWETQQSQZZZQMHMFFKDBTLR6T
+X-Message-ID-Hash: QL6YGVAJWETQQSQZZZQMHMFFKDBTLR6T
 X-MailFrom: devnull+linuxdev844.thelittleman.net@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
@@ -128,15 +132,16 @@ X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
 CC: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
  linux-kernel@vger.kernel.org,
  =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?= <frederic.mahe@cirad.fr>,
+ stable@vger.kernel.org, sashiko-bot <sashiko-bot@kernel.org>,
  "David R. Hedges" <linuxdev844@thelittleman.net>
 X-Mailman-Version: 3.3.10
 Precedence: list
 Reply-To: linuxdev844@thelittleman.net
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/7IPIX4O353BOUU6FNQKSIB6ARR4AK7V5/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/QL6YGVAJWETQQSQZZZQMHMFFKDBTLR6T/>
 Archived-At: 
- <https://lore.freedesktop.org/20261229-nouveau-dp-relink-v2-6-7dd29fe01bb8@thelittleman.net/>
+ <https://lore.freedesktop.org/20261229-nouveau-dp-relink-v2-0-7dd29fe01bb8@thelittleman.net/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -144,223 +149,240 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: "David R. Hedges" <linuxdev844@thelittleman.net>
+With nouveau on a GA102 (GSP-RM 570.144) driving an IGM L28TN4K at
+3840x2160@60 over DP, the monitor shows "No input signal" after DPMS
+off/on, after S3 resume and after a cable replug, and stays dark until
+the cable has been replugged, often several times [1].  The
+proprietary driver doesn't have the problem.
 
-When a DP sink drops HPD for longer than an IRQ_HPD pulse, it may have
-reset its end of the link.  nouveau handles the unplug and plug by
-re-running connector detection and sending hotplug events, but if the
-same display comes back, userspace sees nothing that needs a modeset
-and leaves the CRTC as it was.  Nothing trains the link again, and the
-sink is left without a picture.
+drm.debug shows the same sequence every time:
 
-That's what happens with an IGM L28TN4K on a GA102 (GSP-RM 570.144)
-after waking it from DPMS off.  If the link is trained before the
-monitor has finished waking up, training succeeds at 4 x HBR2, but
-about two seconds later the monitor raises IRQ_HPD and shows "No input
-signal", and two seconds after that it drops HPD briefly and reasserts
-it.  The link status read on the IRQ_HPD is 77 77 01 03 (DPCD
-0x202-0x205: all lanes locked, interlane-aligned, sink in sync), and
-DP_SET_POWER still reads D0 once HPD is back, so there's nothing to
-check that would show the problem.  Whenever the IRQ_HPD came before
-link training instead, the picture came up normally.  The same happens
-after replugging the cable and after resuming from S3, and the screen
-stays dark until the cable is replugged, often several times.
+ - the wake modeset trains the link at 4 x HBR2 without error;
+ - about 2s later the monitor raises IRQ_HPD, with its link status
+   reporting all lanes locked and aligned and the sink in sync;
+ - about 2s after that it drops HPD for under a second and reasserts
+   it;
+ - nouveau reports a disconnect and a reconnect, mutter sees the same
+   monitor and mode and doesn't modeset, and nothing trains the link
+   again.
 
-When a plug or unplug event leaves a DP connector connected while it
-still drives an active CRTC, restart the link with a modeset, using
-the restart added for lost links on GSP-RM, on any GPU.  NVIDIA's own
-DisplayPort library does the equivalent:
-ConnectorImpl::notifyLongPulseInternal() calls assessLink(), which
-retrains the link, for an SST sink that's still connected.  i915, by
-contrast, only retrains on hotplug if the link status says the link is
-bad.  With this applied, the monitor above comes back four to five
-seconds after being woken, replugged or resumed.  On resume,
-nouveau_display_hpd_resume() schedules the HPD worker without any
-events, so this doesn't add a restart to the resume modeset.
+Whenever the IRQ_HPD arrived before link training instead, the picture
+came up.  The monitor apparently needs the link trained after it has
+finished waking, and drops HPD to ask for that.  NVIDIA's DisplayPort
+library retrains the link on every long HPD pulse from a connected SST
+sink (notifyLongPulseInternal() calls assessLink()), which would
+explain why the proprietary driver copes.
 
-Switched on with its power button, which it reports only as a plug
-event, the same monitor first advertises DPCD 1.1 and HBR, which can't
-carry the 3840x2160@60 mode its CRTC still has.  The restart then fails
-atomic check, link-status is set to BAD, and userspace, which gets a
-hotplug event, picks a mode that fits.  About a second later the
-monitor drops and reasserts HPD with its full capabilities, and
-userspace goes back to 3840x2160@60.
+Getting there takes several changes:
 
-Only restart a link that the connector's DP encoder is driving, to a
-sink that is still detected as DP.  On a DP++ connector, a sink behind
-a passive HDMI or DVI adapter is driven through the TMDS encoder, and
-when one kind of sink replaces the other, the CRTC's state still routes
-it through the old encoder: drm_atomic_helper_reset_crtc() doesn't
-update connector routing.  Both are left to userspace and the hotplug
-event.
+ - 5 makes the IRQ_HPD link check work on nv50+ again.  It has done
+   nothing since v6.7: the DP encoder it relies on is cached before the
+   encoder is attached to the connector, so the cached pointer is
+   always NULL.
+ - Retraining an active link in place, which that link check then
+   does, isn't safe on GSP-RM.  NVIDIA's library wraps it in SOR flush
+   mode, which nouveau doesn't implement, and an in-place retrain here
+   left artefacts and hung the display engine at the next modeset.  4
+   makes GSP-RM restart a lost link with a full modeset instead, using
+   drm_atomic_helper_reset_crtc(), as i915 does.  Without GSP-RM, links
+   are still retrained in place.
+ - 6 restarts the link the same way when a DP sink reasserts HPD while
+   its CRTC is still active, since userspace won't modeset if nothing
+   about the display has changed.  This is what brings the monitor
+   back.  In case a sink drops HPD every time its link is trained,
+   restarts stop after five in quick succession.
+ - 2 and 3 deal with a sink whose capabilities have dropped below what
+   the mode needs, or are unknown because it stopped answering AUX.
+   Switched on with its power button, this monitor first advertises
+   DPCD 1.1 and HBR only, and while switched off it keeps HPD asserted
+   without answering AUX.  Enabling the output in either state hung the
+   display engine.  2 rejects modesets the link can't carry.  3 handles
+   a plain DPMS on, which mustn't fail atomic check, by leaving the SOR
+   detached, setting link-status to BAD and sending a hotplug event.
+ - 1 is a fix for an older problem that Sashiko found in this code in
+   its review of v1: nouveau_display_fini() leaves the DP IRQ work
+   running, which can then outlive suspend and, on unload, the
+   encoders it uses.
 
-A sink that dropped HPD every time its link was trained would have the
-link restarted for ever, so stop after five restarts that each came
-within ten seconds of the one before, until ten seconds have passed
-without one.  If userspace has already responded to a hotplug event
-with a modeset of its own by the time the HPD worker runs, the link is
-restarted a second time, which costs another brief blank but is
-otherwise harmless.
+2-4 have to go in no later than 5.  Only 1 is tagged for stable.  5 has
+Fixes: tags, as it fixes a regression, but it switches on code that
+hasn't run since v6.7 (and, for the MST atomic check, ever), so I'd
+rather it wasn't backported until it has been in a release.
 
-Closes: https://gitlab.freedesktop.org/drm/nouveau/-/work_items/515
-Signed-off-by: David R. Hedges <linuxdev844@thelittleman.net>
+This is based on drm-misc-next plus v2 of "drm/nouveau: GSP DP control
+call fixes and three KMS fixes" [2], which is meant for
+drm-misc-fixes.  6 builds on the last patch there.
+
+I'd welcome opinions on:
+
+ - 6 restarts the link on every long HPD pulse while the CRTC is
+   active, without consulting the link status, because here the link
+   status looks fine throughout.  Is that acceptable for all sinks, or
+   would you rather have it behind a quirk?
+ - 3 leaves the head running with no SOR attached when there is
+   nothing to train.  That avoided the hang here, with and without
+   GSP-RM, but the head produces no vblanks in that state, so every
+   commit waits out the 2s window timeout ("wndw-0: timeout") until
+   the sink is back.  Is there a better way to park the head, and is
+   this safe on every display generation?
+ - mutter doesn't read link-status.  It recovers here because the probe
+   drops the modes the link can't carry and it gets a hotplug event;
+   with a sink whose mode list doesn't change, it would stay dark until
+   the next hotplug.  Like i915, nouveau never sets link-status back to
+   GOOD itself, so a link that 4 or 6 restarts successfully after an
+   earlier failure stays BAD until userspace commits GOOD.
+
+Testing of v1, on the GA102 above with Ubuntu's 7.3.0-9-generic kernel
+and nouveau built from v7.3 plus this series and [2], with
+drm.debug=0x106:
+
+ - DPMS off/on, cable unplug/replug, and suspend/resume (S3): the
+   monitor goes through the IRQ_HPD and HPD sequence above, and the
+   picture comes back four to five seconds after the wake, replug or
+   resume, once the link has been restarted;
+ - power button off/on: the restart is rejected, as the monitor first
+   advertises 4 x HBR only; link-status goes BAD, mutter switches to a
+   lower mode, and about two seconds later it's back at 3840x2160@60;
+ - monitor switched off with its power button, screen blanked and then
+   woken while it was still off: the DPMS on succeeds with the output
+   left detached and link-status BAD, nothing hangs, and the picture
+   comes back as above once the monitor is switched on;
+ - resolution and refresh rate changes before and after a recovery
+   work;
+ - none of this logged a warning, a display engine hang or a failed
+   link restart, and the restart limit was never reached.
+
+Testing of v2, built the same way on 7.3.0-11-generic, with
+drm.debug=0x106, over twelve days of normal use and then the tests
+above again:
+
+ - 22 DPMS wakes and three S3 resumes: each time, the monitor raised
+   IRQ_HPD, dropped HPD for 0.65s about 3.7s after the wake, and the
+   link was restarted 4.3 to 4.5s after the wake; the picture came
+   back every time without touching the cable.  A cable replug went
+   the same way;
+ - power button off/on, and the monitor switched off when the screen
+   wakes: as for v1, with link-status now set by the HPD worker when
+   the restart fails atomic check (4);
+ - monitor switched off across S3: the resume completes, training the
+   link fails while the monitor is off, GNOME turns the output off
+   once it finds the monitor disconnected, and switching the monitor
+   on brings the picture back as for a replug.  HPD was already low
+   at the resume, which leaves the link rates nouveau had cached, so
+   the restored state passed atomic check even without 2's v2
+   change; I haven't reproduced the resume case that change is for;
+ - resolution and refresh rate changes work;
+ - nothing logged a warning, a display engine hang or a failed link
+   restart, and the restart limit was never reached.  The only GSP
+   errors were failed AUX transfers and one failed link training,
+   while the monitor was switched off.
+
+With GSP-RM disabled (nouveau.config=NvGspRm=0), which runs the GA102's
+display through nvkm's own code, everything above apart from suspend
+behaves the same.  Suspend hangs that way on this machine whether or
+not this series is applied (screen off, the system still running but
+unresponsive; tried with the series on 7.3.0-9 and with Ubuntu's
+nouveau on 7.3.0-10), so it wasn't tested without GSP-RM.
+
+Both series build with W=1 on drm-misc-next at every commit, with no
+new W=1 or sparse warnings.  checkpatch --strict is clean.
+
+Frédéric Mahé tested parts of v1 on a Quadro 600 (GF108, without
+GSP-RM) [3]: a user-defined mode the link couldn't carry, and a mode
+set on a forced-on connector whose sink didn't answer AUX, crashed
+the kernel with a divide error in nv50_disp_super_2_2_dp() without
+the series, and failed atomic check with it; DPMS off/on still
+worked.
+
+Not tested: other GPUs that predate GSP-RM, although running the
+GA102 without GSP-RM covers the same display code, except for the
+in-place retrain on link loss, which this monitor never triggered;
+MST hubs (5 enables drm_dp_mst_root_conn_atomic_check() for
+MST-capable ports); DP on a PIOR; DP++ ports with HDMI or DVI
+adapters; audio; and eDP.
+
+This series was developed with the help of Claude Code (Claude Opus
+5.5).  It analysed the kernel logs, read the nouveau, DRM and NVIDIA
+open-gpu-kernel-modules sources, drafted the patches and changelogs,
+and ran the build and checkpatch checks.  Sashiko reviewed v1.  I
+provided evidence and direction, reviewed changes, and ran the
+hardware tests described here.
+
+[1] https://gitlab.freedesktop.org/drm/nouveau/-/work_items/515
+[2] https://lore.kernel.org/all/20261229-nouveau-dp-fixes-v2-0-bd8c7074ad9e@thelittleman.net/
+[3] https://lore.kernel.org/all/20261123163407.637423-1-frederic.mahe@cirad.fr/
+
 ---
- drivers/gpu/drm/nouveau/nouveau_connector.h |  5 ++
- drivers/gpu/drm/nouveau/nouveau_display.c   | 78 +++++++++++++++++++++++------
- 2 files changed, 67 insertions(+), 16 deletions(-)
+Changes in v2:
+- New patch 1: cancel the DP IRQ work in nouveau_display_fini()
+  (reported by Sashiko).
+- 2: don't reject drm_atomic_helper_resume() restoring the state saved
+  on suspend, which would leave every output dark (Sashiko).  Mention
+  the divide error Frédéric Mahé hit without GSP-RM, and add his
+  Tested-by for v1, which that change doesn't affect [3].
+- 3: don't enable audio on an output left detached; nouveau_dp_train()
+  clears dp.lt.nr before it starts; cancel the link-status work when a
+  later enable trains the link, and on suspend and unload (Sashiko).
+- 4: when a restart fails atomic check, set link-status under the
+  connection mutex before sending the hotplug event, instead of from
+  the work item, so userspace can't see the HPD worker's event first
+  (Sashiko).
+- 5: cache DP encoders on PIORs too (Sashiko).
+- 6: only restart a link driven by the connector's DP encoder, to a
+  sink still detected as DP, as reset_crtc() doesn't reroute a DP++
+  connector whose sink changed type (Sashiko).
+- Rebased onto current drm-misc-next and v2 of [2]; drop the
+- Link to v1: https://patch.msgid.link/20261103-nouveau-dp-relink-v1-0-7ee88c7f1e8a@thelittleman.net
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_connector.h b/drivers/gpu/drm/nouveau/nouveau_connector.h
-index 74ed76a40555..d76d96fc4543 100644
---- a/drivers/gpu/drm/nouveau/nouveau_connector.h
-+++ b/drivers/gpu/drm/nouveau/nouveau_connector.h
-@@ -135,6 +135,11 @@ struct nouveau_connector {
- 	struct nvif_event irq;
- 	struct work_struct irq_work;
- 	struct work_struct link_bad_work;
-+	/* Recent link restarts, see nouveau_display_relink() */
-+	struct {
-+		unsigned long last;
-+		unsigned int count;
-+	} relink;
- 
- 	struct drm_dp_aux aux;
- 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_display.c b/drivers/gpu/drm/nouveau/nouveau_display.c
-index ae4f1dfe6380..0b99c8b4de19 100644
---- a/drivers/gpu/drm/nouveau/nouveau_display.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_display.c
-@@ -418,16 +418,44 @@ nouveau_display_hpd_resume(struct nouveau_drm *drm)
- 	schedule_work(&drm->hpd_work);
- }
- 
-+/* A sink that responds to link training by dropping HPD would otherwise have
-+ * its link restarted for ever.  Stop after a few restarts that each came soon
-+ * after the one before, until things have been quiet for a while.
-+ */
-+#define NOUVEAU_RELINK_MAX	5
-+#define NOUVEAU_RELINK_QUIET	(10 * HZ)
-+
-+static bool
-+nouveau_display_relink_allowed(struct drm_connector *connector)
-+{
-+	struct nouveau_connector *nv_connector = nouveau_connector(connector);
-+	unsigned long now = jiffies;
-+
-+	if (time_after(now, nv_connector->relink.last + NOUVEAU_RELINK_QUIET))
-+		nv_connector->relink.count = 0;
-+	nv_connector->relink.last = now;
-+
-+	if (nv_connector->relink.count++ < NOUVEAU_RELINK_MAX)
-+		return true;
-+
-+	if (nv_connector->relink.count == NOUVEAU_RELINK_MAX + 1)
-+		NV_WARN(nouveau_drm(connector->dev),
-+			"%s: link restarted %d times in quick succession, giving up\n",
-+			connector->name, NOUVEAU_RELINK_MAX);
-+	return false;
-+}
-+
- /* Restart the pipe driving @connector with a full modeset, so that its link is
-  * trained again along with everything else.
-  */
- static void
- nouveau_display_relink(struct drm_connector *connector)
- {
-+	struct nouveau_connector *nv_connector = nouveau_connector(connector);
- 	struct drm_device *dev = connector->dev;
- 	struct drm_modeset_acquire_ctx ctx;
- 	struct drm_crtc *crtc;
--	bool link_bad = false;
-+	bool counted = false, link_bad = false;
- 	int ret;
- 
- 	drm_modeset_acquire_init(&ctx, 0);
-@@ -436,28 +464,37 @@ nouveau_display_relink(struct drm_connector *connector)
- 	if (ret)
- 		goto out;
- 
-+	/* Only restart a link that the connector's DP encoder is driving. */
- 	crtc = connector->state->crtc;
--	if (!crtc)
-+	if (!crtc ||
-+	    connector->state->best_encoder != to_drm_encoder(nv_connector->dp_encoder))
- 		goto out;
- 
- 	ret = drm_modeset_lock(&crtc->mutex, &ctx);
- 	if (ret)
- 		goto out;
- 
--	if (crtc->state->active) {
--		drm_dbg_kms(dev, "[CONNECTOR:%d:%s] restarting link\n",
--			    connector->base.id, connector->name);
--		ret = drm_atomic_helper_reset_crtc(crtc, &ctx);
-+	if (!crtc->state->active)
-+		goto out;
- 
--		/* The sink may now advertise less than the mode needs.  Mark
--		 * the link bad while holding the connection mutex, as
--		 * drm_connector_set_link_status_property() would, so that it's
--		 * done before any hotplug event goes out.
--		 */
--		if (ret == -EINVAL) {
--			connector->state->link_status = DRM_LINK_STATUS_BAD;
--			link_bad = true;
--		}
-+	if (!counted) {
-+		if (!nouveau_display_relink_allowed(connector))
-+			goto out;
-+		counted = true;
-+	}
-+
-+	drm_dbg_kms(dev, "[CONNECTOR:%d:%s] restarting link\n",
-+		    connector->base.id, connector->name);
-+	ret = drm_atomic_helper_reset_crtc(crtc, &ctx);
-+
-+	/* The sink may now advertise less than the mode needs.  Mark the link
-+	 * bad while holding the connection mutex, as
-+	 * drm_connector_set_link_status_property() would, so that it's done
-+	 * before any hotplug event goes out.
-+	 */
-+	if (ret == -EINVAL) {
-+		connector->state->link_status = DRM_LINK_STATUS_BAD;
-+		link_bad = true;
- 	}
- out:
- 	if (ret == -EDEADLK) {
-@@ -523,6 +560,14 @@ nouveau_display_hpd_work(struct work_struct *work)
- 			    !!(bits & NVIF_CONN_EVENT_V0_UNPLUG),
- 			    !!(bits & NVIF_CONN_EVENT_V0_IRQ));
- 
-+		/* If a DP sink dropped HPD while we were driving it, it may have
-+		 * reset its end of the link whatever its link status says, and
-+		 * userspace won't modeset again if nothing else has changed.
-+		 */
-+		if (nv_connector->dp_encoder &&
-+		    (bits & (NVIF_CONN_EVENT_V0_PLUG | NVIF_CONN_EVENT_V0_UNPLUG)))
-+			modeset = true;
-+
- 		/* A plug or unplug event pending alongside the IRQ, such as a
- 		 * sink count change reported by nouveau_dp_irq(), still needs
- 		 * connector detection.
-@@ -534,7 +579,8 @@ nouveau_display_hpd_work(struct work_struct *work)
- 		}
- 
- 		connector->status = drm_helper_probe_detect(connector, NULL, false);
--		if (modeset && connector->status == connector_status_connected)
-+		if (modeset && connector->status == connector_status_connected &&
-+		    nv_connector->detected_encoder == nv_connector->dp_encoder)
- 			relink |= drm_connector_mask(connector);
- 
- 		if (old_epoch_counter == connector->epoch_counter)
+To: Lyude Paul <lyude@redhat.com>
+To: Danilo Krummrich <dakr@kernel.org>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Jani Nikula <jani.nikula@intel.com>
+Cc: dri-devel@lists.freedesktop.org
+Cc: nouveau@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Assisted-by: trailers, which kernel process no longer uses.
 
--- 
-2.55.0
+---
+David R. Hedges (6):
+      drm/nouveau: cancel the DP IRQ work when the display is shut down
+      drm/nouveau/kms/nv50-: reject DP modesets the link can't carry
+      drm/nouveau/kms/nv50-: don't enable a DP output with no trained link
+      drm/nouveau/dp: restart lost links with a modeset on GSP-RM
+      drm/nouveau/kms: cache the DP encoder after it has been attached
+      drm/nouveau/dp: restart an active link when the sink reasserts HPD
+
+ drivers/gpu/drm/nouveau/dispnv50/disp.c     |  46 ++++++++--
+ drivers/gpu/drm/nouveau/nouveau_connector.c |  20 ++++-
+ drivers/gpu/drm/nouveau/nouveau_connector.h |   6 ++
+ drivers/gpu/drm/nouveau/nouveau_display.c   | 135 +++++++++++++++++++++++++++-
+ drivers/gpu/drm/nouveau/nouveau_dp.c        |  35 ++++++--
+ drivers/gpu/drm/nouveau/nouveau_encoder.h   |   4 +-
+ 6 files changed, 228 insertions(+), 18 deletions(-)
+---
+base-commit: 5eb3613c6c87bfb44d8c5758d021aee28320622b
+change-id: 20261103-nouveau-dp-relink-89c8d8f644a1
+prerequisite-message-id: <20261229-nouveau-dp-fixes-v2-0-bd8c7074ad9e@thelittleman.net>
+prerequisite-patch-id: 2979d80699fb4b68d7465019ec928fd7bd47dac9
+prerequisite-patch-id: 1389b4709a500702ced0d91bec6f9ec74d42f0c7
+prerequisite-patch-id: 4b7b0a68f43fec590886ef8bc4588a8cd472cdf9
+prerequisite-patch-id: dd039462c6cc34598862bd10bb1e7efc03a90fba
+prerequisite-patch-id: 86d3e9cb2198f02c0480058ecb6c2822390af5a7
+prerequisite-patch-id: ca7799aa8843800d1d9d1649ca75cc04e6c3266a
+
+Best regards,
+--  
+David R. Hedges <linuxdev844@thelittleman.net>
 
 
