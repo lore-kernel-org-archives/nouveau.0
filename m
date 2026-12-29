@@ -2,117 +2,142 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F1FC606A335
-	for <nouveau@archiver.kernel.org>; Tue, 29 Dec 2026 03:07:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 132AB606A31F
+	for <nouveau@archiver.kernel.org>; Tue, 29 Dec 2026 12:56:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vgpu.io header.i=@vgpu.io header.a=rsa-sha256 header.s=protonmail2 header.b=ILfrde5P
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1J08+HB
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id F1CEC10E8D7;
-	Tue, 29 Dec 2026 03:07:24 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id F099510F5C1;
+	Tue, 29 Dec 2026 12:56:12 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id D004740695;
-	Tue, 29 Dec 2026 03:07:19 +0000 (UTC)
-ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1798513639;
- b=zFgQFd+s/3AY5hnhLZxZXZEoSdIP/k7EYxlTh9RCF5qhzLqFjGFS9VSpy/Ub7Gfw/iggg
- F/0l+kF9UNTCTkqyAv/eXfGp6eQ80tYsZUdxDZE24vYZ7ZKBqJHd3l/yKNyD3ndCEqUSpcp
- pQkZEyheSe6cdA2HwhDICCicHYblneML5Ry5JtkvCE72/JLTQ6/MzGIEYEAPwqrznXsVMRp
- M+iGJsGvCizLSDroWCXQSx7YVGqv12Is+6pl99pucA8RYuUieUx4NKNSDi5wJvRH/D4f+Po
- QuMnow2iSkH1U2KosBBe94FUL/pNarXMv5Kl+dIgbgtZbA+at9xMlJgSbLew==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1798513639; h=from : sender :
+	by kara.freedesktop.org (Postfix) with ESMTP id DDE3B406A7;
+	Tue, 29 Dec 2026 12:56:07 +0000 (UTC)
+ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
+ s=20240201; t=1798548967;
+ b=UrHuhjEx8/LX2Je2fyZpDn0dGoR0LyFvYWEB92wouPu4wFKzipiadMKENtkItqwPjpXWV
+ qjFoLG7MQX8m06WSz5YX4/Aw0M+rRgOM4BDtc6Hy7sWFOGFwqD7LNNVbD11Lw15SUwDM6Ne
+ LNkVJMvCzz2YXKpXmLmpbueDb9LEAskuklKAUjlMIjt4txnvdLFuyFKtkJ/LScRbeW8EorW
+ 3Ymu2G31gXgON/CUJgZfGIeY3F0Td+ZBGEhsDpPtbHMY/4k3T64MXDsYKxTqfZjUiTCpN0f
+ Dtc2Thfwe4cHpE+WaEPHcUdFoLQhrNVvqWMabiYIonRjBtO0rBIvPRLHWg/A==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
+ d=lists.freedesktop.org; s=20240201; t=1798548967; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=jug40rm7qeHrZmTZRsRSj84W7hSTmy3nWKg0/iU78gM=;
- b=PukhzDlcHbNNy4g1XMJAfOUTbldsSMlrLsSEVGWqmOJvqGo/5yCOox3qDRa8D9lJTO95O
- ppZZ1dgBlE+bIW0dmigLGHw48ESwrt0WogszYcsEy2ww4JN2tw/6mQP2GD83zQkoOC8bJCp
- 0GRiYqUh2G7p2u+G6zJBPQJzNzq89fqSZWNYp6eZZR51+HqnhaIeSjPMeEgx00TdH5f2Ys/
- UlM2QdKkWkX0RM/yilPy0i0OpJWQVDB/+b9g0NBC8yH1hmiRL31nWcCU8UDRfk8xpTCd8T9
- hSMQTY05bXhGvOt75ETOajnd4jDtGG6/G2Tb17YVfrZvsfWciC9aLMU1jy+w==
-ARC-Authentication-Results: i=1; mail.freedesktop.org;
- dkim=pass header.d=vgpu.io;
- arc=none;
- dmarc=pass header.from=vgpu.io policy.dmarc=none
-Authentication-Results: mail.freedesktop.org; dkim=pass header.d=vgpu.io;
- arc=none (Message is not ARC signed);
- dmarc=pass (Used From Domain Record) header.from=vgpu.io policy.dmarc=none
+ bh=ah5UHwZ99Yw4/D67BsFw1L8Ih5P+6NPKRLMzaQa7BMw=;
+ b=dLThjpq0aJ/l4htsdQYUiAW6hEVEjfZX/5y62kdFkiIzwaJvBcqriJxlvf38JPM5DqX85
+ Dkd97dio/jZD92zwVLOcySDETJEDtTastQ4mefYSL+t2mv366f8UwYgoprJlr4hkTn/mg/v
+ QeYXUxZt4QeSAFhWB/TmLT9tuk+aibOQ+mhcAq/VjZtnIQPXz8kgUncZwZO6oJSOEFaYmt1
+ i/PZJO84ZjHPRUysjTUFFXT1f77gmeJ3F07KW0UOjUsFh7+vgjodvcHpfDnno16th0vn2oX
+ sG+fUo3Ik+nDgNyBfbHxfOoCy1wVOLdFY5w871lu1MZygdLtcrBE0KuXnrnQ==
+ARC-Authentication-Results: i=2; mail.freedesktop.org;
+ dkim=fail header.d=kernel.org;
+ arc=pass;
+ dmarc=fail header.from=kernel.org policy.dmarc=quarantine
+Authentication-Results: mail.freedesktop.org; dkim=fail header.d=kernel.org;
+ arc=pass;
+ dmarc=fail (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 0317C40292
-	for <nouveau@lists.freedesktop.org>; Tue, 29 Dec 2026 03:07:16 +0000 (UTC)
-Received: from mail-4318.protonmail.ch (mail-4318.protonmail.ch
- [185.70.43.18])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id BFB9B10E059
-	for <nouveau@lists.freedesktop.org>; Tue, 29 Dec 2026 03:07:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vgpu.io;
-	s=protonmail2; t=1798513627; x=1798772827;
-	bh=jug40rm7qeHrZmTZRsRSj84W7hSTmy3nWKg0/iU78gM=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=ILfrde5Prj7aSNvQi2wAIM2vDqUHeMWreqStYhsriEHgCcajEMEKpaY1q+2+NRhrs
-	 HUW6P4Q8XHQ53MMn3nHZYMBR+M5AwDO+uovuPclpH1DERxp8551zJjPqTUNkKvcT2t
-	 Qzkh5pzNrzBJ3GuaOdC4OBbLvTi1ETAeydBaJ6kOAJ7/T/MkFg7MBWyzJ+B1CJUx3G
-	 L2o/EEx/SQRRf6fAV5tk6l6wgEdpniuuhJ2VbfpGnzFJIpIogV/EV5DYSQvE4zyuMp
-	 lY3qmkJJxQwrEpij5jEACT0/X+tAmnSb+9S2hu20VdKuhTPelijCDQ3XW/0WaGF8sD
-	 80NXCvXiKO1Qg==
-Date: Tue, 29 Dec 2026 03:07:00 +0000
-To: Danilo Krummrich <dakr@kernel.org>
-From: Arthur Rasmusson <arthur@vgpu.io>
-Subject: Re: [RFC] vfio/vgsp: mediated vGPU driver for GSP-capable NVIDIA GPUs
-Message-ID: 
- <dKydYbLWQa9tn2WZc2TXi_gDkSnxfrlHKdQqKCCNnfta7dMhT2cgrrTormsBTOjL839X2RXKCzALnyGj4OMGgb-b3wHHxTPLoSEXVWtzEsg=@vgpu.io>
-In-Reply-To: <DNVV8HI4CQ1P.1W0P51QHXOF91@kernel.org>
-References: 
- <ej_U2pF-aqS60dreyWnTAn4m_wJ8RtfHCNK1UkBJ3cdllQDH-qVlbT3psKJkHQ7aGzKEJsbo8W536CjEHUqqwb4H8WzhDsHDjen2NYAwcj8=@vgpu.io>
- <DNOPHV1U3AJ0.2XF7V3PC8J0UT@kernel.org>
- <wREQpYucUfOqJ8m_J8-lQrhQFNlpXLgtfJal3ORcqH3x_MnPOK4bGVO5RcOq57emhOhLjns5E16SsfDOOcx1b-6jaIQoQOEiKLcz2nW1-qA=@vgpu.io>
- <1725902202.211188.1798014227305@webmail.strato.de>
- <dJvMI4I5o5J2-6pnZQMOriQjOIDf7YnXqItGHJVC9rqrQ4UFUq6xu58W_-fWZItSWdRtI3R0F3ajAFnrXJOMM1Fj6iIanCX0ktjK7xIGpfM=@vgpu.io>
- <DNSK6003BFIG.FBZX2NJH6V8L@nvidia.com>
- <FF7qWc06EUKtNuXR4Zg5oDfwS4JpH2HAEkxBUZKeaDXawI-32JyjfK9BGzysZ_B8UDV0SwnhY71FiQqRIdDwRxo_lJrwgf9zNmIRlb24ORs=@vgpu.io>
- <DNVV8HI4CQ1P.1W0P51QHXOF91@kernel.org>
-Feedback-ID: 83849675:user:proton
-X-Pm-Message-ID: 5ee1742c5a75541ce19a8b68d2f7bdd055a83a51
+	by kara.freedesktop.org (Postfix) with ESMTPS id AA9ED4045E
+	for <nouveau@lists.freedesktop.org>; Tue, 29 Dec 2026 12:56:04 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 95E3110F4EB;
+	Tue, 29 Dec 2026 12:55:59 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 7F064437DE;
+	Tue, 29 Dec 2026 12:55:59 +0000 (UTC)
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798548959;
+	b=umcV2kW8CPTqPE7EgVJ4m5d6GpwCyrvf+lh0bsH8EjMrv2h+Ott0lUYmXttnCs/aIE06
+	 zbGT5lMjYd4bFYHzcMSq9BAjkxjVwlwf5X0bKhMbVFuiKLXAcfrfuMQcElDkP6H1SGcY2
+	 FfV5eokjyB0MOm3XvMM/BzmuHUNr/uUnK/qfYao9/CzwoWCa/RX9wpDt7KfMnhua+S/WW
+	 Y4VdIBTIpgtyzVIAIFwQs5MQ5QeKWBXwrfZxCXyESmi9HlnfRVV6Bc0BesrAuInHHqcVq
+	 JJsL3UUiKvORr6Zs5fFy4FsRv/69GJgURP5EHH8QSUn5xnRTAr6IXzRyma3gE7yzDtA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798548959;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ah5UHwZ99Yw4/D67BsFw1L8Ih5P+6NPKRLMzaQa7BMw=;
+	b=1NMEa+XnhKG6A0r62ixpsSB05wEL48EGNS2w1oxJQ9BSX1izzc8cPfL/9PSYAHkfCvPz
+	 0jmqNYFA64rtyr/SHO/ROFMQ3j37EKnS6v4Ft1IJe83SHJUWlizfc3NFyCb7THg4ZcPDY
+	 gPTYTs16bAa8pVf66f7D0gCE8plyRTEd3WIlU/jWlubf1WrP5V3mFJJmZtPWEcGGCpcaw
+	 gpFnMtOeM5DXTG3p0Ini8P9WpwYGC82eLmqT5nWt7/drqABWnRfq96UW7+izEgYf0NcIC
+	 rElnb07GJev2VYLFy44w/fJVFc4Ah2cWKFRFWbfAHgosITrWSnGo6kB9IH0L0/rqPIQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org;
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
+ SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E943E1F000DA;
+	Tue, 29 Dec 2026 12:55:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798548959;
+	bh=ah5UHwZ99Yw4/D67BsFw1L8Ih5P+6NPKRLMzaQa7BMw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=R1J08+HBoOIyi4RbzVUe2sq2InJPthJyUjeXEs+A/A9GC/PUkz3fzngA1IjnX7g0Z
+	 SgJ4G86pzOpuQRyUh0Ljn96Cp6WZF4GTPoGemVcqfvZwzu1tRTGBykMPZoj7F3a1kM
+	 k4pa+iraUrolqQbhu22eLS9CjEXodvsaX9reQeW+7FsiVtmQRsclReRvB3/lyb5hoe
+	 6miidW6rtTVCp7hBr6XqKUCtAr82WpbfoybaWgF49SRF1hoUbu6vO1g08Ajlwg24Sd
+	 7B2X2x44hI3s8LRJVKyhfl1vFNYRvNQ543X4IO9+RcjLbA/q4aluBHVwuKYAhKERl1
+	 tX+5wAFmkcFpw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 790515865C;
+	Tue, 29 Dec 2026 12:55:58 +0000 (UTC)
+From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
+Date: Tue, 29 Dec 2026 14:55:58 +0200
+Subject: [PATCH] drm/nouveau: check push buffer range before writing the
+ return jump
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; protocol="application/pgp-signature";
- micalg=pgp-sha512;
- boundary="------016ee76840bededd252f7796bbf7db3c1514b2c3373d0b145c81a7a0035f31a5";
- charset=utf-8
-Message-ID-Hash: Q5ZYTLJD7P5E3JGTSNLCP7YWLVUUEXQV
-X-Message-ID-Hash: Q5ZYTLJD7P5E3JGTSNLCP7YWLVUUEXQV
-X-MailFrom: arthur@vgpu.io
-X-Mailman-Rule-Hits: nonmember-moderation
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-p-16-v1-1-b2867d778b6c@akamai.com>
+X-B4-Tracking: v=1; b=H4sIAN2tM2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyML3QJdQzNdw2STVONEE1MDUwtjJaDSgqLUtMwKsDHRsRB+cWlSVmp
+ yCUivUm0tAGFu9vRoAAAA
+X-Change-ID: 20261228-p-16-1c4e3a450583
+To: Lyude Paul <lyude.paul@maintainer.cc>,
+ Danilo Krummrich <dakr@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Ben Skeggs <bskeggs@redhat.com>, Francisco Jerez <currojerez@riseup.net>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798548957; l=2377;
+ i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
+ bh=jwJ2C3XXNGGZqcj95pDXn05EJmXV8/7VQgobx3PYQtk=;
+ b=mhGNfkK6xO9EZXJyiQJDV34YO1HjUfBCWZEq8Rg5q5gAbqGrh8Eb5+9PT6Jr85ZEv50Aq3ctG
+ Rdn1k60F2ndB154jMcaCGV1JklawSU5mau0WpjaEuy4z1LhSAECKnz4
+X-Developer-Key: i=smorag@akamai.com; a=ed25519;
+ pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
+X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
+ auth_id=2027
+X-Original-From: Shahak Morag <smorag@akamai.com>
+Content-Transfer-Encoding: 7bit
+Message-ID-Hash: BTJDOQT2ZVEUCW4YHROO77UEQFZTOEYJ
+X-Message-ID-Hash: BTJDOQT2ZVEUCW4YHROO77UEQFZTOEYJ
+X-MailFrom: devnull+smorag.akamai.com@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
- banned-address; emergency; member-moderation
-CC: Alexandre Courbot <acourbot@nvidia.com>,
- =?utf-8?Q?Silas_M=C3=BCller?= <github@silasmueller.de>,
- "alex@shazbot.org" <alex@shazbot.org>, "jgg@nvidia.com" <jgg@nvidia.com>,
- "kevin.tian@intel.com" <kevin.tian@intel.com>,
- "kwankhede@nvidia.com" <kwankhede@nvidia.com>,
- "airlied@redhat.com" <airlied@redhat.com>,
- "simona.vetter@ffwll.ch" <simona.vetter@ffwll.ch>,
- "aliceryhl@google.com" <aliceryhl@google.com>,
- "lyude.paul@maintainer.cc" <lyude.paul@maintainer.cc>,
- "bhelgaas@google.com" <bhelgaas@google.com>,
- "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
- "nova-gpu@lists.linux.dev" <nova-gpu@lists.linux.dev>,
- "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
- "nouveau@lists.freedesktop.org" <nouveau@lists.freedesktop.org>,
- "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "zhiw@nvidia.com" <zhiw@nvidia.com>
+ banned-address; emergency; member-moderation; nonmember-moderation;
+ administrivia; implicit-dest; max-recipients; max-size; news-moderation;
+ no-subject; digests; suspicious-header
+CC: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ Arad Cohen <arcohen@akamai.com>, stable@vger.kernel.org,
+ Shahak Morag <smorag@akamai.com>
 X-Mailman-Version: 3.3.10
 Precedence: list
+Reply-To: smorag@akamai.com
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/Q5ZYTLJD7P5E3JGTSNLCP7YWLVUUEXQV/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/BTJDOQT2ZVEUCW4YHROO77UEQFZTOEYJ/>
 Archived-At: 
- <https://lore.freedesktop.org/dKydYbLWQa9tn2WZc2TXi_gDkSnxfrlHKdQqKCCNnfta7dMhT2cgrrTormsBTOjL839X2RXKCzALnyGj4OMGgb-b3wHHxTPLoSEXVWtzEsg=@vgpu.io/>
+ <https://lore.freedesktop.org/20261229-p-16-v1-1-b2867d778b6c@akamai.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -120,153 +145,76 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------016ee76840bededd252f7796bbf7db3c1514b2c3373d0b145c81a7a0035f31a5
-Content-Type: multipart/mixed;boundary=---------------------5f4d8aceb32aa62625a5ab19456f4d73
+From: Shahak Morag <smorag@akamai.com>
 
------------------------5f4d8aceb32aa62625a5ab19456f4d73
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;charset=utf-8
+On chipsets below 0x25 without a GPFIFO channel,
+nouveau_gem_ioctl_pushbuf() writes the return jump into the user's push
+buffer with nouveau_bo_wr32() at (push[i].offset + push[i].length - 8) / 4.
+Offset and length are u64 values from userspace and are never checked
+against the size of the buffer object, and nouveau_bo_wr32() does no
+bounds check, so the write can land outside the kernel mapping of the
+buffer object.
 
-Danilo, no desire to cause friction. I have spent an enormous amount of
-time and energy working on this project which has spanned more than half
-a decade. I would be happy to contribute in whatever way is aligned to the
-present goals of the Nova project, in parts that are presently planned.
+Commit 2fc87d37be1b ("drm/nouveau: fix u32 overflow in pushbuf reloc
+bounds check") fixed the bounds check of the relocations in the same
+ioctl, but the push entries are not checked at all.
 
-Arthur
+Before emitting anything on this path, reject push entries whose
+offset + length overflows, is below 8 or is beyond the end of the
+buffer object.
 
+Found with an AI-assisted code review (Claude Code).
+Compile-tested only; not tested on pre-NV25 hardware.
 
+Fixes: a1606a9596e5 ("drm/nouveau: new gem pushbuf interface, bump to 0.0.16")
+Cc: stable@vger.kernel.org
+Co-developed-by: Arad Cohen <arcohen@akamai.com>
+Signed-off-by: Arad Cohen <arcohen@akamai.com>
+Signed-off-by: Shahak Morag <smorag@akamai.com>
+---
+ drivers/gpu/drm/nouveau/nouveau_gem.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-On Sun, Dec 27, 2026 at 5:24 PM, Danilo Krummrich <dakr@kernel.org> wrote:
+diff --git a/drivers/gpu/drm/nouveau/nouveau_gem.c b/drivers/gpu/drm/nouveau/nouveau_gem.c
+index 51188be57221..5648da5c3c55 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_gem.c
++++ b/drivers/gpu/drm/nouveau/nouveau_gem.c
+@@ -895,6 +895,21 @@ nouveau_gem_ioctl_pushbuf(struct drm_device *dev, void *data,
+ 			PUSH_DATA(&chan->chan.push, 0);
+ 		}
+ 	} else {
++		/* The return jump is written at the end of each push buffer. */
++		for (i = 0; i < req->nr_push; i++) {
++			struct nouveau_bo *nvbo = (void *)(unsigned long)
++				bo[push[i].bo_index].user_priv;
++			u64 end;
++
++			if (unlikely(check_add_overflow(push[i].offset,
++							push[i].length, &end) ||
++				     end < 8 || end > nvbo->bo.base.size)) {
++				NV_PRINTK(err, cli, "push %d outside of bo\n", i);
++				ret = -EINVAL;
++				goto out;
++			}
++		}
++
+ 		ret = PUSH_WAIT(&chan->chan.push, req->nr_push * (2 + NOUVEAU_DMA_SKIPS));
+ 		if (ret) {
+ 			NV_PRINTK(err, cli, "jmp_space: %d\n", ret);
 
-> On Thu Dec 24, 2026 at 7:09 AM CET, Arthur Rasmusson wrote:
-> > Kernel governance calls for judging architecture on technical merit an=
-d
-> > community benefit (Documentation/process/code-of-conduct.rst,
-> > Documentation/process/3.Early-stage.rst), not vendor SKU boundaries. A
-> > blanket refusal from an employee of the vendor enforcing that restrict=
-ion
-> > warrants open technical review by the broader DRM, VFIO, and Nova
-> > maintainership.
-> =
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261228-p-16-1c4e3a450583
 
+Best regards,
+--  
+Shahak Morag <smorag@akamai.com>
 
-> I do not plan to engage with this any further. For the reasons below, I =
-don't
-> think this is a good use of time.
-> =
-
-
-> However, since this is going in a questionable direction, I want to say =
-a few
-> words from a broader kernel maintainer perspective that also goes beyond=
- the
-> Nova project.
-> =
-
-
-> There seems to be an expectation that maintainers, reviewers, contributo=
-rs and
-> the broader community (have to) engage with, technically evaluate or eve=
-n
-> eventually accept proposals or code.
-> =
-
-
-> Maintainers have to consider many aspects beyond pure technical evaluati=
-on. For
-> instance, it is important to consider whether a contribution fits the st=
-atus of
-> a project, and whether the maintainers and core contributors find a cont=
-ribution
-> valuable enough, have the capacity to guide it, and are willing to take
-> responsibility for its integration and long-term maintenance.
-> =
-
-
-> Especially when a contribution reaches a certain size and complexity, tr=
-ust
-> becomes increasingly important, as maintainers might not even have the c=
-apacity
-> to maintain the proposed code themselves.
-> =
-
-
-> The obligation to convince maintainers, contributors and the community t=
-hat
-> something is worth spending their time on is on the contributor.
-> =
-
-
-> It is their responsibility to prove that they can produce something that=
- is
-> considered valuable for the project and that they are capable and willin=
-g to do
-> the necessary work to earn the trust of the maintainers and the communit=
-y.
-> =
-
-
-> In this case, we are talking about a proposal to consider inclusion of a=
- project
-> which is neither aligned with the Nova project nor _anywhere close_ to t=
-he
-> standards the kernel and the Nova project expect. It is presented in wha=
-t reads
-> like an LLM-generated mail from an author who, AFAICT, has not previousl=
-y
-> participated in the kernel community.
-> =
-
-
-> Considering the above, none of this is convincing in any way. And immedi=
-ately
-> following up by questioning the integrity of maintainers and contributor=
-s - who
-> have spent many years growing and improving the driver, the ecosystem an=
-d the
-> kernel in general - after receiving pushback is a good way to burn trust=
- for
-> good.
-> =
-
-
-> One of the reasons I asked Alexandre to step up as co-maintainer back th=
-en was
-> that I trust him to help steer the project towards becoming a gold-stand=
-ard
-> upstream driver, with the upstream community's interests in mind. His NA=
-K is
-> entirely consistent with those goals.
-> =
-
-
-> Thanks,
-> Danilo
------------------------5f4d8aceb32aa62625a5ab19456f4d73--
-
---------016ee76840bededd252f7796bbf7db3c1514b2c3373d0b145c81a7a0035f31a5
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-wrsEARYKAG0FgmszI8UJEJZwgIvQZNQcRRQAAAAAABwAIHNhbHRAbm90YXRp
-b25zLm9wZW5wZ3Bqcy5vcmcBz5mA6wNuUEx8OO//gbDG0WT6f0u0Nv31iIC/
-y/VOuhYhBJ78HALm50On/E8sR5ZwgIvQZNQcAAC3kwEA65AnCg87LWUbCxdu
-C1nqCJAfHBS7aFbqA5TH049h/WgBAIAzq4tIduGM88IGTOx9uySVErHn6cmf
-FkZD7fy3rccF
-=zazg
------END PGP SIGNATURE-----
-
-
---------016ee76840bededd252f7796bbf7db3c1514b2c3373d0b145c81a7a0035f31a5--
 
