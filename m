@@ -2,141 +2,117 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29770606A31F
-	for <nouveau@archiver.kernel.org>; Tue, 29 Dec 2026 20:37:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BFFE606A31F
+	for <nouveau@archiver.kernel.org>; Wed, 30 Dec 2026 13:47:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oTtD50mb
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=U+LtXZN4
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 13CC610F8B3;
-	Tue, 29 Dec 2026 20:37:09 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 2574710E684;
+	Wed, 30 Dec 2026 13:46:59 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id F152840ECA;
-	Tue, 29 Dec 2026 20:36:43 +0000 (UTC)
-ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1798576603;
- b=LyROx3S/2CuoVHhF7PW0YmwJHvYc4JM0KnECMFyGocbU+GXN8T36pd1HlLKDFo4vLaCpp
- jKqpXIwByek11oM1MEQ/L5/8ef8qGzqse+dOQsTVF7bo9i+M31P0N29OACByj7fyRXsxQ4Y
- rVMRvHbfPgpuJWcXwW4V4nqEfq7p1ZUTMa6hnP417s6qgvZepDtElJe4XJ/4CyswtdviT2v
- QnSQY9EI8eKEIvCNiYfq/MdqDh2w4+kBfdWGiUWWJUxQUPtkkk81Xbk0T8zO1BLGw7/AUd+
- gw0th5uohGj8InAq3gj8hOV7bnhwlG+tYXoIHWCQY4937DDfwRAyMO93Carg==
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1798576603; h=from : sender :
+	by kara.freedesktop.org (Postfix) with ESMTP id 1692F406F3;
+	Wed, 30 Dec 2026 13:46:54 +0000 (UTC)
+ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
+ s=20240201; t=1798638413;
+ b=cmp9eD01pvSmVmtuf+1Xp4N9ZC1EYT3uxBWHt1cExjJBOvI3EHBHGO8vQFTigUmNyUKRP
+ wcjGxKx1EbXnvLBjXCzT59yxIQ5hrWEo9lQacjNld56MjVumdjrD2ndIzLZRh0NQGZuS9qm
+ 7q/Lz0G+LchzOfcFG1yiOSy1zadRDgvn+Y/Pm0QWOl/zFj0YwrANrik00LR+kN6gBDXQKz6
+ E8DNEC8DVpoiClz4rSo1t8JND5tnzc//dufusSnwCvLcIorWYM1ETh509aejDyv6O4NNLzk
+ Gd7NfsAi1N0fMep2znCuSNReyjAQOez5b09wislBbMtx2yunVACUTpJo0MfA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=lists.freedesktop.org; s=20240201; t=1798638413; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=e74UOqFFKKGkb1a9mVvSYe/rw8SOh36ADOzYtWg6FwE=;
- b=L3VoiT7QlzizkfZ7MS5WOlr8BtzhS9QFtYTcPsgLcvZhGEZ2C0Rk6KldpIUGEV7tfz2uc
- 3q0HiPQYS7uVrJoYkwDD5Z9bruVHFzYu0b+hT7DeDnaLYow3cEQsA73WLbMQHHrTKDQsHSR
- fZlhHaCGaSlfqDQtsAuVKtPLzPOfcLa0uShNLjexAuhGOwqAck7f452syRIPnAwjX5ZC0Sj
- W02fGllpiXg6XFBcHQon7L7VVpASJhH8Pg6/d3vku2gbYdSrcHylJP9twbpCXcNDxM8IJNv
- ObF8tu9LGzplZzjHi8+3xb9Gh/h677GqcYE67Im6CTKxB5MMr3nQpB8S2UFQ==
-ARC-Authentication-Results: i=2; mail.freedesktop.org;
- dkim=pass header.d=kernel.org;
- arc=pass;
- dmarc=pass header.from=kernel.org policy.dmarc=quarantine
-Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
- arc=pass;
- dmarc=pass (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
+ bh=tx5HefpTyqB2QXHQOImn6YmNQcBZdwp1nUFq7teEtd4=;
+ b=cmgXDGSGqmVP3uBY46uY5+Y0G6RBCf5XD4NWEi/28yVQWJ5FiI37gJHCzQ1+LYCUDMUiE
+ A0ecv47V2VCT5YK0JR/wyBSVkRO0CJJeySiutOm9xDpggAg8NlKQGARnxyAnf+5i7IzJHw6
+ vthR43WblZXrBbFh2LUiChY+I7rhANwr1l2nMp3j6kV1wOTbi/ZuDS1zr1xR5E8JJHpN9eq
+ BaidJr+HXz3ekE/g3vLPKMHUE7xHsSmjueKvUCP11a3RMYe8g7k6DN1i5EXQ0J7o82Eswxi
+ DIf8EsPySSPKVh1fNyCuvozMPQoVbe2iHPb7fHROmGG2d0mgsnyYZgtnFNVA==
+ARC-Authentication-Results: i=1; mail.freedesktop.org;
+ dkim=pass header.d=linux.dev;
+ arc=none;
+ dmarc=pass header.from=linux.dev policy.dmarc=none
+Authentication-Results: mail.freedesktop.org; dkim=pass header.d=linux.dev;
+ arc=none (Message is not ARC signed);
+ dmarc=pass (Used From Domain Record) header.from=linux.dev policy.dmarc=none
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 37803406EE
-	for <nouveau@lists.freedesktop.org>; Tue, 29 Dec 2026 20:36:39 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 1629010F8DB;
-	Tue, 29 Dec 2026 20:36:34 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7A440618AB;
-	Tue, 29 Dec 2026 20:36:33 +0000 (UTC)
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798576593;
-	b=ufN/ubSK4WMZ4QuQrpbQlbOOAfXWprNJ+GxSkKMjcz4J7APeqiGuxAoyz6MiTwVfd0eX
-	 Mav6AhwIgct62EzoKbjxN26kh6v1XqgKunoKW7DvhKGPBD+Qd0JX08+bXZ0NSA404TCzX
-	 3qcbrKlWw2r6SXoRJ5KCeHVsdFTN2YCoCthM8CFUXYKGz8Z5tzcoOBIpq991DMCtk9tmD
-	 v3iLW+vWELiXgMjVCnnqB1XCzXCCIN0ctneaUh6BHmpz4Sp9uUKgQVshFGDOUHimsn0UA
-	 gmh4EhjKFEomMHJVU/Oksjj1PSrUPTyQMHhoBXffnlRkdpVUieFu51dOp0t+oTtCEdA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798576593;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=e74UOqFFKKGkb1a9mVvSYe/rw8SOh36ADOzYtWg6FwE=;
-	b=SGNfAeBySNtxxWxp9NiyG/j6ESFHQu6CkJ9QjcRWCqsfB8epR2E38Ej7mwB4mQy/qybF
-	 b/AA6L/dQb5bLTLqOYPAbjDFk+rMCZLVXHzx5KISyU+aaDoJklZznp0o6oc8cGPKyQhXn
-	 07fmMIOcLSGtN/rcAL/LtNh/ICv8t8eaAWiJ+HqJpTs1u1XtbvOEAvnfKMKOyltFLDnxy
-	 zSaXy8buq+rK9+8FvK5BRCLPq/JkQBZ7kNZVCd6z/cfQMyp+tVrZlaeD8DujmxVBpOW/A
-	 If7kExeACI6LUonqjsmBFLicd17fzJkP3yTWceaZ+OAafBKUqK8P18UFE5v/z5YTVug==
-ARC-Authentication-Results: i=1; smtp.kernel.org;
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
- SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8A4B31F000DE;
-	Tue, 29 Dec 2026 20:36:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798576593;
-	bh=e74UOqFFKKGkb1a9mVvSYe/rw8SOh36ADOzYtWg6FwE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=oTtD50mb0bXWsX1oG1R1+gPDWVlkRDQLIQbNNDrIaqVO5HYH+H9OpXD9s1DV9MKcX
-	 XDh/UAACHAo3vzcvBtlEMGxeC+qdyc6FnVyb1scYDB8t1S1ZC6lMTKP+b6jz2t8vwm
-	 PV5nH0FhudzkuN4zSrUucFrlwBslPanaIR7Av2nKFisg8dX5RZhbhbEyAb/Aj1B2SB
-	 3O6gruYQYg23T/lguWU3xWVaQEBJngmZ4kiHnMrox8vaENT8lXl6QbA11+loPj2Ljn
-	 feLf9D667bdGV0wwMRKxEYotpEJCQvQWXssgPDK/tw5JiwhyWzCq0bkULjphujXwrO
-	 6hJZm0TeYifzg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 122ED588BE;
-	Tue, 29 Dec 2026 20:36:30 +0000 (UTC)
-From: "David R. Hedges via B4 Relay"
- <devnull+linuxdev844.thelittleman.net@kernel.org>
-Date: Tue, 29 Dec 2026 14:36:29 -0600
-Subject: [PATCH v2 4/6] drm/nouveau/dp: restart lost links with a modeset
- on GSP-RM
+	by kara.freedesktop.org (Postfix) with ESMTPS id 58D554001C
+	for <nouveau@lists.freedesktop.org>; Wed, 30 Dec 2026 13:46:50 +0000 (UTC)
+Received: from out-13.mta0.migadu.com (out-13.mta0.migadu.com [91.218.175.13])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id CF0B810E279
+	for <nouveau@lists.freedesktop.org>; Wed, 30 Dec 2026 13:46:44 +0000 (UTC)
+X-Envelope-To: nouveau@lists.freedesktop.org
+DKIM-Signature: a=rsa-sha256; bh=mkAroKt09AoP6AXKcOEjhgrA5ZaTjE8bnEzh2O892ZA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798638402; v=1; x=1799243202;
+ b=U+LtXZN4/qNTf9GFEPLo6K/KMPo0Vzf1x2WAPgOsswYlPogXYmG1d0QpyD2WQzcp2YgUUwfv
+ RlZVlYnxBnKj7+qaZljR4SopCWLZtD+64ZkYNgbBBFmndZzDV6tNCC11AHEpXnIepmV8vKfnh9R
+ 2jHr6H+nHYJfWzhjk1vsR3kg=
+X-Envelope-To: nouveau@lists.freedesktop.org
+Received: by smtp.migadu.com with ESMTPS id e3f179e37773266a;
+	Wed, 30 Dec 2026 13:46:42 +0000
+X-Mizu-Trace-ID: e3f179e37773266a
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <a2739dcb-4d32-4f48-b7f1-69d807807f8e@linux.dev>
+Date: Wed, 30 Dec 2026 13:46:40 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-nouveau-dp-relink-v2-4-7dd29fe01bb8@thelittleman.net>
-References: <20261229-nouveau-dp-relink-v2-0-7dd29fe01bb8@thelittleman.net>
-In-Reply-To: <20261229-nouveau-dp-relink-v2-0-7dd29fe01bb8@thelittleman.net>
-To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Jani Nikula <jani.nikula@intel.com>, Ben Skeggs <bskeggs@nvidia.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798576588; l=9143;
- i=linuxdev844@thelittleman.net; s=20261103; h=from:subject:message-id;
- bh=JynHY72DUgVSSacL4yY9QLyRzmbqzXTE+8VdKVNCmFA=;
- b=oHCl+KJ5u13SghSnO1GMjeIoppXr44X04dZkEPcDrlghb4tNfkeQi/gzY/+mbKBFb4D4hwech
- uuopYcS2MZVAgqoNk6IKjQHVRQ8OGRWyUsuDQS3EdwN5pqfKJBWtB8G
-X-Developer-Key: i=linuxdev844@thelittleman.net; a=ed25519;
- pk=Cynzuei/w0GLdh3LuNJdvH7aaszLrHSxY5UyujS7l+g=
-X-Endpoint-Received: by B4 Relay for linuxdev844@thelittleman.net/20261103
- with auth_id=1397
-X-Original-From: "David R. Hedges" <linuxdev844@thelittleman.net>
-Content-Transfer-Encoding: 7bit
-Message-ID-Hash: C4QIKBGJUVQFVZNUJXBL4E7FOMZOQUDF
-X-Message-ID-Hash: C4QIKBGJUVQFVZNUJXBL4E7FOMZOQUDF
-X-MailFrom: devnull+linuxdev844.thelittleman.net@kernel.org
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH for 7.6 13/26] mm: add PG_folio for rmappable folios
+ except hugetlb
+To: Zi Yan <ziy@nvidia.com>
+References: <20261229180107.906818-1-usama.arif@linux.dev>
+ <EE247620-6B5E-4419-A219-1EEB0A80AD0A@nvidia.com>
+Content-Language: en-US
+From: Usama Arif <usama.arif@linux.dev>
+In-Reply-To: <EE247620-6B5E-4419-A219-1EEB0A80AD0A@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Message-ID-Hash: E3US3YCC7AIHA5QNVXBBMW6T77UR52CZ
+X-Message-ID-Hash: E3US3YCC7AIHA5QNVXBBMW6T77UR52CZ
+X-MailFrom: usama.arif@linux.dev
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
  administrivia; implicit-dest; max-recipients; max-size; news-moderation;
  no-subject; digests; suspicious-header
-CC: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- linux-kernel@vger.kernel.org,
- =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?= <frederic.mahe@cirad.fr>,
- "David R. Hedges" <linuxdev844@thelittleman.net>
+CC: Andrew Morton <akpm@linux-foundation.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>,
+ Hugh Dickins <hughd@google.com>, Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@suse.de>, Alistair Popple <apopple@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
+ Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
+ Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
+ linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ nvdimm@lists.linux.dev, linux-mips@vger.kernel.org, linux-sh@vger.kernel.org,
+ linux-doc@vger.kernel.org
 X-Mailman-Version: 3.3.10
 Precedence: list
-Reply-To: linuxdev844@thelittleman.net
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/C4QIKBGJUVQFVZNUJXBL4E7FOMZOQUDF/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/E3US3YCC7AIHA5QNVXBBMW6T77UR52CZ/>
 Archived-At: 
- <https://lore.freedesktop.org/20261229-nouveau-dp-relink-v2-4-7dd29fe01bb8@thelittleman.net/>
+ <https://lore.freedesktop.org/a2739dcb-4d32-4f48-b7f1-69d807807f8e@linux.dev/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -144,249 +120,450 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: "David R. Hedges" <linuxdev844@thelittleman.net>
 
-When a sink reports through IRQ_HPD that its link has lost lock,
-nouveau_dp_link_check() retrains the link in place while the stream
-keeps running.  Without GSP-RM, nvkm_dp_train() has a path for that
-which leaves the source configuration alone.  On GSP-RM,
-r535_dp_train() ignores its retrain argument and issues the same
-NV0073_CTRL_CMD_DP_CTRL as for a new link.  NVIDIA's own DisplayPort
-library never retrains an active link like that: it puts the SOR into
-flush mode, retrains, configures the stream again and takes the SOR
-out of flush mode, and warns that skipping part of that sequence can
-hang the display engine.
 
-That holds on a GA102 with GSP-RM 570.144.  After an experimental
-patch retrained an active 4 x HBR2 link in place, the picture came
-back with horizontal artefacts, and the next modeset, a refresh rate
-change, never completed: "core notifier timeout", after which GSP
-stopped answering RPCs.
+On 29/12/2026 10:19, Zi Yan wrote:
+> On 29 Dec 2026, at 13:01, Usama Arif wrote:
+> 
+>> On Wed, 16 Dec 2026 15:03:04 -0500 Zi Yan <ziy@nvidia.com> wrote:
+>>
+>>> PG_folio is used to mark every page of a rmappable folio, except hugetlb
+>>> folios. hugetlb folios have their own rmap handling code, so PG_folio is
+>>> not set to keep the code separate from normal rmap code.
+>>>
+>>> For PG_folio accessors, only PageFolio() and __SetPageFolio() are added,
+>>> since PG_folio is only set at folio allocation/initialization time and
+>>> cleared via ->flags.f directly when the folio is freed to buddy. For folio,
+>>> folio_test_rmappable() is added instead of folio_test_folio() to avoid
+>>> confusion.
+>>>
+>>> Signed-off-by: Zi Yan <ziy@nvidia.com>
+>>> To: David Hildenbrand <david@kernel.org>
+>>> To: Zi Yan <ziy@nvidia.com>
+>>> To: Andrew Morton <akpm@linux-foundation.org>
+>>> Cc: "Liam R. Howlett" <liam@infradead.org>
+>>> Cc: Vlastimil Babka <vbabka@kernel.org>
+>>> Cc: Mike Rapoport <rppt@kernel.org>
+>>> Cc: Suren Baghdasaryan <surenb@google.com>
+>>> Cc: Michal Hocko <mhocko@suse.com>
+>>> Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+>>> Cc: Nico Pache <nico.pache@linux.dev>
+>>> Cc: Ryan Roberts <ryan.roberts@arm.com>
+>>> Cc: Dev Jain <dev.jain@arm.com>
+>>> Cc: Barry Song <baohua@kernel.org>
+>>> Cc: Lance Yang <lance.yang@linux.dev>
+>>> Cc: Usama Arif <usama.arif@linux.dev>
+>>> Cc: Kiryl Shutsemau <kas@kernel.org>
+>>> Cc: linux-mm@kvack.org
+>>> Cc: linux-kernel@vger.kernel.org
+>>> ---
+>>>  include/linux/page-flags.h | 22 +++++++++++++++++++++-
+>>>  mm/huge_memory.c           |  1 +
+>>>  mm/internal.h              | 11 +++++++++--
+>>>  3 files changed, 31 insertions(+), 3 deletions(-)
+>>>
+>>> diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
+>>> index 0da1f1ec2e230..0abc933fdb45b 100644
+>>> --- a/include/linux/page-flags.h
+>>> +++ b/include/linux/page-flags.h
+>>> @@ -101,7 +101,7 @@ enum pageflags {
+>>>  	PG_owner_2,		/* Owner use. If pagecache, fs may use */
+>>>  	PG_arch_1,
+>>>  	PG_reserved,
+>>> -	PG_folio,		/* Do not use: reserved for folio identification */
+>>> +	PG_folio,		/* Page belongs to an rmappable folio */
+>>>  	PG_private_2,		/* If pagecache, has fs aux data */
+>>>  	PG_reclaim,		/* To be reclaimed asap */
+>>>  	PG_swapbacked,		/* Page is backed by RAM/swap */
+>>> @@ -571,6 +571,26 @@ FOLIO_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+>>>  	__FOLIO_CLEAR_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+>>>  	__FOLIO_SET_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+>>>
+>>> +/*
+>>> + * PG_folio is set on every page of a non-hugetlb rmappable folio at folio
+>>> + * allocation/initialization and cleared when freed to buddy allocator.
+>>> + * hugetlb folios and zero folios (order-0 or huge) do not have it.
+>>> + */
+>>> +static __always_inline bool PageFolio(const struct page *page)
+>>> +{
+>>> +	return test_bit(PG_folio, &PF_ANY(page, 0)->flags.f);
+>>> +}
+>>> +
+>>> +static __always_inline void __SetPageFolio(struct page *page)
+>>> +{
+>>> +	__set_bit(PG_folio, &PF_ANY(page, 1)->flags.f);
+>>> +}
+>>> +
+>>> +static __always_inline bool folio_test_rmappable(const struct folio *folio)
+>>> +{
+>>> +	return test_bit(PG_folio, const_folio_flags(folio, FOLIO_HEAD_PAGE));
+>>> +}
+>>> +
+>>>  /*
+>>>   * Private page markings that may be used by the filesystem that owns the page
+>>>   * for its own purposes.
+>>> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+>>> index 9bb4b7bb37ef8..dfa0ad8f524be 100644
+>>> --- a/mm/huge_memory.c
+>>> +++ b/mm/huge_memory.c
+>>> @@ -3861,6 +3861,7 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
+>>>  		 */
+>>>  		new_flags.f |= data_race(folio->flags.f) &
+>>>  				((1L << PG_referenced) |
+>>> +				 (1L << PG_folio) |
+>>>  				 (1L << PG_swapbacked) |
+>>>  				 (1L << PG_swapcache) |
+>>>  				 (1L << PG_mlocked) |
+>>> diff --git a/mm/internal.h b/mm/internal.h
+>>> index 23c6b6d19b6af..eba5cff203763 100644
+>>> --- a/mm/internal.h
+>>> +++ b/mm/internal.h
+>>> @@ -822,8 +822,15 @@ static inline struct folio *page_rmappable_folio(struct page *page)
+>>>  {
+>>>  	struct folio *folio = (struct folio *)page;
+>>>
+>>> -	if (folio && folio_test_large(folio))
+>>> -		folio_set_large_rmappable(folio);
+>>> +	if (folio) {
+>>> +		int i;
+>>> +
+>>> +		for (i = 0; i < folio_nr_pages(folio); i++)
+>>> +			__SetPageFolio(folio_page(folio, i));
+>>
+>> Hello Zi!
+>>
+>> Do we need this on tail pages already? As far as I can see, the functional
+> 
+> Yes. This paves the road to memdesc where each page’s memdesc will have
+> the page’s type. For folios, pages within a folio will have a folio page
+> type (to be precise, willy’s memdesc has file folio and anon folio and
+> hugetlb might be hugetlb folio).
+> 
+> After this patchset, the plan is to make page_folio() to return NULL
+> for non-rmappable pages, so a per-page flag is needed.
+> 
+>> checks all use folio_test_rmappable(), which only looks at the head page.
+>> Only the DEBUG_VM checks in patch 24 and dax_folio_init() itself test tail
+>> pages. Could marking just the head avoid the +47% on unzeroed order-9
+>> alloc+put, and the second set of vmemmap templates in patch 16?
+> 
+> This is the performance cost of the folio page identification,
+> but in reality, I am not sure when a folio will be allocated without zeroing.
+> So the cost might not be visible.
+> 
 
-nouveau doesn't implement flush mode, so on GSP-RM restart the pipe
-with a full modeset of the CRTC driving the connector instead, using
-drm_atomic_helper_reset_crtc().  That trains the link, configures the
-stream and attaches the SOR in the same order as any other modeset,
-which is also how i915 retrains a link.  The HPD worker does this after
-dropping mode_config.mutex, so that probing isn't held up while it
-runs.  If the sink now advertises less than the mode needs, the
-modeset fails atomic check, and the connector's link-status is set to
-BAD and a hotplug event sent, as when a DPMS on finds the same.
-Link-status is set while the connection mutex is still held, so that
-userspace can't see the HPD worker's own hotplug event first.
+Page cache readahead, khugepaged and THP migration all do, although the I/O
+or the copy probably hides most of it (I havent measured).
 
-The link check is only reached once the connector's DP encoder has
-been cached, which on nv50+ it currently never is, so this has no
-effect until the next patch.
+> If you have a better idea on how to reduce the overhead and keep the per-page
+> identification, I would love to incorporate it into the patchset.
 
-Link: https://gitlab.freedesktop.org/drm/nouveau/-/work_items/515
-Signed-off-by: David R. Hedges <linuxdev844@thelittleman.net>
----
- drivers/gpu/drm/nouveau/nouveau_display.c | 78 ++++++++++++++++++++++++++++++-
- drivers/gpu/drm/nouveau/nouveau_dp.c      | 21 +++++++--
- drivers/gpu/drm/nouveau/nouveau_encoder.h |  2 +-
- 3 files changed, 95 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_display.c b/drivers/gpu/drm/nouveau/nouveau_display.c
-index bcafecbe4e3c..ae4f1dfe6380 100644
---- a/drivers/gpu/drm/nouveau/nouveau_display.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_display.c
-@@ -418,6 +418,66 @@ nouveau_display_hpd_resume(struct nouveau_drm *drm)
- 	schedule_work(&drm->hpd_work);
- }
+The prep_compound_tail() idea from your cover letter works well. I tried it
+with a new ALLOC_ flag passed from the folio allocators to prep_new_page(),
+diff below. Allocating an order-9 folio without zeroing (batches of 128, in a
+VM) takes 578 ns before PG_folio, 1128 ns with this series, and 683 ns with
+the diff. Order-0 and order-4 don't change. Maybe this could be folded into
+this series instead of doing it later? (I have added the diff I used at the
+end to test, generated by claude)
+
+> 
+>> The DEBUG_VM checks would then have to test only the head instead of the
+>> first and last mapped page, and fsdax could mark all pages at memmap init,
+>> as you already plan.
+> 
+> 
+> 
+>>> +
+>>> +		if (folio_test_large(folio))
+>>> +			folio_set_large_rmappable(folio);
+>>> +	}
+>>>  	return folio;
+>>>  }
+>>>
+>>>
+>>> -- 
+>>> 2.53.0
+>>>
+>>>
+> 
+> 
+> Best Regards,
+> Yan, Zi
+
+
+diff --git a/mm/compaction.c b/mm/compaction.c
+index 571ab64177ba..b413dcac5559 100644
+--- a/mm/compaction.c
++++ b/mm/compaction.c
+@@ -1888,16 +1888,17 @@ static struct folio *compaction_alloc_noprof(struct folio *src, unsigned long da
+ 	dst = (struct folio *)freepage;
  
-+/* Restart the pipe driving @connector with a full modeset, so that its link is
-+ * trained again along with everything else.
-+ */
-+static void
-+nouveau_display_relink(struct drm_connector *connector)
-+{
-+	struct drm_device *dev = connector->dev;
-+	struct drm_modeset_acquire_ctx ctx;
-+	struct drm_crtc *crtc;
-+	bool link_bad = false;
-+	int ret;
-+
-+	drm_modeset_acquire_init(&ctx, 0);
-+retry:
-+	ret = drm_modeset_lock(&dev->mode_config.connection_mutex, &ctx);
-+	if (ret)
-+		goto out;
-+
-+	crtc = connector->state->crtc;
-+	if (!crtc)
-+		goto out;
-+
-+	ret = drm_modeset_lock(&crtc->mutex, &ctx);
-+	if (ret)
-+		goto out;
-+
-+	if (crtc->state->active) {
-+		drm_dbg_kms(dev, "[CONNECTOR:%d:%s] restarting link\n",
-+			    connector->base.id, connector->name);
-+		ret = drm_atomic_helper_reset_crtc(crtc, &ctx);
-+
-+		/* The sink may now advertise less than the mode needs.  Mark
-+		 * the link bad while holding the connection mutex, as
-+		 * drm_connector_set_link_status_property() would, so that it's
-+		 * done before any hotplug event goes out.
-+		 */
-+		if (ret == -EINVAL) {
-+			connector->state->link_status = DRM_LINK_STATUS_BAD;
-+			link_bad = true;
-+		}
-+	}
-+out:
-+	if (ret == -EDEADLK) {
-+		drm_modeset_backoff(&ctx);
-+		goto retry;
-+	}
-+
-+	drm_modeset_drop_locks(&ctx);
-+	drm_modeset_acquire_fini(&ctx);
-+
-+	if (link_bad) {
-+		drm_dbg_kms(dev, "[CONNECTOR:%d:%s] link-status bad\n",
-+			    connector->base.id, connector->name);
-+		drm_kms_helper_connector_hotplug_event(connector);
-+	} else if (ret) {
-+		NV_ERROR(nouveau_drm(dev), "%s: failed to restart link: %d\n",
-+			 connector->name, ret);
-+	}
-+}
-+
- static void
- nouveau_display_hpd_work(struct work_struct *work)
- {
-@@ -425,7 +485,7 @@ nouveau_display_hpd_work(struct work_struct *work)
- 	struct drm_device *dev = drm->dev;
- 	struct drm_connector *connector;
- 	struct drm_connector_list_iter conn_iter;
--	u32 pending;
-+	u32 pending, relink = 0;
- 	int changed = 0;
- 	struct drm_connector *first_changed_connector = NULL;
+ 	post_alloc_hook(&dst->page, order, __GFP_MOVABLE, ALLOC_DEFAULT);
+-	if (order)
+-		prep_compound_page(&dst->page, order);
+ 	cc->nr_freepages -= 1 << order;
+ 	cc->nr_migratepages -= 1 << order;
  
-@@ -447,6 +507,7 @@ nouveau_display_hpd_work(struct work_struct *work)
- 		struct nouveau_connector *nv_connector = nouveau_connector(connector);
- 		enum drm_connector_status old_status = connector->status;
- 		u64 bits, old_epoch_counter = connector->epoch_counter;
-+		bool modeset = false;
- 
- 		if (!(pending & drm_connector_mask(connector)))
- 			continue;
-@@ -468,11 +529,14 @@ nouveau_display_hpd_work(struct work_struct *work)
- 		 */
- 		if ((bits & NVIF_CONN_EVENT_V0_IRQ) &&
- 		    !(bits & (NVIF_CONN_EVENT_V0_PLUG | NVIF_CONN_EVENT_V0_UNPLUG))) {
--			if (nouveau_dp_link_check(nv_connector))
-+			if (nouveau_dp_link_check(nv_connector, &modeset))
- 				continue;
- 		}
- 
- 		connector->status = drm_helper_probe_detect(connector, NULL, false);
-+		if (modeset && connector->status == connector_status_connected)
-+			relink |= drm_connector_mask(connector);
-+
- 		if (old_epoch_counter == connector->epoch_counter)
- 			continue;
- 
-@@ -492,6 +556,16 @@ nouveau_display_hpd_work(struct work_struct *work)
- 	drm_connector_list_iter_end(&conn_iter);
- 	mutex_unlock(&dev->mode_config.mutex);
- 
-+	/* A restart is a full modeset, so don't hold up probing while it runs. */
-+	if (relink) {
-+		drm_connector_list_iter_begin(dev, &conn_iter);
-+		nouveau_for_each_non_mst_connector_iter(connector, &conn_iter) {
-+			if (relink & drm_connector_mask(connector))
-+				nouveau_display_relink(connector);
-+		}
-+		drm_connector_list_iter_end(&conn_iter);
-+	}
-+
- 	if (changed == 1)
- 		drm_kms_helper_connector_hotplug_event(first_changed_connector);
- 	else if (changed > 0)
-diff --git a/drivers/gpu/drm/nouveau/nouveau_dp.c b/drivers/gpu/drm/nouveau/nouveau_dp.c
-index 96a3ef5c82b5..71d1d15812b6 100644
---- a/drivers/gpu/drm/nouveau/nouveau_dp.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_dp.c
-@@ -31,6 +31,8 @@
- 
- #include <nvif/if0011.h>
- 
-+#include <subdev/gsp.h>
-+
- MODULE_PARM_DESC(mst, "Enable DisplayPort multi-stream (default: enabled)");
- static int nouveau_mst = 1;
- module_param_named(mst, nouveau_mst, int, 0400);
-@@ -453,7 +455,7 @@ nouveau_dp_train(struct nouveau_encoder *outp, bool mst, u32 khz, u8 bpc)
- }
- 
- static bool
--nouveau_dp_link_check_locked(struct nouveau_encoder *outp)
-+nouveau_dp_link_check_locked(struct nouveau_encoder *outp, bool *modeset)
- {
- 	u8 link_status[DP_LINK_STATUS_SIZE];
- 
-@@ -466,11 +468,24 @@ nouveau_dp_link_check_locked(struct nouveau_encoder *outp)
- 	if (drm_dp_channel_eq_ok(link_status, outp->dp.lt.nr))
- 		return true;
- 
-+	/* NVIDIA's own DisplayPort library only retrains an active link with
-+	 * the SOR in flush mode, which we don't implement, and retraining it
-+	 * without that on GSP-RM can hang the display engine.  Leave the link
-+	 * to be restarted with a modeset instead.
-+	 */
-+	if (nvkm_gsp_rm(nvxx_device(nouveau_drm(outp->base.base.dev))->gsp)) {
-+		*modeset = true;
-+		return false;
-+	}
-+
- 	return nouveau_dp_train_link(outp, true);
- }
- 
-+/* Returns false if the link has been lost, setting *modeset if it has to be
-+ * restarted with a modeset rather than having been retrained here.
-+ */
- bool
--nouveau_dp_link_check(struct nouveau_connector *nv_connector)
-+nouveau_dp_link_check(struct nouveau_connector *nv_connector, bool *modeset)
- {
- 	struct nouveau_encoder *outp = nv_connector->dp_encoder;
- 	bool link_ok = true;
-@@ -478,7 +493,7 @@ nouveau_dp_link_check(struct nouveau_connector *nv_connector)
- 	if (outp) {
- 		mutex_lock(&outp->dp.hpd_irq_lock);
- 		if (outp->dp.lt.nr)
--			link_ok = nouveau_dp_link_check_locked(outp);
-+			link_ok = nouveau_dp_link_check_locked(outp, modeset);
- 		mutex_unlock(&outp->dp.hpd_irq_lock);
+ 	if (page_has_movable_ops(&src->page)) {
++		if (order)
++			prep_compound_page(&dst->page, order);
+ 		set_page_refcounted(&dst->page);
+ 		return page_folio(&dst->page);
  	}
  
-diff --git a/drivers/gpu/drm/nouveau/nouveau_encoder.h b/drivers/gpu/drm/nouveau/nouveau_encoder.h
-index 9366678e7d05..1639b7e41c1d 100644
---- a/drivers/gpu/drm/nouveau/nouveau_encoder.h
-+++ b/drivers/gpu/drm/nouveau/nouveau_encoder.h
-@@ -158,7 +158,7 @@ enum nouveau_dp_status {
- int nouveau_dp_detect(struct nouveau_connector *, struct nouveau_encoder *);
- int nouveau_dp_train(struct nouveau_encoder *outp, bool mst, u32 khz, u8 bpc);
- void nouveau_dp_power_down(struct nouveau_encoder *);
--bool nouveau_dp_link_check(struct nouveau_connector *);
-+bool nouveau_dp_link_check(struct nouveau_connector *nv_connector, bool *modeset);
- void nouveau_dp_irq(struct work_struct *);
- enum drm_mode_status nv50_dp_mode_valid(struct nouveau_encoder *,
- 					const struct drm_display_mode *,
++	prep_rmappable_page(&dst->page, order);
+ 	return page_rmappable_folio_unfreeze(&dst->page);
+ }
+ 
+diff --git a/mm/internal.h b/mm/internal.h
+index ea70b01a1d1b..68874dd4fda0 100644
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -840,17 +840,19 @@ static inline struct folio *page_rmappable_folio(struct page *page)
+ }
+ 
+ /*
+- * Turn a freshly allocated, fully prepared page that is still frozen
+- * (refcount 0) into a rmappable folio with a refcount of 1. The folio is
+- * set up before it is unfrozen: speculative references (e.g., GUP-fast)
++ * Turn a freshly allocated page that is still frozen (refcount 0) and already
++ * has PG_folio set into a rmappable folio with a refcount of 1. PG_folio must
++ * be set before the folio is unfrozen: speculative references (e.g., GUP-fast)
+  * can succeed as soon as the refcount is 1.
+  */
+ static inline struct folio *page_rmappable_folio_unfreeze(struct page *page)
+ {
+-	struct folio *folio = page_rmappable_folio(page);
++	struct folio *folio = (struct folio *)page;
+ 
+-	if (folio)
++	if (folio) {
++		VM_WARN_ON_FOLIO(!folio_test_rmappable(folio), folio);
+ 		folio_ref_unfreeze(folio, 1);
++	}
+ 	return folio;
+ }
+ 
+@@ -884,6 +886,15 @@ static inline void prep_compound_tail(struct page *tail,
+ }
+ 
+ void __prep_compound_page(struct page *page, unsigned int order);
++void __prep_rmappable_page(struct page *page, unsigned int order);
++
++/* Prepare a page of any order as a rmappable folio, with PG_folio set. */
++static inline void prep_rmappable_page(struct page *page, unsigned int order)
++{
++	__SetPageFolio(page);
++	if (order)
++		__prep_rmappable_page(page, order);
++}
+ 
+ #if defined CONFIG_COMPACTION || defined CONFIG_CMA
+ 
+diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+index dba9cd5958e2..cecbf1627298 100644
+--- a/mm/mempolicy.c
++++ b/mm/mempolicy.c
+@@ -2497,7 +2497,8 @@ bool mempolicy_in_oom_domain(struct task_struct *tsk,
+ }
+ 
+ static struct page *alloc_pages_preferred_many(gfp_t gfp, unsigned int order,
+-						int nid, nodemask_t *nodemask)
++						int nid, nodemask_t *nodemask,
++						unsigned int alloc_flags)
+ {
+ 	struct page *page;
+ 	gfp_t preferred_gfp;
+@@ -2511,10 +2512,10 @@ static struct page *alloc_pages_preferred_many(gfp_t gfp, unsigned int order,
+ 	preferred_gfp = gfp | __GFP_NOWARN;
+ 	preferred_gfp &= ~(__GFP_DIRECT_RECLAIM | __GFP_NOFAIL);
+ 	page = __alloc_frozen_pages_noprof(preferred_gfp, order, nid, nodemask,
+-					   ALLOC_DEFAULT);
++					   alloc_flags);
+ 	if (!page)
+ 		page = __alloc_frozen_pages_noprof(gfp, order, nid, NULL,
+-						   ALLOC_DEFAULT);
++						   alloc_flags);
+ 
+ 	return page;
+ }
+@@ -2526,11 +2527,13 @@ static struct page *alloc_pages_preferred_many(gfp_t gfp, unsigned int order,
+  * @pol: Pointer to the NUMA mempolicy.
+  * @ilx: Index for interleave mempolicy (also distinguishes alloc_pages()).
+  * @nid: Preferred node (usually numa_node_id() but @mpol may override it).
++ * @alloc_flags: ALLOC_DEFAULT, or ALLOC_RMAPPABLE for a rmappable folio.
+  *
+  * Return: The page on success or NULL if allocation fails.
+  */
+ static struct page *alloc_pages_mpol(gfp_t gfp, unsigned int order,
+-		struct mempolicy *pol, pgoff_t ilx, int nid)
++		struct mempolicy *pol, pgoff_t ilx, int nid,
++		unsigned int alloc_flags)
+ {
+ 	nodemask_t *nodemask;
+ 	struct page *page;
+@@ -2538,7 +2541,8 @@ static struct page *alloc_pages_mpol(gfp_t gfp, unsigned int order,
+ 	nodemask = policy_nodemask(gfp, pol, ilx, &nid);
+ 
+ 	if (pol->mode == MPOL_PREFERRED_MANY)
+-		return alloc_pages_preferred_many(gfp, order, nid, nodemask);
++		return alloc_pages_preferred_many(gfp, order, nid, nodemask,
++						  alloc_flags);
+ 
+ 	if (IS_ENABLED(CONFIG_TRANSPARENT_HUGEPAGE) &&
+ 	    /* filter "hugepage" allocation, unless from alloc_pages() */
+@@ -2562,7 +2566,7 @@ static struct page *alloc_pages_mpol(gfp_t gfp, unsigned int order,
+ 			 */
+ 			page = __alloc_frozen_pages_noprof(
+ 				gfp | __GFP_THISNODE | __GFP_NORETRY, order,
+-				nid, NULL, ALLOC_DEFAULT);
++				nid, NULL, alloc_flags);
+ 			if (page || !(gfp & __GFP_DIRECT_RECLAIM))
+ 				return page;
+ 			/*
+@@ -2574,7 +2578,7 @@ static struct page *alloc_pages_mpol(gfp_t gfp, unsigned int order,
+ 		}
+ 	}
+ 
+-	page = __alloc_frozen_pages_noprof(gfp, order, nid, nodemask, ALLOC_DEFAULT);
++	page = __alloc_frozen_pages_noprof(gfp, order, nid, nodemask, alloc_flags);
+ 
+ 	if (unlikely(pol->mode == MPOL_INTERLEAVE ||
+ 		     pol->mode == MPOL_WEIGHTED_INTERLEAVE) && page) {
+@@ -2594,7 +2598,7 @@ struct folio *folio_alloc_mpol_noprof(gfp_t gfp, unsigned int order,
+ 		struct mempolicy *pol, pgoff_t ilx, int nid)
+ {
+ 	struct page *page = alloc_pages_mpol(gfp | __GFP_COMP, order, pol,
+-			ilx, nid);
++			ilx, nid, ALLOC_RMAPPABLE);
+ 
+ 	return page_rmappable_folio_unfreeze(page);
+ }
+@@ -2631,7 +2635,8 @@ struct folio *vma_alloc_folio_noprof(gfp_t gfp, int order, struct vm_area_struct
+ }
+ EXPORT_SYMBOL(vma_alloc_folio_noprof);
+ 
+-struct page *alloc_frozen_pages_noprof(gfp_t gfp, unsigned order)
++static struct page *alloc_pages_task_policy(gfp_t gfp, unsigned int order,
++		unsigned int alloc_flags)
+ {
+ 	struct mempolicy *pol = &default_policy;
+ 
+@@ -2643,7 +2648,12 @@ struct page *alloc_frozen_pages_noprof(gfp_t gfp, unsigned order)
+ 		pol = get_task_policy(current);
+ 
+ 	return alloc_pages_mpol(gfp, order, pol, NO_INTERLEAVE_INDEX,
+-				       numa_node_id());
++				numa_node_id(), alloc_flags);
++}
++
++struct page *alloc_frozen_pages_noprof(gfp_t gfp, unsigned int order)
++{
++	return alloc_pages_task_policy(gfp, order, ALLOC_DEFAULT);
+ }
+ 
+ /**
+@@ -2672,7 +2682,8 @@ EXPORT_SYMBOL(alloc_pages_noprof);
+ 
+ struct folio *folio_alloc_noprof(gfp_t gfp, unsigned int order)
+ {
+-	struct page *page = alloc_frozen_pages_noprof(gfp | __GFP_COMP, order);
++	struct page *page = alloc_pages_task_policy(gfp | __GFP_COMP, order,
++						    ALLOC_RMAPPABLE);
+ 
+ 	return page_rmappable_folio_unfreeze(page);
+ }
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index d62ce3f9a4e9..fbb70fe5ff55 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -716,6 +716,23 @@ void prep_compound_page(struct page *page, unsigned int order)
+ 	__prep_compound_page(page, order);
+ }
+ 
++/*
++ * prep_compound_page() that also sets PG_folio on the tail pages, in one loop
++ * to walk the struct pages only once. Use prep_rmappable_page() instead.
++ */
++void __prep_rmappable_page(struct page *page, unsigned int order)
++{
++	int i;
++	int nr_pages = 1 << order;
++
++	__SetPageHead(page);
++	for (i = 1; i < nr_pages; i++) {
++		prep_compound_tail(page + i, page, order);
++		__SetPageFolio(page + i);
++	}
++	prep_compound_head(page, order);
++}
++
+ static inline void set_buddy_order(struct page *page, unsigned int order)
+ {
+ 	set_page_private(page, order);
+@@ -1900,7 +1917,9 @@ static void prep_new_page(struct page *page, unsigned int order, gfp_t gfp_flags
+ {
+ 	post_alloc_hook(page, order, gfp_flags, alloc_flags);
+ 
+-	if (order && (gfp_flags & __GFP_COMP))
++	if (alloc_flags & ALLOC_RMAPPABLE)
++		prep_rmappable_page(page, order);
++	else if (order && (gfp_flags & __GFP_COMP))
+ 		prep_compound_page(page, order);
+ 
+ 	/*
+@@ -5531,7 +5550,8 @@ struct page *__alloc_frozen_pages_noprof(gfp_t gfp, unsigned int order,
+ 	unsigned int zonelist_iter_cookie;
+ 
+ 	/* Other flags could be supported later if needed. */
+-	if (WARN_ON(alloc_flags & ~(ALLOC_NOLOCK | ALLOC_NO_CODETAG)))
++	if (WARN_ON(alloc_flags & ~(ALLOC_NOLOCK | ALLOC_NO_CODETAG |
++				    ALLOC_RMAPPABLE)))
+ 		return NULL;
+ 
+ 	if (!alloc_order_allowed(gfp, order, alloc_flags))
+@@ -5636,7 +5656,7 @@ struct folio *__folio_alloc_noprof(gfp_t gfp, unsigned int order, int preferred_
+ 		nodemask_t *nodemask)
+ {
+ 	struct page *page = __alloc_frozen_pages_noprof(gfp | __GFP_COMP, order,
+-					preferred_nid, nodemask, ALLOC_DEFAULT);
++					preferred_nid, nodemask, ALLOC_RMAPPABLE);
+ 
+ 	return page_rmappable_folio_unfreeze(page);
+ }
+@@ -5859,8 +5879,10 @@ struct page *alloc_folio_pages_exact_noprof(unsigned long nr_pages, gfp_t gfp)
+ 	for (last = page + nr_pages; last < page + (1UL << order); last++)
+ 		free_frozen_pages(last, 0);
+ 
+-	for (unsigned long i = 0; i < nr_pages; i++)
++	for (unsigned long i = 0; i < nr_pages; i++) {
++		__SetPageFolio(page + i);
+ 		page_rmappable_folio_unfreeze(page + i);
++	}
+ 
+ 	return page;
+ }
+diff --git a/mm/page_alloc.h b/mm/page_alloc.h
+index 5a5a90907ec1..d4632e715074 100644
+--- a/mm/page_alloc.h
++++ b/mm/page_alloc.h
+@@ -57,6 +57,7 @@
+  * alloc_tag_sub_check().
+  */
+ #define ALLOC_NO_CODETAG       0x1000
++#define ALLOC_RMAPPABLE	       0x2000 /* set PG_folio, needs __GFP_COMP */
+ 
+ /* Flags that allow allocations below the min watermark. */
+ #define ALLOC_RESERVES (ALLOC_MIN_RESERVE|ALLOC_HIGHATOMIC|ALLOC_OOM)
 
--- 
-2.55.0
 
 
