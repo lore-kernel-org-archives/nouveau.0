@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F1C1606A31F
-	for <nouveau@archiver.kernel.org>; Wed, 30 Dec 2026 23:45:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8110606A683
+	for <nouveau@archiver.kernel.org>; Thu, 31 Dec 2026 02:31:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kssGI8Xs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iaTqKY9k
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 77D0A10E7AE;
-	Wed, 30 Dec 2026 23:45:15 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id C21CD10F1CC;
+	Thu, 31 Dec 2026 02:30:59 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 5615E406F3;
-	Wed, 30 Dec 2026 23:45:10 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 9D98C40707;
+	Thu, 31 Dec 2026 02:30:54 +0000 (UTC)
 ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1798674310;
- b=gMPHhwWkQbCEsXAP2IeYPKyg0cODgWYymJPltqjsLDsMcE9QIv/wjPCw31QAan7qu7kqV
- e24nkwcDdIl+PgbUdCnnskgGFEXD49HVq9yjKwwwYYJV4ZNYcW92KJ0r0cN+cDPt+mpbi5M
- QDtKThJeudGOShzrhfFzY0SpeCrddOb2IscZw/0v6i/bDuu7x9Zyb6bbTFk/vmv9QiXjv74
- sQdS19ZZz2ib396Nj3hw097Xad5SPC8YyIyO9Ft1bMuIMbHWrfKK+vo/W0OW0r/M1QD+pEC
- VANSuC37e/i/JX9lk4pLapx7FmiTx6zQkv/IudJqPvS3AYv041lo9UNSOVVA==
+ s=20240201; t=1798684254;
+ b=ObMiQFkwCxkUvC8eNnkr+obVDYOU73fr0DP1SYA7dfqF6dSHqLvt4Tyjh9BdvLCjsmiBT
+ cNjuvxoXKBtWRCZGhLRZsXwiVMk5N2JcVnVnM/+cAATwZ2KEPOrNR2zG9d72eItll418DTc
+ XG6LmGHLum+DCPAc0T6i/mIVB02jnUeBvsBlqwsARO1bEBbk9AUU8XYYKm8CgYrYYrEOTTB
+ /ydJzWX+GyGQs1ownmunjT4R+glxETrmiqfgRwjKkdjosBRNwgV2S5VgT7bqQNba1V9upZt
+ qA4lM0RLw5d9eJvFobfeex01NAvMJgOafpfmn4UQwu9W6ZZVqClM9J1E3a1Q==
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1798674310; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1798684254; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=5wPcyaQm52eMr61s9o660OxrHwrSKQXgYxWFdB5YaCw=;
- b=x/q3UPJjHk7r4zmWqWWFXp+k95sVkmWr0paiYeleU/yWRUj1S5XQY2ej3rNJw4S08Sx8T
- LMx2RSEaBEQVCsYZIss+Sib1wu39IdgzUI0DwY1fUXOPf8ZqUsnVDLIzVHpfGH3HWoXch2X
- qyGV3ZAz35VLjFPIJMAkgf3mGwSolPXhUXL3bB5kG55sPUgVS/fYwoEohn3z+apfDbGkQ89
- MJhaE7jrxPx+SxgNXttx8x2um08koKyNcVlOQlWirzvhIxpdSsVV9LtPIMsa8i1k6a2gBcR
- T6YAUXr6+2Y7omwTDGhbIylJJROWwGe4CCOgUJG3wcXWXKJ9jgRrNIPGOJ7A==
+ bh=ZuOuCtk3Jp4qLR7PcsnFKyCqX2hdDpIxOURuwGoStOs=;
+ b=Nnfl09DICG5QYcoGJIMOC3Fjqjw35R7n4vsfxyJv5R7CBrwV7CHMuPZt3Jnittee0QCZ+
+ ovZEw7uBUp9//0Nniqx3L8Bbo32LnIhiVrTwDLao7TdBrFSLeeEesin6iMmXYld7qPrMZPS
+ 3wPnzs/Qw6g81f+rQN8vql/zcSZxirLwz2mfl4y+grnYOs2KNMoiYboDPI9Occu4TT4KVEa
+ 3Tpg72v0p9haAvRsw6+InbvGzFxf//3XFeVh8DhOGvM6VZpoiQ6KJUqOdtHviyF/d25TqoN
+ 2DGlgt10eIAos/cp9qmbeShgjOszTSyyMp8zgkqJxYGz57KeKqeBw0Vl+7HQ==
 ARC-Authentication-Results: i=2; mail.freedesktop.org;
  dkim=pass header.d=kernel.org;
  arc=pass;
@@ -41,33 +41,33 @@ Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
  arc=pass;
  dmarc=pass (Used From Domain Record) header.from=kernel.org policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 270AC40026
-	for <nouveau@lists.freedesktop.org>; Wed, 30 Dec 2026 23:45:07 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 142E610E021;
-	Wed, 30 Dec 2026 23:45:02 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTPS id B490D4038B
+	for <nouveau@lists.freedesktop.org>; Thu, 31 Dec 2026 02:30:51 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 834A510E121;
+	Thu, 31 Dec 2026 02:30:46 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B36DB42E49;
-	Wed, 30 Dec 2026 23:45:01 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 199156116A;
+	Thu, 31 Dec 2026 02:30:45 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798674301;
-	b=FYCi6wiKIHILZgkmY6gnTfNQLJ0FCeRppPdWDByfupsvJIbZlclJEHP6/TpbnN4xc16l
-	 w6v9sbS8BRuDtVeOdICXd+ZbKtbOH0+Gu7kDjf03PA3uNw4dKcVLbzOTtivTPVVeoUliD
-	 sx2kzGJ5SJTYS2BNrCaOQcaka1FZ9k3qP/0tMr5v+lvgSuWjQ+rxL/isJqXabv10aZOzQ
-	 OO0LqdR5bqT1ttj7aQjKl3kEbfMXL0yOZGUQ0jRQleb8FvRjEdq25tVIVmZXTKfA5A6yt
-	 poMZQcwKD4SIQjHpoRZlM2/Otv5aaCyl3z9GE+339hvThXfaiYFaKTd1LpEmSGAsKWg==
+	t=1798684244;
+	b=RpKD1zmBPGtRAjI/gqpzr1OzS89g+PhkSAhHi7B+qvgRaYI48EcLaKNYD4gfe4/+ka7+
+	 WcZO0i7/Ofe5Cdb8nY1B3LotSrtCzJ4pl+uJiCy8r8q8auxSXv2RK/aLdysFzO5cB9hMt
+	 WgN5oeoKklvjrU+UU6Ds0OKr+8LHf92SxfUhP6vbVB21hjPyrZqgbbd2EwZN75XdIFDGp
+	 gNBG9fbLKW21q96af5o4oCXnR7EMvb0dclO6CS+2SJz4XjsIPnvqo+MIkYXUAd7beisnb
+	 sACql1lhp8mgsjEE9nwHHIfTyzrMz/x5sm91Fg17Jup2uOUeSGGr/Pdhx3n+lDFFmiw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798674301;
+	c=relaxed/relaxed; t=1798684244;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5wPcyaQm52eMr61s9o660OxrHwrSKQXgYxWFdB5YaCw=;
-	b=zrFNuQxYwinNdco3DVgF/E4Fyo9FcStQGXvLTmHwXNaAwYcsjgGrxAABatTTILNs78ku
-	 oIFz69zTic3M5TiHD3XJsXvdOeMzIXhVr067uQIkMbpwNInSGKgutPzorbs21auVTcoPx
-	 5yENPMcynAsrw+2cNEm/5SbsmV5lt21Z18A0cdO6EpO0wEVe2zNkMOdyKUqxmkMcXIHXU
-	 nq2LwTYLM9wkYobNL5doHH6lztDvvnQDUQFe5c86Qu9gjAJy9nPnaELbxqpDNQfa+FaQN
-	 ufmfIH8ScbzYdo2nNyIIOSn/TH1jBkLHs+S6S9O+Gxqa+5NPwDb6jpKGjsB/VvSLCkQ==
+	bh=ZuOuCtk3Jp4qLR7PcsnFKyCqX2hdDpIxOURuwGoStOs=;
+	b=SeMSabC9HrsAcu2rgHt1+j4sZ+7TZy+UfR8gFVfvVe7pXB4nsj38U97Eb1Gf1CJPSNei
+	 SqePJR2xE+hZ/ix50pbgz2p0PiUC7cPAjnk7gHmAyaTeEDSZf9S1XlCgkmpNDM9aTGV+b
+	 yA91mQbkhfpacLB8WOYKZOJmbka+2qeDTKA7QOgpXzRyB/XizQLNTzKWSDOjOAyE2ipNO
+	 g1q613F0ARIpKvbY+UEATPzf9E/cOEnChOdRM2qSrK7bk6Qnn2gDEMWQpsuDWZvSwmP/7
+	 G2WtT4XwELJvr3WovQBPAvz6vZeiJpmja7A+mP6zleXVQ5TxWe7IgAUIWLoEKSGUBLw==
 ARC-Authentication-Results: i=1; smtp.kernel.org;
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
@@ -75,31 +75,33 @@ Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest
  SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2DFC21F000DA;
-	Wed, 30 Dec 2026 23:45:01 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5132E1F000DA;
+	Thu, 31 Dec 2026 02:30:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798674301;
-	bh=5wPcyaQm52eMr61s9o660OxrHwrSKQXgYxWFdB5YaCw=;
+	s=k20260515; t=1798684244;
+	bh=ZuOuCtk3Jp4qLR7PcsnFKyCqX2hdDpIxOURuwGoStOs=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=kssGI8XskodxXbFPphhDCAzgZRp/DWNbCqizvFFi0W0S3BdS0pWRDshA2xbGWEZYC
-	 ffmegO535Y8/+VFOUt5sfAE7/mzeAbU9Bxhk+HY2jh4/d6CzxB0ulcPXRBMvyhiJLy
-	 cNAiHXVxB6v+mTd3TJbtiXEwy+sxA1CSp0GaqHqdDsEMgryZfRowRfnAJhwOkADq22
-	 aUt9vkSrhATc+Lcv7UmfFDysFFnolthamWe/qDRMUZBm1ouk8H8h1fsHihugnWyGqZ
-	 3hfXGKGgPwqm9Um6Qs6/S+f1q+OdJ/I5SL4OYvCsxS94LjH6kV6VChrnBub/dronWl
-	 sMwMTLIQa1qyg==
+	b=iaTqKY9k+OAtzT59fJ7UkY48RGOVrMulNKgQTqMjQI5X5lbfjcBJ2oSrzAInQGoBc
+	 WbwToybK1/xKtbxKwZ0zbjCHIV7q71aN6ApCDIUKVuraFUixpa0II4YIrXJn3BSzmL
+	 xFoFPH7EaihGjArfwAVx3yNvc0QSrp535+MOhI1che6a9ok6gjXUcMtyjKzBCGtpeu
+	 Ibe+rDyJ2SjjSk0UEEAsH82E8d2RVnEfYQ8lSJDfmi710lavIO+fPqBUUTYdQ+gPf3
+	 bBHEKbs1BwVrcolrc0DZ8ECS3mNeVP2yh5aJl22EchL4gOgUJdXTw2B1Wlkl1Sjs4x
+	 U66+PPmLHKryw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9457F58CC7;
-	Wed, 30 Dec 2026 23:45:00 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id A801458D1D;
+	Thu, 31 Dec 2026 02:30:43 +0000 (UTC)
 From: Zakaria Mahsin via B4 Relay <devnull+zakariamahsin.gmail.com@kernel.org>
-Date: Wed, 30 Dec 2026 18:44:36 -0500
-Subject: [PATCH] drm/nouveau/kms: fix dithering_depth property comparison
+Date: Wed, 30 Dec 2026 21:30:41 -0500
+Subject: [PATCH v2] drm/nouveau/kms: fix dithering_depth property
+ comparison
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-nouveau-dithering-depth-v1-1-c44bbd060d74@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQqAIBBA0avErBswpaKuEi1KZ3I2GloRRHdPW
- v7F+w9kSkIZxuqBRJdkiaFEU1dg/RI2QnGlQSvdNdooDPG8aDnRyeELDRs62g+P7cpDy2x7xwa
- K3hOx3P95mt/3A8fdoxZpAAAA
+Message-Id: <20261230-nouveau-dithering-depth-v2-1-44b3b5a0f8a1@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNSwrDIBRFtxLeuK+o+dGOuo+SQeInPmg0qJGWk
+ L3XZgMdngvn3B2iDqQj3Ksdgs4UybsC4lKBtKObNZIqDIKJjouaofNb1uOGipItqptR6TVZbCd
+ za42RvTI1FHsN2tD7LD+HwpZi8uFzHmX+W/83M0eOsmmmSbGOqb55zMtIr6v0CwzHcXwBU638u
+ L4AAAA=
 X-Change-ID: 20261230-nouveau-dithering-depth-5bf95ffc7df3
 To: Lyude Paul <lyude.paul@maintainer.cc>,
  Danilo Krummrich <dakr@kernel.org>,
@@ -107,19 +109,19 @@ To: Lyude Paul <lyude.paul@maintainer.cc>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798674300; l=1152;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798684243; l=1458;
  i=zakariamahsin@gmail.com; s=20261230; h=from:subject:message-id;
- bh=qcmHg8HarC19Hy5NplCdKMvDRsKzRNCMUjfaDcYkuJM=;
- b=/dTTtXwktuWcJCUmh7sLahw2m15TkKpUI9+8zMX1dW24CcfLCjT7jIfCXTIn+uaF0q//1859y
- ZqVV3v/wpQIDpZfluSFOgRqBbN3LpGgS72+35Sc4o1oT3A+XAL0pUWN
+ bh=oFnvBaAY1UzSOv8zh84EZB7LHUA28NF/Ol2M+xv48QQ=;
+ b=oAkGNyMkgHePc6FNhEcp1+3BTX9zLNHMJ5vV0uRxo7gcM/ImR7M+JOWOsQbVboW0PB6hqpsQg
+ Y76kNyAhP/9BNq3wDZFPCZmnatzT8/eNuT8iDz35Elief/SEuJy66uS
 X-Developer-Key: i=zakariamahsin@gmail.com; a=ed25519;
  pk=WukH/6OoGhMOIA/gLTqU78a8g33CbROoxyCWwJGYQuc=
 X-Endpoint-Received: by B4 Relay for zakariamahsin@gmail.com/20261230 with
  auth_id=2057
 X-Original-From: Zakaria Mahsin <zakariamahsin@gmail.com>
 Content-Transfer-Encoding: 7bit
-Message-ID-Hash: JBOGEQ6TVU6WFAIZLE4QHJAYTZW3H3A3
-X-Message-ID-Hash: JBOGEQ6TVU6WFAIZLE4QHJAYTZW3H3A3
+Message-ID-Hash: JTHCKSDBR4OQJX7N4ESYV64OAMAF5MIT
+X-Message-ID-Hash: JTHCKSDBR4OQJX7N4ESYV64OAMAF5MIT
 X-MailFrom: devnull+zakariamahsin.gmail.com@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation; nonmember-moderation;
@@ -132,9 +134,9 @@ Precedence: list
 Reply-To: zakariamahsin@gmail.com
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/JBOGEQ6TVU6WFAIZLE4QHJAYTZW3H3A3/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/JTHCKSDBR4OQJX7N4ESYV64OAMAF5MIT/>
 Archived-At: 
- <https://lore.freedesktop.org/20261230-nouveau-dithering-depth-v1-1-c44bbd060d74@gmail.com/>
+ <https://lore.freedesktop.org/20261230-nouveau-dithering-depth-v2-1-44b3b5a0f8a1@gmail.com/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -142,7 +144,7 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
@@ -156,7 +158,13 @@ property erroneously compares val against asyc->dither.mode instead of
 asyc->dither.depth. Fix the comparison so updating dithering_depth works
 properly when val matches the current dithering_mode.
 
+Fixes: 616915ec7629 ("drm/nouveau/kms: subclass atomic connector state")
 Signed-off-by: Zakaria Mahsin <zakariamahsin@gmail.com>
+---
+Changes in v2:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v1: https://lore.kernel.org/r/20261230-nouveau-dithering-depth-v1-1-c44bbd060d74@gmail.com
 ---
  drivers/gpu/drm/nouveau/nouveau_connector.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
