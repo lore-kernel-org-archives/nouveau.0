@@ -2,98 +2,99 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A8B6606A31F
-	for <nouveau@archiver.kernel.org>; Thu, 31 Dec 2026 19:46:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10126606A31F
+	for <nouveau@archiver.kernel.org>; Thu, 31 Dec 2026 20:48:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BaURrTNr
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VoHCLlCY
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 4BFDA10F34B;
-	Thu, 31 Dec 2026 19:46:23 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id EBC7410F52C;
+	Thu, 31 Dec 2026 20:48:47 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id 5A52E4079C;
-	Thu, 31 Dec 2026 19:46:18 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id D3E7440720;
+	Thu, 31 Dec 2026 20:48:42 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1798746378;
- b=0m+UvWWNF7yr/Dxic9Fz3uOUW3SxoYS3aEaL0fMigDr5/nCdf/iga/gZY+me5Kqnn+iie
- SupkzbbfdstVvqkgcupKRnkBvvjhWG4JkQNSW1VBlpovGLrGzbPpLQzvGE53NtYG4m+JmHd
- Sg0z6lZ4EcV2Zcg+ZFC+B99AM/N5txkVjE8UX65goP0wFyWuKr+oSeTgPUqnndDt5vn9xb1
- gVEZkqnlbtp/aStfF2Vh88cg5573ERDxcgqkiq+xWJDiLmzeWYprreGSQfRq3KfksMt4dsU
- uWUDMAfaFRLfkRW3qhZTHdvq9H4CcsolqoWd08DuaRX21BtYcoLkfDWs5zlA==
+ s=20240201; t=1798750122;
+ b=oNldB0mxgPLI2Xm1h4IHp80vCoc/E1m03siHfg4OaCl4oQc6k5QBRItXRldwGm27igN8v
+ NlGPxPGkNTylqJdD9/PIBLhMkAk6GYiuNRIdB28mAizOmGSOW54AvSwWyBJpocRbUC1zwsD
+ 9H6JFHWJ5/5XKZ83sD7pEJIf3d/rwtb7UAIAtrGA5w50H7fW5Y2C4dGG36Xz0Tb6jXrwdnF
+ 2RqwJKp3OSrmziGJzTO/RiiL5AzX1nk5eP+D6sBj8kjZqtoflAxD4cervlTD48xpVZQDOpM
+ GP+VMf7jQuJZMvHPh0aiFNv8e4P9XreKXJeA71sQ4SNW0HOgTGlbKHuf4l7g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1798746378; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1798750122; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=8pmk8vq3/ujLFirONd3z+DyiV/hGFUcfXjScUmdDP+k=;
- b=dIqH9voYfvzqSQmulaihfKKM9bhUgATI/V6a+q68l3Fx2m0UkmSnlWHnE9c6B1y5Qyzoo
- lTQZ2vXQGJN1wg0nL+KSsvJOCtCxX+F0upgFzJl0UIBPcx1oJ6aoLlvfMDmVBCvAxHY2G5f
- nZNIXokFO2eToIW64FkNKqSu6AUBV+O/P1sT6KiJ0ZRJwwAmD34NWEvNjU7o2A5xpNEgkXy
- BgEuU/QCcb/IAUNEKYizIXmQLxevGbPrAHgN0QVJDfDtQ1w1cAbXG2TyxTUKkHQHb4zXjNm
- bY3vOFQe2zQBYNDnGw9nvGZI3laxqiWbAumf4EppWNLl/zRLA8gDz9I0K7eQ==
+ bh=/4p+Hc74aFEn5NW5T3psJYMU/2sHRufLlHwsWZr9X9A=;
+ b=Zrd3Ghu+VqXdAH5J92/VdyKslU5KjNCGlzkQufgvaAl7mnnxXhfjRnXZArtKvnH0Tals9
+ Gigib9zRh4aO3wnn0t+ZonlZ7XfUfXk4nH3GuJ9TqzFxZ9s+pk5ZbY82KhzkZ9nzu+SwVPw
+ clKMoUbtLNvuUuiiFzkbOxPr9wF6wnTlcUU+qAMySMVVHWqNEDRcqVN/c6Ot8Cd7/mOmtxL
+ xn0JSD0SIZShzdSY6a3cQgAxPW8by72bbebJzTr3D5X10j9h0Le0k7vGhV6MUhtK/+qtmcp
+ 9TyZCCPa8YuOBKPBqgSOfkYZpc8cyqwsf2bBKTQxnwhqtuaF7bvtQTcWF5UA==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
- dkim=fail header.d=kernel.org;
+ dkim=pass header.d=kernel.org;
  arc=none;
- dmarc=fail header.from=kernel.org policy.dmarc=quarantine
-Authentication-Results: mail.freedesktop.org; dkim=fail header.d=kernel.org;
+ dmarc=pass header.from=kernel.org policy.dmarc=quarantine
+Authentication-Results: mail.freedesktop.org; dkim=pass header.d=kernel.org;
  arc=none (Message is not ARC signed);
- dmarc=fail (Used From Domain Record) header.from=kernel.org
+ dmarc=pass (Used From Domain Record) header.from=kernel.org
  policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 8313A40740
-	for <nouveau@lists.freedesktop.org>; Thu, 31 Dec 2026 19:46:15 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id 7B97710E6B7;
-	Thu, 31 Dec 2026 19:46:10 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTPS id C88B54067D
+	for <nouveau@lists.freedesktop.org>; Thu, 31 Dec 2026 20:48:39 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by gabe.freedesktop.org (Postfix) with ESMTPS id A7F9210E862;
+	Thu, 31 Dec 2026 20:48:34 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 64AF74178C;
-	Thu, 31 Dec 2026 19:46:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1813A1F000C4;
-	Thu, 31 Dec 2026 19:46:07 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id E917E601EB;
+	Thu, 31 Dec 2026 20:48:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDC541F000CA;
+	Thu, 31 Dec 2026 20:48:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798746370;
-	bh=8pmk8vq3/ujLFirONd3z+DyiV/hGFUcfXjScUmdDP+k=;
-	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=BaURrTNrbcoJ5AZQxCmgadCNuj4zJ2ggCQPHd6Yz2PXZ5KJRybqMQNaAPmc3dZhxU
-	 UIEOhv4+XGF/xnUjoHPE52wLqvnJYk8mADTecndIPMoiZiv669moDu+8PrtYIUfULK
-	 zXwmD6aDloioyy9wUN2nYMfKQoimAuOxr+a0Ikyx8Bo51aKOAVzBqFbZL0honmqwON
-	 u1vJh9R/lSXrve0nzwuIau+13qdfO5ebCJDLAKARwLspDkzuM2TBnNw9t8k1v/PfU9
-	 zHvtsFTGM0XfzMzEE3Zjp62B4Eu4plMwubZEaNuWAjSu/7cR3L+j28IVB1Fl0YPe6L
-	 9J5AEvrOqjEIA==
+	s=k20260515; t=1798750113;
+	bh=/4p+Hc74aFEn5NW5T3psJYMU/2sHRufLlHwsWZr9X9A=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=VoHCLlCYsDturiwS/EJKN59R+ycT4mMNEMaaoBVvPx09ywgKekXO+X9N0MdkvGakL
+	 De9jiCVhRbdbwoSX7sT0ftHlOGeRmgPRlW014XfonrOivoXCbf9W+PcaO3lPzEOnp5
+	 4bgcXJDp47j8e6RxaJZ07iV8l14wa+YC5Ee+8PMg/j8PHASbM8SPu+si9BS1XYpxqj
+	 xVmEc65jkQ1gDiyf+hJ07EBBA5/owQDo42mNHJw64DebV2DNEmygk/AYF+jA9hy0YZ
+	 rMRwk2c4QTV+JAvAAlJW38os5p+gCTMbGF02Yt9AAGq0rnztrDdrPoL7EWNhaUkJ0G
+	 AgkVOKgm/unVg==
+From: Danilo Krummrich <dakr@kernel.org>
+To: Marek Vasut <marex@nabladev.com>
+Subject: Re: [PATCH] Revert "nouveau: pci: quiesce GPU on shutdown"
+Date: Thu, 31 Dec 2026 21:48:28 +0100
+Message-ID: <20261231204828.2678085-1-dakr@kernel.org>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261025213027.842978-1-marex@nabladev.com>
+References: <20261025213027.842978-1-marex@nabladev.com>
+X-Patch-Reply: applied
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Date: Thu, 31 Dec 2026 20:46:06 +0100
-Message-Id: <DNZ6DD83R6O6.2EXKPXFY0VH92@kernel.org>
-Subject: Re: [PATCH v4 0/2] drm/nouveau: Fix memory leaks in debugfs and
- hwmon init error paths
-To: "liupeng" <liupeng01@kylinos.cn>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <20261009115151.13877-1-liupeng01@kylinos.cn>
- <20261231033052.20929-1-liupeng01@kylinos.cn>
-In-Reply-To: <20261231033052.20929-1-liupeng01@kylinos.cn>
-Message-ID-Hash: 66JDRN5ZZNQ2E53XZUV57YYJWPNSYYKG
-X-Message-ID-Hash: 66JDRN5ZZNQ2E53XZUV57YYJWPNSYYKG
+Content-Transfer-Encoding: 8bit
+Message-ID-Hash: TPGRB5J5DH6U73UXLLJFHHM67U4BZA7F
+X-Message-ID-Hash: TPGRB5J5DH6U73UXLLJFHHM67U4BZA7F
 X-MailFrom: dakr@kernel.org
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; emergency; member-moderation
-CC: Lyude Paul <lyude.paul@maintainer.cc>,
+CC: dri-devel@lists.freedesktop.org, Danilo Krummrich <dakr@kernel.org>,
+ Li Chen <me@linux.beauty>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>,
- Guenter Roeck <linux@roeck-us.net>, dri-devel@lists.freedesktop.org,
- nouveau@lists.freedesktop.org, linux-hwmon@vger.kernel.org,
- linux-kernel@vger.kernel.org
+ Maxime Ripard <mripard@kernel.org>, Ole Carlsen <ole.carlsen@tutamail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@debian.org>,
+ linux-kernel@vger.kernel.org, nouveau@lists.freedesktop.org
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/66JDRN5ZZNQ2E53XZUV57YYJWPNSYYKG/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/TPGRB5J5DH6U73UXLLJFHHM67U4BZA7F/>
 Archived-At: 
- <https://lore.freedesktop.org/DNZ6DD83R6O6.2EXKPXFY0VH92@kernel.org/>
+ <https://lore.freedesktop.org/20261231204828.2678085-1-dakr@kernel.org/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -101,23 +102,25 @@ List-Help: <mailto:nouveau-request@lists.freedesktop.org?subject=help>
 List-Owner: <mailto:nouveau-owner@lists.freedesktop.org>
 List-Post: <mailto:nouveau@lists.freedesktop.org>
 List-Subscribe: <mailto:nouveau-join@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.7 required=3.0 tests=BAYES_00,DKIM_INVALID,
+X-Spam-Status: No, score=-6.7 required=3.0 tests=BAYES_00,DKIM_INVALID,
 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu Dec 31, 2026 at 4:30 AM CET, liupeng wrote:
-> Gentle ping on this series.
+On Sun, 25 Oct 2026 22:30:06 +0100, Marek Vasut wrote:
+> [PATCH] Revert "nouveau: pci: quiesce GPU on shutdown"
 
-I've picked up the first patch, the second one seems unnecessary,
-nouveau_drm_device_fini() in nouveau_drm_device_init() should cover cleanup
-already.
+Applied, thanks!
 
-(I very much dislike that a lot of functions in nouveau do not have a
-self-contained cleanup.)
+  Branch: drm-misc-fixes
+  Tree:   https://gitlab.freedesktop.org/drm/misc/kernel.git
 
-Please make sure to not send new patch versions as reply to previous ones.
+[1/1] Revert "nouveau: pci: quiesce GPU on shutdown"
+      commit: 4d4037e1b5ea
 
-Thanks,
-Danilo
+The patch will appear in the next linux-next integration (typically within 24
+hours on weekdays).
+
+The patch is queued up for Linus's tree and should land in the next -rc release.
