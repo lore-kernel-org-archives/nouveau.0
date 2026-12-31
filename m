@@ -2,37 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83C4B606A683
-	for <nouveau@archiver.kernel.org>; Thu, 31 Dec 2026 18:09:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66547606A685
+	for <nouveau@archiver.kernel.org>; Thu, 31 Dec 2026 18:14:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=thelittleman.net header.i=@thelittleman.net header.a=rsa-sha256 header.s=20140415-thelittleman header.b=xrATJKzx
+	dkim=pass (1024-bit key) header.d=thelittleman.net header.i=@thelittleman.net header.a=rsa-sha256 header.s=20140415-thelittleman header.b=TzckgRbn
 Received: from kara.freedesktop.org (unknown [131.252.210.166])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id D543410E625;
-	Thu, 31 Dec 2026 18:09:19 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id 5105710E6AB;
+	Thu, 31 Dec 2026 18:14:19 +0000 (UTC)
 Received: from kara.freedesktop.org (localhost [127.0.0.1])
-	by kara.freedesktop.org (Postfix) with ESMTP id B0C8C4073A;
-	Thu, 31 Dec 2026 18:09:14 +0000 (UTC)
+	by kara.freedesktop.org (Postfix) with ESMTP id 20EB94073A;
+	Thu, 31 Dec 2026 18:14:14 +0000 (UTC)
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=lists.freedesktop.org;
- s=20240201; t=1798740554;
- b=W7mEkfX7ETBBbJ/OZmQNDKBWGH1sNOJcZBB7LB+hwS8epAP9T659A1oo/j0JSH5pIQlEO
- +XjZ+UhceY/tbC1lUa075Q8E9Ien5cOmHiKh15Il1RbERErI5/z/sfSygB5ZrNo+yDyycpi
- 7sMdLX3NT8KcHgzXvo6EZD5lr0mvQzTiBLvz1W39b+CaHU/E1CCrGv7yiAwZVF3d0fuFHYp
- HRrH3rM7dIxG5HPxuhsaKsxjHE7SasSLMuIhg+HCl2e/2fm4PIGZ20UGj1zST9DtLF+7OnC
- m1XGt2uH61OiCPAYJu3hlN8DiVWY1vZM7bEqJJoQo0vlXATQA4E2uX9bxjEA==
+ s=20240201; t=1798740853;
+ b=ia9Rg/RV35pgpf8Ga67ULlAZS2zYJeinILAmq4M0BAxVQNXwvMDSa8ta4T3+wx/l47sdH
+ 5qpKiw3Cj9ioPaVVxh3onnacoXZGRn2zP7b/01wXqTlymyga/lFU+0liZQw5nd5rIk39Xku
+ j6ozjxHnqT3N+fhfk1EqOMFDjQbv6CKei9yR/SSJ4PNw/Ic51/ovSudMTB3R0r5bHkv/4tW
+ tr8WHoFdMDY+B8DIpIFKsbdbWZ6Jcu6HtFCfuLF0YYp4c9m54kRtw1mqenBx03WhhqTXbnF
+ llJ8bAAyzgR0xY+ZAsQQ0+AIUz+QygetU5mdd6Rm9pY1ruewgGo7/xRl3Zww==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lists.freedesktop.org; s=20240201; t=1798740554; h=from : sender :
+ d=lists.freedesktop.org; s=20240201; t=1798740853; h=from : sender :
  reply-to : subject : date : message-id : to : cc : mime-version :
  content-type : content-transfer-encoding : content-id :
  content-description : resent-date : resent-from : resent-sender :
  resent-to : resent-cc : resent-message-id : in-reply-to : references :
  list-id : list-help : list-unsubscribe : list-subscribe : list-post :
  list-owner : list-archive;
- bh=QqLWNmFlMJ6MNDD5IUOYvGAoSUqLOHxudD9uvavj1GQ=;
- b=xHXaxpknfRhbftsMt432mJhNnyrAyrb6xq+aJDXVbJxLaVPZxmyLQAi8CIJ0WGd7+VaeO
- B7iobTIarqL43cMOaHyHxB4BWERCP+izKsuLvs31a9j7vrhDedb80Y8hr63N+4qkCprWuHO
- JpLULD8iyWqYaOUXsRbtCsiieT7ZA4zn+3NYIf8AenuFVVEgbySqy+9uq0Jqscf9Ot7h9Vc
- vR9reZkrG3Mg/0XfJ9lyvJQUpX8eLowokY1o2m/8OSDZR04M9nCjgayGLH7c4Xol/5HKRhF
- Ly7tOYX9uOT6q3x6Dkmd3UeoFUtu2voDEyaYu0FZnas8CwzwjJ8YOjvZDoMw==
+ bh=qT1NmHXEK9VET2m49Op9WsChOdb6ZN876vlDMSi0hYc=;
+ b=xK64J/AL6sfBinbp+tsfmUkKbBa0xATVjdfyTUhbvc35CA1YIjLRW8hv/6KoZdHAZ5TJt
+ zTa+49vhTn7U0aSPLVF1uohwzJO4EyXdwVQczPYqRolIpXgBPbelqsvE/BrSFOtIP4CyF18
+ D5ZZXU1rAwpWM4JhxJIC7jlT0N/RNHu53ltrqw6a1OX9xuIWDjuFMz4bTbw3AxYUdwAfnGr
+ DF/GABoc+x16nqXCnPg/fq872aoPhQFqULn5Mun/qgoebVeK7/DTpFCqu5N882pC3PTriM3
+ Dp+wYrH91pZjMDuzBWkfR9mHYUSFuRorBrph+868HK+pZHwWdiVWY/H1eoTw==
 ARC-Authentication-Results: i=1; mail.freedesktop.org;
  dkim=pass header.d=thelittleman.net;
  arc=none;
@@ -42,44 +42,42 @@ Authentication-Results: mail.freedesktop.org;
  dmarc=pass (Used From Domain Record) header.from=thelittleman.net
  policy.dmarc=quarantine
 Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-	by kara.freedesktop.org (Postfix) with ESMTPS id 0F9764067D
-	for <nouveau@lists.freedesktop.org>; Thu, 31 Dec 2026 18:09:12 +0000 (UTC)
-X-Greylist: delayed 438 seconds by postgrey-1.36 at gabe;
- Thu, 31 Dec 2026 18:09:06 UTC
+	by kara.freedesktop.org (Postfix) with ESMTPS id 0B8964067D
+	for <nouveau@lists.freedesktop.org>; Thu, 31 Dec 2026 18:14:12 +0000 (UTC)
 Received: from mail.thelittleman.net (mail.thelittleman.net [91.99.148.243])
-	by gabe.freedesktop.org (Postfix) with ESMTPS id D174210E412;
-	Thu, 31 Dec 2026 18:09:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTPS id CB25110E533;
+	Thu, 31 Dec 2026 18:14:06 +0000 (UTC)
 Received: from mail.thelittleman.net (localhost [127.0.0.1])
-	by mail.thelittleman.net (Postfix) with ESMTPSA id 1BD9F5F484;
-	Thu, 31 Dec 2026 18:01:46 +0000 (UTC)
+	by mail.thelittleman.net (Postfix) with ESMTPSA id 47D395F541;
+	Thu, 31 Dec 2026 18:05:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=thelittleman.net;
-	s=20140415-thelittleman; t=1798740106;
+	s=20140415-thelittleman; t=1798740311;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=QqLWNmFlMJ6MNDD5IUOYvGAoSUqLOHxudD9uvavj1GQ=;
-	b=xrATJKzxCW+qAO0EzIEzrXDxpE0NqDmUWhX8/IwqleIbtilB1emOmdg42mmMn05um208aZ
-	muteVgCaWruh6t31I547YVjCcnZk2Fl9vb1b5v1NLsxKC0wjCPAUP0xN4r1zibDzFOlu/c
-	n25yeW/So3QdKgLzy2cRYNT74B9/NhI=
+	bh=qT1NmHXEK9VET2m49Op9WsChOdb6ZN876vlDMSi0hYc=;
+	b=TzckgRbnhd8pGsx1kolEg71gYUnRp7IZGMKIhWHr7bbqyiOyyNPImhBnqWPVyN/q3koZ43
+	ryPeyKjQtT/p/SI3w7D7TBlTv/L/oIixcumeiwf83P1C9H/3HkQzquuo53L56pU1iI2ImS
+	NyLDfC0AZxnb4TwLaVGil/9bd3KZi6Y=
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 12:01:45 -0600
+Date: Thu, 31 Dec 2026 12:05:11 -0600
 From: "David R. Hedges" <linuxdev844@thelittleman.net>
 To: sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH v2 1/6] drm/nouveau/gsp: fail control calls whose reply
- went missing
-In-Reply-To: <sashiko-outbox-292056@kernel.org>
+Subject: Re: [PATCH v2 5/6] drm/nouveau: don't drop HPD events while the HPD
+ worker is pending
+In-Reply-To: <sashiko-outbox-292057@kernel.org>
 References: <20261229-nouveau-dp-fixes-v2-0-bd8c7074ad9e@thelittleman.net>
- <20261229-nouveau-dp-fixes-v2-1-bd8c7074ad9e@thelittleman.net>
- <sashiko-outbox-292056@kernel.org>
-Message-ID: <de17937660084ce854eb8616e752985e@thelittleman.net>
+ <20261229-nouveau-dp-fixes-v2-5-bd8c7074ad9e@thelittleman.net>
+ <sashiko-outbox-292057@kernel.org>
+Message-ID: <c8caacc0871bc7680aab20d213a2279d@thelittleman.net>
 X-Sender: linuxdev844@thelittleman.net
 Content-Type: text/plain; charset=US-ASCII;
  format=flowed
 Content-Transfer-Encoding: 7bit
-Message-ID-Hash: FDCVWUEHDDNELWN27VOLVW3Y5YHWWES2
-X-Message-ID-Hash: FDCVWUEHDDNELWN27VOLVW3Y5YHWWES2
+Message-ID-Hash: HIO7UKAJTVSJTRUE5WXRRRVX5KLXFSDM
+X-Message-ID-Hash: HIO7UKAJTVSJTRUE5WXRRRVX5KLXFSDM
 X-MailFrom: linuxdev844@thelittleman.net
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
@@ -90,9 +88,9 @@ X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: Nouveau development list <nouveau.lists.freedesktop.org>
 Archived-At: 
- <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/FDCVWUEHDDNELWN27VOLVW3Y5YHWWES2/>
+ <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/message/HIO7UKAJTVSJTRUE5WXRRRVX5KLXFSDM/>
 Archived-At: 
- <https://lore.freedesktop.org/de17937660084ce854eb8616e752985e@thelittleman.net/>
+ <https://lore.freedesktop.org/c8caacc0871bc7680aab20d213a2279d@thelittleman.net/>
 List-Archive: 
  <https://lists.freedesktop.org/hyperkitty/list/nouveau@lists.freedesktop.org/>
 List-Archive: <https://lore.freedesktop.org/nouveau>
@@ -108,20 +106,33 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 2026-12-29 08:31 +0000, sashiko-bot@kernel.org wrote:
-> Should the Fixes tag cite 50f290053d79 ("drm/nouveau: support handling 
-> the
-> return of large GSP message") instead?
 
-Sure. At 4ae3a20102b2, r535_gsp_msgq_recv() couldn't return NULL, so a
-control call that asked for a reply got either one or an error.
+> Can an IRQ_HPD arriving behind a pending plug or unplug event now drop
+> hotplug detection at this commit?
 
-> Should this be fixed in r535_gsp_msgq_recv() instead of special-casing 
-> NULL
-> here?
+Yes. At this commit, a plug followed by an IRQ_HPD leaves both bits
+pending and the worker takes the link check shortcut, where before the
+IRQ_HPD was dropped and the plug detected. Patch 6 doesn't depend on
+this one, as nouveau_dp_irq() already reports a sink count change as
+IRQ plus PLUG, so I'll swap the two in v3.
 
-Yeah, that seems better. r535_gsp_msg_recv() is its only caller and
-passes an ERR_PTR up, so returning ERR_PTR(-EIO) for the oversized
-message also covers the static info queries, which would dereference
-the NULL at probe, and the control calls and allocations that would
-report success. v3 will do that instead of the check in
-r535_gsp_rpc_rm_ctrl_push(), with Fixes: 50f290053d79.
+> Can an IRQ_HPD after resume now cancel the full connector reprobe
+> requested by nouveau_display_hpd_resume()?
+
+Yes, and part of it is older than this patch. The connector events
+are allowed again in nouveau_display_init(), before
+drm_atomic_helper_resume() trains the links, so an IRQ_HPD raised
+during the resume modeset already turned the reprobe into a link
+check. This patch extends that to anything that arrives before the
+worker runs.
+
+I'm adding a patch in v3, ahead of this one, in which
+nouveau_display_hpd_resume() sets a flag that the worker takes along
+with drm->hpd_pending. On that run, the worker runs connector
+detection for every connector, after the link check, if an IRQ_HPD is
+pending. I didn't use the plug or unplug bits for this: the
+follow-up series [1] restarts an active DP link on those, which would
+add a restart to every resume.
+
+[1] 
+https://lore.kernel.org/r/20261229-nouveau-dp-relink-v2-0-7dd29fe01bb8@thelittleman.net
